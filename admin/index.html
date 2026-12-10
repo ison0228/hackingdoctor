@@ -2043,7 +2043,7 @@ function sbErr(e,def){var m=String((e&&e.message)||'');if(m.indexOf('rate_limit_
 function sbLogin(prov){
   if(!sb){S.msg='로그인을 시작하지 못했어요. 잠시 뒤 다시 눌러 주세요.';render();return}
   try{sessionStorage.setItem('hd-ret',location.hash||'#home')}catch(x){}
-  sb.auth.signInWithOAuth(prov==='google'?{provider:'google',options:{redirectTo:location.origin+location.pathname}}:{provider:'kakao',options:{redirectTo:location.origin+location.pathname,scopes:'profile_nickname'}});
+  if(prov==='google'){S.msg='운영자는 이메일·비밀번호로 로그인해요.';render();return}sb.auth.signInWithOAuth({provider:'kakao',options:{redirectTo:location.origin+location.pathname,scopes:'profile_nickname'}});
 }
 function sbLoadPosts(id){
   if(!sb||S.sbPosts[id]!==undefined)return;S.sbPosts[id]=null;
@@ -2073,6 +2073,9 @@ document.addEventListener('click',function(e){
   else if(a==='sbdel'){e.stopImmediatePropagation();var inc=t.getAttribute('data-v');if(sb&&confirm('이 글을 삭제할까요?'))sb.from('posts').delete().eq('id',t.getAttribute('data-id')).then(function(){delete S.sbPosts[inc];if(S.sbAdmin===true)sbLoadAdmin();render()})}
 },true);
 document.addEventListener('submit',function(e){
+  var fl=e.target&&e.target.id==='admlogin'?e.target:null;if(fl){e.preventDefault();e.stopImmediatePropagation();if(!sb){S.admErr='아직 준비 중이에요. 잠시 뒤 다시 눌러 주세요.';render();return}
+    var em=String(fl.email.value||'').trim(),pw=String(fl.pw.value||'');S.admErr='';render();
+    sb.auth.signInWithPassword({email:em,password:pw}).then(function(r){if(r.error){var m=String(r.error.message||'');S.admErr=/invalid/i.test(m)?'이메일 또는 비밀번호가 맞지 않아요.':/rate|too many/i.test(m)?'너무 여러 번 시도했어요. 잠시 뒤 다시 해 주세요.':'로그인하지 못했어요. ('+m.slice(0,60)+')';render()}});return}
   if(!S.static)return;var f=e.target;
   if(f.id==='sbpf'){e.preventDefault();e.stopImmediatePropagation();if(!sb||S.sbBusy)return;var inc=f.getAttribute('data-inc'),body=f.body.value.trim();if(!body)return;S.sbBusy=true;
     sb.from('posts').insert({incident:inc,body:body}).then(function(r){S.sbBusy=false;if(r.error){S.msg=sbErr(r.error,'글을 등록하지 못했어요. 로그인이 풀렸다면 다시 로그인해 주세요.')}else{S.msg='';f.body.value='';delete keep.pbody;delete S.sbPosts[inc]}render()})}
@@ -2099,8 +2102,9 @@ document.addEventListener('submit',function(e){var f=e.target;if(!f||f.id!=='gmf
 /* ---------- 공개판 운영자 화면 (Supabase) ---------- */
 S.sbAdmin=null;S.sbRep=null;S.sbAllPosts=null;
 function sbCheckAdmin(){if(!sb||!S.uid){S.sbAdmin=false;return}
-  sb.rpc('is_admin').then(function(r){S.sbAdmin=!!(r&&r.data===true);if(S.sbAdmin){sbLoadAdmin()}render()})}
-function sbLoadAdmin(){
+  sb.rpc('is_admin').then(function(r){S.sbAdmin=!!(r&&r.data===true);if(S.sbAdmin){sbLoadAdmin();sb.rpc('is_super').then(function(q){S.sbSuper=!!(q&&q.data===true);render()})}else{S.admErr='운영자로 등록되지 않은 계정이에요. 최고관리자에게 등록을 요청해 주세요.';sb.auth.signOut()}render()})}
+function admLoadList(){if(!sb)return;sb.rpc('admin_list').then(function(r){S.admList=r.error?[]:(r.data||[]);render()})}
+function sbLoadAdmin(){admLoadList();
   sb.from('post_reports').select('post_id,reason').limit(1000).then(function(r){S.sbPRerr=r.error?(r.error.message||String(r.error.code||'오류')):'';S.sbPRn=(r.data||[]).length;var m={};(r.data||[]).forEach(function(x){var o=m[x.post_id]=m[x.post_id]||{n:0,r:x.reason};o.n++});S.sbPR=m;render()});
   sb.from('reports').select('id,incident,category,body,status,created_at').order('created_at',{ascending:false}).limit(100).then(function(r){S.sbRep=r.error?[]:r.data;S.reports=S.sbRep.map(function(x){return {_id:x.id,_uid:x.id,org:x.incident||'',type:x.category||'',kind:'제보',when:'',detail:x.body||'',at:Date.parse(x.created_at),status:x.status}});render()});
   sb.from('posts').select('id,incident,nick,body,hidden,created_at').order('created_at',{ascending:false}).limit(100).then(function(r){S.sbAllPosts=r.error?[]:r.data;S.posts=S.sbAllPosts.filter(function(x){return !x.hidden}).map(function(x){return {_id:x.id,incident:x.incident,nick:x.nick,body:x.body,at:Date.parse(x.created_at)}});render()});
@@ -2207,7 +2211,7 @@ loginCard=function(t){var h=_loginCard2(t);return S.static?h.replace('</button>'
 S.extGoogle=false;
 (function(){try{fetch(SB_URL+'/auth/v1/settings',{headers:{apikey:SB_KEY}}).then(function(r){return r.json()}).then(function(j){if(j&&j.external&&j.external.google){S.extGoogle=true;render()}}).catch(function(){})}catch(x){}})();
 function gBtn(){return '<button class="btn sec" data-act="google" style="width:100%;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.800 2.400 30.300 0 24 0 14.600 0 6.600 5.400 2.700 13.200l7.900 6.100C12.500 13.600 17.800 9.500 24 9.500z"/><path fill="#4285F4" d="M46.500 24.500c0-1.600-.1-3.100-.4-4.500H24v9h12.700c-.6 3-2.300 5.500-4.800 7.200l7.500 5.800c4.400-4.100 7.100-10.100 7.100-17.500z"/><path fill="#FBBC05" d="M10.600 28.700c-.5-1.400-.8-3-.8-4.700s.3-3.200.8-4.700l-7.900-6.100C1 16.500 0 20.100 0 24s1 7.500 2.700 10.800l7.900-6.100z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.500-5.800c-2.100 1.400-4.800 2.300-8.400 2.300-6.200 0-11.500-4.100-13.400-9.800l-7.900 6.100C6.600 42.600 14.600 48 24 48z"/></svg>구글로 시작하기</button>'}
-function addG(h){return (S.static&&S.extGoogle)?h.replace('</button>','</button>'+gBtn()):h}
+function addG(h){return h}
 var _loginCard3=loginCard;
 loginCard=function(t){return addG(_loginCard3(t))};
 var _vLogin3=vLogin;
@@ -2216,7 +2220,7 @@ vLogin=function(){return addG(_vLogin3())};
 /* ---------- 나의정보 (공개판) ---------- */
 var _vMe=vMe;
 vMe=function(){var h=_vMe();if(!S.static)return h;
-  var pv={kakao:'카카오',google:'구글'}[S.sbProv]||'';
+  var pv={kakao:'카카오',google:'구글',email:'운영자'}[S.sbProv]||'';
   h=h.replace('로그인: 확인됨 (시험 계정)','로그인: <b>'+esc(S.sbNick||'회원')+'</b>'+(pv?' · '+pv+' 계정':'')+' · <a href="#login">로그아웃·계정</a>');
   h=h.replace('로그인: 아직 로그인 전','로그인 전이에요 · <a href="#login">로그인하기</a>');
   h=h.replace('닉네임·이메일은 이 기기에 저장돼요. 계정 연동 뒤 서버에 안전하게 옮겨요.','여기에 적은 닉네임·이메일은 이 기기 브라우저에만 저장돼요. 모임방 글에는 로그인 계정의 이름이 표시돼요.');
@@ -2323,7 +2327,8 @@ function admStagePane(){
   var cfg=g.cfg||{},tot=g.rows.reduce(function(a,x){return a+(+x.n||0)},0),t24=g.rows.reduce(function(a,x){return a+(+x.n24||0)},0);
   var h='<div class="note" style="margin:10px 0;line-height:1.7">새 화면(#/test)의 <b>참여 신청</b>이에요. 서버에는 회원 번호·사고·신청 시각만 있어요. 단계를 바꾸면 <code>stage_events</code> 큐에 쌓여 푸시(진행 상황 알림)로 나가요. 마감은 '+(cfg.group_min||50)+'명 도달 시각 + '+(cfg.deadline_days||7)+'일이 자동으로 들어가고, 여기서 직접 바꿀 수 있어요.'+(S.stgMsg?'<br><b style="color:'+(S.stgErr?'#b42318':'var(--teal2)')+'">'+esc(S.stgMsg)+'</b>':'')+'</div>';
   h+='<div class="kgrid">'+kpi('참여 신청 합계',tot+'명','사고 '+g.rows.length+'건')+kpi('최근 24시간',t24+'명','')+kpi('모임 성립 이상',g.rows.filter(function(x){return x.stage&&x.stage!=='접수'}).length+'건','50명 도달 또는 운영자 변경')+'</div>';
-  h+='<div class="card" style="margin-top:14px"><h3>운영 설정 (app_cfg)</h3><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-top:8px"><label>모임 성립 인원<br><input id="stg_min" type="number" min="2" max="1000" value="'+esc(String(cfg.group_min||50))+'" style="width:110px"></label><label>도달 후 마감까지(일)<br><input id="stg_days" type="number" min="1" max="90" value="'+esc(String(cfg.deadline_days||7))+'" style="width:110px"></label><button class="btn sm" data-act="stgcfg">저장</button></div><div class="muted" style="margin-top:6px">이미 마감이 정해진 사고에는 영향이 없고, 이후 도달하는 사고부터 적용돼요. 화면의 안내 문구용 <code>data/test/config.json</code>도 같은 값으로 맞춰 주세요.</div></div>';
+  h+='<div class="card" style="margin-top:14px"><h3>운영자 계정</h3><div class="muted" style="line-height:1.7;margin-bottom:8px">최고관리자(super)는 운영자 지정·해제, 운영 설정 변경을 할 수 있어요. 관리자(admin)는 단계·마감·신청자 조회만 해요. 계정은 Supabase &gt; Authentication &gt; Users 에서 이메일·비밀번호로 먼저 만들고, 여기서 이메일로 지정해요.</div>'+(S.admList&&S.admList.length?'<table style="width:100%;font-size:13px"><tr><th style="text-align:left">이메일</th><th>역할</th><th>마지막 로그인</th><th></th></tr>'+S.admList.map(function(a){return '<tr><td>'+esc(a.email||'(카카오·구글 계정)')+'</td><td style="text-align:center">'+(a.role==='super'?'최고관리자':'관리자')+'</td><td style="text-align:center">'+(a.last_sign_in_at?String(a.last_sign_in_at).slice(0,10):'-')+'</td><td style="text-align:right">'+(S.sbSuper&&a.role!=='super'&&a.email?'<button class="btn sm sec" data-act="admrevoke" data-v="'+esc(a.email)+'">해제</button>':'')+'</td></tr>'}).join('')+'</table>':'<div class="muted">불러오는 중…</div>')+(S.sbSuper?'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><input id="adm_em" type="email" placeholder="운영자 이메일" style="flex:1;min-width:200px;padding:8px;border:1px solid #d6dbe3;border-radius:8px"><select id="adm_role" style="padding:8px;border:1px solid #d6dbe3;border-radius:8px"><option value="admin">관리자</option><option value="super">최고관리자</option></select><button class="btn sm" data-act="admgrant">지정</button></div>':'')+'</div>';
+  h+='<div class="card" style="margin-top:14px"><h3>운영 설정 (app_cfg)</h3><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-top:8px"><label>모임 성립 인원<br><input id="stg_min" type="number" min="2" max="1000" value="'+esc(String(cfg.group_min||50))+'" style="width:110px"></label><label>도달 후 마감까지(일)<br><input id="stg_days" type="number" min="1" max="90" value="'+esc(String(cfg.deadline_days||7))+'" style="width:110px"></label>'+(S.sbSuper?'<button class="btn sm" data-act="stgcfg">저장</button>':'<span class="muted">최고관리자만 저장할 수 있어요</span>')+'</div><div class="muted" style="margin-top:6px">이미 마감이 정해진 사고에는 영향이 없고, 이후 도달하는 사고부터 적용돼요. 화면의 안내 문구용 <code>data/test/config.json</code>도 같은 값으로 맞춰 주세요.</div></div>';
   if(!g.rows.length)return h+'<div class="card muted" style="margin-top:14px">아직 참여 신청이 없어요.</div>';
   h+=g.rows.map(function(x){var id=x.incident,o=S.stgOpen&&S.stgOpen.id===id?S.stgOpen:null;
     return '<div class="card" style="margin-top:12px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><h3 style="margin:0">'+esc(admIncName(id))+' <span class="muted" style="font-weight:400;font-size:13px">'+esc(id)+'</span></h3><span><span class="badge">'+(+x.n||0)+'명</span> '+(+x.n24?'<span class="badge ok">24h +'+x.n24+'</span>':'')+'<span class="badge blue">'+esc(x.stage||'접수')+'</span></span></div>'
@@ -2352,6 +2357,8 @@ document.addEventListener('click',function(e){
     sb.rpc('deadline_set',{p_incident:id2,p_deadline:iso}).then(function(r){if(r.error||r.data!==true)stgDone('마감을 저장하지 못했어요: '+String((r.error&&r.error.message)||'권한 없음'),true);else stgDone(admIncName(id2)+' 마감을 '+dl.value+'로 저장했어요.')})}
   else if(a==='stglist'){e.stopImmediatePropagation();var id3=t.getAttribute('data-id');if(S.stgOpen&&S.stgOpen.id===id3){S.stgOpen=null;render();return}S.stgOpen={id:id3,rows:null};render();
     sb.rpc('gi_admin_list',{p_incident:id3}).then(function(r){if(!(S.stgOpen&&S.stgOpen.id===id3))return;S.stgOpen.rows=r.error?[]:(r.data||[]);if(r.error)S.stgOpen.err=String(r.error.message||'오류');render()})}
+  else if(a==='admgrant'){e.stopImmediatePropagation();var em=document.getElementById('adm_em').value.trim(),rl=document.getElementById('adm_role').value;if(!em)return;sb.rpc('admin_grant',{p_email:em,p_role:rl}).then(function(r){S.msg=r.error?String(r.error.message||'지정하지 못했어요'):'운영자로 지정했어요.';admLoadList()})}
+  else if(a==='admrevoke'){e.stopImmediatePropagation();if(!confirm(t.getAttribute('data-v')+' 운영자 권한을 해제할까요?'))return;sb.rpc('admin_revoke',{p_email:t.getAttribute('data-v')}).then(function(r){S.msg=r.error?String(r.error.message||'해제하지 못했어요'):'해제했어요.';admLoadList()})}
   else if(a==='stgcfg'){e.stopImmediatePropagation();var mn=+document.getElementById('stg_min').value,dy=+document.getElementById('stg_days').value;if(!(mn>=2&&mn<=1000&&dy>=1&&dy<=90)){alert('인원 2~1000, 일수 1~90 범위로 넣어 주세요.');return}
     if(!confirm('모임 성립 '+mn+'명 · 마감 '+dy+'일로 저장할까요?'))return;S.stgMsg='저장 중…';S.stgErr=false;render();
     sb.from('app_cfg').update({group_min:mn,deadline_days:dy,updated_at:new Date().toISOString()}).eq('id',1).select().then(function(r){if(r.error||!(r.data&&r.data.length))stgDone('설정을 저장하지 못했어요: '+String((r.error&&r.error.message)||'권한 없음'),true);else stgDone('운영 설정을 저장했어요.')})}
@@ -2365,9 +2372,9 @@ document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.
 var _vAdmin3=vAdmin;
 vAdmin=function(){
   if(!S.static)return _vAdmin3();
-  if(!S.uid)return '<main><div class="wrap" style="max-width:520px"><div class="card" style="text-align:center"><h1 style="font-size:24px">관리자 로그인</h1><div class="muted" style="margin:8px 0 16px;line-height:1.7">운영자 구글 계정으로만 들어갈 수 있어요.</div><button class="btn sec" data-act="google" style="width:100%;display:flex;align-items:center;justify-content:center;gap:8px">'+(gBtn().replace(/^.*?(<svg.*?<\/svg>).*$/,'$1'))+'구글로 로그인</button></div></div></main>';
+  if(!S.uid)return '<main><div class="wrap" style="max-width:420px"><div class="card"><h1 style="font-size:22px;text-align:center">운영자 로그인</h1><div class="muted" style="margin:6px 0 14px;line-height:1.7;text-align:center">운영자 전용 아이디(이메일)와 비밀번호로만 들어갈 수 있어요.</div><form id="admlogin" autocomplete="on" style="display:grid;gap:10px"><input class="inp" type="email" name="email" placeholder="운영자 이메일" required autocomplete="username" style="width:100%;padding:12px;border:1px solid #d6dbe3;border-radius:10px;font-size:15px"><input class="inp" type="password" name="pw" placeholder="비밀번호" required autocomplete="current-password" style="width:100%;padding:12px;border:1px solid #d6dbe3;border-radius:10px;font-size:15px"><button class="btn" type="submit" style="width:100%">로그인</button></form>'+(S.admErr?'<div class="muted" style="margin-top:10px;color:#b42318">'+esc(S.admErr)+'</div>':'')+'<div class="muted" style="margin-top:12px;font-size:12px;line-height:1.6">비밀번호를 잊었다면 최고관리자가 Supabase에서 다시 설정해 줘요. 5회 이상 틀리면 잠시 기다렸다가 다시 시도해요.</div></div></div></main>';
   if(S.sbAdmin===null){sbCheckAdmin();return '<main><div class="wrap"><div class="muted">확인 중…</div></div></main>'}
-  if(!S.sbAdmin)return '<main><div class="wrap" style="max-width:560px"><div class="card"><h2>운영자 권한이 없어요</h2><div class="muted" style="margin:8px 0 12px;line-height:1.7">운영자 구글 계정으로 로그인해야 해요. 지금 로그인한 계정은 운영자가 아니에요.</div><button class="btn sec" data-act="sblogout">로그아웃</button></div></div></main>';
+  if(!S.sbAdmin)return '<main><div class="wrap" style="max-width:560px"><div class="card"><h2>운영자 권한이 없어요</h2><div class="muted" style="margin:8px 0 12px;line-height:1.7">운영자로 등록된 이메일 계정으로 로그인해야 해요. 지금 로그인한 계정은 운영자가 아니에요.</div><button class="btn sec" data-act="sblogout">로그아웃</button></div></div></main>';
   if(S.docs==null)docsLoad();
   var tab=S.opsTab;if(!/^(dash|inc|crit|ntc|rep|post|doc|col|mem|gm|stage|runs)$/.test(tab||''))tab='dash';
   var head='<main><div class="wrap wide"><h1 style="font-size:26px">관리자 모드</h1><div class="muted">회원 · 접수 · 모임방 · 사이트 문서 · 수집·동기화 상태</div><div class="adm">'+admSide(tab)+'<div class="adm-main">',pane='';
