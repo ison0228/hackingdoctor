@@ -37,7 +37,7 @@
 
 ## 화면 규칙(12-08 추가)
 - 유출 내역은 빨간 글씨 `.lk`(카드·상세·보상 블록)
-- 기업명 옆 디데이 칩: `incident_ext.json`의 `deadline` 기준. 기준은 추후 확정(지금은 nhnpayco·lottecard만 `_mockDeadline` 임시값)
+- 기업명 옆 디데이 칩: 서버 `incident_public()`의 `deadline_at`(없으면 `reached_at`+`deadlineDays`) 기준. 서버 값이 없으면 칩을 숨김(12-10 서버 연동 완료, `incident_ext.json`의 모의 값은 더 이상 안 씀)
 - 기업명 아래 "최초 피해 YYYY-MM-DD": data.json `occurred`에서 날짜 추출, 없으면 공개일(사고일)로 표시하고 "(공개일 기준)" 표기
 - 정렬: 최신순(최초 피해일) · 보상액 높은순 · 참여자 많은순 · 마감순 — T2 홈 "피해 사건"과 `#/test/list`에 칩, `hd_test_sort` 저장
 - 공유하기: 내 참여 목록·참여 완료·신청한 사고 상세에 버튼. 폰은 OS 공유 시트(navigator.share: 카톡·문자·SNS), PC는 문구 복사. 카카오톡 전용 버튼은 카카오 JS SDK·앱 키 등록 뒤 `doShare()`에 추가
@@ -49,7 +49,7 @@
 
 ## 홈 목록 기준 (12-08)
 - 정렬 칩에 따라 상위 5건 + "○○순 상위 5건 · 전체 N건" 문구 + 전체 폭 버튼 "피해 사건 전체 보기 (N건)"
-- 최신순 = 최초 피해일(없으면 공개일) 늦은 순 / 보상액 높은순 = 추정 max / 참여자 많은순 = applicantCount / 마감순 = 남은 일수 적은 순(없으면 뒤)
+- 최신순 = 최초 피해일(없으면 공개일) 늦은 순 / 보상액 높은순 = 추정 max / 참여자 많은순 = 서버 `incident_public().n` / 마감순 = 남은 일수 적은 순(없으면 뒤)
 
 ## 회사 자체 보상안 표시 (12-08)
 - `incident_ext.json`의 `companyRelief`(발표일·항목·합의서 조항 여부·출처). 지금 삼성증권(12/4 발표: 보상보험·3만원·수수료 면제)·대신증권(1만원 등)·티빙(안심보험·포인트) 3건
@@ -77,8 +77,16 @@
 
 ## 서버 연동 설계 (12-09 결정: 참여 신청·참여자 수·단계는 반드시 우리가 관리)
 - 테이블: 기존 `group_interest`(회원 ID·사고 ID·신청 시각, contact '(미수집)') 를 참여 신청 저장소로 그대로 씀. 새로 `incident_stage`(사고별 단계·50명 도달 시각·마감), `app_cfg`(groupMin 50, deadlineDays 7), `stage_events`(단계 변경 이력 = 푸시 큐). SQL: `tools/sql/incident_stage.sql` (대표님이 Supabase SQL Editor에서 실행).
-- 마감 규칙: 참여자가 50명에 도달한 시각 + 7일(`app_cfg.deadline_days`, 운영자 변경 가능). 도달 시 단계가 접수→모임 성립으로 자동. 클라이언트는 그동안 `incident_ext.json`의 `reachedAt`(모의) + `data/test/config.json`으로 같은 규칙 적용.
+- 마감 규칙: 참여자가 50명에 도달한 시각 + 7일(`app_cfg.deadline_days`, 운영자 변경 가능). 도달 시 단계가 접수→모임 성립으로 자동(트리거 `gi_after_insert`). 12-10: SQL 적용 완료, 클라이언트는 서버 값만 사용.
 - 공개 RPC `incident_public()`: 사고별 참여자 수·24h 신규·단계·마감 (개인정보 없음) → 카드 "N명 신청 중"·D-day·내 참여 단계. 운영자 RPC `stage_set`, `deadline_set`, `gi_admin_list`.
+- 클라이언트 연동(12-10, `test/flow.js` `srv`·`applicationRepo`):
+  - `srv.pub()` = `incident_public()` → `T.pub[incident]`. 시작 시·신청/취소 직후·탭 복귀 시·5분마다 갱신. supabase-js 로드 전이면 0.5초 간격 재시도.
+  - `srv.mine()` = `group_interest` select(incident, created_at) → `T.mine`. `HD.S.user`가 바뀌면 `view()`의 `srv.sync()`가 다시 읽음.
+  - 로그인 상태: `applicationRepo.list()`는 `T.mine` + `T.pub`(단계·stage_at)로 만듦. `add(id)` = insert `{incident, contact:'(미수집)'}`(중복 23505는 성공 처리), `remove(id)` = delete. 둘 다 Promise<boolean>. 레거시 화면의 `HD.S.mine`도 같이 맞춤.
+  - 비로그인(openTest) 상태: 예전처럼 localStorage `hd_test_apps`. 신청 시트에 "이 기기에만 저장" 안내 + 로그인 버튼. 운영자 패널의 샘플·단계 변경·초기화는 로컬 데이터만 다룸(로그인 상태에선 `/admin/`에서 `stage_set`).
+  - 접수 단계 시작 시각 = `incident_stage.stage_at`(첫 신청 때 트리거가 행을 만들므로 첫 신청 시각). 기존 3건(11st·e9pay·nhnpayco)은 12-10 `min(created_at)`으로 보정.
+  - 참여자 수·D-day는 서버 값만 쓴다(숫자를 지어내지 않음). `incident_ext.json`의 `applicantCount`·`reachedAt`·`openedAt`(`_mock`)은 무시됨 → 정리 예정.
+  - '참여 신청 취소' 버튼: 내 참여 상세 하단 작은 글씨(confirm 후 delete).
 - 푸시: 기존 웹푸시(push_subs + GitHub Actions `push.yml` + `tools/push_send.mjs`)를 3종으로 확장. 사고 발생 = 기존 'new'. 신청 가능 = data.json에서 status가 '공식 확인'으로 바뀌고 예상 보상액이 있을 때 'ready'. 진행 상황 = `stage_events_pending` 큐를 30분마다 보내는 'stage' (사고 참여자 기기에서만 표시: sw.js의 gnames 필터). 앱(플레이스토어 TWA)에서도 같은 웹푸시가 울림.
 - 남은 구현: ① 클라이언트 applicationRepo → group_interest insert/delete + incident_public 반영 ② 알림 설정에 푸시 구독 버튼(레거시 pushInit 재사용) ③ push_send.mjs 'ready'·'stage' + sw.js 표시 ④ 관리자 화면 단계 변경 UI.
 
