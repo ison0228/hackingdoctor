@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Thu, 10 Dec 2026 16:26:26 +0900</lastBuildDate><item><title>[새 사고] 롯데온</title><link>https://hackingdoctor365.co.kr/#room-lotteon</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-lotteon</guid><pubDate>Thu, 10 Dec 2026 15:21:07 +0900</pubDate><category>이커머스</category><category>공식 확인</category><description>롯데쇼핑이 운영하는 롯데온에서 12월 5일 오전 10시경 비정상적인 시스템 호출을 통한 불법 로그인이 확인됐고, 개인 회원 약 714만 명의 정보가 유출됐다고 12월 10일 보도됐어요. 회사는 공격 IP를 차단하고 KISA와 개인정보위에 신고했으며 고객에게 개별 안내하고 있어요.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Thu, 10 Dec 2026 18:33:14 +0900</lastBuildDate><item><title>[새 사고] 이수시스템</title><link>https://hackingdoctor365.co.kr/#room-isusystem</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-isusystem</guid><pubDate>Thu, 10 Dec 2026 17:31:00 +0900</pubDate><category>IT·위탁</category><category>확인 중</category><description>이수시스템이 해킹을 당해 에코프로 입사지원자 약 3,000명의 이름·전화번호가 담긴 입사지원서 파일명이 유출됐다고 12월 10일 보도됐어요. 회사는 11월 27일 이상징후를 발견해 같은 날 KISA에 신고했어요.
+
+해야 할 일: 이수시스템·에코프로를 사칭한 채용 안내 문자·전화에 주의하세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-isusystem</description></item><item><title>[새 사고] 롯데온</title><link>https://hackingdoctor365.co.kr/#room-lotteon</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-lotteon</guid><pubDate>Thu, 10 Dec 2026 15:21:07 +0900</pubDate><category>이커머스</category><category>공식 확인</category><description>롯데쇼핑이 운영하는 롯데온에서 12월 5일 오전 10시경 비정상적인 시스템 호출을 통한 불법 로그인이 확인됐고, 개인 회원 약 714만 명의 정보가 유출됐다고 12월 10일 보도됐어요. 회사는 공격 IP를 차단하고 KISA와 개인정보위에 신고했으며 고객에게 개별 안내하고 있어요.
 
 해야 할 일: 롯데온을 사칭한 문자·메일의 링크를 누르지 마세요 / 같은 비밀번호를 쓰는 다른 서비스 비밀번호도 바꾸세요
 
@@ -119,7 +123,11 @@
 
 해야 할 일: 로컬푸드 직매장·정산을 사칭한 문자·전화에 주의하세요 / 판매자는 정산 계좌의 거래 내역을 확인하세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-haengbok_ict</description></item><item><title>[새 사고] 파르나스호텔</title><link>https://hackingdoctor365.co.kr/#room-parnas</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-parnas</guid><pubDate>Mon, 07 Dec 2026 19:45:49 +0900</pubDate><category>호텔·숙박</category><category>확인 중</category><description>파르나스호텔이 외부의 비인가 접근을 12월 4일 인지했고, 식음 예약 고객의 이름·전화번호·이메일·예약 내역 등이 유출됐다고 알렸다고 12월 7~8일 보도됐습니다. 피해 규모는 확인 중입니다.
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-haengbok_ict</description></item><item><title>[새 사고] 파르나스호텔앤리조트</title><link>https://hackingdoctor365.co.kr/#room-parnas_hotel</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-parnas_hotel</guid><pubDate>Mon, 07 Dec 2026 19:58:00 +0900</pubDate><category>호텔·관광</category><category>확인 중</category><description>파르나스호텔앤리조트의 식음 예약 시스템에 12월 4일 외부 비인가 접근이 있어 일부 고객 예약 정보가 조회됐다고 12월 7일 홈페이지에 공지했어요. 회사는 접근 경로를 차단하고 관계기관과 경위를 조사 중이에요.
+
+해야 할 일: 예약 확정을 이유로 예약금·추가 결제를 요구하는 메시지의 링크는 누르지 말고 삭제하세요 / 파르나스호텔을 사칭한 연락에 주의하세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-parnas_hotel</description></item><item><title>[새 사고] 파르나스호텔</title><link>https://hackingdoctor365.co.kr/#room-parnas</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-parnas</guid><pubDate>Mon, 07 Dec 2026 19:45:49 +0900</pubDate><category>호텔·숙박</category><category>확인 중</category><description>파르나스호텔이 외부의 비인가 접근을 12월 4일 인지했고, 식음 예약 고객의 이름·전화번호·이메일·예약 내역 등이 유출됐다고 알렸다고 12월 7~8일 보도됐습니다. 피해 규모는 확인 중입니다.
 
 해야 할 일: 파르나스호텔을 사칭한 문자·전화의 링크 클릭과 개인정보 제공에 주의하세요
 
@@ -155,7 +163,7 @@
 
 해야 할 일: DHL을 사칭한 이메일·메신저의 링크와 첨부파일에 주의하세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-dhl_korea</description></item><item><title>[새 사고] 공소청</title><link>https://hackingdoctor365.co.kr/#room-gongsocheong</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-gongsocheong</guid><pubDate>Sun, 06 Dec 2026 15:50:03 +0900</pubDate><category>공공·사법</category><category>확인 중</category><description>공소청 직원이 연수시설·예식장 등 복지시설을 예약할 때 쓰는 복지 사이트(복지징검다리)에 외부 비정상 접근이 있어 전·현직 직원 1만 3,927명의 정보가 유출됐다고 12월 6일 보도됐습니다. 기관은 내부 업무시스템과 분리된 사이트라 사건 처리에는 영향이 없다고 밝혔습니다.
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-dhl_korea</description></item><item><title>[새 사고] 공소청</title><link>https://hackingdoctor365.co.kr/#room-gongsocheong</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-gongsocheong</guid><pubDate>Sun, 06 Dec 2026 15:50:03 +0900</pubDate><category>공공·사법</category><category>확인 중</category><description>공소청 직원이 연수시설·예식장 등 복지시설을 예약할 때 쓰는 복지 사이트(복지징검다리)에 외부 비정상 접근이 있어 전·현직 직원 1만 3,927명의 정보가 유출됐다고 12월 6일 보도됐어요. 기관은 내부 업무시스템과 분리된 사이트라 사건 처리에는 영향이 없다고 밝혔어요.
 
 해야 할 일: 공소청·검찰 직원을 사칭한 전화·문자(보이스피싱, 표적형 피싱)에 주의하고, 금전 이체나 특정 사이트 접속을 유도하는 연락에는 응하지 마세요
 
@@ -191,12 +199,4 @@
 
 해야 할 일: 해비치를 사칭한 문자·이메일의 링크를 누르지 마세요 / 회원번호·생년월일이 포함됐으므로 사칭 연락에 주의하세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-haevichi</description></item><item><title>[새 사고] 웅진씽크빅</title><link>https://hackingdoctor365.co.kr/#room-woongjinthinkbig</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-woongjinthinkbig</guid><pubDate>Sat, 05 Dec 2026 10:18:00 +0900</pubDate><category>교육</category><category>확인 중</category><description>웅진씽크빅이 12월 3일 외부 공격으로 임직원·고객·교사 개인정보 212건이 유출됐다고 밝혔어요. 12월 9일에는 AI 스피킹 서비스 등에서 회원코드·이름·학년 등이 추가로 유출된 정황을 홈페이지로 공지했다고 보도됐으며, 추가 유출 규모는 공개되지 않았어요.
-
-해야 할 일: 웅진씽크빅·학습지 교사를 사칭해 자녀 학습 정보를 언급하는 연락에 주의하세요 / 같은 비밀번호를 쓰는 다른 사이트 비밀번호를 바꾸세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-woongjinthinkbig</description></item><item><title>[새 사고] 언더아머</title><link>https://hackingdoctor365.co.kr/#room-underarmour</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-underarmour</guid><pubDate>Sat, 05 Dec 2026 06:00:07 +0900</pubDate><category>패션·스포츠</category><category>확인 중</category><description>글로벌 스포츠 브랜드 언더아머가 외부 서비스 제공업체의 보안 사고로 일부 고객의 이름·이메일·주문 정보 등이 유출됐다고 고객에게 이메일로 알렸다고 2026년 12월 5일 보도됐어요. 2026년 3월 공개된 IT 시스템 침입 사고에 이은 두 번째 사고이며, 앞선 사고는 개인정보위가 조사 중이에요.
-
-해야 할 일: 언더아머를 사칭해 개인정보 입력이나 링크 클릭, 파일 열기를 요구하는 연락에 주의하세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-underarmour</description></item></channel></rss>
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-haevichi</description></item></channel></rss>
