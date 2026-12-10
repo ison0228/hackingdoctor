@@ -57,10 +57,17 @@ function admDashPane(){var d=S.dash||{},today=new Date(Date.now()+9*3600000).toI
  var h='<h2>대시보드</h2><div class="kgrid">'+kpi('참여 신청',(d.apps==null?'…':admNum(d.apps))+'명','사고 '+(d.incs==null?'…':d.incs)+'건','stage')+kpi('처리 대기',((S.cmRev||[]).length+(S.cmRep||[]).length)+'건','자동 보류 '+(S.cmRev||[]).length+' · 신고 '+(S.cmRep||[]).length,'crep')+kpi('회원',d.members==null?'…':admNum(d.members)+'명','','mem')+kpi('오늘 알려진 사고',newToday+'건','전체 '+S.inc.length+'건 · 데이터 '+(S.gen?admKstT(S.gen):'-'),'inc')+kpi('운영 설정',S.cfg?'성립 '+S.cfg.group_min+'명':'…',S.cfg?'마감 '+S.cfg.deadline_days+'일 · 자동 숨김 '+S.cfg.report_hide_n+'명':'','sys')+'</div>';
  h+='<div class="row"><a class="btn sm sec" href="/?ui=test#/test/feed" target="_blank" rel="noopener">공개 화면 ↗</a><a class="btn sm sec" href="#legacy">구 관리자 화면</a></div>';
  return h}
-function admIncPane(){var q=(S.incQ||'').trim(),l=S.inc.filter(function(i){return !q||String(i.name||'').indexOf(q)>=0||String(i.id).indexOf(q)>=0}).slice(0,60);
- var h='<h2>사고 관리</h2><div class="note">사고 데이터는 수집기가 만드는 data.json이 원본이에요. 운영자가 고치는 값(유출 항목·피해 규모·회사 보상안·상태)은 다음 단계에서 <b>incident_override</b> 표로 덮어쓰게 만들 예정이에요. 지금은 조회와 바로 가기만 돼요.</div>';
- h+='<div class="row"><input class="inp" id="incq" placeholder="사고명·ID 검색" value="'+esc(q)+'" style="flex:1"><button class="btn sm" data-act="incgo">검색</button></div>';
- h+='<div class="card" style="padding:0"><table><tr><th>사고</th><th>알려진 날</th><th>상태</th><th>피해 규모</th><th>참여 신청</th><th></th></tr>'+l.map(function(i){return '<tr><td><b>'+esc(nameOf(i))+'</b><br><span class="muted">'+esc(i.id)+'</span></td><td>'+esc(i.date||'-')+'</td><td>'+esc(i.status||'-')+'</td><td>'+esc(i.victimsText||(i.victims?admNum(i.victims)+(i.unit||'명'):'-'))+'</td><td style="text-align:center">'+((S.pubN||{})[i.id]||0)+'</td><td style="text-align:right"><a class="btn sm sec" href="/?ui=test#/test/inc/'+encodeURIComponent(i.id)+'" target="_blank" rel="noopener">화면 ↗</a> <a class="btn sm sec" href="#stage">단계</a></td></tr>'}).join('')+'</table></div>'+(S.inc.length>60&&!q?'<div class="muted" style="margin-top:8px">최근 60건만 보여요. 검색으로 찾아 주세요.</div>':'');
+function admIncPane(){var q=(S.incQ||'').trim(),srt=S.incSort||'new',stf=S.incSt||'';
+ var pn=S.pubN||{},vic=function(i){var v=Number(i.victims);return v>0&&i.unit!=='곳'?v:0};
+ var l=S.inc.filter(function(i){return (!q||String(i.name||'').indexOf(q)>=0||String(i.id).indexOf(q)>=0)&&(!stf||String(i.status||'')===stf)});
+ var sorters={new:function(a,b){return String(b.date||'').localeCompare(String(a.date||''))},name:function(a,b){return nameOf(a).localeCompare(nameOf(b),'ko')},status:function(a,b){return String(a.status||'').localeCompare(String(b.status||''),'ko')||String(b.date||'').localeCompare(String(a.date||''))},vic:function(a,b){return vic(b)-vic(a)},apps:function(a,b){return (pn[b.id]||0)-(pn[a.id]||0)}};
+ l.sort(sorters[srt]||sorters.new);var total=l.length;if(!q&&!stf&&srt==='new')l=l.slice(0,80);
+ var sts={};S.inc.forEach(function(i){var k=String(i.status||'');if(k)sts[k]=(sts[k]||0)+1});
+ var h='<h2>사고 관리</h2>';
+ h+='<div class="row" style="margin-bottom:10px"><input class="inp" id="incq" placeholder="사고명·ID 검색" value="'+esc(q)+'" style="flex:1;min-width:200px"><select id="incst">'+'<option value="">상태: 전체</option>'+Object.keys(sts).sort().map(function(k){return '<option value="'+esc(k)+'"'+(stf===k?' selected':'')+'>'+esc(k)+' ('+sts[k]+')</option>'}).join('')+'</select><button class="btn sm" data-act="incgo">검색</button></div>';
+ h+='<div class="tabs">'+[['new','최신순'],['name','가나다순'],['status','상태 기준'],['vic','피해 규모 기준'],['apps','참여 신청 기준']].map(function(t){return '<button data-act="incsort" data-v="'+t[0]+'" class="'+(srt===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')+'</div>';
+ h+='<div class="card" style="padding:0;overflow:auto"><table class="inct"><tr><th>사고</th><th>알려진 날</th><th>상태</th><th style="text-align:right">피해 규모</th><th style="text-align:right">참여 신청</th><th></th></tr>'+l.map(function(i){return '<tr><td><b>'+esc(nameOf(i))+'</b><br><span class="muted">'+esc(i.id)+'</span></td><td style="white-space:nowrap">'+esc(i.date||'-')+'</td><td><span class="tag">'+esc(i.status||'-')+'</span></td><td style="text-align:right">'+(vic(i)?esc(admNum(vic(i))+(i.unit||'명')):'<span class="muted">미확인</span>')+'</td><td style="text-align:right">'+(pn[i.id]||0)+'명</td><td class="act"><a class="btn sm sec" href="/?ui=test#/test/inc/'+encodeURIComponent(i.id)+'" target="_blank" rel="noopener">화면 ↗</a><a class="btn sm sec" href="#stage">단계</a></td></tr>'}).join('')+'</table></div>';
+ h+='<div class="muted" style="margin-top:8px">'+(l.length<total?'최근 '+l.length+'건만 보여요(전체 '+total+'건). 검색·필터로 좁혀 주세요.':total+'건')+'</div>';
  return h}
 function admSysPane(){var c=S.cfg||{};
  var h='<h2>운영 설정</h2>';
@@ -78,9 +85,10 @@ function admLegacyPane(){return '<h2>구 관리자 화면</h2><div class="card">
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-act]');if(!t)return;var a=t.getAttribute('data-act');
  if(a==='logout'){e.stopImmediatePropagation();sb&&sb.auth.signOut();return}
  if(a==='msgx'){e.stopImmediatePropagation();S.msg='';render();return}
- if(a==='incgo'){e.stopImmediatePropagation();S.incQ=(document.getElementById('incq')||{}).value||'';render();return}
+ if(a==='incgo'){e.stopImmediatePropagation();S.incQ=(document.getElementById('incq')||{}).value||'';S.incSt=(document.getElementById('incst')||{}).value||'';render();return}
+ if(a==='incsort'){e.stopImmediatePropagation();S.incSort=t.getAttribute('data-v');render();return}
 },true);
-document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.target.id==='incq'){e.preventDefault();S.incQ=e.target.value;render()}},true);
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.target.id==='incq'){e.preventDefault();S.incQ=e.target.value;S.incSt=(document.getElementById('incst')||{}).value||'';render()}},true);
 
 /* ===== 아래는 구 관리자 화면에서 그대로 옮긴 기능(참여 신청·단계 / 댓글·신고 / 회원 / 엑셀) ===== */
 function roleTag(id){var r=null;if(id){var a=(S.admList||[]).filter(function(x){return x.user_id===id})[0];if(!a)return '';r=a.role}else r=S.sbSuper?'super':'admin';return '<span class="badge" style="background:'+(r==='super'?'#7a1f1f':'#1f4d7a')+';color:#fff;font-size:11px;padding:2px 7px;border-radius:999px;vertical-align:middle">'+(r==='super'?'최고관리자':'관리자')+'</span>'}
