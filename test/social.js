@@ -62,23 +62,24 @@ function composer(id,parent){var ph=parent?'답글을 입력해 보세요.':'댓
  return '<form class="tcin" data-s="cmform" data-id="'+esc(id)+'" data-p="'+esc(parent||'')+'"><div class="tcav" aria-hidden="true">'+AV+'</div><textarea name="body" rows="1" maxlength="500" placeholder="'+ph+'" required'+(parent?' autofocus':'')+'></textarea><button type="submit" class="tcsend" aria-label="등록"'+(S.busy?' disabled':'')+'>'+SEND+'</button>'+(parent?'<button type="button" class="tlink" data-s="replyoff">취소</button>':'')+'</form>'+(parent?'':'<div class="tdis" style="margin-top:6px">링크·전화번호·욕설이 있는 댓글은 자동으로 보류되고 운영자 확인 뒤 공개돼요. 최종 판단은 운영자가 해요.</div>')+(S.msg&&S.msgFor===(parent||id)?'<div class="err" role="alert">'+esc(S.msg)+'</div>':'')}
 function reportSheet(){var r=S.report,len=(r.reason||'').length,ok=!!r.kind&&len>=10&&len<=150;
  return '<div class="tsheet" data-s="rclose"><div role="dialog" aria-modal="true" aria-label="댓글 신고"><h2 style="margin:0;font-size:20px">이 댓글을 신고할까요?</h2>'
-  +'<div class="muted" style="font-size:13px">신고 유형을 고르고 사유를 10~150자로 적어 주세요. 같은 댓글은 한 번만 신고할 수 있어요.</div>'
+  +'<div class="muted" style="font-size:13px">신고 유형을 고르고 사유를 10~150자로 적어 주세요. 같은 댓글은 한 번만 신고할 수 있어요. 여러 회원의 신고가 쌓이면 자동으로 숨겨져요.</div>'
   +'<div class="trk">'+REPORT_KINDS.map(function(k){return '<button type="button" class="trkb'+(r.kind===k[0]?' on':'')+'" data-s="rkind" data-k="'+k[0]+'">'+k[1]+'</button>'}).join('')+'</div>'
   +'<textarea id="rreason" rows="3" maxlength="150" placeholder="어떤 점이 문제인지 적어 주세요 (10자 이상)">'+esc(r.reason||'')+'</textarea><div class="muted" style="text-align:right;font-size:12px">'+len+' / 150'+(len&&len<10?' · 10자 이상 적어 주세요':'')+'</div>'
   +(r.msg?'<div class="err" role="alert">'+esc(r.msg)+'</div>':'')
   +'<button class="btn" data-s="rsend"'+(ok&&!S.busy?'':' disabled')+'>'+(S.busy?'보내는 중…':'신고하기')+'</button><button class="btn sec" data-s="rclose">닫기</button></div></div>'}
 
 /* ---- 동작 ---- */
-function toggle(id,kind){if(!real()){HD.need(location.hash);return}var sb=sbc();if(!sb||S.busy)return;var d=S.data[id];if(!d)return;
+var LOCK={};function locked(k,ms){var t=Date.now();if(LOCK[k]&&t-LOCK[k]<ms)return true;LOCK[k]=t;return false} /* 연타·매크로 방지: 같은 버튼은 간격 안에 다시 안 눌림 */
+function toggle(id,kind){if(!real()){HD.need(location.hash);return}var sb=sbc();if(!sb||S.busy)return;var d=S.data[id];if(!d)return;if(locked('r:'+id+':'+kind,900)){HD.toast('너무 빠르게 눌렀어요.');return}
  /* 낙관적 반영 */
  if(kind==='heart'){d.my_heart=!d.my_heart;d.hearts+=d.my_heart?1:-1}else{var was=d.my_vote;if(was===kind){d.my_vote=null;d[kind==='up'?'ups':'downs']--}else{if(was)d[was==='up'?'ups':'downs']--;d.my_vote=kind;d[kind==='up'?'ups':'downs']++}}
- rerender();sb.rpc('react_toggle',{p_incident:id,p_kind:kind}).then(function(r){if(r.error){HD.toast('잠시 뒤 다시 시도해 주세요.')}load(id,true)})}
+ rerender();sb.rpc('react_toggle',{p_incident:id,p_kind:kind}).then(function(r){if(r.error){var m=String(r.error.message||'');HD.toast(/눌렀|반복|쉬었/.test(m)?m:'잠시 뒤 다시 시도해 주세요.')}load(id,true)})}
 function submit(form){var id=form.getAttribute('data-id'),p=form.getAttribute('data-p')||null,body=String(form.body.value||'').trim();if(!body)return;if(!real()){HD.need(location.hash);return}
- var sb=sbc();if(!sb||S.busy)return;S.busy=true;S.msg='';rerender();
+ var sb=sbc();if(!sb||S.busy)return;if(locked('c:'+id,2500)){S.msg='너무 빠르게 연달아 적었어요. 잠시 뒤 다시 적어 주세요.';S.msgFor=p||id;rerender();return}S.busy=true;S.msg='';rerender();
  sb.rpc('comment_add',{p_incident:id,p_body:body,p_parent:p}).then(function(r){S.busy=false;if(r.error){var em=String(r.error.message||'');S.msg=em.indexOf('로그인')>=0?'로그인이 풀렸어요. 다시 로그인해 주세요.':/요\.$/.test(em)&&em.length<80?em:'댓글을 저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.';S.msgFor=p||id;rerender();return}
   var d=r.data||{};S.reply=null;if(p)S['r:'+p]=true;load(id,true);HD.toast(d.held?(d.reason||'운영자 확인 뒤 공개돼요.'):(p?'답글을 남겼어요.':'댓글을 남겼어요.'))})}
-function sendReport(){var r=S.report,sb=sbc();if(!r||!sb||S.busy)return;S.busy=true;r.msg='';rerender();
- sb.rpc('comment_report',{p_id:r.cid,p_kind:r.kind,p_reason:r.reason}).then(function(x){S.busy=false;if(x.error){var m=String(x.error.message||'');r.msg=/이미/.test(m)?'이미 신고한 댓글이에요.':/내 댓글/.test(m)?'내 댓글은 신고할 수 없어요.':'신고를 보내지 못했어요. 잠시 뒤 다시 시도해 주세요.';rerender();return}
+function sendReport(){var r=S.report,sb=sbc();if(!r||!sb||S.busy)return;if(locked('rep',3000)){r.msg='너무 빠르게 눌렀어요. 잠시 뒤 다시 시도해 주세요.';rerender();return}S.busy=true;r.msg='';rerender();
+ sb.rpc('comment_report',{p_id:r.cid,p_kind:r.kind,p_reason:r.reason}).then(function(x){S.busy=false;if(x.error){var m=String(x.error.message||'');r.msg=/이미/.test(m)?'이미 신고한 댓글이에요.':/내 댓글/.test(m)?'내 댓글은 신고할 수 없어요.':/눌렀|반복|쉬었/.test(m)?m:'신고를 보내지 못했어요. 잠시 뒤 다시 시도해 주세요.';rerender();return}
   var id=r.inc;S.report=null;load(id,true);HD.toast(x.data==='hidden'?'신고가 접수됐어요. 신고가 누적되어 댓글이 숨겨졌어요.':'신고가 접수됐어요. 운영자가 확인할게요.')})}
 
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-s]');if(!t)return;var a=t.getAttribute('data-s'),id=t.getAttribute('data-id');

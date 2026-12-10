@@ -53,8 +53,15 @@ window.render=render;
 
 function dashLoad(){if(!sb)return;S.dash={};sb.rpc('incident_public').then(function(r){var rows=r.error?[]:(r.data||[]);var m={};rows.forEach(function(x){m[x.incident]=+x.n||0});S.pubN=m;S.dash.apps=rows.reduce(function(a,x){return a+(+x.n||0)},0);S.dash.incs=rows.length;render()});
  sb.rpc('admin_members',{p_q:'',p_limit:1,p_offset:0}).then(function(r){S.dash.members=r.error?null:((r.data&&r.data[0]&&r.data[0].total)||0);render()})}
+function collectLoad(){if(!sb)return;sb.rpc('collect_status').then(function(r){S.collect=r.error?[]:(r.data||[]);render()})}
+function collectCard(){if(S.collect===undefined){S.collect=null;collectLoad()}var l=S.collect||[],cur=l.filter(function(x){return x.status==='pending'||x.status==='started'})[0],last=l[0];
+ var ST={pending:'대기 중(15분 안에 시작)',started:'수집 중(10분쯤 걸려요)',done:'완료',failed:'실패'};
+ var h='<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><h3 style="margin:0 0 4px">지금 수집하기</h3><div class="muted">정기 수집(매시 7분)·동기화(매시 25분)와 별도로, 최신 사고를 바로 찾아 사이트에 반영해요. 눌러 두면 15분 안에 시작되고 수집 6~8분 + 동기화 2~3분 뒤 반영돼요.</div></div><button class="btn" data-act="collectgo"'+(cur||S.collectBusy?' disabled':'')+'>'+(cur?'진행 중…':'지금 수집하기')+'</button></div>';
+ h+='<div class="muted" style="margin-top:10px">데이터 생성 시각 <b>'+(S.gen?admKstT(S.gen):'-')+'</b>'+(last?' · 최근 요청 '+esc(admKstT(last.requested_at))+' → <b>'+(ST[last.status]||last.status)+'</b>'+(last.note?' · '+esc(last.note):''):'')+' <button class="tlink" data-act="collectref">새로고침</button></div></div>';
+ return h}
 function admDashPane(){var d=S.dash||{},today=new Date(Date.now()+9*3600000).toISOString().slice(0,10),newToday=S.inc.filter(function(i){return String(i.date||'')===today}).length;
  var h='<h2>대시보드</h2><div class="kgrid">'+kpi('회원',d.members==null?'…':admNum(d.members)+'명','','mem')+kpi('참여 신청',(d.apps==null?'…':admNum(d.apps))+'명','사고 '+(d.incs==null?'…':d.incs)+'건','stage')+kpi('댓글 처리 대기',((S.cmRev||[]).length+(S.cmRep||[]).length)+'건','자동 보류 '+(S.cmRev||[]).length+' · 신고 '+(S.cmRep||[]).length,'crep')+kpi('오늘 알려진 사고',newToday+'건','전체 '+S.inc.length+'건 · 데이터 '+(S.gen?admKstT(S.gen):'-'),'inc')+kpi('운영 설정',S.cfg?'성립 '+S.cfg.group_min+'명':'…',S.cfg?'마감 '+S.cfg.deadline_days+'일 · 자동 숨김 '+S.cfg.report_hide_n+'명':'','sys')+'</div>';
+ h+=collectCard();
  h+='<div class="row"><a class="btn sm sec" href="/?ui=test#/test/feed" target="_blank" rel="noopener">공개 화면 ↗</a><a class="btn sm sec" href="#legacy">구 관리자 화면</a></div>';
  return h}
 function admIncPane(){var q=(S.incQ||'').trim(),srt=S.incSort||'new',stf=S.incSt||'';
@@ -98,6 +105,8 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
  if(a==='memmodalx'){if(t.classList.contains('modal')&&e.target!==t)return;e.stopImmediatePropagation();S.memModal=null;render();return}
  if(a==='docreset'){e.stopImmediatePropagation();delete S.docDraft[S.docSel];S.docMsg='';render();return}
  if(a==='banpg'){e.stopImmediatePropagation();S.banPg=(S.banPg||0)+Number(t.getAttribute('data-v')||0);render();return}
+ if(a==='collectgo'){e.stopImmediatePropagation();if(!sb||S.collectBusy)return;if(!confirm('지금 수집을 요청할까요? 15분 안에 시작돼요.'))return;S.collectBusy=true;render();sb.rpc('collect_request').then(function(r){S.collectBusy=false;if(r.error){S.msg='요청하지 못했어요: '+String(r.error.message||'')}else{var d=r.data||{};S.msg=d.dup?'이미 요청이 대기 중이에요.':'수집을 요청했어요. 15분 안에 시작돼요.'}collectLoad()});return}
+ if(a==='collectref'){e.stopImmediatePropagation();fetch('/data.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){S.inc=(d&&d.incidents)||S.inc;S.gen=d&&d.generatedAt||S.gen;collectLoad()}).catch(function(){collectLoad()});return}
  if(a==='msgx'){e.stopImmediatePropagation();S.msg='';render();return}
  if(a==='incgo'){e.stopImmediatePropagation();S.incQ=(document.getElementById('incq')||{}).value||'';S.incSt=(document.getElementById('incst')||{}).value||'';render();return}
  if(a==='memone'){S.memOne={uid:t.getAttribute('data-uid'),row:null};S.memOpen=null;if(sb)sb.rpc('admin_member_one',{p_uid:S.memOne.uid}).then(function(r){if(!S.memOne)return;S.memOne.row=r.error?null:((r.data||[])[0]||null);S.memOne.err=r.error?String(r.error.message||''):'';render()});return}
