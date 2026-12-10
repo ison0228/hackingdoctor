@@ -1,0 +1,212 @@
+/* 해킹닥터 운영자 화면 v2 (2026-12-10) — V3 기준으로 새로 만든 독립 화면.
+   구 화면 보존본: /admin-legacy/ . 서버는 Supabase RPC만 사용(tools/sql/*.sql). 문체: 해요체. */
+(function(){
+'use strict';
+var SB_URL='https://uvtsdamfxdrjwkuildqm.supabase.co',SB_KEY='sb_publishable_OSGe-HcxHinPfc7b46EDTQ_CfCd2P34',sb=null;
+var S={uid:null,sbEmail:'',sbNick:'',sbProv:'',sbAdmin:null,sbSuper:false,admErr:'',msg:'',inc:[],loaded:false,otab:'dash',
+  mem:undefined,memQ:'',memProv:'',memGm:'',memRole:'',memPg:0,memTab:'all',memOpen:null,memStat:undefined,sbRep:[],
+  stg:undefined,stgOpen:null,stgMsg:'',stgErr:false,cmRep:null,cmRepSt:'auto',cmRev:null,banList:null,admList:null,pubN:null,dash:null};
+window.S=S;
+var SEEN_ON=false;var STG=['접수','모임 성립','조정 신청','조정 진행','조정 결과','종료'];
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+function pad(n){return (n<10?'0':'')+n}
+function nameOf(i){return String(i&&i.name||'').replace(/\s*[\(（][^)）]*[\)）]/g,'').trim()}
+function incById(id){for(var k=0;k<S.inc.length;k++)if(S.inc[k].id===id)return S.inc[k];return null}
+function kpi(l,v,s){return '<div class="card kpi"><div class="muted">'+l+'</div><div class="kv">'+v+'</div>'+(s?'<div class="muted">'+s+'</div>':'')+'</div>'}
+function fmtS(x){return admKstT(x)}
+
+/* ---- 데이터 ---- */
+fetch('/data.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){S.inc=(d&&d.incidents)||[];S.gen=d&&d.generatedAt;S.loaded=true;render()}).catch(function(){S.loaded=true;render()});
+
+/* ---- Supabase ---- */
+(function initSb(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
+ s.onload=function(){try{sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});window.sb=sb;
+  sb.auth.onAuthStateChange(function(ev,ses){
+   if(ses&&ses.user){var m=ses.user.user_metadata||{};S.uid=ses.user.id;S.sbEmail=String(ses.user.email||'').slice(0,120);S.sbProv=(ses.user.app_metadata&&ses.user.app_metadata.provider)||'';S.sbNick=String(m.nickname||m.name||m.full_name||'').slice(0,20);
+    sb.rpc('is_admin').then(function(r){S.sbAdmin=!!(r&&r.data===true);if(S.sbAdmin){sb.rpc('is_super').then(function(q){S.sbSuper=!!(q&&q.data===true);render()});sbLoadAdmin()}else{S.admErr='운영자로 등록되지 않은 계정이에요. 최고관리자에게 등록을 요청해 주세요.';sb.auth.signOut()}render()})}
+   else{S.uid=null;S.sbNick='';S.sbEmail='';S.sbAdmin=null;S.sbSuper=false}
+   render()})}catch(x){sb=null;S.admErr='준비하지 못했어요. 새로고침해 주세요.';render()}};
+ s.onerror=function(){S.admErr='서버 모듈을 불러오지 못했어요. 네트워크를 확인하고 새로고침해 주세요.';render()};document.head.appendChild(s)})();
+function sbLoadAdmin(){admLoadList();crepLoad();dashLoad();sb.from('app_cfg').select('*').eq('id',1).maybeSingle().then(function(r){S.cfg=r.data||null;render()})}
+
+/* ---- 로그인 ---- */
+function admLoginForm(){return '<main class="login"><div class="card" style="max-width:420px;margin:60px auto"><h1 style="font-size:22px;text-align:center;margin:0 0 6px">운영자 로그인</h1><div class="muted" style="text-align:center;margin-bottom:14px">운영자 전용 이메일과 비밀번호로만 들어갈 수 있어요.</div><form id="admlogin" autocomplete="on" style="display:grid;gap:10px"><input class="inp" type="email" name="email" placeholder="운영자 이메일" required autocomplete="username"><input class="inp" type="password" name="pw" placeholder="비밀번호" required autocomplete="current-password"><button class="btn" type="submit">로그인</button></form>'+(S.admErr?'<div class="err">'+esc(S.admErr)+'</div>':'')+'<div class="muted" style="margin-top:12px;font-size:12px;line-height:1.6">비밀번호를 잊었다면 최고관리자가 Supabase에서 다시 설정해 줘요.</div></div></main>'}
+document.addEventListener('submit',function(e){var f=e.target;if(!f||f.id!=='admlogin')return;e.preventDefault();if(!sb){S.admErr='아직 준비 중이에요. 잠시 뒤 다시 눌러 주세요.';render();return}
+ var em=String(f.email.value||'').trim(),pw=String(f.pw.value||'');S.admErr='';render();
+ sb.auth.signInWithPassword({email:em,password:pw}).then(function(r){if(r.error){var m=String(r.error.message||'');S.admErr=/invalid/i.test(m)?'이메일 또는 비밀번호가 맞지 않아요.':/rate|too many/i.test(m)?'너무 여러 번 시도했어요. 잠시 뒤 다시 해 주세요.':'로그인하지 못했어요. ('+m.slice(0,60)+')';render()}})});
+
+/* ---- 메뉴·라우팅 ---- */
+var MENU=[['현황',[['dash','대시보드']]],['사고',[['inc','사고 관리']]],['회원',[['stage','참여 신청·단계'],['crep','댓글·신고'],['mem','회원']]],['시스템',[['sys','운영 설정'],['legacy','구 관리자 화면']]]];
+function tabFromHash(){var h=(location.hash||'').replace(/^#/,'');var ok=MENU.some(function(g){return g[1].some(function(t){return t[0]===h})});return ok?h:'dash'}
+window.addEventListener('hashchange',function(){S.otab=tabFromHash();render()});S.otab=tabFromHash();
+function side(){var nCr=(S.cmRep||[]).length+(S.cmRev||[]).length;
+ return '<nav class="side" aria-label="운영자 메뉴">'+MENU.map(function(g){return '<div class="g"><div class="gh">'+g[0]+'</div>'+g[1].map(function(t){var n=t[0]==='crep'?nCr:0;return '<a href="#'+t[0]+'" class="'+(S.otab===t[0]?'on':'')+'">'+t[1]+(n?' <i>'+n+'</i>':'')+'</a>'}).join('')+'</div>'}).join('')+'</nav>'}
+function topbar(){return '<header class="tb"><a href="/?ui=test" class="brand" target="_blank" rel="noopener"><img src="/icon.svg?v=2" alt="" width="22" height="22">해킹닥터 <span class="muted" style="font-weight:600">운영자</span></a><span class="acct"><b>'+esc(S.sbNick||S.sbEmail||'운영자')+'</b> '+roleTag()+' <button class="btn sm sec" data-act="logout">로그아웃</button></span></header>'}
+
+/* ---- 화면 ---- */
+function render(){var app=document.getElementById('app');if(!app)return;
+ if(!S.uid||!S.sbAdmin){app.innerHTML=admLoginForm();return}
+ var pane='';
+ switch(S.otab){case 'dash':pane=admDashPane();break;case 'inc':pane=admIncPane();break;case 'stage':pane=admStagePane();break;case 'crep':pane=admCrepPane();break;case 'mem':pane=admMemPane();break;case 'sys':pane=admSysPane();break;case 'legacy':pane=admLegacyPane();break;default:pane=admDashPane()}
+ app.innerHTML=topbar()+'<div class="wrap">'+side()+'<main class="main">'+(S.msg?'<div class="note" style="margin-bottom:10px">'+esc(S.msg)+' <button class="tlink" data-act="msgx">닫기</button></div>':'')+pane+'</main></div>'}
+window.render=render;
+
+function dashLoad(){if(!sb)return;S.dash={};sb.rpc('incident_public').then(function(r){var rows=r.error?[]:(r.data||[]);var m={};rows.forEach(function(x){m[x.incident]=+x.n||0});S.pubN=m;S.dash.apps=rows.reduce(function(a,x){return a+(+x.n||0)},0);S.dash.incs=rows.length;render()});
+ sb.rpc('admin_members',{p_q:'',p_limit:1,p_offset:0}).then(function(r){S.dash.members=r.error?null:((r.data&&r.data[0]&&r.data[0].total)||0);render()})}
+function admDashPane(){var d=S.dash||{},today=new Date(Date.now()+9*3600000).toISOString().slice(0,10),newToday=S.inc.filter(function(i){return String(i.date||'')===today}).length;
+ var h='<h2>대시보드</h2><div class="kgrid">'+kpi('오늘 알려진 사고',newToday+'건','전체 '+S.inc.length+'건 · 데이터 '+(S.gen?admKstT(S.gen):'-'))+kpi('참여 신청',(d.apps==null?'…':admNum(d.apps))+'명','사고 '+(d.incs==null?'…':d.incs)+'건')+kpi('회원',d.members==null?'…':admNum(d.members)+'명','')+kpi('처리 대기',((S.cmRev||[]).length+(S.cmRep||[]).length)+'건','자동 보류 '+(S.cmRev||[]).length+' · 신고 '+(S.cmRep||[]).length)+'</div>';
+ h+='<div class="card"><h3>바로 가기</h3><div class="row"><a class="btn sm" href="#stage">참여 신청·단계</a><a class="btn sm sec" href="#crep">댓글·신고</a><a class="btn sm sec" href="#mem">회원</a><a class="btn sm sec" href="/?ui=test#/test/feed" target="_blank" rel="noopener">공개 화면 ↗</a></div></div>';
+ return h}
+function admIncPane(){var q=(S.incQ||'').trim(),l=S.inc.filter(function(i){return !q||String(i.name||'').indexOf(q)>=0||String(i.id).indexOf(q)>=0}).slice(0,60);
+ var h='<h2>사고 관리</h2><div class="note">사고 데이터는 수집기가 만드는 data.json이 원본이에요. 운영자가 고치는 값(유출 항목·피해 규모·회사 보상안·상태)은 다음 단계에서 <b>incident_override</b> 표로 덮어쓰게 만들 예정이에요. 지금은 조회와 바로 가기만 돼요.</div>';
+ h+='<div class="row"><input class="inp" id="incq" placeholder="사고명·ID 검색" value="'+esc(q)+'" style="flex:1"><button class="btn sm" data-act="incgo">검색</button></div>';
+ h+='<div class="card" style="padding:0"><table><tr><th>사고</th><th>알려진 날</th><th>상태</th><th>피해 규모</th><th>참여 신청</th><th></th></tr>'+l.map(function(i){return '<tr><td><b>'+esc(nameOf(i))+'</b><br><span class="muted">'+esc(i.id)+'</span></td><td>'+esc(i.date||'-')+'</td><td>'+esc(i.status||'-')+'</td><td>'+esc(i.victimsText||(i.victims?admNum(i.victims)+(i.unit||'명'):'-'))+'</td><td style="text-align:center">'+((S.pubN||{})[i.id]||0)+'</td><td style="text-align:right"><a class="btn sm sec" href="/?ui=test#/test/inc/'+encodeURIComponent(i.id)+'" target="_blank" rel="noopener">화면 ↗</a> <a class="btn sm sec" href="#stage">단계</a></td></tr>'}).join('')+'</table></div>'+(S.inc.length>60&&!q?'<div class="muted" style="margin-top:8px">최근 60건만 보여요. 검색으로 찾아 주세요.</div>':'');
+ return h}
+function admSysPane(){var c=S.cfg||{};
+ var h='<h2>운영 설정</h2>';
+ h+='<div class="card"><h3>운영 설정 (app_cfg)</h3><div class="row"><label>모임 성립 인원<br><input id="stg_min" type="number" min="2" max="1000" value="'+esc(String(c.group_min||50))+'"></label><label>기본 마감(일)<br><input id="stg_days" type="number" min="1" max="90" value="'+esc(String(c.deadline_days||7))+'"></label><label>댓글 자동 숨김 신고 수<br><input id="stg_rep" type="number" min="1" max="50" value="'+esc(String(c.report_hide_n||3))+'"></label></div><div style="margin-top:10px">'+(S.sbSuper?'<button class="btn sm" data-act="stgcfg">저장</button>':'<span class="muted">최고관리자만 저장할 수 있어요</span>')+'</div></div>';
+ h+='<div class="card"><h3>운영자 계정</h3>'+admAccountsCard()+'</div>';
+ h+='<div class="card"><h3>데이터·자동화</h3><div class="muted" style="line-height:1.8">data.json 생성 시각: <b>'+(S.gen?admKstT(S.gen):'-')+'</b> · 사고 '+S.inc.length+'건<br>수집기(매시) → 동기화(25분) → GitHub Pages. 3.5시간 넘게 갱신이 없으면 GitHub Actions(freshness)가 메일로 알려요.<br><a href="https://github.com/ison0228/hackingdoctor/actions" target="_blank" rel="noopener">GitHub Actions ↗</a> · <a href="https://supabase.com/dashboard/project/uvtsdamfxdrjwkuildqm" target="_blank" rel="noopener">Supabase ↗</a></div></div>';
+ return h}
+function admAccountsCard(){var l=S.admList;
+ return '<div class="muted" style="line-height:1.7;margin-bottom:8px">최고관리자(super)는 운영자 지정·해제와 운영 설정 변경, 관리자(admin)는 단계·마감·신청자·댓글 관리를 해요. 계정은 Supabase &gt; Authentication &gt; Users 에서 이메일·비밀번호로 먼저 만들고 여기서 지정해요.</div>'
+ +(l&&l.length?'<table><tr><th>이메일</th><th>역할</th><th>마지막 로그인</th><th></th></tr>'+l.map(function(a){return '<tr><td>'+esc(a.email||'(소셜 계정)')+(a.nick?' <span class="muted">'+esc(a.nick)+'</span>':'')+'</td><td style="text-align:center">'+(a.role==='super'?'최고관리자':'관리자')+'</td><td style="text-align:center">'+(a.last_sign_in_at?admKst(a.last_sign_in_at):'-')+'</td><td style="text-align:right">'+(S.sbSuper&&a.role!=='super'&&a.email?'<button class="btn sm sec" data-act="admrevoke" data-v="'+esc(a.email)+'">해제</button>':'')+'</td></tr>'}).join('')+'</table>':'<div class="muted">불러오는 중…</div>')
+ +(S.sbSuper?'<div class="row" style="margin-top:10px"><input id="adm_em" type="email" placeholder="운영자 이메일" style="flex:1;min-width:200px"><select id="adm_role"><option value="admin">관리자</option><option value="super">최고관리자</option></select><button class="btn sm" data-act="admgrant">지정</button></div>':'')}
+function admLegacyPane(){return '<h2>구 관리자 화면</h2><div class="card"><div class="muted" style="line-height:1.8">2026-12-10까지 쓰던 관리자 화면을 <b>/admin-legacy/</b>에 그대로 보존했어요(기능 추가 없음, 참고용). 로그인은 같은 운영자 계정으로 돼요. 방패 점수·평가 기준·모임방·접수 큐·사이트 문서 같은 옛 기능은 거기서 볼 수 있어요.</div><div class="row" style="margin-top:12px"><a class="btn" href="/admin-legacy/" target="_blank" rel="noopener">구 관리자 화면 열기 ↗</a></div></div>'}
+
+/* ---- 공통 클릭 ---- */
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-act]');if(!t)return;var a=t.getAttribute('data-act');
+ if(a==='logout'){e.stopImmediatePropagation();sb&&sb.auth.signOut();return}
+ if(a==='msgx'){e.stopImmediatePropagation();S.msg='';render();return}
+ if(a==='incgo'){e.stopImmediatePropagation();S.incQ=(document.getElementById('incq')||{}).value||'';render();return}
+},true);
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.target.id==='incq'){e.preventDefault();S.incQ=e.target.value;render()}},true);
+
+/* ===== 아래는 구 관리자 화면에서 그대로 옮긴 기능(참여 신청·단계 / 댓글·신고 / 회원 / 엑셀) ===== */
+function roleTag(id){var r=null;if(id){var a=(S.admList||[]).filter(function(x){return x.user_id===id})[0];if(!a)return '';r=a.role}else r=S.sbSuper?'super':'admin';return '<span class="badge" style="background:'+(r==='super'?'#7a1f1f':'#1f4d7a')+';color:#fff;font-size:11px;padding:2px 7px;border-radius:999px;vertical-align:middle">'+(r==='super'?'최고관리자':'관리자')+'</span>'}
+function admLoadList(){if(!sb)return;sb.rpc('admin_list').then(function(r){S.admList=r.error?[]:(r.data||[]);render()})}
+function admKst(x){var t=typeof x==='number'?x:Date.parse(x);if(!t)return '-';return new Date(t+9*3600000).toISOString().slice(0,10)}
+function admSetup(){return '<div class="note" style="margin:10px 0;line-height:1.7"><b>서버 함수가 아직 없어요.</b> <code>tools/sql/admin_members.sql</code> 내용을 Supabase의 SQL Editor에 붙여 넣고 한 번 실행하면 이 화면이 켜져요. 운영자(is_admin)만 읽을 수 있고, 이메일·연락처는 가려서 보여 줘요.</div>'}
+function memLoad(){if(!sb)return;S.mem=null;
+  sb.rpc('admin_members',{p_q:S.memQ||'',p_limit:20,p_offset:S.memPg*20,p_prov:S.memProv||'',p_gm:S.memGm||'',p_role:S.memRole||''}).then(function(r){
+    if(r.error){var t=String(r.error.message||'')+String(r.error.code||'');S.mem={err:t,setup:/function|schema cache|42883|PGRST202/i.test(t)}}
+    else{var a=r.data||[];S.mem={rows:a,total:a.length?Number(a[0].total)||0:0}}render()})}
+function memStatLoad(){if(!sb)return;S.memStat=null;
+  sb.rpc('admin_member_stats').then(function(r){S.memStat=r.error?{err:String(r.error.message||r.error.code||'오류')}:((r.data&&r.data[0])||{});render()})}
+function admIncName(id){var i=null;try{i=incById(id)}catch(e){}return i?nameOf(i):String(id||'')}
+function admNum(n){return String(Number(n||0)).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+function admMemPane(){
+  if(S.mem===undefined)memLoad();if(S.memStat===undefined)memStatLoad();
+  var st=S.memStat&&!S.memStat.err?S.memStat:null,rep=S.sbRep||[],BZC='기업·기관 도입 상담',biz=rep.filter(function(r){return r.category===BZC});
+  var chip=function(k,l,n){return '<button class="btn sm '+(S.memTab===k?'':'sec')+'" data-act="memtab" data-v="'+k+'" style="margin-right:6px">'+l+' <b>'+n+'</b></button>'};
+  var h='<div style="margin:12px 0">'+chip('all','개인 회원',st?admNum(st.total):'-')+chip('biz','기업·기관 상담',biz.length)+'</div>';
+  if(S.memTab==='biz'){
+    var st2={new:'새 제보',checking:'확인 중',done:'처리 완료',reject:'반려'};
+    return h+'<div class="note" style="margin:0 0 10px">기업·기관은 따로 가입하지 않고 상담 신청으로 들어와요. 거래처 수 구간·구독 시작일은 결제 도입 전까지 상담 내용을 보고 직접 기록해요.</div><div class="scroll"><table><thead><tr><th>접수일</th><th>기관·업종</th><th>내용</th><th>상태</th></tr></thead><tbody>'+(biz.length?biz.map(function(r){return '<tr><td style="white-space:nowrap">'+esc(admKst(r.created_at))+'</td><td>'+esc(r.incident||'')+'</td><td style="white-space:normal;max-width:520px">'+esc(String(r.body||'').slice(0,160))+'</td><td>'+esc(st2[r.status]||r.status||'')+'</td></tr>'}).join(''):'<tr><td colspan="4" class="muted">상담 신청이 없어요.</td></tr>')+'</tbody></table></div>'}
+  h+='<div class="filters"><input id="memq" placeholder="닉네임·이메일 앞부분 검색" value="'+esc(S.memQ||'')+'" style="min-height:42px;padding:0 12px;border:1px solid var(--line);border-radius:10px;flex:1;min-width:220px"><select id="memProv" style="min-height:42px;padding:0 10px;border:1px solid var(--line);border-radius:10px"><option value=""'+(S.memProv===''?' selected':'')+'>가입 방식: 전체</option><option value="kakao"'+(S.memProv==='kakao'?' selected':'')+'>카카오</option><option value="email"'+(S.memProv==='email'?' selected':'')+'>운영자(이메일)</option><option value="google"'+(S.memProv==='google'?' selected':'')+'>구글(정리 중)</option></select><select id="memGm" style="min-height:42px;padding:0 10px;border:1px solid var(--line);border-radius:10px"><option value=""'+(S.memGm===''?' selected':'')+'>참여 신청: 전체</option><option value="yes"'+(S.memGm==='yes'?' selected':'')+'>신청 있음</option><option value="no"'+(S.memGm==='no'?' selected':'')+'>신청 없음</option></select><select id="memRole" style="min-height:42px;padding:0 10px;border:1px solid var(--line);border-radius:10px"><option value=""'+(S.memRole===''?' selected':'')+'>구분: 전체</option><option value="admin"'+(S.memRole==='admin'?' selected':'')+'>운영자만</option><option value="member"'+(S.memRole==='member'?' selected':'')+'>일반 회원만</option></select><button class="btn sm" data-act="memgo">검색</button></div>';
+  var m=S.mem;
+  if(m&&m.err){return h+(m.setup?admSetup():'<div class="note">회원 목록을 불러오지 못했어요: '+esc(m.err)+'</div>')}
+  if(!m)return h+'<div class="muted">불러오는 중…</div>';
+  var rows=m.rows.map(function(u){
+    var prov=u.provider==='google'?'구글':u.provider==='kakao'?'카카오':u.provider==='email'?'운영자(이메일)':esc(u.provider||'-');
+    var cell=function(n,k){return Number(n)>0?'<a href="#" class="link" data-act="memopen" data-k="'+k+'" data-u="'+esc(u.id)+'" data-n="'+esc(u.nick||'')+'" style="font-weight:700;text-decoration:underline">'+n+'</a>':'0'};
+    var seen=u.last_seen?esc(String(u.last_seen).slice(0,10)):(SEEN_ON?'-':'<span class="muted">수집 전</span>');
+    return '<tr><td><b>'+esc(u.nick||'(닉네임 없음)')+'</b> '+roleTag(u.id)+'</td><td>'+prov+'</td><td>'+esc(admKst(u.created_at))+'</td><td>'+(u.email_masked?esc(u.email_masked):'<span class="muted">미수집</span>')+'</td><td style="text-align:center">'+cell(u.gm,'gm')+'</td><td>'+seen+'</td><td style="white-space:nowrap">'+(u.last_sign_in_at?esc(fmtS(Date.parse(u.last_sign_in_at))):'-')+'</td></tr>'}).join('');
+  var pages=Math.max(1,Math.ceil(m.total/20));
+  h+='<div class="scroll"><table><thead><tr><th>닉네임</th><th>가입 방식</th><th>가입일</th><th>이메일(가림)</th><th>참여 신청</th><th>마지막 접속일</th><th>마지막 로그인</th></tr></thead><tbody>'+(rows||'<tr><td colspan="7" class="muted">회원이 없어요.</td></tr>')+'</tbody></table></div>'
+   +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px"><span class="muted">'+admNum(m.total)+'명 · 20명씩 서버에서 나눠 불러와요</span><span><button class="btn sm sec" data-act="mempg" data-v="-1"'+(S.memPg<=0?' disabled':'')+'>이전</button> <b>'+(S.memPg+1)+' / '+pages+'</b> <button class="btn sm sec" data-act="mempg" data-v="1"'+(S.memPg+1>=pages?' disabled':'')+'>다음</button></span></div>'
+   +'<div class="muted" style="margin-top:10px;font-size:12px;line-height:1.7">내 사이트 목록·점검 기록·보관함은 이용자 기기에만 저장돼서 여기에 없어요. 이메일은 운영자(이메일) 계정만 가려서 보여 줘요(카카오 이메일은 받지 않아요). 「마지막 접속일」은 개인정보처리방침에 항목을 반영·시행한 뒤에 쌓기 시작해요. 「마지막 로그인」은 로그인 서비스가 이미 남기는 기록이에요.</div>';
+  var o=S.memOpen;
+  if(o){h+='<div class="card" style="margin-top:14px"><h3>'+esc(o.n||'회원')+' · '+(o.k==='rooms'?'참여 모임방':'참여 신청한 사고')+'</h3>'+(o.rows==null?'<div class="muted">불러오는 중…</div>':o.err?'<div class="note">'+esc(o.err)+'</div>':o.rows.length?o.rows.map(function(x){var cnt=(S.pubN||{})[x.incident];return '<div style="padding:8px 0;border-top:1px solid #E6EDEF;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b>'+esc(admIncName(x.incident))+'</b> <span class="muted">'+(o.k==='rooms'?'글 '+x.c+'개 · 최근 '+esc(admKst(x.last)):'접수 '+esc(admKst(x.created_at))+' · 연락처 '+esc(x.contact_masked||'-')+' · 현재 <b>'+(cnt==null?'…':admNum(cnt))+'명</b> 신청')+'</span><a class="btn sm sec" style="margin-left:auto" href="/?ui=test#/test/inc/'+encodeURIComponent(x.incident)+'" target="_blank" rel="noopener">사고 화면 ↗</a><a class="btn sm sec" href="#" data-act="otab" data-v="stage">단계 관리</a></div>'}).join('')+(o.k==='gm'?'<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" data-act="memxls">엑셀로 내보내기</button><span class="muted" style="align-self:center">이 회원의 참여 신청 목록(사고·접수일·현재 신청자 수·링크). 연락처는 가린 상태 그대로예요.</span></div>':''):'<div class="muted">없어요.</div>')+'<div style="margin-top:8px"><button class="btn sm sec" data-act="memclose">닫기</button></div></div>'}
+  return h}
+function admKstT(x){var t=typeof x==='number'?x:Date.parse(x);if(!t)return '-';var d=new Date(t+9*3600000).toISOString();return d.slice(0,10)+' '+d.slice(11,16)}
+function stgLoad(){if(!sb)return;S.stg=null;
+  Promise.all([sb.rpc('incident_public'),sb.from('incident_stage').select('incident,note,updated_at'),sb.from('app_cfg').select('*').eq('id',1).maybeSingle()]).then(function(r){
+    var p=r[0],n=r[1],c=r[2];if(p.error){S.stg={err:String(p.error.message||p.error.code||'오류')};render();return}
+    var notes={};((n&&n.data)||[]).forEach(function(x){notes[x.incident]=x});
+    S.stg={rows:(p.data||[]).map(function(x){x.note=(notes[x.incident]||{}).note||'';return x}).sort(function(a,b){return (b.n-a.n)||String(a.incident).localeCompare(b.incident)}),cfg:(c&&c.data)||null};render()},function(e){S.stg={err:String(e&&e.message||e)};render()})}
+function stgDateVal(x){if(!x)return '';var t=Date.parse(x);if(!t)return '';return new Date(t+9*3600000).toISOString().slice(0,10)}
+/* ---------- 댓글 신고 관리 (comments / comment_reports, tools/sql/social.sql) ---------- */
+S.cmRep=null;S.cmRepSt='auto';S.cmRev=null;S.banList=null;
+function crepLoad(){if(!sb)return;var st=(S.cmRepSt==='auto'||S.cmRepSt==='words')?'open':S.cmRepSt;sb.rpc('report_list',{p_status:st}).then(function(r){S.cmRep=r.error?[]:(r.data||[]);S.cmRepErr=r.error?String(r.error.message||''):'';render()});revLoad()}
+function revLoad(){if(!sb)return;sb.rpc('review_list',{p_state:'pending'}).then(function(r){S.cmRev=r.error?[]:(r.data||[]);render()})}
+function banLoad(){if(!sb)return;sb.rpc('ban_list').then(function(r){S.banList=r.error?[]:(r.data||[]);render()})}
+function admRevPane(){var l=S.cmRev;if(l==null){revLoad();return '<div class="card muted">불러오는 중…</div>'}
+  var h='<div class="muted" style="margin:6px 0 10px;line-height:1.7">링크·전화번호·메신저 아이디·금칙어가 있어 <b>저장은 됐지만 공개되지 않은</b> 댓글이에요. 작성자에게는 "운영자 확인 중"으로 보여요. <b>문제 없음</b>이면 공개, <b>삭제 확정</b>이면 숨김 유지. 도배·반복은 저장 자체를 막아서 여기 안 나와요.</div>';
+  if(!l.length)return h+'<div class="card muted">확인할 댓글이 없어요.</div>';
+  var HB={rule:'자동 규칙',ai:'AI 검토',admin:'운영자'};
+  return h+l.map(function(r){var inc=(S.inc||[]).filter(function(i){return i.id===r.incident})[0];return '<div class="card" style="margin-top:10px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><div><b>'+esc(r.nick||'회원')+'</b> <span class="muted">· '+esc(inc?nameOf(inc):r.incident)+' · '+esc(admKstT(r.created_at))+'</span></div><span class="badge" style="background:#B45309;color:#fff">'+(HB[r.hidden_by]||'보류')+'</span></div>'
+    +'<div style="margin:8px 0;padding:10px;background:#F7FAFB;border-radius:10px;white-space:pre-wrap;word-break:break-word">'+esc(r.body)+'</div><div class="muted">사유: '+esc(r.reason||'-')+'</div>'
+    +'<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn sm sec" data-act="crepkeep" data-v="'+esc(r.comment_id)+'">문제 없음(공개)</button><button class="btn sm" style="background:#b42318" data-act="crepdel" data-v="'+esc(r.comment_id)+'">삭제 확정(숨김)</button><a class="btn sm sec" href="/?ui=test#/test/inc/'+encodeURIComponent(r.incident)+'" target="_blank" rel="noopener">사고 화면 ↗</a></div></div>'}).join('')}
+function admBanPane(){var l=S.banList;if(l==null){banLoad();return '<div class="card muted">불러오는 중…</div>'}
+  var h='<div class="muted" style="margin:6px 0 10px;line-height:1.7">이 단어가 들어간 댓글은 자동 보류돼요(띄어쓰기·특수문자를 빼고 비교, 초성도 가능). 너무 자주 걸리는 단어는 빼고, 새로 보이는 표현은 더해 주세요. 바꾸면 바로 적용돼요.</div>';
+  h+='<div class="card"><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="ban_w" placeholder="금칙어(2자 이상)" style="flex:1;min-width:160px;padding:8px;border:1px solid #d6dbe3;border-radius:8px"><input id="ban_n" placeholder="메모(선택)" style="flex:1;min-width:160px;padding:8px;border:1px solid #d6dbe3;border-radius:8px"><button class="btn sm" data-act="banadd">추가</button></div>';
+  h+='<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px">'+l.map(function(w){return '<span class="tag" style="display:inline-flex;gap:6px;align-items:center;padding:4px 8px 4px 10px">'+esc(w.word)+(w.note?' <span class="muted">'+esc(w.note)+'</span>':'')+'<button data-act="bandel" data-v="'+esc(w.word)+'" title="삭제" style="border:0;background:none;cursor:pointer;color:#b42318;font-weight:900">×</button></span>'}).join('')+'</div><div class="muted" style="margin-top:8px">'+l.length+'개</div></div>';
+  return h}
+function admCrepPane(){if(S.cmRep===null)crepLoad();
+  var KK={spam:'스팸·광고',inappropriate:'부적절한 내용',hate:'혐오 발언','false':'허위 정보',other:'기타'};
+  var h='<div class="note" style="margin:10px 0;line-height:1.7">사고 상세의 <b>댓글</b>에 들어온 신고예요. 서로 다른 회원 <b>'+((S.stg&&S.stg.cfg&&S.stg.cfg.report_hide_n)||3)+'명</b>이 신고하면 자동으로 숨겨지고 화면에는 “신고가 누적되어 삭제된 댓글이에요”로 보여요. <b>문제 없음</b>을 누르면 복구되고 이후 자동 숨김에서 제외돼요. <b>삭제 확정</b>은 숨김을 유지해요. 신고자 정보는 화면에 보이지 않아요(Supabase 표 comment_reports).'+(S.cmRepErr?'<br><b style="color:#b42318">'+esc(S.cmRepErr)+'</b>':'')+'</div>';
+   h+='<div class="tabs">'+[['auto','자동 보류(규칙)',(S.cmRev||[]).length],['open','신고 대기'],['kept','문제 없음 처리'],['removed','삭제 확정'],['all','신고 전체'],['words','금칙어 관리']].map(function(t){return '<button data-act="crepst" data-v="'+t[0]+'" class="'+(S.cmRepSt===t[0]?'on':'')+'">'+t[1]+(t[2]?' <i>'+t[2]+'</i>':'')+'</button>'}).join('')+'</div>';
+  if(S.cmRepSt==='words')return h+admBanPane();
+  if(S.cmRepSt==='auto')return h+admRevPane();
+  var l=S.cmRep||[];if(!l.length)return h+'<div class="card muted">'+(S.cmRep===null?'불러오는 중…':'해당하는 신고가 없어요.')+'</div>';
+  return h+l.map(function(r){var inc=(S.inc||[]).filter(function(i){return i.id===r.incident})[0];return '<div class="card" style="margin-top:10px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><div><b>'+esc(r.nick||'회원')+'</b> <span class="muted">· '+esc(inc?nameOf(inc):r.incident)+' · '+esc(admKst(r.created_at))+'</span></div><span class="badge" style="background:'+(r.state==='ok'?'#1f7a4d':r.state==='hidden'?'#b42318':'#667085')+';color:#fff">'+(r.state==='ok'?'표시 중':r.state==='hidden'?'숨김':'작성자 삭제')+'</span></div>'
+    +'<div style="margin:8px 0;padding:10px;background:#F7FAFB;border-radius:10px;white-space:pre-wrap;word-break:break-word">'+esc(r.body)+'</div>'
+    +'<div class="muted" style="line-height:1.7">신고 <b>'+r.n_reports+'</b>명 · 유형: '+esc(String(r.kinds||'').split(',').map(function(k){return KK[k]||k}).join(', '))+' · 최근 '+esc(admKst(r.last_report))+'<br>사유: '+esc(r.reasons||'')+'</div>'
+    +'<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn sm sec" data-act="crepkeep" data-v="'+esc(r.comment_id)+'">문제 없음(복구)</button><button class="btn sm" style="background:#b42318" data-act="crepdel" data-v="'+esc(r.comment_id)+'">삭제 확정(숨김)</button><a class="btn sm sec" href="/?ui=test#/test/inc/'+encodeURIComponent(r.incident)+'" target="_blank" rel="noopener">사고 화면 ↗</a></div></div>'}).join('')}
+/* ---------- 엑셀 내보내기 (운영자 전용, SheetJS를 필요할 때만 로드) ---------- */
+function xlsxReady(cb){if(window.XLSX)return cb(window.XLSX);var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';s.onload=function(){cb(window.XLSX)};s.onerror=function(){S.msg='엑셀 모듈을 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.';render()};document.head.appendChild(s)}
+function xlsxSave(name,sheet,rows){xlsxReady(function(X){var ws=X.utils.json_to_sheet(rows);var cols=Object.keys(rows[0]||{}).map(function(k){return {wch:Math.min(60,Math.max(10,k.length*2,rows.reduce(function(m,r){return Math.max(m,String(r[k]==null?'':r[k]).length)},0)+2))}});ws['!cols']=cols;var wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,sheet.slice(0,31));X.writeFile(wb,name)})}
+function memXls(){var o=S.memOpen;if(!o||!o.rows||!o.rows.length){S.msg='내보낼 목록이 없어요.';render();return}
+  var rows=o.rows.map(function(x){return {'회원':o.n||'회원','사고':admIncName(x.incident),'사고 ID':x.incident,'접수일':admKst(x.created_at),'연락처(가림)':x.contact_masked||'','현재 신청자 수':(S.pubN||{})[x.incident]==null?'':(S.pubN||{})[x.incident],'사고 화면':location.origin+'/?ui=test#/test/inc/'+encodeURIComponent(x.incident)}});
+  xlsxSave('해킹닥터_참여신청_'+String(o.n||'회원').replace(/[\\/:*?"<>|]/g,'')+'_'+new Date(Date.now()+9*3600000).toISOString().slice(0,10)+'.xlsx','참여 신청',rows)}
+function stgXls(id){var o=S.stgOpen;if(!o||o.id!==id||!o.rows||!o.rows.length){S.msg='내보낼 목록이 없어요.';render();return}
+  var rows=o.rows.map(function(r,k){return {'번호':k+1,'회원 번호(앞 8자리)':r.user_short,'신청 시각':admKstT(r.created_at)}});
+  xlsxSave('해킹닥터_신청자_'+String(admIncName(id)).replace(/[\\/:*?"<>|]/g,'')+'_'+new Date(Date.now()+9*3600000).toISOString().slice(0,10)+'.xlsx','신청자',rows)}
+function admStagePane(){
+  if(S.stg===undefined)stgLoad();var g=S.stg;
+  if(g&&g.err)return /function|schema cache|42883|PGRST202|does not exist/i.test(g.err)?'<div class="note" style="margin:10px 0;line-height:1.7"><b>서버 함수가 아직 없어요.</b> <code>tools/sql/incident_stage.sql</code>을 Supabase에서 한 번 실행하면 이 화면이 켜져요.</div>':'<div class="note">불러오지 못했어요: '+esc(g.err)+'</div>';
+  if(!g)return '<div class="muted">불러오는 중…</div>';
+  var cfg=g.cfg||{},tot=g.rows.reduce(function(a,x){return a+(+x.n||0)},0),t24=g.rows.reduce(function(a,x){return a+(+x.n24||0)},0);
+  var h='<div class="note" style="margin:10px 0;line-height:1.7">새 화면(#/test)의 <b>참여 신청</b>이에요. 서버에는 회원 번호·사고·신청 시각만 있어요. 단계를 바꾸면 <code>stage_events</code> 큐에 쌓여 푸시(진행 상황 알림)로 나가요. 마감은 '+(cfg.group_min||50)+'명 도달 시각 + '+(cfg.deadline_days||7)+'일이 자동으로 들어가고, 여기서 직접 바꿀 수 있어요.'+(S.stgMsg?'<br><b style="color:'+(S.stgErr?'#b42318':'var(--teal2)')+'">'+esc(S.stgMsg)+'</b>':'')+'</div>';
+  h+='<div class="kgrid">'+kpi('참여 신청 합계',tot+'명','사고 '+g.rows.length+'건')+kpi('최근 24시간',t24+'명','')+kpi('모임 성립 이상',g.rows.filter(function(x){return x.stage&&x.stage!=='접수'}).length+'건','50명 도달 또는 운영자 변경')+'</div>';
+  if(!g.rows.length)return h+'<div class="card muted" style="margin-top:14px">아직 참여 신청이 없어요.</div>';
+  h+=g.rows.map(function(x){var id=x.incident,o=S.stgOpen&&S.stgOpen.id===id?S.stgOpen:null;
+    return '<div class="card" style="margin-top:12px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><h3 style="margin:0">'+esc(admIncName(id))+' <span class="muted" style="font-weight:400;font-size:13px">'+esc(id)+'</span></h3><span><span class="badge">'+(+x.n||0)+'명</span> '+(+x.n24?'<span class="badge ok">24h +'+x.n24+'</span>':'')+'<span class="badge blue">'+esc(x.stage||'접수')+'</span></span></div>'
+     +'<div class="muted" style="margin:6px 0 10px">단계 시작 '+esc(admKstT(x.stage_at))+' · '+(x.reached_at?'50명 도달 '+esc(admKstT(x.reached_at)):'아직 도달 전')+' · 마감 '+(x.deadline_at?esc(admKstT(x.deadline_at)):'-')+(x.note?' · 메모: '+esc(x.note):'')+'</div>'
+     +'<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end"><label>단계<br><select id="stgsel_'+esc(id)+'">'+STG.map(function(k){return '<option value="'+k+'"'+((x.stage||'접수')===k?' selected':'')+'>'+k+'</option>'}).join('')+'</select></label><label style="flex:1 1 180px">메모(선택, 300자)<br><input id="stgnote_'+esc(id)+'" maxlength="300" value="'+esc(x.note||'')+'" style="width:100%"></label><button class="btn sm" data-act="stgset" data-id="'+esc(id)+'">단계 저장</button></div>'
+     +'<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-top:8px"><label>마감일(한국시간 자정 기준)<br><input id="stgdl_'+esc(id)+'" type="date" value="'+stgDateVal(x.deadline_at)+'"></label><button class="btn sm sec" data-act="stgdl" data-id="'+esc(id)+'">마감 저장</button><button class="btn sm sec" data-act="stglist" data-id="'+esc(id)+'">'+(o?'신청자 닫기':'신청자 보기')+'</button></div>'
+     +(o?(o.rows==null?'<div class="muted" style="margin-top:8px">불러오는 중…</div>':o.err?'<div class="note" style="margin-top:8px">'+esc(o.err)+'</div>':'<div class="scroll" style="margin-top:8px"><table><thead><tr><th>회원 번호(앞 8자리)</th><th>신청 시각</th></tr></thead><tbody>'+o.rows.map(function(r){return '<tr><td>'+esc(r.user_short)+'…</td><td>'+esc(admKstT(r.created_at))+'</td></tr>'}).join('')+'</tbody></table></div><div class="muted" style="margin-top:4px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span>개인정보 최소화: 회원 번호 앞 8자리와 신청 시각만 보여요.</span><button class="btn sm sec" data-act="stgxls" data-id="'+esc(id)+'">엑셀로 내보내기</button></div>'):'')+'</div>'}).join('');
+  return h}
+function stgDone(msg,err){S.stgMsg=msg;S.stgErr=!!err;stgLoad();if(sb)sb.from('app_cfg').select('*').eq('id',1).maybeSingle().then(function(r){S.cfg=r.data||S.cfg;render()})}
+document.addEventListener('click',function(e){
+  var t=e.target.closest&&e.target.closest('[data-act]');if(!t)return;var a=t.getAttribute('data-act');
+  if(a==='memtab'){e.stopImmediatePropagation();S.memTab=t.getAttribute('data-v')==='biz'?'biz':'all';render()}
+  else if(a==='memgo'){e.stopImmediatePropagation();var q=document.getElementById('memq');S.memQ=q?q.value.trim().slice(0,40):'';['memProv','memGm','memRole'].forEach(function(k){var el=document.getElementById(k);if(el)S[k]=el.value});S.memPg=0;S.memOpen=null;memLoad()}
+  else if(a==='mempg'){e.stopImmediatePropagation();S.memPg=Math.max(0,S.memPg+Number(t.getAttribute('data-v')||0));S.memOpen=null;memLoad()}
+  else if(a==='memclose'){e.stopImmediatePropagation();S.memOpen=null;render()}
+  else if(a==='stgset'){e.stopImmediatePropagation();var id=t.getAttribute('data-id'),sel=document.getElementById('stgsel_'+id),nt=document.getElementById('stgnote_'+id);if(!sel||!sb)return;var stv=sel.value,note=(nt&&nt.value.trim())||null;
+    if(!confirm(admIncName(id)+' 단계를 \''+stv+'\'(으)로 바꿀까요? 신청자에게 진행 상황 알림이 나가요.'))return;S.stgMsg='저장 중…';S.stgErr=false;render();
+    sb.rpc('stage_set',{p_incident:id,p_stage:stv,p_note:note}).then(function(r){if(r.error||r.data!==true)stgDone('단계를 저장하지 못했어요: '+String((r.error&&r.error.message)||'권한 없음'),true);else stgDone(admIncName(id)+' 단계를 \''+stv+'\'(으)로 저장했어요.')})}
+  else if(a==='stgdl'){e.stopImmediatePropagation();var id2=t.getAttribute('data-id'),dl=document.getElementById('stgdl_'+id2);if(!dl||!sb)return;if(!dl.value){alert('마감일을 고르세요.');return}var iso=dl.value+'T23:59:59+09:00';
+    if(!confirm(admIncName(id2)+' 마감을 '+dl.value+' 23:59(KST)로 바꿀까요?'))return;S.stgMsg='저장 중…';S.stgErr=false;render();
+    sb.rpc('deadline_set',{p_incident:id2,p_deadline:iso}).then(function(r){if(r.error||r.data!==true)stgDone('마감을 저장하지 못했어요: '+String((r.error&&r.error.message)||'권한 없음'),true);else stgDone(admIncName(id2)+' 마감을 '+dl.value+'로 저장했어요.')})}
+  else if(a==='stglist'){e.stopImmediatePropagation();var id3=t.getAttribute('data-id');if(S.stgOpen&&S.stgOpen.id===id3){S.stgOpen=null;render();return}S.stgOpen={id:id3,rows:null};render();
+    sb.rpc('gi_admin_list',{p_incident:id3}).then(function(r){if(!(S.stgOpen&&S.stgOpen.id===id3))return;S.stgOpen.rows=r.error?[]:(r.data||[]);if(r.error)S.stgOpen.err=String(r.error.message||'오류');render()})}
+  else if(a==='admgrant'){e.stopImmediatePropagation();var em=document.getElementById('adm_em').value.trim(),rl=document.getElementById('adm_role').value;if(!em)return;sb.rpc('admin_grant',{p_email:em,p_role:rl}).then(function(r){S.msg=r.error?String(r.error.message||'지정하지 못했어요'):'운영자로 지정했어요.';admLoadList()})}
+  else if(a==='admrevoke'){e.stopImmediatePropagation();if(!confirm(t.getAttribute('data-v')+' 운영자 권한을 해제할까요?'))return;sb.rpc('admin_revoke',{p_email:t.getAttribute('data-v')}).then(function(r){S.msg=r.error?String(r.error.message||'해제하지 못했어요'):'해제했어요.';admLoadList()})}
+  else if(a==='crepst'){e.stopImmediatePropagation();S.cmRepSt=t.getAttribute('data-v');if(S.cmRepSt!=='auto'&&S.cmRepSt!=='words')S.cmRep=null;render()}
+  else if(a==='banadd'){e.stopImmediatePropagation();var bw=document.getElementById('ban_w').value.trim(),bn=document.getElementById('ban_n').value.trim();if(bw.length<2){S.msg='두 글자 이상 적어 주세요.';render();return}sb.rpc('ban_add',{p_word:bw,p_note:bn||null}).then(function(r){S.msg=r.error?String(r.error.message||'추가하지 못했어요'):'추가했어요.';banLoad()})}
+  else if(a==='bandel'){e.stopImmediatePropagation();if(!confirm('"'+t.getAttribute('data-v')+'" 금칙어를 뺄까요?'))return;sb.rpc('ban_del',{p_word:t.getAttribute('data-v')}).then(function(){banLoad()})}
+  else if(a==='crepkeep'||a==='crepdel'){e.stopImmediatePropagation();var act=a==='crepkeep'?'keep':'remove';if(act==='remove'&&!confirm('이 댓글을 삭제 확정(숨김 유지)할까요?'))return;sb.rpc('report_resolve',{p_comment:t.getAttribute('data-v'),p_action:act}).then(function(r){S.msg=r.error?String(r.error.message||'처리하지 못했어요'):(act==='keep'?'공개(복구)했어요.':'삭제 확정했어요.');S.cmRep=null;S.cmRev=null;render()})}
+  else if(a==='memxls'){e.stopImmediatePropagation();memXls()}
+  else if(a==='stgxls'){e.stopImmediatePropagation();stgXls(t.getAttribute('data-id'))}
+  else if(a==='stgcfg'){e.stopImmediatePropagation();var mn=+document.getElementById('stg_min').value,dy=+document.getElementById('stg_days').value;if(!(mn>=2&&mn<=1000&&dy>=1&&dy<=90)){alert('인원 2~1000, 일수 1~90 범위로 넣어 주세요.');return}
+    if(!confirm('모임 성립 '+mn+'명 · 마감 '+dy+'일로 저장할까요?'))return;S.stgMsg='저장 중…';S.stgErr=false;render();
+    sb.from('app_cfg').update({group_min:mn,deadline_days:dy,report_hide_n:Math.max(1,+(document.getElementById('stg_rep')||{}).value||3),updated_at:new Date().toISOString()}).eq('id',1).select().then(function(r){if(r.error||!(r.data&&r.data.length))stgDone('설정을 저장하지 못했어요: '+String((r.error&&r.error.message)||'권한 없음'),true);else stgDone('운영 설정을 저장했어요.')})}
+  else if(a==='memopen'){e.stopImmediatePropagation();e.preventDefault();var k=t.getAttribute('data-k')==='gm'?'gm':'rooms',u=t.getAttribute('data-u');S.memOpen={k:k,u:u,n:t.getAttribute('data-n'),rows:null};render();
+    if(k==='gm'){sb.rpc('admin_gm_list',{p_user:u}).then(function(r){if(S.memOpen&&S.memOpen.u===u){S.memOpen.rows=r.error?[]:(r.data||[]);if(r.error)S.memOpen.err=String(r.error.message||'오류');render()}});sb.rpc('incident_public').then(function(r){if(r&&!r.error){var m={};(r.data||[]).forEach(function(x){m[x.incident]=+x.n||0});S.pubN=m;render()}})}
+    else if(false)sb.from('posts').select('incident,created_at').eq('user_id',u).limit(500).then(function(r){if(!(S.memOpen&&S.memOpen.u===u))return;var by={};(r.data||[]).forEach(function(x){var o=by[x.incident]=by[x.incident]||{incident:x.incident,c:0,last:x.created_at};o.c++;if(x.created_at>o.last)o.last=x.created_at});S.memOpen.rows=Object.keys(by).map(function(i){return by[i]});if(r.error)S.memOpen.err=String(r.error.message||'오류');render()})}
+},true);
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.target.id==='memq'){e.preventDefault();var b=document.querySelector('[data-act="memgo"]');if(b)b.click()}},true);
+})();
