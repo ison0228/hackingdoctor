@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Thu, 10 Dec 2026 15:26:38 +0900</lastBuildDate><item><title>[새 사고] 코웨이</title><link>https://hackingdoctor365.co.kr/#room-coway</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-coway</guid><pubDate>Thu, 10 Dec 2026 14:44:00 +0900</pubDate><category>렌탈·생활가전</category><category>공식 확인</category><description>코웨이가 판매인이 쓰는 모바일 주문 시스템의 인증 취약점을 노린 외부 공격으로 고객 약 7만 8천 명의 개인정보가 유출됐다고 12월 10일 안내했어요. 회사는 공격 IP를 차단하고 KISA와 개인정보위에 신고했어요.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Thu, 10 Dec 2026 16:26:26 +0900</lastBuildDate><item><title>[새 사고] 롯데온</title><link>https://hackingdoctor365.co.kr/#room-lotteon</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-lotteon</guid><pubDate>Thu, 10 Dec 2026 15:21:07 +0900</pubDate><category>이커머스</category><category>공식 확인</category><description>롯데쇼핑이 운영하는 롯데온에서 12월 5일 오전 10시경 비정상적인 시스템 호출을 통한 불법 로그인이 확인됐고, 개인 회원 약 714만 명의 정보가 유출됐다고 12월 10일 보도됐어요. 회사는 공격 IP를 차단하고 KISA와 개인정보위에 신고했으며 고객에게 개별 안내하고 있어요.
+
+해야 할 일: 롯데온을 사칭한 문자·메일의 링크를 누르지 마세요 / 같은 비밀번호를 쓰는 다른 서비스 비밀번호도 바꾸세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-lotteon</description></item><item><title>[새 사고] 코웨이</title><link>https://hackingdoctor365.co.kr/#room-coway</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-coway</guid><pubDate>Thu, 10 Dec 2026 14:44:00 +0900</pubDate><category>렌탈·생활가전</category><category>공식 확인</category><description>코웨이가 판매인이 쓰는 모바일 주문 시스템의 인증 취약점을 노린 외부 공격으로 고객 약 7만 8천 명의 개인정보가 유출됐다고 12월 10일 안내했어요. 회사는 공격 IP를 차단하고 KISA와 개인정보위에 신고했어요.
 
 해야 할 일: 코웨이를 사칭한 렌탈·점검·환불 안내 문자와 전화의 링크는 누르지 마세요 / 주문·렌탈 정보를 아는 척하는 연락에 개인정보를 알려주지 마세요
 
@@ -195,8 +199,4 @@
 
 해야 할 일: 언더아머를 사칭해 개인정보 입력이나 링크 클릭, 파일 열기를 요구하는 연락에 주의하세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-underarmour</description></item><item><title>[새 사고] 이야기모바일</title><link>https://hackingdoctor365.co.kr/#room-eyagimobile</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-eyagimobile</guid><pubDate>Fri, 04 Dec 2026 23:53:38 +0900</pubDate><category>통신</category><category>확인 중</category><description>알뜰폰 이야기모바일 운영사 큰사람커넥트가 11월 30일 외부 공격자의 비정상 접근으로 웹페이지 회원정보가 유출됐다고 12월 4일 공지했습니다. 회사는 알뜰폰 개통 고객 정보와는 무관하다고 밝혔습니다.
-
-해야 할 일: 알뜰폰·통신사를 사칭한 문자·전화의 링크를 누르지 마세요 / 같은 비밀번호를 쓰는 다른 사이트 비밀번호를 바꾸세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-eyagimobile</description></item></channel></rss>
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-underarmour</description></item></channel></rss>
