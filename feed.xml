@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Thu, 10 Dec 2026 14:36:24 +0900</lastBuildDate><item><title>[새 사고] KCT 티플러스</title><link>https://hackingdoctor365.co.kr/#room-kct_tplus</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-kct_tplus</guid><pubDate>Thu, 10 Dec 2026 11:45:00 +0900</pubDate><category>통신(알뜰폰)</category><category>확인 중</category><description>한국케이블텔레콤(KCT)의 알뜰폰 브랜드 티플러스 홈페이지 회원 1,234명의 정보가 외부 접근으로 유출됐다고 12월 10일 보도됐어요. 회사는 12월 9일 홈페이지에 통지·사과문을 올렸어요.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Thu, 10 Dec 2026 15:26:38 +0900</lastBuildDate><item><title>[새 사고] 코웨이</title><link>https://hackingdoctor365.co.kr/#room-coway</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-coway</guid><pubDate>Thu, 10 Dec 2026 14:44:00 +0900</pubDate><category>렌탈·생활가전</category><category>공식 확인</category><description>코웨이가 판매인이 쓰는 모바일 주문 시스템의 인증 취약점을 노린 외부 공격으로 고객 약 7만 8천 명의 개인정보가 유출됐다고 12월 10일 안내했어요. 회사는 공격 IP를 차단하고 KISA와 개인정보위에 신고했어요.
+
+해야 할 일: 코웨이를 사칭한 렌탈·점검·환불 안내 문자와 전화의 링크는 누르지 마세요 / 주문·렌탈 정보를 아는 척하는 연락에 개인정보를 알려주지 마세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-coway</description></item><item><title>[새 사고] KCT 티플러스</title><link>https://hackingdoctor365.co.kr/#room-kct_tplus</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-kct_tplus</guid><pubDate>Thu, 10 Dec 2026 11:45:00 +0900</pubDate><category>통신(알뜰폰)</category><category>확인 중</category><description>한국케이블텔레콤(KCT)의 알뜰폰 브랜드 티플러스 홈페이지 회원 1,234명의 정보가 외부 접근으로 유출됐다고 12월 10일 보도됐어요. 회사는 12월 9일 홈페이지에 통지·사과문을 올렸어요.
 
 해야 할 일: 티플러스를 사칭한 문자·메일의 링크를 누르지 마세요 / 같은 비밀번호를 쓰는 다른 서비스 비밀번호를 바꾸세요
 
@@ -55,7 +59,7 @@
 
 해야 할 일: 미트박스를 사칭한 문자·전화의 링크를 누르지 마세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-meatbox_global</description></item><item><title>[새 사고] SOOP</title><link>https://hackingdoctor365.co.kr/#room-soop</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-soop</guid><pubDate>Wed, 09 Dec 2026 12:22:24 +0900</pubDate><category>플랫폼·스트리밍</category><category>확인 중</category><description>라이브 스트리밍 플랫폼 SOOP이 외부 해커의 공격으로 이용자 668명의 아이디·포인트 내역·숲토어 주문 정보와 인증 토큰이 유출됐다고 12월 9일 공지했습니다. 숲토어 제휴사 관리 기능의 SQL 인젝션 취약점이 원인이며 경위는 조사 중입니다.
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-meatbox_global</description></item><item><title>[새 사고] SOOP</title><link>https://hackingdoctor365.co.kr/#room-soop</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-soop</guid><pubDate>Wed, 09 Dec 2026 12:22:24 +0900</pubDate><category>플랫폼·스트리밍</category><category>확인 중</category><description>라이브 스트리밍 플랫폼 SOOP이 외부 해커의 공격으로 이용자 668명의 아이디·포인트 내역·숲토어 주문 정보와 인증 토큰이 유출됐다고 12월 9일 공지했어요. 숲토어 제휴사 관리 기능의 SQL 인젝션 취약점이 원인이며 경위는 조사 중이에요.
 
 해야 할 일: SOOP을 사칭한 문자·메시지의 링크를 누르지 마세요 / 로그인 상태가 의심되면 로그아웃 후 다시 로그인하고 비밀번호를 바꾸세요
 
@@ -155,7 +159,7 @@
 
 해야 할 일: 교회·교구 관계자를 사칭한 문자·전화에 주의하세요 / 종교·가족 관계 정보가 포함돼 지인 사칭 연락에 특히 주의하세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-pyeonggang_church</description></item><item><title>[새 사고] 세계일보</title><link>https://hackingdoctor365.co.kr/#room-segye</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-segye</guid><pubDate>Sun, 06 Dec 2026 10:38:48 +0900</pubDate><category>언론</category><category>확인 중</category><description>세계일보 채용 홈페이지가 외부 공격을 받아 2016년 9월 이후 입사 지원자 정보가 유출됐고, 회사가 12월 4일 지원자에게 이메일로 알리고 사과했다고 보도됐습니다.
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-pyeonggang_church</description></item><item><title>[새 사고] 세계일보</title><link>https://hackingdoctor365.co.kr/#room-segye</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-segye</guid><pubDate>Sun, 06 Dec 2026 10:38:48 +0900</pubDate><category>언론</category><category>확인 중</category><description>세계일보 채용 홈페이지가 외부 공격을 받아 2016년 9월 이후 입사 지원자 정보가 유출됐고, 회사가 12월 4일 지원자에게 이메일로 알리고 사과했다고 보도됐어요.
 
 해야 할 일: 채용 합격·서류 안내를 사칭한 메일·문자에 주의하세요
 
@@ -171,7 +175,7 @@
 
 해야 할 일: 11번가·판매자를 사칭한 주문·정산 문자의 링크를 누르지 마세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-11st</description></item><item><title>[새 사고] 사이먼글로벌보험중개</title><link>https://hackingdoctor365.co.kr/#room-simonglobal</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-simonglobal</guid><pubDate>Sat, 05 Dec 2026 16:35:05 +0900</pubDate><category>보험</category><category>확인 중</category><description>보험중개사 사이먼글로벌보험중개가 운영하는 단체상해보험 앱의 인증 취약점을 통해 외부 공격자가 개인정보에 접근한 사실이 확인됐습니다. 회사는 12월 3일 사과문을 공개했고, 공격은 2025년에 있었던 것으로 보도됐습니다.
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-11st</description></item><item><title>[새 사고] 사이먼글로벌보험중개</title><link>https://hackingdoctor365.co.kr/#room-simonglobal</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-simonglobal</guid><pubDate>Sat, 05 Dec 2026 16:35:05 +0900</pubDate><category>보험</category><category>확인 중</category><description>보험중개사 사이먼글로벌보험중개가 운영하는 단체상해보험 앱의 인증 취약점을 통해 외부 공격자가 개인정보에 접근한 사실이 확인됐어요. 회사는 12월 3일 사과문을 공개했고, 공격은 2025년에 있었던 것으로 보도됐어요.
 
 해야 할 일: 보험사·금융기관을 사칭한 전화·문자에 주의하세요 / 주민등록번호 유출 안내를 받았다면 명의도용 방지서비스(엠세이퍼) 가입을 검토하세요
 
@@ -183,11 +187,11 @@
 
 해야 할 일: 해비치를 사칭한 문자·이메일의 링크를 누르지 마세요 / 회원번호·생년월일이 포함됐으므로 사칭 연락에 주의하세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-haevichi</description></item><item><title>[새 사고] 웅진씽크빅</title><link>https://hackingdoctor365.co.kr/#room-woongjinthinkbig</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-woongjinthinkbig</guid><pubDate>Sat, 05 Dec 2026 10:18:00 +0900</pubDate><category>교육</category><category>확인 중</category><description>웅진씽크빅이 12월 3일 외부 공격으로 임직원·고객·교사 개인정보 212건이 유출됐다고 밝혔습니다. 12월 9일에는 AI 스피킹 서비스 등에서 회원코드·이름·학년 등이 추가로 유출된 정황을 홈페이지로 공지했다고 보도됐으며, 추가 유출 규모는 공개되지 않았습니다.
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-haevichi</description></item><item><title>[새 사고] 웅진씽크빅</title><link>https://hackingdoctor365.co.kr/#room-woongjinthinkbig</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-woongjinthinkbig</guid><pubDate>Sat, 05 Dec 2026 10:18:00 +0900</pubDate><category>교육</category><category>확인 중</category><description>웅진씽크빅이 12월 3일 외부 공격으로 임직원·고객·교사 개인정보 212건이 유출됐다고 밝혔어요. 12월 9일에는 AI 스피킹 서비스 등에서 회원코드·이름·학년 등이 추가로 유출된 정황을 홈페이지로 공지했다고 보도됐으며, 추가 유출 규모는 공개되지 않았어요.
 
 해야 할 일: 웅진씽크빅·학습지 교사를 사칭해 자녀 학습 정보를 언급하는 연락에 주의하세요 / 같은 비밀번호를 쓰는 다른 사이트 비밀번호를 바꾸세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-woongjinthinkbig</description></item><item><title>[새 사고] 언더아머</title><link>https://hackingdoctor365.co.kr/#room-underarmour</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-underarmour</guid><pubDate>Sat, 05 Dec 2026 06:00:07 +0900</pubDate><category>패션·스포츠</category><category>확인 중</category><description>글로벌 스포츠 브랜드 언더아머가 외부 서비스 제공업체의 보안 사고로 일부 고객의 이름·이메일·주문 정보 등이 유출됐다고 고객에게 이메일로 알렸다고 2026년 12월 5일 보도됐습니다. 2026년 3월 공개된 IT 시스템 침입 사고에 이은 두 번째 사고이며, 앞선 사고는 개인정보위가 조사 중입니다.
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-woongjinthinkbig</description></item><item><title>[새 사고] 언더아머</title><link>https://hackingdoctor365.co.kr/#room-underarmour</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-underarmour</guid><pubDate>Sat, 05 Dec 2026 06:00:07 +0900</pubDate><category>패션·스포츠</category><category>확인 중</category><description>글로벌 스포츠 브랜드 언더아머가 외부 서비스 제공업체의 보안 사고로 일부 고객의 이름·이메일·주문 정보 등이 유출됐다고 고객에게 이메일로 알렸다고 2026년 12월 5일 보도됐어요. 2026년 3월 공개된 IT 시스템 침입 사고에 이은 두 번째 사고이며, 앞선 사고는 개인정보위가 조사 중이에요.
 
 해야 할 일: 언더아머를 사칭해 개인정보 입력이나 링크 클릭, 파일 열기를 요구하는 연락에 주의하세요
 
@@ -195,8 +199,4 @@
 
 해야 할 일: 알뜰폰·통신사를 사칭한 문자·전화의 링크를 누르지 마세요 / 같은 비밀번호를 쓰는 다른 사이트 비밀번호를 바꾸세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-eyagimobile</description></item><item><title>[새 사고] 절세로봇</title><link>https://hackingdoctor365.co.kr/#room-jeolsebot</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-jeolsebot</guid><pubDate>Fri, 04 Dec 2026 23:39:00 +0900</pubDate><category>세무·핀테크</category><category>확인 중</category><description>세무관리 서비스 절세로봇 운영 서버가 2025년 12월경부터 약 11개월간 외부 공격자에게 접근 가능한 상태였던 것으로 확인됐습니다. 회사는 반출 흔적은 확인하지 못했지만 접속 기록이 없어 유출 가능성을 배제할 수 없다며 12월 4일 회원에게 개별 통지했습니다.
-
-해야 할 일: 통신사·홈택스 비밀번호를 바꾸세요 / 사업용 카드·계좌 거래내역을 확인하고 명의도용 방지서비스 가입을 검토하세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-jeolsebot</description></item></channel></rss>
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-eyagimobile</description></item></channel></rss>
