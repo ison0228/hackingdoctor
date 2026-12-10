@@ -1,7 +1,7 @@
 {
- "generatedAt": 1796500209462,
- "lastRunAt": 1796500209462,
- "runs": 3,
+ "generatedAt": 1796932543968,
+ "lastRunAt": 1796932543968,
+ "runs": 4,
  "incidents": [
   {
    "id": "1password-202611",
@@ -150,6 +150,9 @@
   {
    "id": "binance-202610",
    "date": "2026-10-30",
+   "at": "2026-10-30T11:10:00+09:00",
+   "ak": "pub",
+   "ap": "m",
    "company": "Binance",
    "sector": "Crypto exchange",
    "country": "AE",
@@ -380,7 +383,10 @@
   },
   {
    "id": "instagram-202601",
-   "date": "2026-01-11",
+   "date": "2026-01-12",
+   "at": "2026-01-12T08:26:32+09:00",
+   "ak": "pub",
+   "ap": "s",
    "company": "Instagram (Meta)",
    "sector": "Social media",
    "country": "US",
