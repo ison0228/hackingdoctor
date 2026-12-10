@@ -320,7 +320,7 @@ function view(p){srv.sync();if(HD.S.loaded&&T.loaded&&!T.swept){T.swept=true;try
  if(r==='_switch')return vSwitch();
  if(r==='menu')return vMenuT();
  if(r==='me')return vMeT();
- if(!logged()){location.replace(ROUTES.main);return ''}
+ if(r==='applied'&&!logged()){HD.need(location.hash);return vFeed()} /* 내 참여만 로그인 필요. 홈·목록·상세·알림은 로그인 없이 열람 */
  if(r==='feed')return vFeed();if(r==='list')return vListT();if(r==='inc')return vIncT(id);if(r==='applied')return vApplied(id);if(r==='notice')return vNoticeT();
  return vFeed()}
 
@@ -342,8 +342,8 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
  if(a==='more'){T.more=(T.more||30)+30;HD.render();return}
  if(a==='watch'){watchRepo.add(id);pushMirror();HD.toast('알림을 설정했어요. 피해 사실이 확인되면 알려 드려요.');HD.render();return}
  if(a==='unwatch'){watchRepo.remove(id);pushMirror();HD.render();return}
- if(a==='apply'){var pi=HD.byId(id);if(pi&&pending(pi)){HD.toast('유출 항목이 확인된 뒤 신청할 수 있어요.');return}T.sheet=id;T.msg='';HD.render();return}
- if(a==='applyfrom'){notificationRepo.markRead(t.getAttribute('data-n'));T.sheet=id;T.msg='';HD.render();return}
+ if(a==='apply'){var pi=HD.byId(id);if(pi&&pending(pi)){HD.toast('유출 항목이 확인된 뒤 신청할 수 있어요.');return}if(!real()&&!openTest()){HD.need(location.hash);return}T.sheet=id;T.msg='';HD.render();return}
+ if(a==='applyfrom'){notificationRepo.markRead(t.getAttribute('data-n'));if(!real()&&!openTest()){HD.need(location.hash);return}T.sheet=id;T.msg='';HD.render();return}
  if(a==='read'){notificationRepo.markRead(t.getAttribute('data-n'));return}
  if(a==='sheetclose'){if(t.classList.contains('tsheet')&&e.target!==t)return;T.sheet=null;HD.render();return}
  if(a==='applyok'){var c=document.getElementById('tagree');T.agree=!!(c&&c.checked);if(!T.agree){T.msg='알림 수신에 동의해야 진행 상황을 알려 드릴 수 있어요.';HD.render();return}if(T.busy)return;T.busy=true;T.msg='';HD.render();
