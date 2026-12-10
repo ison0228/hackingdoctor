@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Fri, 11 Dec 2026 07:26:24 +0900</lastBuildDate><item><title>[새 사고] LG전자</title><link>https://hackingdoctor365.co.kr/#room-lgelec_202612</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-lgelec_202612</guid><pubDate>Thu, 10 Dec 2026 18:40:00 +0900</pubDate><category>제조·전자</category><category>확인 중</category><description>LG전자가 12월 8일 침해사고를 신고했다고 12월 10일 보도됐어요. 과기정통부는 LG CNS·LG에너지솔루션 사고와 함께 민관합동조사단을 꾸려 12월 11일부터 조사해요.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Fri, 11 Dec 2026 08:27:12 +0900</lastBuildDate><item><title>[새 사고] LG전자</title><link>https://hackingdoctor365.co.kr/#room-lgelec_202612</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-lgelec_202612</guid><pubDate>Thu, 10 Dec 2026 18:40:00 +0900</pubDate><category>제조·전자</category><category>확인 중</category><description>LG전자가 12월 8일 침해사고를 신고했다고 12월 10일 보도됐어요. 과기정통부는 LG CNS·LG에너지솔루션 사고와 함께 민관합동조사단을 꾸려 12월 11일부터 조사해요.
 
 해야 할 일: LG전자를 사칭한 메일·문자의 링크와 첨부파일을 열지 마세요 / 이번 사고는 개인정보 유출이 확인되지 않은 침해 사고예요. 조사 결과에 따라 달라질 수 있어요
 
@@ -55,7 +55,11 @@
 
 해야 할 일: 학교를 사칭한 문자·메일의 링크를 누르지 마세요 / 같은 비밀번호를 쓰는 다른 서비스 비밀번호를 바꾸세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-kdu_univ</description></item><item><title>[새 사고] 계단뿌셔클럽</title><link>https://hackingdoctor365.co.kr/#room-stairs_club</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-stairs_club</guid><pubDate>Wed, 09 Dec 2026 18:43:17 +0900</pubDate><category>플랫폼</category><category>확인 중</category><description>이동약자 접근성 정보 플랫폼 계단뿌셔클럽 앱 서비스 DB에 외부 무단 접근이 있어 일부 회원 정보가 유출됐다고 12월 9일 보도됐어요. 회사는 12월 4일 홈페이지에 안내를 올렸어요.
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-kdu_univ</description></item><item><title>[새 사고] 법원행정처</title><link>https://hackingdoctor365.co.kr/#room-court_admin_202612</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-court_admin_202612</guid><pubDate>Thu, 10 Dec 2026 00:00:00 +0900</pubDate><category>공공·사법</category><category>공식 확인</category><description>법원행정처가 사법정보공개포털 종합법률정보 판례 검색 서비스에서 비공개 대상 판례 데이터가 정상적이지 않은 우회 경로로 열람된 사실을 12월 7일 확인했고, 12월 10일 공지했어요. 대법원 판례 21건에 담긴 29명의 성명과 1명의 형 선고 내역이 유출됐어요.
+
+해야 할 일: 이름 등을 이용한 명의도용·보이스피싱·스팸 메일에 주의하세요 / 출처가 불분명한 문자·이메일의 링크와 첨부파일은 열지 마세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-court_admin_202612</description></item><item><title>[새 사고] 계단뿌셔클럽</title><link>https://hackingdoctor365.co.kr/#room-stairs_club</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-stairs_club</guid><pubDate>Wed, 09 Dec 2026 18:43:17 +0900</pubDate><category>플랫폼</category><category>확인 중</category><description>이동약자 접근성 정보 플랫폼 계단뿌셔클럽 앱 서비스 DB에 외부 무단 접근이 있어 일부 회원 정보가 유출됐다고 12월 9일 보도됐어요. 회사는 12월 4일 홈페이지에 안내를 올렸어요.
 
 해야 할 일: 계단뿌셔클럽을 사칭한 문자·메일의 링크를 누르지 마세요
 
@@ -143,7 +147,7 @@
 
 해야 할 일: 회사 직원·IT 담당자를 사칭한 메일·문자의 링크와 첨부파일을 열지 마세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-daewoong</description></item><item><title>[새 사고] 페이소프트</title><link>https://hackingdoctor365.co.kr/#room-paysoft</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-paysoft</guid><pubDate>Mon, 07 Dec 2026 17:14:26 +0900</pubDate><category>IT·결제</category><category>확인 중</category><description>정기결제 서비스 업체 페이소프트에서 외부 침입으로 결제 동의서 이미지 파일이 유출돼 6,694명의 정보가 노출됐다고 12월 7일 보도됐습니다. 회사는 12월 1일 KISA와 개인정보위에 신고하고 12월 3일까지 대상 납부자에게 문자를 보냈습니다.
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-daewoong</description></item><item><title>[새 사고] 페이소프트</title><link>https://hackingdoctor365.co.kr/#room-paysoft</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-paysoft</guid><pubDate>Mon, 07 Dec 2026 17:14:26 +0900</pubDate><category>IT·결제</category><category>확인 중</category><description>정기결제 서비스 업체 페이소프트에서 외부 침입으로 결제 동의서 이미지 파일이 유출돼 6,694명의 정보가 노출됐다고 12월 7일 보도됐어요. 회사는 12월 1일 KISA와 개인정보위에 신고하고 12월 3일까지 대상 납부자에게 문자를 보냈어요.
 
 해야 할 일: 페이소프트·가맹 기관을 사칭한 결제·환불 안내 문자의 링크를 누르지 마세요 / 카드번호·생년월일이 포함됐을 수 있으니 카드 이상 거래 알림을 확인하세요
 
@@ -175,7 +179,7 @@
 
 해야 할 일: 공소청·검찰 직원을 사칭한 전화·문자(보이스피싱, 표적형 피싱)에 주의하고, 금전 이체나 특정 사이트 접속을 유도하는 연락에는 응하지 마세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-gongsocheong</description></item><item><title>[새 사고] 평강제일교회</title><link>https://hackingdoctor365.co.kr/#room-pyeonggang_church</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-pyeonggang_church</guid><pubDate>Sun, 06 Dec 2026 13:59:00 +0900</pubDate><category>종교</category><category>확인 중</category><description>평강제일교회가 위탁업체의 이메일 계정을 도용당해 위탁업체가 보관하던 작업 문서가 복제되면서 교인 4,788명의 정보가 유출됐다고 12월 4일 홈페이지에 공지했습니다. 교회 교적·헌금 DB 자체에서는 침해 흔적이 없었다고 밝혔습니다.
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-gongsocheong</description></item><item><title>[새 사고] 평강제일교회</title><link>https://hackingdoctor365.co.kr/#room-pyeonggang_church</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-pyeonggang_church</guid><pubDate>Sun, 06 Dec 2026 13:59:00 +0900</pubDate><category>종교</category><category>확인 중</category><description>평강제일교회가 위탁업체의 이메일 계정을 도용당해 위탁업체가 보관하던 작업 문서가 복제되면서 교인 4,788명의 정보가 유출됐다고 12월 4일 홈페이지에 공지했어요. 교회 교적·헌금 DB 자체에서는 침해 흔적이 없었다고 밝혔어요.
 
 해야 할 일: 교회·교구 관계자를 사칭한 문자·전화에 주의하세요 / 종교·가족 관계 정보가 포함돼 지인 사칭 연락에 특히 주의하세요
 
@@ -195,8 +199,4 @@
 
 해야 할 일: 11번가·판매자를 사칭한 주문·정산 문자의 링크를 누르지 마세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-11st</description></item><item><title>[새 사고] 사이먼글로벌보험중개</title><link>https://hackingdoctor365.co.kr/#room-simonglobal</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-simonglobal</guid><pubDate>Sat, 05 Dec 2026 16:35:05 +0900</pubDate><category>보험</category><category>확인 중</category><description>보험중개사 사이먼글로벌보험중개가 운영하는 단체상해보험 앱의 인증 취약점을 통해 외부 공격자가 개인정보에 접근한 사실이 확인됐어요. 회사는 12월 3일 사과문을 공개했고, 공격은 2025년에 있었던 것으로 보도됐어요.
-
-해야 할 일: 보험사·금융기관을 사칭한 전화·문자에 주의하세요 / 주민등록번호 유출 안내를 받았다면 명의도용 방지서비스(엠세이퍼) 가입을 검토하세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-simonglobal</description></item></channel></rss>
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-11st</description></item></channel></rss>
