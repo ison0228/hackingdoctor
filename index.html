@@ -115,7 +115,7 @@ textarea{min-height:90px!important}
 .mimg{width:92px;height:auto;display:block;margin:0 auto}
 .pqw{position:relative}.pql{display:none;max-height:300px;overflow:auto;border:1px solid var(--ln,#d5dde0);border-radius:12px;background:#fff;margin-top:6px}.pqw:focus-within .pql{display:block}.pqrow{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;border:0;border-bottom:1px solid #eef2f3;background:none;text-align:left;font:inherit;cursor:pointer}.pqrow:last-child{border-bottom:0}.rd{width:22px;height:22px;border-radius:50%;border:2px solid #9fb0b5;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-size:13px;flex:none}.rd.on{background:var(--ac);border-color:var(--ac)}
 </style>
-<link rel="stylesheet" href="/test/flow.css?v=202612102345"><!-- 테스트 플로우(#/test) 전용 -->
+<link rel="stylesheet" href="/test/flow.css?v=202612102346"><!-- 테스트 플로우(#/test) 전용 -->
 </head>
 <body>
 <a class="skip" href="#app">본문 바로가기</a>
@@ -265,7 +265,6 @@ function loadingBox(){return S.err?'<div class="card"><b>사고 목록을 불러
 function loginSheet(){
  return '<div class="sheet" data-a="closelogin"><div role="dialog" aria-modal="true" aria-label="가입"><div style="text-align:center"><img class="mimg" src="/img/pg-login.webp" alt="" onerror="this.remove()"><h2 style="margin:10px 0 2px;font-size:21px">3초만에 가입하고<br>내 피해를 확인해보세요</h2></div>'
  +'<button class="btn kk" data-a="login" data-p="kakao">카카오로 시작하기</button>'
- +'<div class="muted" style="font-size:12.5px;text-align:center;margin-top:8px">처음 가입할 때만 <a href="/terms.html" target="_blank" rel="noopener">이용약관</a>·<a href="/privacy.html" target="_blank" rel="noopener">개인정보처리방침</a> 동의를 받아요.</div>'
  +(S.msg?'<div class="err" role="alert">'+esc(S.msg)+'</div>':'')+'<button class="btn sec" data-a="closelogin">닫기</button></div></div>';
 }
 function inWin(i){return ts(i)>=Date.now()-3*365*DAY}
@@ -679,6 +678,6 @@ window.__hd3=S;
 window.HD={sb:function(){return sb},render:function(){render()},PUSH:PUSH,pushOK:pushOK,pushInit:pushInit,pushAct:pushAct,pSet:pSet,UI_DEFAULT:UI_DEFAULT,UI_VERSION:UI_VERSION,S:S,esc:esc,LS:LS,LSset:LSset,byId:byId,sorted:sorted,vic:vic,dmd:dmd,dfull:dfull,procs:procs,inMed:inMed,tagHtml:tagHtml,srcLink:srcLink,need:need,render:render,toast:toast,ts:ts};
 })();
 </script>
-<script src="/test/estimate.js?v=202612102345" defer></script><script src="/test/social.js?v=202612102345" defer></script><script src="/test/flow.js?v=202612102345" defer></script>
+<script src="/test/estimate.js?v=202612102346" defer></script><script src="/test/social.js?v=202612102346" defer></script><script src="/test/flow.js?v=202612102346" defer></script>
 </body>
 </html>
