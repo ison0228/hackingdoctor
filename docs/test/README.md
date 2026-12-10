@@ -132,3 +132,9 @@
 
 - **매크로 방지(12-10)**: 서버 `rl()`로 회원별 행동 제한 — 좋아요/싫어요/관심 1분 30회·하루 400회·최소 0.5초 간격, 신고 10분 10회·하루 40회·최소 2초, 댓글 3초 간격·1분 5개·하루 100개·같은 내용 10분 1회. 조회수는 사고당 1초 안 중복 무시. 화면에서도 같은 버튼 연타 잠금(0.9~3초). 자동 숨김 기준은 서로 다른 회원 **10명**(유형 무관, app_cfg.report_hide_n).
 - **지금 수집하기(운영자 대시보드)**: `collect_requests` 표에 요청 → 15분 주기 확인 작업이 수집 작업·동기화 작업을 차례로 호출. 상태(대기/수집 중/완료/실패)는 카드에 표시.
+
+## 카카오 직접 로그인 (2026-12-10 전환)
+- Supabase 내장 카카오 로그인은 이메일·프로필 사진 요청이 고정이라 사용 중단. 대신 `Kakao.Auth.authorize(scope=profile_nickname)` → `/?code=&state=` → Edge Function **kakao-login**(토큰 교환 → /v2/user/me → 계정 찾기/만들기 → magiclink hashed_token) → `verifyOtp(type=magiclink)` 로 세션.
+- 계정 이메일 칸에는 `kakao_<회원번호>@id.hackingdoctor365.co.kr` 식별자만 들어가고 실제 이메일·사진은 저장하지 않음. 기존 카카오(Supabase 내장) 계정은 `auth.identities.provider_id`로 자동 연결(`kakao_find_user`).
+- 가입 방식 표기는 `prov_of()`: user_metadata.provider_kind='kakao_direct' → 'kakao'. 운영자 화면은 `@id.hackingdoctor365.co.kr` 식별자를 이메일로 표시하지 않음.
+- 필요한 설정: 카카오 콘솔 Redirect URI `https://hackingdoctor365.co.kr/` 등록, 동의항목 닉네임 필수(사진·이메일 사용 안 함 유지), Supabase Edge Function 비밀값 `KAKAO_REST_KEY`(REST API 키; Client Secret을 켰다면 `KAKAO_CLIENT_SECRET`도).

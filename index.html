@@ -115,7 +115,7 @@ textarea{min-height:90px!important}
 .mimg{width:92px;height:auto;display:block;margin:0 auto}
 .pqw{position:relative}.pql{display:none;max-height:300px;overflow:auto;border:1px solid var(--ln,#d5dde0);border-radius:12px;background:#fff;margin-top:6px}.pqw:focus-within .pql{display:block}.pqrow{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;border:0;border-bottom:1px solid #eef2f3;background:none;text-align:left;font:inherit;cursor:pointer}.pqrow:last-child{border-bottom:0}.rd{width:22px;height:22px;border-radius:50%;border:2px solid #9fb0b5;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-size:13px;flex:none}.rd.on{background:var(--ac);border-color:var(--ac)}
 </style>
-<link rel="stylesheet" href="/test/flow.css?v=202612102248"><!-- 테스트 플로우(#/test) 전용 -->
+<link rel="stylesheet" href="/test/flow.css?v=202612102257"><!-- 테스트 플로우(#/test) 전용 -->
 </head>
 <body>
 <a class="skip" href="#app">본문 바로가기</a>
@@ -167,7 +167,7 @@ function load(){bohoLoad();
 /* ===== Supabase ===== */
 function sbInit(){
  var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
- s.onload=function(){try{sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+ s.onload=function(){try{sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
   sb.auth.getSession().then(function(r){setUser(r&&r.data&&r.data.session&&r.data.session.user)});
   sb.auth.onAuthStateChange(function(ev,ses){setUser(ses&&ses.user);if(ev==='SIGNED_IN'){try{var r=sessionStorage.getItem('hd3-ret');if(r){sessionStorage.removeItem('hd3-ret');if(r!==location.hash)location.hash=r}}catch(e){}}});
   gmCounts()}catch(e){}};
@@ -185,8 +185,26 @@ function doLogin(prov){
  var c=$('agr');if(!c||!c.checked){S.msg='이용약관·개인정보처리방침에 동의해 주세요.';render();return}
  if(!sb){S.msg='로그인 준비 중이에요. 잠시 뒤 다시 눌러 주세요.';render();return}
  LSset('hd-agree',{at:Date.now(),v:'2026-12-08'});try{sessionStorage.setItem('hd3-ret',S.after||location.hash||'#/')}catch(e){}
- if(prov==='google'){toast('카카오 로그인만 지원해요.');return}sb.auth.signInWithOAuth(prov==='google'?{provider:'google',options:{redirectTo:location.origin+location.pathname}}:{provider:'kakao',options:{redirectTo:location.origin+location.pathname,scopes:'profile_nickname'}});
+ if(prov==='google'){toast('카카오 로그인만 지원해요.');return}
+ /* 카카오 직접 로그인(12-10): 닉네임만 동의 → 돌아오면 ?code= 를 서버 함수(kakao-login)로 보내 세션 발급. 이메일·프로필 사진은 요청하지 않음 */
+ kakaoSdk(function(K){if(!K){S.msg='카카오 로그인 모듈을 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.';render();return}
+  try{K.Auth.authorize({redirectUri:location.origin+'/',scope:'profile_nickname',state:encodeURIComponent(S.after||location.hash||'#/')})}catch(e){S.msg='카카오 로그인을 시작하지 못했어요.';render()}});
 }
+var KAKAO_JS_KEY_MAIN='157d3b4061706918c0f98818695a15d7';
+function kakaoSdk(cb){if(window.Kakao&&window.Kakao.Auth){try{if(!window.Kakao.isInitialized())window.Kakao.init(KAKAO_JS_KEY_MAIN)}catch(e){}return cb(window.Kakao)}var sc=document.createElement('script');sc.src='https://t1.kakaocdn.net/kakao_js_sdk/2.8.4/kakao.min.js';sc.crossOrigin='anonymous';sc.onload=function(){try{if(window.Kakao&&!window.Kakao.isInitialized())window.Kakao.init(KAKAO_JS_KEY_MAIN);cb(window.Kakao||null)}catch(e){cb(null)}};sc.onerror=function(){cb(null)};document.head.appendChild(sc)}
+function kakaoReturn(){ /* 카카오에서 ?code=&state= 로 돌아온 경우 */
+ var q=new URLSearchParams(location.search),code=q.get('code'),st=q.get('state'),err=q.get('error');if(!code&&!err)return false;
+ var ret='#/';try{ret=decodeURIComponent(st||'')||'#/'}catch(e){}
+ history.replaceState(null,'',location.pathname+(ret.indexOf('#/test')===0?'?ui=test':'')+ret);
+ if(err){S.msg='카카오 로그인이 취소됐어요.';S.login=true;render();return true}
+ S.msg='카카오 계정을 확인하는 중이에요…';S.login=true;render();
+ var go=function(){if(!sb){setTimeout(go,300);return}
+  fetch(SB_URL+'/functions/v1/kakao-login',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY},body:JSON.stringify({code:code,redirect_uri:location.origin+'/'})})
+  .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
+  .then(function(x){if(!x.ok||!x.j.token_hash){S.msg=(x.j&&x.j.message)||'카카오 로그인에 실패했어요. 다시 시도해 주세요.';render();return}
+   return sb.auth.verifyOtp({token_hash:x.j.token_hash,type:'magiclink'}).then(function(r){if(r.error){S.msg='로그인 세션을 만들지 못했어요. 다시 시도해 주세요.';render();return}S.login=false;S.msg='';toast('카카오로 로그인했어요.');render()})})
+  .catch(function(){S.msg='네트워크 오류로 로그인하지 못했어요.';render()})};
+ go();return true}
 function need(after){if(S.user)return true;S.login=true;S.after=after;S.msg='';render();return false}
 /* ===== 푸시 ===== */
 var PUSH={key:null,on:false,mode:'mine',msg:'',inited:false,iosNeed:false};
@@ -646,12 +664,12 @@ var UI_DEFAULT='test',UI_VERSION={test:'flow-v0.1',legacy:'v3.16'};
 /* ===== 시작 ===== */
 (function(){var m=/[?&]ui=(test|legacy)\b/.exec(location.search);if(m)LSset('hd_ui_variant',m[1])})();
 if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});setTimeout(pushInit,1500)})}
-render();load();sbInit();
+render();load();sbInit();try{kakaoReturn()}catch(e){}
 window.__hd3=S;
 /* 테스트 플로우(#/test/…) 브리지 — 기존 화면 로직은 그대로, 테스트 모듈이 읽기·그리기만 공유 */
 window.HD={sb:function(){return sb},render:function(){render()},PUSH:PUSH,pushOK:pushOK,pushInit:pushInit,pushAct:pushAct,pSet:pSet,UI_DEFAULT:UI_DEFAULT,UI_VERSION:UI_VERSION,S:S,esc:esc,LS:LS,LSset:LSset,byId:byId,sorted:sorted,vic:vic,dmd:dmd,dfull:dfull,procs:procs,inMed:inMed,tagHtml:tagHtml,srcLink:srcLink,need:need,render:render,toast:toast,ts:ts};
 })();
 </script>
-<script src="/test/estimate.js?v=202612102248" defer></script><script src="/test/social.js?v=202612102248" defer></script><script src="/test/flow.js?v=202612102248" defer></script>
+<script src="/test/estimate.js?v=202612102257" defer></script><script src="/test/social.js?v=202612102257" defer></script><script src="/test/flow.js?v=202612102257" defer></script>
 </body>
 </html>
