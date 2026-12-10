@@ -56,7 +56,7 @@ function dashLoad(){if(!sb)return;S.dash={};sb.rpc('incident_public').then(funct
 function collectLoad(){if(!sb)return;sb.rpc('collect_status').then(function(r){S.collect=r.error?[]:(r.data||[]);render()})}
 function collectCard(){if(S.collect===undefined){S.collect=null;collectLoad()}var l=S.collect||[],cur=l.filter(function(x){return x.status==='pending'||x.status==='started'})[0],last=l[0];
  var ST={pending:'대기 중(15분 안에 시작)',started:'수집 중(10분쯤 걸려요)',done:'완료',failed:'실패'};
- var h='<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><h3 style="margin:0 0 4px">지금 수집하기</h3><div class="muted">정기 수집(매시 7분)·동기화(매시 25분)와 별도로, 최신 사고를 바로 찾아 사이트에 반영해요. 눌러 두면 15분 안에 시작되고 수집 6~8분 + 동기화 2~3분 뒤 반영돼요.</div></div><button class="btn" data-act="collectgo"'+(cur||S.collectBusy?' disabled':'')+'>'+(cur?'진행 중…':'지금 수집하기')+'</button></div>';
+ var h='<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><h3 style="margin:0 0 4px">지금 수집하기</h3><div class="muted">정기 수집(매시 7분)·동기화(매시 25분)와 별도로, 최신 사고를 바로 찾아 사이트에 반영해요. 눌러 두면 늦어도 다음 37분에 시작되고(최대 1시간) 수집 6~8분 + 동기화 2~3분 뒤 반영돼요.</div></div><button class="btn" data-act="collectgo"'+(cur||S.collectBusy?' disabled':'')+'>'+(cur?'진행 중…':'지금 수집하기')+'</button></div>';
  h+='<div class="muted" style="margin-top:10px">데이터 생성 시각 <b>'+(S.gen?admKstT(S.gen):'-')+'</b>'+(last?' · 최근 요청 '+esc(admKstT(last.requested_at))+' → <b>'+(ST[last.status]||last.status)+'</b>'+(last.note?' · '+esc(last.note):''):'')+' <button class="tlink" data-act="collectref">새로고침</button></div></div>';
  return h}
 function admDashPane(){var d=S.dash||{},today=new Date(Date.now()+9*3600000).toISOString().slice(0,10),newToday=S.inc.filter(function(i){return String(i.date||'')===today}).length;
@@ -83,7 +83,7 @@ var SCHED=[
  ['공식 공지·처분 원문 링크 보강','화·금 10:12','기관 본인 공지·개인정보위 보도자료/결과 공표 링크를 사고에 연결(각 10건)','아티팩트 DB'],
  ['진행 절차 점검','매일 19:52','집단분쟁조정·소송·처분 불복 진행 상황 → 사고 라벨·경과·공지 반영(5건)','아티팩트 DB'],
  ['월별 정기수집 현황 통계','매월 1일 09:23','전월 통계 이메일 1통','Gmail'],
- ['수동 수집 요청 확인','15분마다 (승인 대기)','운영자가 "지금 수집하기"를 누르면 수집 → 동기화를 차례로 호출','—'],
+ ['수동 수집 요청 확인','매시 37분','운영자가 "지금 수집하기"를 누르면 수집 → 8분 뒤 동기화를 차례로 호출 (플랫폼 최소 주기가 1시간이라 15분 간격은 불가)','trig_01XmvtK8Nh9dvio5PmF4f6Y7'],
  ['Actions: 푸시 발송','매시 7·37분','단계 변경·신규·신청 가능 푸시','GitHub Actions'],
  ['Actions: 신선도 점검','2시간마다','data.json 생성 시각이 3.5시간(밤 11.5시간) 넘으면 실패 메일','GitHub Actions']
 ];
@@ -127,7 +127,7 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
  if(a==='memmodalx'){if(t.classList.contains('modal')&&e.target!==t)return;e.stopImmediatePropagation();S.memModal=null;render();return}
  if(a==='docreset'){e.stopImmediatePropagation();delete S.docDraft[S.docSel];S.docMsg='';render();return}
  if(a==='banpg'){e.stopImmediatePropagation();S.banPg=(S.banPg||0)+Number(t.getAttribute('data-v')||0);render();return}
- if(a==='collectgo'){e.stopImmediatePropagation();if(!sb||S.collectBusy)return;if(!confirm('지금 수집을 요청할까요? 15분 안에 시작돼요.'))return;S.collectBusy=true;render();sb.rpc('collect_request').then(function(r){S.collectBusy=false;if(r.error){S.msg='요청하지 못했어요: '+String(r.error.message||'')}else{var d=r.data||{};S.msg=d.dup?'이미 요청이 대기 중이에요.':'수집을 요청했어요. 15분 안에 시작돼요.'}collectLoad()});return}
+ if(a==='collectgo'){e.stopImmediatePropagation();if(!sb||S.collectBusy)return;if(!confirm('지금 수집을 요청할까요? 늦어도 다음 37분에 시작돼요.'))return;S.collectBusy=true;render();sb.rpc('collect_request').then(function(r){S.collectBusy=false;if(r.error){S.msg='요청하지 못했어요: '+String(r.error.message||'')}else{var d=r.data||{};S.msg=d.dup?'이미 요청이 대기 중이에요.':'수집을 요청했어요. 15분 안에 시작돼요.'}collectLoad()});return}
  if(a==='collectref'){e.stopImmediatePropagation();fetch('/data.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){S.inc=(d&&d.incidents)||S.inc;S.gen=d&&d.generatedAt||S.gen;collectLoad()}).catch(function(){collectLoad()});return}
  if(a==='msgx'){e.stopImmediatePropagation();S.msg='';render();return}
  if(a==='incgo'){e.stopImmediatePropagation();S.incQ=(document.getElementById('incq')||{}).value||'';S.incSt=(document.getElementById('incst')||{}).value||'';render();return}
