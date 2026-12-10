@@ -116,3 +116,14 @@
 .top h1{word-break:keep-all;overflow-wrap:anywhere}.tcount{font-variant-numeric:tabular-nums}
 
 .tlike{display:inline-flex;align-items:center;gap:3px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:1px 8px;font:inherit;font-size:12px;color:var(--soft);cursor:pointer;min-height:22px}.tlike.on{border-color:var(--ac);color:var(--ac);background:#EAF6F1;font-weight:700}
+
+/* 마이페이지(12-11) */
+.tmp{text-align:center;padding:18px 12px 6px}.tmpav{width:72px;height:72px;border-radius:22px;background:#E3F1EC;color:var(--ac);display:inline-flex;align-items:center;justify-content:center}
+.tmpn{margin-top:10px;font-size:21px;font-weight:800}.tmpnick{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:6px}.tmpnick svg{color:var(--ac)}
+.tmpk{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:13.5px;color:var(--soft)}.tmpk .kdot{width:14px;height:14px;border-radius:50%;background:#FEE500;display:inline-block;box-shadow:inset 0 0 0 3px #3C1E1E}
+.tmps{display:inline-flex;gap:0;margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}.tmps span{padding:8px 14px;font-size:13px;color:var(--soft);border-left:1px solid var(--line)}.tmps span:first-child{border-left:0}.tmps b{color:var(--ac);font-size:15px;margin-left:2px}
+.tmg{margin-top:14px}.tmgt{font-size:13px;font-weight:800;color:var(--soft);margin:0 4px 6px}.tmgc{padding:2px 14px}
+.tmi{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}.tmi:first-child{border-top:0}
+.tmic{width:44px;height:44px;border-radius:14px;background:#E3F1EC;color:var(--ac);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.tmix{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.tmix b{font-size:15.5px}.tmix small{font-size:12.5px;color:var(--soft)}.tmiv{color:#B7C4BF;font-size:22px;line-height:1}
+.tmpf{display:flex;justify-content:center;gap:12px;align-items:center;margin-top:18px;font-size:13.5px;color:var(--soft)}.tmpf a,.tmpf .tlink{color:var(--soft);font-size:13.5px;text-decoration:underline}

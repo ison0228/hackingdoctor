@@ -328,17 +328,44 @@ function vNoticeT(){ /* T5 */
  if(T.sheet){var si=HD.byId(T.sheet);if(si)h+=sheet(si,estOf(si))}
  return h+'</div>'+tnav('')}
 function mrowT(h,t,d,right){var ext=/^\//.test(h)&&!/^\/#/.test(h);return '<a class="tmrow" href="'+esc(h)+'"'+(ext?' target="_blank" rel="noopener noreferrer"':'')+'><span><b>'+t+'</b>'+(d?'<small>'+d+'</small>':'')+'</span>'+(right||'')+'<i>›</i></a>'}
+var MI={user:'<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>',
+ flag:'<path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/>',heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+ chat:'<path d="M21 12a8 8 0 0 1-8 8H6l-3 3V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/>',bell:'<path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4z"/><path d="M10 21h4"/>',
+ card:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="12" r="2"/><path d="M13 10h5M13 14h5"/>',doc:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+ shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7"/><path d="M12 17h.01"/>',
+ biz:'<path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-5h6v5"/>',pen:'<path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M13 7l3 3"/>',admin:'<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.5-2.4.9a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.5a7 7 0 0 0-2 1.2l-2.4-.9-2 3.5 2 1.5A7 7 0 0 0 5 12a7 7 0 0 0 .1 1.2l-2 1.5 2 3.5 2.4-.9a7 7 0 0 0 2 1.2L10 21h4l.5-2.5a7 7 0 0 0 2-1.2l2.4.9 2-3.5-2-1.5A7 7 0 0 0 19 12z"/>'};
+function mico(k){return '<span class="tmic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+MI[k]+'</svg></span>'}
+function mitem(h,ic,t,d,right,act){var ext=/^\//.test(h)&&!/^\/#/.test(h);var tag=h?'a':'div';return '<'+tag+' class="tmi"'+(h?' href="'+esc(h)+'"':'')+(ext?' target="_blank" rel="noopener noreferrer"':'')+(act?' data-t="'+act+'"':'')+'>'+mico(ic)+'<span class="tmix"><b>'+t+'</b>'+(d?'<small>'+d+'</small>':'')+'</span>'+(right||'')+'<span class="tmiv" aria-hidden="true">›</span></'+tag+'>'}
+function mgroup(title,items){return '<div class="tmg"><div class="tmgt">'+title+'</div><div class="card tmgc">'+items.join('')+'</div></div>'}
+function statsLoad(){var sb=HD.sb&&HD.sb(),uid=HD.S.userObj&&HD.S.userObj.id;if(!sb||!uid||T.stBusy)return;if(T.st2&&T.st2Uid===uid)return;T.stBusy=true;T.st2Uid=uid;sb.rpc('my_stats').then(function(r){T.stBusy=false;if(r&&!r.error&&r.data){T.st2=r.data;HD.render()}},function(){T.stBusy=false})}
 function vMenuT(){ /* T6 마이페이지 */
- var u=HD.S.userObj,on=logged(),apps=applicationRepo.list(),n=notificationRepo.unread(),kf=kakaoFriendCheck(),st=settings();
- var real=!!HD.S.user,who=u?(u.email?String(u.email).replace(/^(.{2}).*(@.*)$/,'$1***$2'):(u.user_metadata&&(u.user_metadata.name||u.user_metadata.full_name))||'회원'):(on?'테스트 모드':'');
+ var u=HD.S.userObj,on=logged(),apps=applicationRepo.list(),n=notificationRepo.unread(),kf=kakaoFriendCheck(),real=!!HD.S.user;
+ if(real){nickLoad();statsLoad()}
+ var nick=real?(T.nick&&T.nick.nick)||'…':(on?'테스트 모드':'로그인하지 않았어요');
+ var st2=T.st2||{};
  var h=bar('마이페이지',ROUTES.feed)+'<div class="pg tpad">';
- h+='<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><b style="font-size:16px">'+(on?esc(who):'로그인하지 않았어요')+'</b><div class="muted" style="font-size:12.5px">'+(real?'카카오 계정으로 로그인됨':(on?'테스트 기간 · 로그인 없이 이용 중(참여 신청은 이 기기에만 저장)':'로그인하면 참여 신청과 알림을 쓸 수 있어요'))+'</div></div>'+(real?'<button class="btn sm sec" data-a="logout">로그아웃</button>':'<button class="btn sm" data-t="login">로그인</button>')+'</div>';
- h+='<div class="card tmenu">'+mrowT(ROUTES.me,'내 정보','서버에 저장된 가입 정보 · 계정 삭제')
-  +mrowT(ROUTES.applied,'내 참여','신청한 사고의 진행 상황',apps.length?'<span class="tag ok">'+apps.length+'건</span>':'')
-  +mrowT(ROUTES.notice,'알림',NTYPES.map(function(t){return t[1]+' '+(st[t[2]]?'켬':'끔')}).join(' · '),n?'<span class="tag hot">'+n+'</span>':'')
-  +'<div class="tmrow" style="cursor:default"><span><b>카카오톡 채널 알림</b><small>'+(kf?'채널 추가됨 · 단계가 바뀌면 카톡으로 알려요':(KAKAO_CHANNEL?'채널을 추가하면 진행 상황을 카톡으로 받아요':'채널 준비 중 · 준비되면 여기서 추가할 수 있어요'))+'</small></span>'+(kf?'<span class="tag ok">추가됨</span>':(KAKAO_CHANNEL?'<a class="btn sm kk" href="'+esc(kakaoChannelUrl())+'" target="_blank" rel="noopener noreferrer" data-t="kch">채널 추가</a>':'<span class="tag">준비 중</span>'))+'</div></div>';
- h+='<div class="card tmenu">'+mrowT('#/b','기업·기관 서비스','거래처 사고 조회 · 사고 대응 안내')+(HD.S.admin?mrowT('/admin/','관리자','운영자 전용'):'')+'</div>';
- return h+'<div class="tfoot"><a href="/terms.html" target="_blank" rel="noopener noreferrer">이용약관</a> · <a href="/privacy.html" target="_blank" rel="noopener noreferrer">개인정보처리방침</a><div>운영 빌드리머스 · 대표 조혜성 · 사업자등록번호 301-41-68319</div></div></div>'+tnav('menu')}
+ h+='<div class="tmp"><div class="tmpav" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+MI.user+'</svg></div>'
+  +'<div class="tmpn">'+(real?'<a href="'+ROUTES.me+'" data-t="nickgo" class="tmpnick">'+esc(nick)+'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="닉네임 바꾸기">'+MI.pen+'</svg></a>':'<b>'+esc(nick)+'</b>')+'</div>'
+  +(real?'<div class="tmpk"><span class="kdot"></span>카카오로 로그인</div>':'<div class="muted" style="font-size:13px">'+(on?'테스트 기간 · 로그인 없이 이용 중':'로그인하면 참여 신청과 알림을 쓸 수 있어요')+'</div>')
+  +(real?'<div class="tmps"><span>참여 중 <b>'+apps.length+'</b>건</span><span>받은 추천 <b>'+(st2.likes||0)+'</b></span><span>내 댓글 <b>'+(st2.comments||0)+'</b></span></div>':'<div style="margin-top:12px"><button class="btn sm" data-t="login">로그인</button></div>')
+  +'</div>';
+ h+=mgroup('내 활동',[
+  mitem(ROUTES.applied,'flag','참여 중인 사건','신청한 사고의 진행 단계를 봐요',apps.length?'<span class="tag ok">'+apps.length+'건</span>':''),
+  mitem(ROUTES.notice,'heart','관심 사건','알림을 켜 둔 사고 모아 보기'),
+  mitem(ROUTES.notice,'bell','알림함','사고 발생 · 참여 신청 가능 · 진행 상황',n?'<span class="tag hot">'+n+'</span>':'')]);
+ h+=mgroup('알림·소식',[
+  mitem(ROUTES.notice,'bell','알림 설정','앱 알림 켜기 · 받을 알림 종류 고르기'),
+  mitem(KAKAO_CHANNEL?kakaoChannelUrl():'','chat','카카오톡 채널',kf?'추가됨 · 새 소식을 카톡으로 받아요':'채널을 추가하면 새 소식을 카톡으로 받아요',kf?'<span class="tag ok">추가됨</span>':'',KAKAO_CHANNEL?'kch':'')]);
+ h+=mgroup('도움',[
+  mitem('#/b','biz','기업·기관 서비스','거래처 사고 조회 · 사고 대응 안내'),
+  mitem(KAKAO_CHANNEL||'','help','문의하기','카카오톡 채널로 의견을 남겨요')]);
+ h+=mgroup('계정',[
+  mitem(ROUTES.me,'card','내 정보','닉네임 · 서버에 저장된 가입 정보'),
+  mitem('/terms.html','doc','이용약관',''),
+  mitem('/privacy.html','shield','개인정보처리방침','')].concat(HD.S.admin?[mitem('/admin/','admin','운영자 화면','운영자 전용')]:[]));
+ h+='<div class="tmpf">'+(real?'<button type="button" class="tlink" data-a="logout">로그아웃</button><span>|</span><a href="'+ROUTES.me+'" data-t="delgo">계정 삭제</a>':'')+'</div>';
+ h+='<div class="tfoot"><div>운영 빌드리머스 · 대표 조혜성 · 사업자등록번호 301-41-68319</div><div>화면 버전 '+esc((HD.UI_VERSION&&HD.UI_VERSION.test)||'')+'</div></div>';
+ return h+'</div>'+tnav('menu')}
 function nickLoad(force){var sb=HD.sb&&HD.sb(),uid=HD.S.userObj&&HD.S.userObj.id;if(!sb||!uid)return;if(T.nick&&T.nickUid!==uid){T.nick=null}if(T.nick&&!force)return;if(T.nickBusy)return;T.nickBusy=true;T.nickUid=uid;sb.rpc('nick_me').then(function(r){T.nickBusy=false;if(r&&!r.error&&r.data){T.nick=r.data;HD.render()}})}
 function nickCard(){var n=T.nick;if(!n){nickLoad();return '<div class="card"><h3>닉네임</h3><div class="muted">불러오는 중…</div></div>'}
  var nx=n.next_change_at?HD.dfull(n.next_change_at):'';
@@ -387,6 +414,8 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
  if(a==='tpushon'){e.preventDefault();try{HD.PUSH.mode='all';HD.pSet('mode','all')}catch(x){}pushMirror();HD.pushAct('pushon');setTimeout(pushMirror,3000);return}
  if(a==='kshare'){e.preventDefault();e.stopPropagation();var ki=HD.byId(id);if(!ki)return;if(KAKAO_JS_KEY)doShareKakao(ki);else doShare(ki);return}
  if(a==='lkmore'){T.lkOpen=T.lkOpen===id?null:id;HD.render();return}
+ if(a==='nickgo'){T.nickEdit=true;T.nickMsg='';T.nickVal='';return} /* 링크 이동 후 바꾸기 칸 열림 */
+ if(a==='delgo'){T.delOpen=true;return}
  if(a==='nickedit'){T.nickEdit=true;T.nickMsg='';T.nickVal='';HD.render();setTimeout(function(){var el=document.getElementById('nickin');if(el){el.focus();el.select()}},30);return}
  if(a==='nickoff'){T.nickEdit=false;T.nickMsg='';HD.render();return}
  if(a==='nicksave'){var ni=document.getElementById('nickin'),nsb=HD.sb&&HD.sb();if(!ni||!nsb||T.nickBusy)return;T.nickVal=ni.value;T.nickBusy=true;T.nickMsg='';HD.render();
