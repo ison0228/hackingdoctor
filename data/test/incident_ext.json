@@ -1,73 +1,35 @@
 {
- "_comment": "incidentId → 확장 필드. 기존 data.json은 수정하지 않는다. expectedCompensationMax가 null이면 estimate.js 결과를 쓴다. applicantCount*는 서버 집계 전까지 로컬 mock 값(flow.js의 applicantCounts()가 유일한 연결 지점). deadline: 디데이 기준일(ISO 날짜). 기준은 추후 확정 — 지금은 null이면 표시하지 않음. _mockDeadline=true 인 값은 화면 확인용 임시값. companyRelief: 회사가 공개한 자체 지원·보상안(출처 필수). agreementClause: 수령 조건에 합의서·이의 포기 조항이 있는지 — 공개된 자료에 없으면 '공개된 자료 없음'. 시행령 제52조 제1호 가목(개인정보처리자와 분쟁해결이나 피해보상에 관한 합의가 이루어진 정보주체는 집단분쟁조정 대상에서 제외)과의 관계는 법률 판단이므로 화면에는 조문과 확인 사항만 표시. reachedAt: 참여자 50명 도달 시각(서버 incident_stage.reached_at으로 교체 예정, 지금은 모의). 마감 = reachedAt + config.deadlineDays. openedAt: 이 사고의 접수(참여 모집)가 해킹닥터에서 열린 시각 = 서버 group_interest 최초 신청 시각으로 교체 예정(지금은 모의).",
+ "_comment": "incidentId → 확장 필드. 기존 data.json은 수정하지 않는다. leakedShort: 유출 항목 짧은 표기. expectedCompensationMax가 null이면 estimate.js 결과를 쓴다(expectedCompensationBasis: 근거 사례 id). companyRelief: 회사가 공개한 자체 지원·보상안(출처 필수). agreementClause: 수령 조건에 합의서·이의 포기 조항이 있는지 — 공개된 자료에 없으면 '공개된 자료 없음'. 시행령 제52조 제1호 가목(개인정보처리자와 합의한 정보주체는 집단분쟁조정 대상 제외) 안내용. (12-10) 참여자 수·50명 도달·마감·접수 시작 시각은 서버 incident_public()이 담당하므로 이 파일에 두지 않는다.",
  "items": {
   "nhnpayco": {
    "leakedShort": "이름·주소·휴대전화번호·계좌번호·일부 주민등록번호 등",
    "expectedCompensationMax": null,
-   "expectedCompensationBasis": [],
-   "applicantCount": 905,
-   "applicantCount24h": 75,
-   "_mock": true,
-   "reachedAt": "2026-12-05T09:00:00+09:00",
-   "_mockReached": true,
-   "openedAt": "2026-12-08T09:00:00+09:00",
-   "_mockOpened": true
+   "expectedCompensationBasis": []
   },
   "lezhin": {
    "leakedShort": "회원 ID·생년월일·이름·전화번호·주소 등",
    "expectedCompensationMax": null,
-   "expectedCompensationBasis": [],
-   "applicantCount": 954,
-   "applicantCount24h": 44,
-   "_mock": true,
-   "reachedAt": "2026-12-05T09:00:00+09:00",
-   "_mockReached": true,
-   "openedAt": "2026-12-03T09:00:00+09:00",
-   "_mockOpened": true
+   "expectedCompensationBasis": []
   },
   "kepco": {
    "leakedShort": "고객번호·이름·주민등록번호·전화번호·주소·은행 계좌 등",
    "expectedCompensationMax": null,
-   "expectedCompensationBasis": [],
-   "applicantCount": 489,
-   "applicantCount24h": 239,
-   "_mock": true,
-   "reachedAt": "2026-12-07T09:00:00+09:00",
-   "_mockReached": true,
-   "openedAt": "2026-12-01T09:00:00+09:00",
-   "_mockOpened": true
+   "expectedCompensationBasis": []
   },
   "hollys": {
    "leakedShort": "아이디·비밀번호·이름·생년월일·전화번호·주소·이메일 등",
    "expectedCompensationMax": null,
-   "expectedCompensationBasis": [],
-   "applicantCount": 1793,
-   "applicantCount24h": 43,
-   "_mock": true,
-   "reachedAt": "2026-12-03T09:00:00+09:00",
-   "_mockReached": true,
-   "openedAt": "2026-12-01T09:00:00+09:00",
-   "_mockOpened": true
+   "expectedCompensationBasis": []
   },
   "maldeunsoft": {
    "leakedShort": "아이디·암호화된 비밀번호·휴대전화번호·이메일·주소·성별 등",
    "expectedCompensationMax": null,
-   "expectedCompensationBasis": [],
-   "applicantCount": 562,
-   "applicantCount24h": 252,
-   "_mock": true,
-   "reachedAt": "2026-12-07T09:00:00+09:00",
-   "_mockReached": true,
-   "openedAt": "2026-12-01T09:00:00+09:00",
-   "_mockOpened": true
+   "expectedCompensationBasis": []
   },
   "tving": {
    "leakedShort": "ID·일방향 암호화 비밀번호·성명·휴대전화번호·이메일 등",
    "expectedCompensationMax": null,
    "expectedCompensationBasis": [],
-   "applicantCount": 409,
-   "applicantCount24h": 59,
-   "_mock": true,
    "companyRelief": {
     "announced": "2026-09-03",
     "items": [
@@ -83,102 +45,47 @@
       "u": "https://biz.sbs.co.kr/amp/article/20000332631"
      }
     ]
-   },
-   "reachedAt": "2026-12-07T09:00:00+09:00",
-   "_mockReached": true,
-   "openedAt": "2026-12-01T09:00:00+09:00",
-   "_mockOpened": true
+   }
   },
   "gsretail": {
    "leakedShort": "이름·연락처·주소·이메일 등",
    "expectedCompensationMax": null,
-   "expectedCompensationBasis": [],
-   "applicantCount": 776,
-   "applicantCount24h": 26,
-   "_mock": true,
-   "reachedAt": "2026-12-06T09:00:00+09:00",
-   "_mockReached": true,
-   "openedAt": "2026-12-01T09:00:00+09:00",
-   "_mockOpened": true
+   "expectedCompensationBasis": []
   },
   "lottecard": {
    "leakedShort": "연계정보·주민등록번호·가상결제코드·내부식별번호 등",
    "expectedCompensationMax": null,
-   "expectedCompensationBasis": [],
-   "applicantCount": 486,
-   "applicantCount24h": 256,
-   "_mock": true,
-   "reachedAt": "2026-12-07T09:00:00+09:00",
-   "_mockReached": true,
-   "openedAt": "2026-12-01T09:00:00+09:00",
-   "_mockOpened": true
+   "expectedCompensationBasis": []
   },
   "ttareungi": {
    "leakedShort": "아이디·휴대전화 번호·생년월일·성별·체중·이메일·우편번호 등",
    "expectedCompensationMax": null,
-   "expectedCompensationBasis": [],
-   "applicantCount": 409,
-   "applicantCount24h": 219,
-   "_mock": true,
-   "reachedAt": "2026-12-07T09:00:00+09:00",
-   "_mockReached": true,
-   "openedAt": "2026-12-01T09:00:00+09:00",
-   "_mockOpened": true
+   "expectedCompensationBasis": []
   },
   "locknlock": {
    "leakedShort": "세부 항목 확인 중",
    "expectedCompensationMax": null,
-   "expectedCompensationBasis": [],
-   "applicantCount": 1528,
-   "applicantCount24h": 78,
-   "_mock": true,
-   "reachedAt": "2026-12-03T09:00:00+09:00",
-   "_mockReached": true,
-   "openedAt": "2026-12-01T09:00:00+09:00",
-   "_mockOpened": true
+   "expectedCompensationBasis": []
   },
   "coupang": {
    "leakedShort": "성명·주소·연락처·구매 내역 등",
    "expectedCompensationMax": null,
-   "expectedCompensationBasis": [],
-   "applicantCount": 733,
-   "applicantCount24h": 63,
-   "_mock": true,
-   "reachedAt": "2026-12-06T09:00:00+09:00",
-   "_mockReached": true,
-   "openedAt": "2026-12-01T09:00:00+09:00",
-   "_mockOpened": true
+   "expectedCompensationBasis": []
   },
   "dior": {
    "leakedShort": "고객 연락처·구매·선호 정보",
    "expectedCompensationMax": null,
-   "expectedCompensationBasis": [],
-   "applicantCount": 449,
-   "applicantCount24h": 219,
-   "_mock": true,
-   "reachedAt": "2026-12-07T09:00:00+09:00",
-   "_mockReached": true,
-   "openedAt": "2026-12-01T09:00:00+09:00",
-   "_mockOpened": true
+   "expectedCompensationBasis": []
   },
   "louisvuitton": {
    "leakedShort": "이름·연락처 등 (카드·계좌 정보 제외)",
    "expectedCompensationMax": null,
-   "expectedCompensationBasis": [],
-   "applicantCount": 1622,
-   "applicantCount24h": 212,
-   "_mock": true,
-   "reachedAt": "2026-12-03T09:00:00+09:00",
-   "_mockReached": true,
-   "openedAt": "2026-12-01T09:00:00+09:00",
-   "_mockOpened": true
+   "expectedCompensationBasis": []
   },
   "samsungsec": {
    "leakedShort": null,
    "expectedCompensationMax": null,
    "expectedCompensationBasis": [],
-   "applicantCount": 0,
-   "applicantCount24h": 0,
    "companyRelief": {
     "announced": "2026-12-04",
     "items": [
@@ -204,8 +111,6 @@
    "leakedShort": null,
    "expectedCompensationMax": null,
    "expectedCompensationBasis": [],
-   "applicantCount": 0,
-   "applicantCount24h": 0,
    "companyRelief": {
     "announced": "2026-11-09",
     "items": [

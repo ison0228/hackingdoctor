@@ -85,7 +85,7 @@
   - 로그인 상태: `applicationRepo.list()`는 `T.mine` + `T.pub`(단계·stage_at)로 만듦. `add(id)` = insert `{incident, contact:'(미수집)'}`(중복 23505는 성공 처리), `remove(id)` = delete. 둘 다 Promise<boolean>. 레거시 화면의 `HD.S.mine`도 같이 맞춤.
   - 비로그인(openTest) 상태: 예전처럼 localStorage `hd_test_apps`. 신청 시트에 "이 기기에만 저장" 안내 + 로그인 버튼. 운영자 패널의 샘플·단계 변경·초기화는 로컬 데이터만 다룸(로그인 상태에선 `/admin/`에서 `stage_set`).
   - 접수 단계 시작 시각 = `incident_stage.stage_at`(첫 신청 때 트리거가 행을 만들므로 첫 신청 시각). 기존 3건(11st·e9pay·nhnpayco)은 12-10 `min(created_at)`으로 보정.
-  - 참여자 수·D-day는 서버 값만 쓴다(숫자를 지어내지 않음). `incident_ext.json`의 `applicantCount`·`reachedAt`·`openedAt`(`_mock`)은 무시됨 → 정리 예정.
+  - 참여자 수·D-day는 서버 값만 쓴다(숫자를 지어내지 않음). `incident_ext.json`의 모의 필드(`applicantCount`·`reachedAt`·`openedAt`·`_mock*`)는 12-10 삭제함(남은 필드: leakedShort·expectedCompensationMax·Basis·companyRelief).
   - '참여 신청 취소' 버튼: 내 참여 상세 하단 작은 글씨(confirm 후 delete).
 - 운영자 화면(12-10): `/admin/` 왼쪽 메뉴 회원 → **참여 신청·단계**. 사고별 참여자 수·24h·단계·도달·마감 표시, 단계 변경(`stage_set`, 메모 포함 → stage_events 큐), 마감일 변경(`deadline_set`, KST 23:59), 신청자 목록(`gi_admin_list`, 회원 번호 앞 8자리·시각만), 운영 설정(`app_cfg` group_min·deadline_days 직접 update; RLS cfg_admin). 기존 '집단분쟁 참여'(admin_gm_list)는 '(구)'로 남김.
 - 푸시: 기존 웹푸시(push_subs + GitHub Actions `push.yml` + `tools/push_send.mjs`)를 3종으로 확장. 사고 발생 = 기존 'new'. 신청 가능 = data.json에서 status가 '공식 확인'으로 바뀌고 예상 보상액이 있을 때 'ready'. 진행 상황 = `stage_events_pending` 큐를 30분마다 보내는 'stage' (사고 참여자 기기에서만 표시: sw.js의 gnames 필터). 앱(플레이스토어 TWA)에서도 같은 웹푸시가 울림.
