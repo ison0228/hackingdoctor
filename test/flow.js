@@ -221,9 +221,9 @@ function vFeed(){ /* T2 */
  var SL={new:'최초 피해일이 늦은 순',vic:'피해 규모가 큰 순',comp:'예상 보상액이 높은 순',app:'참여 신청이 많은 순',dday:'마감이 가까운 순'};
  h+='<div class="sec">피해 사건</div>'+sortBar()+sortList(all).slice(0,5).map(function(i){return card(i)}).join('')
   +'<a class="btn sec" href="'+ROUTES.list+'">피해 사건 전체 보기 ('+all.length+'건) ›</a>';
- h+='<div class="tdis">'+DIS+'</div></div>'+tnav('feed');return h}
+ h+='</div>'+tnav('feed');return h}
 function vListT(){var tot=HD.sorted().length,all=sortList(filterList(HD.sorted())),n=T.more||30,show=all.slice(0,n);
- return bar('피해 사건',ROUTES.feed)+'<div class="pg tpad">'+searchBox()+catBar()+sortBar()+(all.length!==tot?'<div class="tlistnote">'+all.length+'건</div>':'')+(HD.S.loaded?(show.length?show.map(function(i){return card(i)}).join(''):'<div class="card muted">조건에 맞는 사고가 없어요.</div>')+(all.length>n?'<button class="btn sec" data-t="more">더 보기 ('+(all.length-n)+'건 남음)</button>':''):loading())+'<div class="tdis">'+DIS+'</div></div>'+tnav('list')}
+ return bar('피해 사건',ROUTES.feed)+'<div class="pg tpad">'+searchBox()+catBar()+sortBar()+(all.length!==tot?'<div class="tlistnote">'+all.length+'건</div>':'')+(HD.S.loaded?(show.length?show.map(function(i){return card(i)}).join(''):'<div class="card muted">조건에 맞는 사고가 없어요.</div>')+(all.length>n?'<button class="btn sec" data-t="more">더 보기 ('+(all.length-n)+'건 남음)</button>':''):loading())+'</div>'+tnav('list')}
 function vIncT(id){ /* T3 */
  var i=HD.byId(id);if(!HD.S.loaded)return bar('사고 상세',ROUTES.feed)+'<div class="pg">'+loading()+'</div>';
  if(!i)return bar('사고 상세',ROUTES.feed)+'<div class="pg"><div class="card">사고를 찾지 못했어요.</div></div>';
