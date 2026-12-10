@@ -114,3 +114,11 @@
 - 알림 탭 → '알림 설정'에 **앱 푸시 켜기/끄기/테스트** 카드(`pushCard`, 레거시 `pushInit/pushAct` 재사용, `HD.PUSH/pushOK/pushInit/pushAct/pSet` 브리지). 켤 때 mode='all'로.
 - 인앱 '진행 상황' 알림: `stageSweep()` — 내 신청 사고의 서버 단계가 마지막 본 값(`hd_test_stageseen:<uid>`)과 다르면 `notificationRepo.push`. 첫 확인은 기록만.
 - 12-10 정리: 실수로 커밋됐던 `node_modules/`(playwright) 제거, `.gitignore` 추가.
+
+## 댓글·반응·신고 (2026-12-10, `test/social.js`, `tools/sql/social.sql`)
+- 사고 상세 맨 아래: 관심(♥)·댓글 수·긍정·부정·조회수 막대 → "이 사고, 회사 대응은 어떻게 보세요?" 긍정/부정 카드(%) → 댓글(대댓글 1단계, 답글달기·신고하기·내 댓글 삭제) → 입력창(Enter 등록, Shift+Enter 줄바꿈).
+- 로그인 없이 열람·조회수 집계. 관심·투표·댓글·신고는 카카오 로그인 필요. 조회수는 기기당 사고별 하루 1회.
+- 신고: 유형 5가지(스팸·광고/부적절한 내용/혐오 발언/허위 정보/기타) + 사유 10~150자. 같은 댓글 1회, 내 댓글 불가. 서로 다른 회원 `app_cfg.report_hide_n`(기본 3)명 이상 → 자동 숨김 "신고가 누적되어 삭제된 댓글이에요".
+- 운영자: 관리자 화면 "댓글 신고 관리" 탭(처리 대기/문제 없음/삭제 확정/전체). 문제 없음=복구+이후 자동 숨김 제외(admin_kept), 삭제 확정=숨김 유지. 신고자 정보는 화면에 표시하지 않음.
+- 표는 RLS만 켜고 정책 없음 → 모든 접근은 security definer RPC(comment_add/comment_del/comments_list/comment_report/react_toggle/inc_view/inc_social/inc_social_all/report_list/report_resolve)로만.
+- 용어: 참여 신청(회원 행동) / 참여자 / 단계. 구 '모임방·게시글(posts)'은 보류 기능(글 0건) — 관리자 메뉴에서 글이 생길 때만 표시.
