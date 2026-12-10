@@ -138,3 +138,12 @@
 - 계정 이메일 칸에는 `kakao_<회원번호>@id.hackingdoctor365.co.kr` 식별자만 들어가고 실제 이메일·사진은 저장하지 않음. 기존 카카오(Supabase 내장) 계정은 `auth.identities.provider_id`로 자동 연결(`kakao_find_user`).
 - 가입 방식 표기는 `prov_of()`: user_metadata.provider_kind='kakao_direct' → 'kakao'. 운영자 화면은 `@id.hackingdoctor365.co.kr` 식별자를 이메일로 표시하지 않음.
 - 필요한 설정: 카카오 콘솔 Redirect URI `https://hackingdoctor365.co.kr/` 등록, 동의항목 닉네임 필수(사진·이메일 사용 안 함 유지), Supabase Edge Function 비밀값 `KAKAO_REST_KEY`(REST API 키; Client Secret을 켰다면 `KAKAO_CLIENT_SECRET`도).
+
+## 닉네임·댓글 추천 (2026-12-10 밤)
+- 가입(첫 로그인) 때 `감정 + 동물 + 숫자 4자리` 닉네임을 자동으로 줘요(`member_nick` 표, `nick_me()`). 카카오 프로필 이름은 화면 어디에도 쓰지 않고 운영자 화면의 "가입 방식 · 카카오 이름" 칸에만 보여요.
+- 내 정보 → 닉네임 카드에서 **7일에 1번** 바꿀 수 있어요(`nick_set`, `app_cfg.nick_change_days`). 2~12자, 한글·영문·숫자, 금칙어·운영진 사칭어·중복 불가.
+- 운영자는 회원 상세의 "닉네임 변경"으로 바꿀 수 있어요(`admin_nick_set`, 빈값이면 새 랜덤). 운영자 변경은 회원의 7일 제한과 무관해요.
+- 댓글마다 👍 추천(`comment_like`, 1인 1회 토글, 매크로 제한은 좋아요와 같은 rl 규칙). 목록은 `comments_list2`(현재 닉네임 + 추천 수).
+- 회원 목록·상세는 `admin_members2`/`admin_member_one2`. 옛 `profiles(id,nickname)` 표는 손대지 않았어요.
+- 원칙(대표님 확정): **해킹닥터는 회원 정보를 법무법인 등 외부에 전달하지 않고, 우리 서비스 목적으로만 수집·이용한다.** 방침·안내 문구는 이 원칙에 맞춰 써요.
+- 진행 현황의 "카카오톡으로 알려 드려요"는 알림톡이 없어서 "알림 탭에서 알려 드려요"로 바꿨어요.
