@@ -287,7 +287,7 @@ function vApplied(id){ /* T4 */
  if(!a||!i)return bar('참여 신청',ROUTES.feed)+'<div class="pg"><div class="card">신청 기록이 없어요. <a href="'+ROUTES.inc+esc(id)+'">사고 보기 ›</a></div></div>';
  var es=estOf(i),kf=kakaoFriendCheck();
  return bar('참여 완료',ROUTES.feed)+'<div class="pg tpad"><div class="tbig" style="text-align:center"><h2 style="margin:0;font-size:21px">참여 신청이 접수됐어요</h2><div class="muted" style="margin-top:4px">'+esc(short(i.name))+' · '+(es.max?'예상 보상액 최대 '+E.manwon(es.max):'보상액 산정 중')+'</div></div>'
-  +'<div class="card"><h3>진행 현황</h3>'+timeline(a)+'<div style="font-size:14px;margin-top:4px"><b>각 단계가 바뀔 때마다 카카오톡으로 알려 드려요</b></div></div>'+schedule(a)
+  +'<div class="card"><h3>진행 현황</h3>'+timeline(a)+'<div style="font-size:14px;margin-top:4px"><b>각 단계가 바뀔 때마다 알림 탭에서 알려 드려요</b></div></div>'+schedule(a)
   +(kf?'':'<div class="card" style="border:2px solid #FEE500;background:#FFFDF0"><h3 style="margin-bottom:8px">친구 추가하고 진행 상황 카톡으로 알림받기</h3><a class="btn kk" href="'+esc(kakaoChannelUrl()||'#')+'"'+(KAKAO_CHANNEL?' target="_blank" rel="noopener noreferrer"':'')+' data-t="kch">카카오톡 채널 추가하기</a><div class="muted" style="font-size:12px;margin-top:6px">채널 추가 화면이 열려요. 추가하셨으면 돌아와서 아래를 눌러 주세요.</div><button class="btn sm sec" style="margin-top:6px" data-t="kchdone">채널 추가했어요</button></div>')
   +'<div class="card" style="border:2px solid var(--ac)"><h3>함께 신청할수록 힘이 커져요</h3><div class="muted" style="margin-bottom:8px">카톡·SNS로 이 사고 참여 링크를 보내 주세요.</div>'+shareBtn(i,'')+'</div>'
   +'<a class="btn" href="'+ROUTES.feed+'">다른 사고도 확인하기</a><div style="text-align:center;margin-top:10px"><button type="button" class="tlink" data-t="cancel" data-id="'+esc(i.id)+'">참여 신청 취소</button></div><div class="tdis">'+DIS+'</div></div>'+tnav('applied')}
@@ -326,14 +326,22 @@ function vMenuT(){ /* T6 마이페이지 */
   +'<div class="tmrow" style="cursor:default"><span><b>카카오톡 채널 알림</b><small>'+(kf?'채널 추가됨 · 단계가 바뀌면 카톡으로 알려요':(KAKAO_CHANNEL?'채널을 추가하면 진행 상황을 카톡으로 받아요':'채널 준비 중 · 준비되면 여기서 추가할 수 있어요'))+'</small></span>'+(kf?'<span class="tag ok">추가됨</span>':(KAKAO_CHANNEL?'<a class="btn sm kk" href="'+esc(kakaoChannelUrl())+'" target="_blank" rel="noopener noreferrer" data-t="kch">채널 추가</a>':'<span class="tag">준비 중</span>'))+'</div></div>';
  h+='<div class="card tmenu">'+mrowT('#/b','기업·기관 서비스','거래처 사고 조회 · 사고 대응 안내')+(HD.S.admin?mrowT('/admin/','관리자','운영자 전용'):'')+'</div>';
  return h+'<div class="tfoot"><a href="/terms.html" target="_blank" rel="noopener noreferrer">이용약관</a> · <a href="/privacy.html" target="_blank" rel="noopener noreferrer">개인정보처리방침</a><div>운영 빌드리머스 · 대표 조혜성 · 사업자등록번호 301-41-68319</div></div></div>'+tnav('menu')}
+function nickLoad(force){var sb=HD.sb&&HD.sb(),uid=HD.S.userObj&&HD.S.userObj.id;if(!sb||!uid)return;if(T.nick&&T.nickUid!==uid){T.nick=null}if(T.nick&&!force)return;if(T.nickBusy)return;T.nickBusy=true;T.nickUid=uid;sb.rpc('nick_me').then(function(r){T.nickBusy=false;if(r&&!r.error&&r.data){T.nick=r.data;HD.render()}})}
+function nickCard(){var n=T.nick;if(!n){nickLoad();return '<div class="card"><h3>닉네임</h3><div class="muted">불러오는 중…</div></div>'}
+ var nx=n.next_change_at?HD.dfull(n.next_change_at):'';
+ var h='<div class="card"><h3>닉네임</h3><div style="font-size:13px;color:var(--soft)">댓글·추천에 보이는 이름이에요. 카카오 프로필 이름은 화면에 쓰지 않아요.</div>';
+ if(T.nickEdit){h+='<div style="display:flex;gap:8px;margin-top:10px"><input id="nickin" maxlength="12" value="'+esc(T.nickVal||n.nick)+'" autocomplete="off" style="flex:1;min-height:42px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit"><button class="btn sm" data-t="nicksave"'+(T.nickBusy?' disabled':'')+'>저장</button><button class="btn sm sec" data-t="nickoff">취소</button></div><div class="muted" style="font-size:12px;margin-top:6px">2~12자, 한글·영문·숫자. 바꾸면 '+n.days+'일 뒤에 다시 바꿀 수 있어요.</div>'+(T.nickMsg?'<div class="twarn" role="alert" style="margin-top:6px">'+esc(T.nickMsg)+'</div>':'')}
+ else h+='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px"><b style="font-size:17px">'+esc(n.nick)+'</b>'+(n.can_change?'<button class="btn sm sec" data-t="nickedit">바꾸기</button>':'<span class="muted" style="font-size:12px">'+(nx?nx+' 이후 바꿀 수 있어요':'')+'</span>')+'</div>';
+ return h+'</div>'}
 function vMeT(){ /* T7 내 정보 */
  var u=HD.S.userObj,on=logged();
  var h=bar('내 정보',ROUTES.menu)+'<div class="pg tpad">';
  if(!on||!u)return h+'<div class="card">'+(on?'테스트 모드라 서버 계정이 없어요. 로그인하면 서버에 저장된 가입 정보가 여기 표시돼요.':'로그인하면 서버에 저장된 가입 정보를 볼 수 있어요.')+'<button class="btn" style="margin-top:10px" data-t="login">로그인</button></div>'+(on?'<div style="text-align:center;margin-top:14px"><button type="button" class="tlink" data-t="reset">이 기기의 테스트 데이터 지우기</button></div>':'')+'</div>'+tnav('menu');
  var am=(u&&u.app_metadata)||{},um=(u&&u.user_metadata)||{},prov={kakao:'카카오',google:'구글',email:'이메일'};
  var synth=/@id\.hackingdoctor365\.co\.kr$/i.test((u&&u.email)||''),kd=um.provider_kind==='kakao_direct'||synth;
- var rows=[['로그인 수단',kd?'카카오':(prov[am.provider]||am.provider||'–')],['닉네임',um.nickname||um.name||um.full_name||um.preferred_username||'(제공 안 함)'],['이메일',synth?'(받지 않아요)':((u&&u.email)||'(받지 않아요)')],['가입일',u&&u.created_at?HD.dfull(u.created_at):'–'],['최근 로그인',u&&u.last_sign_in_at?HD.dfull(u.last_sign_in_at):'–'],['회원 번호',u&&u.id?String(u.id).slice(0,8)+'…':'–']];
+ var rows=[['로그인 수단',kd?'카카오':(prov[am.provider]||am.provider||'–')],['이메일',synth?'(받지 않아요)':((u&&u.email)||'(받지 않아요)')],['가입일',u&&u.created_at?HD.dfull(u.created_at):'–'],['최근 로그인',u&&u.last_sign_in_at?HD.dfull(u.last_sign_in_at):'–'],['회원 번호',u&&u.id?String(u.id).slice(0,8)+'…':'–']];
  if(!u)rows=[['상태','테스트 로그인(서버 계정 없어요)']];
+ h+=nickCard();
  h+='<div class="card"><h3>서버에 저장된 가입 정보</h3>'+rows.map(function(r){return '<div class="tmrow" style="min-height:44px;padding:6px 0"><span style="flex-direction:row;justify-content:space-between;gap:10px"><small style="font-size:13px">'+esc(r[0])+'</small><b style="font-size:14px;text-align:right">'+esc(r[1])+'</b></span></div>'}).join('')
   +'<div class="tdis" style="margin-top:8px">해킹닥터 서버에는 카카오 닉네임·회원 번호와 참여 신청(사고·신청 시각)만 있어요. 이메일·전화번호는 받지 않고, 알림 목록은 이 기기에만 저장돼요.</div></div>';
  h+='<div style="text-align:center;margin-top:14px"><button type="button" class="tlink" data-t="deltoggle">계정·데이터 삭제(탈퇴)</button></div>';
@@ -366,6 +374,10 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
  if(a==='tpushon'){e.preventDefault();try{HD.PUSH.mode='all';HD.pSet('mode','all')}catch(x){}pushMirror();HD.pushAct('pushon');setTimeout(pushMirror,3000);return}
  if(a==='kshare'){e.preventDefault();e.stopPropagation();var ki=HD.byId(id);if(!ki)return;if(KAKAO_JS_KEY)doShareKakao(ki);else doShare(ki);return}
  if(a==='lkmore'){T.lkOpen=T.lkOpen===id?null:id;HD.render();return}
+ if(a==='nickedit'){T.nickEdit=true;T.nickMsg='';T.nickVal='';HD.render();setTimeout(function(){var el=document.getElementById('nickin');if(el){el.focus();el.select()}},30);return}
+ if(a==='nickoff'){T.nickEdit=false;T.nickMsg='';HD.render();return}
+ if(a==='nicksave'){var ni=document.getElementById('nickin'),nsb=HD.sb&&HD.sb();if(!ni||!nsb||T.nickBusy)return;T.nickVal=ni.value;T.nickBusy=true;T.nickMsg='';HD.render();
+  nsb.rpc('nick_set',{p_nick:ni.value.trim()}).then(function(r){T.nickBusy=false;if(r&&r.error){T.nickMsg=r.error.message||'바꾸지 못했어요.';HD.render();return}T.nick=r.data;T.nickEdit=false;HD.toast('닉네임을 바꿨어요.');HD.render()});return}
  if(a==='deltoggle'){T.delOpen=!T.delOpen;HD.S.msg='';HD.render();return}
  if(a==='acctdel2'){var dc=document.getElementById('delc');if(!dc||dc.value.trim()!=='삭제'){HD.S.msg='확인 칸에 “삭제”라고 입력해 주세요.';HD.render();return}var sb=HD.sb&&HD.sb();if(!sb||!confirm('정말 계정을 삭제할까요? 되돌릴 수 없어요.'))return;sb.rpc('delete_my_account').then(function(r){if(r.error||r.data!==true){HD.S.msg='삭제하지 못했어요. 잠시 뒤 다시 시도해 주세요.';HD.render();return}Object.keys(localStorage).forEach(function(k){if(/^hd_test_/.test(k))try{localStorage.removeItem(k)}catch(x){}});['hd3-gsig','hd-agree','hd-agree-sent'].forEach(function(k){try{localStorage.removeItem(k)}catch(x){}});sb.auth.signOut().finally(function(){HD.S.msg='';HD.S.user=null;HD.S.mine={};T.delOpen=false;location.hash='#/page/deleted'})});return}
  if(a==='nf'){T.nfilter=t.getAttribute('data-k');HD.render();return}

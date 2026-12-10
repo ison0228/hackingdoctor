@@ -16,7 +16,7 @@ function load(id,force){var sb=sbc();if(!sb)return;var d=S.data[id];if(d&&!force
  if(!S.data[id])S.data[id]={at:0,hearts:0,ups:0,downs:0,comments:0,views:0,my_heart:false,my_vote:null,ok:false};
  S.data[id].at=Date.now();
  sb.rpc('inc_social',{p_incident:id}).then(function(r){if(r&&!r.error&&r.data&&r.data[0]){var x=r.data[0];S.data[id]={at:Date.now(),hearts:+x.hearts||0,ups:+x.ups||0,downs:+x.downs||0,comments:+x.comments||0,views:+x.views||0,my_heart:!!x.my_heart,my_vote:x.my_vote||null,ok:true};rerender()}});
- sb.rpc('comments_list',{p_incident:id}).then(function(r){if(r&&!r.error){S.cm[id]=r.data||[];rerender()}})}
+ sb.rpc('comments_list2',{p_incident:id}).then(function(r){if(r&&!r.error){S.cm[id]=r.data||[];rerender()}})}
 function viewOnce(id){var sb=sbc();if(!sb||S.viewed[id])return;S.viewed[id]=true;var k='hd_test_viewed',m={};try{m=JSON.parse(localStorage.getItem(k)||'{}')}catch(x){}var today=new Date(Date.now()+9*3600000).toISOString().slice(0,10);
  if(m[id]===today)return;m[id]=today;var keys=Object.keys(m);if(keys.length>400)keys.slice(0,keys.length-400).forEach(function(q){delete m[q]});try{localStorage.setItem(k,JSON.stringify(m))}catch(x){}
  sb.rpc('inc_view',{p_incident:id}).then(function(){},function(){})}
@@ -54,7 +54,7 @@ function one(c,id,sub){var dead=c.state!=='ok'&&!(c.state==='pending'&&c.mine);
   +(dead?'<div class="muted" style="font-style:italic">'+(c.state==='hidden'?'신고가 누적되어 삭제된 댓글이에요.':c.state==='pending'?'운영자 확인 중인 댓글이에요.':'작성자가 삭제한 댓글이에요.')+'</div>'
    :c.state==='pending'?'<div class="tcnick">'+esc(c.nick||'회원')+' <span class="tag" style="font-size:11px;padding:1px 6px;background:#FEF3C7;color:#92400E">운영자 확인 중</span></div><div class="tctext">'+esc(c.body)+'</div><div class="tcmeta"><span>'+when(c.created_at)+'</span><span> · '+esc(c.reason||'확인 뒤 공개돼요.')+' 다른 사람에게는 아직 보이지 않아요.</span> · <button type="button" class="tlink" data-s="cmdel" data-id="'+esc(id)+'" data-c="'+esc(c.id)+'">삭제</button></div>'
    :'<div class="tcnick">'+esc(c.nick||'회원')+(c.mine?' <span class="tag" style="font-size:11px;padding:1px 6px">내 댓글</span>':'')+'</div><div class="tctext">'+esc(c.body)+'</div>'
-    +'<div class="tcmeta"><span>'+when(c.created_at)+'</span>'+(sub?'':' · <button type="button" class="tlink" data-s="reply" data-id="'+esc(id)+'" data-c="'+esc(c.id)+'">답글달기</button>')
+    +'<div class="tcmeta"><span>'+when(c.created_at)+'</span> · <button type="button" class="tlike'+(c.liked?' on':'')+'" data-s="cmlike" data-id="'+esc(id)+'" data-c="'+esc(c.id)+'" aria-pressed="'+(c.liked?'true':'false')+'" aria-label="추천">'+THUMB+'<span>'+(c.likes||0)+'</span></button>'+(sub?'':' · <button type="button" class="tlink" data-s="reply" data-id="'+esc(id)+'" data-c="'+esc(c.id)+'">답글달기</button>')
     +(c.mine?' · <button type="button" class="tlink" data-s="cmdel" data-id="'+esc(id)+'" data-c="'+esc(c.id)+'">삭제</button>':(c.reported?' · <span class="muted">신고함</span>':' · <button type="button" class="tlink" data-s="report" data-id="'+esc(id)+'" data-c="'+esc(c.id)+'">신고하기</button>'))+'</div>')
   +'</div></div>'}
 function composer(id,parent){var ph=parent?'답글을 입력해 보세요.':'댓글을 입력해 보세요.';
@@ -88,6 +88,9 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
  if(a==='rtoggle'){var k=t.getAttribute('data-k');S[k]=!S[k];rerender();return}
  if(a==='reply'){if(!real()){HD.need(location.hash);return}S.reply=t.getAttribute('data-c');S.msg='';rerender();setTimeout(function(){var el=document.querySelector('.tcin textarea[autofocus]');if(el)el.focus()},50);return}
  if(a==='replyoff'){S.reply=null;S.msg='';rerender();return}
+ if(a==='cmlike'){e.preventDefault();if(!real()){HD.need(location.hash);return}var lsb=sbc();if(!lsb||S.busy)return;var cid=t.getAttribute('data-c');if(locked('l:'+cid,900)){HD.toast('너무 빠르게 눌렀어요.');return}
+  var arr=S.cm[id]||[],row=arr.filter(function(x){return x.id===cid})[0];if(row){row.liked=!row.liked;row.likes=(row.likes||0)+(row.liked?1:-1);rerender()}
+  lsb.rpc('comment_like',{p_id:cid}).then(function(r){if(r&&r.error){HD.toast(r.error.message||'추천하지 못했어요.')}load(id,true)});return}
  if(a==='cmdel'){if(!confirm('이 댓글을 삭제할까요?'))return;var sb=sbc();if(!sb)return;sb.rpc('comment_del',{p_id:t.getAttribute('data-c')}).then(function(){load(id,true);HD.toast('삭제했어요.')});return}
  if(a==='report'){if(!real()){HD.need(location.hash);return}S.report={cid:t.getAttribute('data-c'),inc:id,kind:null,reason:'',msg:''};rerender();return}
  if(a==='rkind'){if(S.report){S.report.kind=t.getAttribute('data-k');var ta=document.getElementById('rreason');if(ta)S.report.reason=ta.value;rerender()}return}
@@ -103,6 +106,7 @@ var HEART='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" a
 var CMT='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/></svg>';
 var UP='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
 var DN='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+var THUMB='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 22V11"/><path d="M3 11h4l4.5-8.5a2 2 0 0 1 3.8 1.2L14 11h5.5a2 2 0 0 1 2 2.3l-1.3 7A2 2 0 0 1 18.2 22H7"/></svg>';
 var AV='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7z"/></svg>';
 var SEND='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 11.5L21 3l-8.5 18-2.3-7.2z"/></svg>';
 
