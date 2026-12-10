@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Thu, 10 Dec 2026 18:33:14 +0900</lastBuildDate><item><title>[새 사고] 이수시스템</title><link>https://hackingdoctor365.co.kr/#room-isusystem</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-isusystem</guid><pubDate>Thu, 10 Dec 2026 17:31:00 +0900</pubDate><category>IT·위탁</category><category>확인 중</category><description>이수시스템이 해킹을 당해 에코프로 입사지원자 약 3,000명의 이름·전화번호가 담긴 입사지원서 파일명이 유출됐다고 12월 10일 보도됐어요. 회사는 11월 27일 이상징후를 발견해 같은 날 KISA에 신고했어요.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Thu, 10 Dec 2026 22:26:28 +0900</lastBuildDate><item><title>[새 사고] LG전자</title><link>https://hackingdoctor365.co.kr/#room-lgelec_202612</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-lgelec_202612</guid><pubDate>Thu, 10 Dec 2026 18:40:00 +0900</pubDate><category>제조·전자</category><category>확인 중</category><description>LG전자가 12월 8일 침해사고를 신고했다고 12월 10일 보도됐어요. 과기정통부는 LG CNS·LG에너지솔루션 사고와 함께 민관합동조사단을 꾸려 12월 11일부터 조사해요.
+
+해야 할 일: LG전자를 사칭한 메일·문자의 링크와 첨부파일을 열지 마세요 / 이번 사고는 개인정보 유출이 확인되지 않은 침해 사고예요. 조사 결과에 따라 달라질 수 있어요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-lgelec_202612</description></item><item><title>[새 사고] 법원행정처 사법정보공개포털</title><link>https://hackingdoctor365.co.kr/#room-court_portal_2026</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-court_portal_2026</guid><pubDate>Thu, 10 Dec 2026 18:05:00 +0900</pubDate><category>공공·사법</category><category>확인 중</category><description>법원행정처가 사법정보공개포털 판례 검색 시스템에서 비공개 판례 21건이 비정상 우회 경로로 열람된 사실을 12월 10일 공지했어요. 해당 판결문에는 29명의 이름과 1명의 형 기록이 담겨 있었어요.
+
+해야 할 일: 명의도용·보이스피싱·스팸에 주의하고 모르는 URL·첨부파일은 열지 마세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-court_portal_2026</description></item><item><title>[새 사고] 이수시스템</title><link>https://hackingdoctor365.co.kr/#room-isusystem</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-isusystem</guid><pubDate>Thu, 10 Dec 2026 17:31:00 +0900</pubDate><category>IT·위탁</category><category>확인 중</category><description>이수시스템이 해킹을 당해 에코프로 입사지원자 약 3,000명의 이름·전화번호가 담긴 입사지원서 파일명이 유출됐다고 12월 10일 보도됐어요. 회사는 11월 27일 이상징후를 발견해 같은 날 KISA에 신고했어요.
 
 해야 할 일: 이수시스템·에코프로를 사칭한 채용 안내 문자·전화에 주의하세요
 
@@ -191,12 +199,4 @@
 
 해야 할 일: 보험사·금융기관을 사칭한 전화·문자에 주의하세요 / 주민등록번호 유출 안내를 받았다면 명의도용 방지서비스(엠세이퍼) 가입을 검토하세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-simonglobal</description></item><item><title>[새 사고] 다날엔터테인먼트</title><link>https://hackingdoctor365.co.kr/#room-danal_aurora</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-danal_aurora</guid><pubDate>Sat, 05 Dec 2026 15:44:18 +0900</pubDate><category>엔터테인먼트·음원</category><category>확인 중</category><description>다날엔터테인먼트가 운영하는 음원 플랫폼 '오로라'가 해킹을 당해 회원 2,625명의 개인정보가 유출됐고, 일부에 주민등록번호와 계좌번호가 포함됐다고 12월 5일 보도됐습니다. 세부 경위는 확인 중입니다.
-
-해야 할 일: 오로라·다날을 사칭한 문자·이메일의 링크를 누르지 마세요 / 주민등록번호 유출 안내를 받았다면 명의도용 방지서비스(엠세이퍼) 가입을 검토하세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-danal_aurora</description></item><item><title>[새 사고] 해비치호텔앤드리조트</title><link>https://hackingdoctor365.co.kr/#room-haevichi</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-haevichi</guid><pubDate>Sat, 05 Dec 2026 10:32:00 +0900</pubDate><category>호텔·레저</category><category>확인 중</category><description>해비치호텔앤드리조트의 업무 시스템에 외부인이 보안 취약점을 이용해 불법 접근해 호텔·골프장 4개 사업장 회원의 성명·생년월일 등이 열람 가능한 상태였다고 12월 5일부터 보도됐습니다. 회사는 외부 반출은 확인되지 않았다고 밝혔고 정밀 조사 중입니다.
-
-해야 할 일: 해비치를 사칭한 문자·이메일의 링크를 누르지 마세요 / 회원번호·생년월일이 포함됐으므로 사칭 연락에 주의하세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-haevichi</description></item></channel></rss>
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-simonglobal</description></item></channel></rss>
