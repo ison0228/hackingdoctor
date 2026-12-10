@@ -288,7 +288,7 @@ function vMenuT(){ /* T6 마이페이지 */
  var u=HD.S.userObj,on=logged(),apps=applicationRepo.list(),n=notificationRepo.unread(),kf=kakaoFriendCheck(),st=settings();
  var real=!!HD.S.user,who=u?(u.email?String(u.email).replace(/^(.{2}).*(@.*)$/,'$1***$2'):(u.user_metadata&&(u.user_metadata.name||u.user_metadata.full_name))||'회원'):(on?'테스트 모드':'');
  var h=bar('마이페이지',ROUTES.feed)+'<div class="pg tpad">';
- h+='<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><b style="font-size:16px">'+(on?esc(who):'로그인하지 않았어요')+'</b><div class="muted" style="font-size:12.5px">'+(real?'카카오·구글 계정으로 로그인됨':(on?'테스트 기간 · 로그인 없이 이용 중(참여 신청은 이 기기에만 저장)':'로그인하면 참여 신청과 알림을 쓸 수 있어요'))+'</div></div>'+(real?'<button class="btn sm sec" data-a="logout">로그아웃</button>':'<button class="btn sm" data-t="login">로그인</button>')+'</div>';
+ h+='<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><b style="font-size:16px">'+(on?esc(who):'로그인하지 않았어요')+'</b><div class="muted" style="font-size:12.5px">'+(real?'카카오 계정으로 로그인됨':(on?'테스트 기간 · 로그인 없이 이용 중(참여 신청은 이 기기에만 저장)':'로그인하면 참여 신청과 알림을 쓸 수 있어요'))+'</div></div>'+(real?'<button class="btn sm sec" data-a="logout">로그아웃</button>':'<button class="btn sm" data-t="login">로그인</button>')+'</div>';
  h+='<div class="card tmenu">'+mrowT(ROUTES.me,'내 정보','서버에 저장된 가입 정보 · 계정 삭제')
   +mrowT(ROUTES.applied,'내 참여','신청한 사고의 진행 상황',apps.length?'<span class="tag ok">'+apps.length+'건</span>':'')
   +mrowT(ROUTES.notice,'알림',NTYPES.map(function(t){return t[1]+' '+(st[t[2]]?'켬':'끔')}).join(' · '),n?'<span class="tag hot">'+n+'</span>':'')
