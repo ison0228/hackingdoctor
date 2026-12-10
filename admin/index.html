@@ -2396,7 +2396,7 @@ vAdmin=function(){
   if(S.sbAdmin===null){sbCheckAdmin();return '<main><div class="wrap"><div class="muted">확인 중…</div></div></main>'}
   if(!S.sbAdmin)return '<main><div class="wrap" style="max-width:560px"><div class="card"><h2>운영자 권한이 없어요</h2><div class="muted" style="margin:8px 0 12px;line-height:1.7">운영자로 등록된 이메일 계정으로 로그인해야 해요. 지금 로그인한 계정은 운영자가 아니에요.</div><button class="btn sec" data-act="sblogout">로그아웃</button></div></div></main>';
   if(S.docs==null)docsLoad();
-  var tab=S.opsTab;if(!/^(dash|inc|crit|ntc|rep|post|doc|col|mem|gm|stage|runs)$/.test(tab||''))tab='dash';
+  var tab=S.opsTab;if(!/^(dash|inc|crit|ntc|rep|post|doc|col|mem|gm|stage|crep|runs)$/.test(tab||''))tab='dash';
   var head='<main><div class="wrap wide"><h1 style="font-size:26px">관리자 모드</h1><div class="muted">회원 · 접수 · 모임방 · 사이트 문서 · 수집·동기화 상태</div><div class="adm">'+admSide(tab)+'<div class="adm-main">',pane='';
   var ro='<div class="note" style="margin:10px 0">공개 사이트에서는 <b>읽기 전용</b>이에요. 사고·방패 점수, 평가 기준, 기관 공지 수정은 claude.ai 아티팩트의 관리자 화면에서 하고, 매시 25분에 이 사이트로 복사돼요.</div>';
   if(tab==='rep'){
