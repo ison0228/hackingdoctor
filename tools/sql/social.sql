@@ -188,3 +188,7 @@ grant execute on function public.comments_list(text), public.inc_view(text), pub
 -- comment_add → jsonb {id, held, reason}. comments_list: state 'pending' 추가(작성자 본인에게만 본문·사유).
 -- review_list(p_state), ban_list/ban_add/ban_del (운영자). report_resolve가 pending도 처리(keep→kept 공개, remove→removed).
 -- 2겹(AI 검토)은 Edge Function + Anthropic API 키 준비 뒤: hidden_by='ai', review_state='pending' 로 같은 큐 사용.
+
+-- 2026-12-10 22:40: 금칙어 2,586개로 확장(대표 제공 slang.csv 4,240개 중 선별 → tools/data/banned_words_2026-12-10.json).
+--   제외: 1글자, 숫자 시작(18년 등), 일반어와 겹치는 것(보지·자지·년·놈·십년·이년·세끼·젓가·뒤져·닥치·미친·어미·어미·엿·좇·젖 등),
+--   4자 미만 영어, 게임사·브랜드·올림픽·정치인 이름·중국 정부기관/정치 용어·일본 역사차별어(중립어), 운영자/관리자/고객센터 같은 역할어.
