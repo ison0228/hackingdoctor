@@ -36,7 +36,7 @@ document.addEventListener('submit',function(e){var f=e.target;if(!f||f.id!=='adm
  sb.auth.signInWithPassword({email:em,password:pw}).then(function(r){if(r.error){var m=String(r.error.message||'');S.admErr=/invalid/i.test(m)?'이메일 또는 비밀번호가 맞지 않아요.':/rate|too many/i.test(m)?'너무 여러 번 시도했어요. 잠시 뒤 다시 해 주세요.':'로그인하지 못했어요. ('+m.slice(0,60)+')';render()}})});
 
 /* ---- 메뉴·라우팅 ---- */
-var MENU=[['현황',[['dash','대시보드']]],['회원',[['stage','참여 신청·단계'],['crep','댓글·신고'],['mem','회원']]],['사고',[['inc','사고 관리']]],['시스템',[['sys','운영 설정'],['legacy','구 관리자 화면']]]];
+var MENU=[['현황',[['dash','대시보드']]],['회원',[['mem','회원'],['stage','참여 관리'],['crep','댓글 관리']]],['사고',[['inc','사고 관리']]],['시스템',[['sys','운영 설정'],['legacy','구 관리자 화면']]]];
 function tabFromHash(){var h=(location.hash||'').replace(/^#/,'');var ok=MENU.some(function(g){return g[1].some(function(t){return t[0]===h})});return ok?h:'dash'}
 window.addEventListener('hashchange',function(){S.otab=tabFromHash();render()});S.otab=tabFromHash();
 function side(){var nCr=(S.cmRep||[]).length+(S.cmRev||[]).length;
@@ -54,7 +54,7 @@ window.render=render;
 function dashLoad(){if(!sb)return;S.dash={};sb.rpc('incident_public').then(function(r){var rows=r.error?[]:(r.data||[]);var m={};rows.forEach(function(x){m[x.incident]=+x.n||0});S.pubN=m;S.dash.apps=rows.reduce(function(a,x){return a+(+x.n||0)},0);S.dash.incs=rows.length;render()});
  sb.rpc('admin_members',{p_q:'',p_limit:1,p_offset:0}).then(function(r){S.dash.members=r.error?null:((r.data&&r.data[0]&&r.data[0].total)||0);render()})}
 function admDashPane(){var d=S.dash||{},today=new Date(Date.now()+9*3600000).toISOString().slice(0,10),newToday=S.inc.filter(function(i){return String(i.date||'')===today}).length;
- var h='<h2>대시보드</h2><div class="kgrid">'+kpi('참여 신청',(d.apps==null?'…':admNum(d.apps))+'명','사고 '+(d.incs==null?'…':d.incs)+'건','stage')+kpi('처리 대기',((S.cmRev||[]).length+(S.cmRep||[]).length)+'건','자동 보류 '+(S.cmRev||[]).length+' · 신고 '+(S.cmRep||[]).length,'crep')+kpi('회원',d.members==null?'…':admNum(d.members)+'명','','mem')+kpi('오늘 알려진 사고',newToday+'건','전체 '+S.inc.length+'건 · 데이터 '+(S.gen?admKstT(S.gen):'-'),'inc')+kpi('운영 설정',S.cfg?'성립 '+S.cfg.group_min+'명':'…',S.cfg?'마감 '+S.cfg.deadline_days+'일 · 자동 숨김 '+S.cfg.report_hide_n+'명':'','sys')+'</div>';
+ var h='<h2>대시보드</h2><div class="kgrid">'+kpi('회원',d.members==null?'…':admNum(d.members)+'명','','mem')+kpi('참여 신청',(d.apps==null?'…':admNum(d.apps))+'명','사고 '+(d.incs==null?'…':d.incs)+'건','stage')+kpi('댓글 처리 대기',((S.cmRev||[]).length+(S.cmRep||[]).length)+'건','자동 보류 '+(S.cmRev||[]).length+' · 신고 '+(S.cmRep||[]).length,'crep')+kpi('오늘 알려진 사고',newToday+'건','전체 '+S.inc.length+'건 · 데이터 '+(S.gen?admKstT(S.gen):'-'),'inc')+kpi('운영 설정',S.cfg?'성립 '+S.cfg.group_min+'명':'…',S.cfg?'마감 '+S.cfg.deadline_days+'일 · 자동 숨김 '+S.cfg.report_hide_n+'명':'','sys')+'</div>';
  h+='<div class="row"><a class="btn sm sec" href="/?ui=test#/test/feed" target="_blank" rel="noopener">공개 화면 ↗</a><a class="btn sm sec" href="#legacy">구 관리자 화면</a></div>';
  return h}
 function admIncPane(){var q=(S.incQ||'').trim(),srt=S.incSort||'new',stf=S.incSt||'';
