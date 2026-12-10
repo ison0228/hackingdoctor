@@ -101,3 +101,5 @@ grant execute on function public.admin_gm_list(uuid) to authenticated;
 
 -- 2026-12-10: 필터 인자 추가 (p_prov 가입 방식, p_gm yes|no 참여 신청 유무, p_role admin|member). Supabase에 적용됨.
 -- 시그니처: admin_members(p_q text, p_limit int, p_offset int, p_prov text, p_gm text, p_role text)
+
+-- 2026-12-10 22:10: gi_admin_detail(p_incident) 신청자 상세(닉네임·이메일·가입 방식·신청일·연락처·총 신청), admin_member_one(p_uid) 회원 1명 상세. admin_members 이메일 전체 표시(운영자 화면 전용). Supabase 적용됨.
