@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Fri, 11 Dec 2026 06:32:34 +0900</lastBuildDate><item><title>[새 사고] LG전자</title><link>https://hackingdoctor365.co.kr/#room-lgelec_202612</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-lgelec_202612</guid><pubDate>Thu, 10 Dec 2026 18:40:00 +0900</pubDate><category>제조·전자</category><category>확인 중</category><description>LG전자가 12월 8일 침해사고를 신고했다고 12월 10일 보도됐어요. 과기정통부는 LG CNS·LG에너지솔루션 사고와 함께 민관합동조사단을 꾸려 12월 11일부터 조사해요.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Fri, 11 Dec 2026 07:26:24 +0900</lastBuildDate><item><title>[새 사고] LG전자</title><link>https://hackingdoctor365.co.kr/#room-lgelec_202612</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-lgelec_202612</guid><pubDate>Thu, 10 Dec 2026 18:40:00 +0900</pubDate><category>제조·전자</category><category>확인 중</category><description>LG전자가 12월 8일 침해사고를 신고했다고 12월 10일 보도됐어요. 과기정통부는 LG CNS·LG에너지솔루션 사고와 함께 민관합동조사단을 꾸려 12월 11일부터 조사해요.
 
 해야 할 일: LG전자를 사칭한 메일·문자의 링크와 첨부파일을 열지 마세요 / 이번 사고는 개인정보 유출이 확인되지 않은 침해 사고예요. 조사 결과에 따라 달라질 수 있어요
 
@@ -63,7 +63,7 @@
 
 해야 할 일: 대학을 사칭한 문자·메일의 링크를 누르지 마세요 / 주민등록번호가 포함됐으므로 명의도용 방지서비스(엠세이퍼) 가입을 검토하세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-suncheon_jeil</description></item><item><title>[새 사고] 링크(LYNK)</title><link>https://hackingdoctor365.co.kr/#room-lynk_pos</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-lynk_pos</guid><pubDate>Wed, 09 Dec 2026 15:22:00 +0900</pubDate><category>IT·POS 솔루션</category><category>확인 중</category><description>POS 솔루션 기업 링크가 해킹을 당해 매장 계정 정보와 고객 결제 내역 등이 유출됐다고 12월 9일 보도됐습니다. 회사는 안내 및 사과문에서 공격이 12월 5~6일 있었고 6일 침해를 확인했다고 밝힌 것으로 전해졌으며, 피해 규모는 공개되지 않았습니다.
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-suncheon_jeil</description></item><item><title>[새 사고] 링크(LYNK)</title><link>https://hackingdoctor365.co.kr/#room-lynk_pos</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-lynk_pos</guid><pubDate>Wed, 09 Dec 2026 15:22:00 +0900</pubDate><category>IT·POS 솔루션</category><category>확인 중</category><description>POS 솔루션 기업 링크가 해킹을 당해 매장 계정 정보와 고객 결제 내역 등이 유출됐다고 12월 9일 보도됐어요. 회사는 안내 및 사과문에서 공격이 12월 5~6일 있었고 6일 침해를 확인했다고 밝힌 것으로 전해졌으며, 피해 규모는 공개되지 않았어요.
 
 해야 할 일: 링크를 사칭한 안내 문자·메일의 링크를 누르지 마세요 / 매장 관리 계정 비밀번호를 바꾸고 같은 비밀번호를 쓰는 다른 서비스도 함께 바꾸세요
 
@@ -79,7 +79,7 @@
 
 해야 할 일: SOOP을 사칭한 문자·메시지의 링크를 누르지 마세요 / 로그인 상태가 의심되면 로그아웃 후 다시 로그인하고 비밀번호를 바꾸세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-soop</description></item><item><title>[새 사고] 고영테크놀로지</title><link>https://hackingdoctor365.co.kr/#room-kohyoung</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-kohyoung</guid><pubDate>Wed, 09 Dec 2026 08:20:00 +0900</pubDate><category>제조·반도체장비</category><category>확인 중</category><description>랜섬웨어 그룹 에베레스트가 3D 검사장비 업체 고영테크놀로지의 내부 데이터를 탈취했다며 협상 기한 경과 후 일부를 공개했다고 12월 9일 보도됐습니다. 해커 측 주장이며 실제 유출 여부와 회사 대응은 확인되지 않았습니다.
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-soop</description></item><item><title>[새 사고] 고영테크놀로지</title><link>https://hackingdoctor365.co.kr/#room-kohyoung</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-kohyoung</guid><pubDate>Wed, 09 Dec 2026 08:20:00 +0900</pubDate><category>제조·반도체장비</category><category>확인 중</category><description>랜섬웨어 그룹 에베레스트가 3D 검사장비 업체 고영테크놀로지의 내부 데이터를 탈취했다며 협상 기한 경과 후 일부를 공개했다고 12월 9일 보도됐어요. 해커 측 주장이며 실제 유출 여부와 회사 대응은 확인되지 않았어요.
 
 해야 할 일: 고영테크놀로지 임직원·협력사를 사칭한 메일의 첨부파일·링크를 열지 마세요 / 실제 유출 여부는 확인되지 않았습니다. 조사 결과에 따라 달라질 수 있습니다
 
