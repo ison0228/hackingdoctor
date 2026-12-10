@@ -98,3 +98,6 @@ begin
 end $$;
 revoke all on function public.admin_gm_list(uuid) from public;
 grant execute on function public.admin_gm_list(uuid) to authenticated;
+
+-- 2026-12-10: 필터 인자 추가 (p_prov 가입 방식, p_gm yes|no 참여 신청 유무, p_role admin|member). Supabase에 적용됨.
+-- 시그니처: admin_members(p_q text, p_limit int, p_offset int, p_prov text, p_gm text, p_role text)

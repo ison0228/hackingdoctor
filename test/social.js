@@ -1,4 +1,4 @@
-/* 해킹닥터 V3 — 사고 상세 하단: 관심(♥)·댓글·긍정/부정·조회수, 대댓글, 신고.
+/* 해킹닥터 V3 — 사고 상세 하단: 관심(♥)·댓글·좋아요/싫어요·조회수, 대댓글, 신고.
    서버: tools/sql/social.sql (comments / comment_reports / inc_react / inc_views, RPC만 사용). 문체: 해요체. */
 (function(){
 'use strict';
@@ -28,11 +28,11 @@ function section(i){var id=i.id;if(!S.data[id])load(id);viewOnce(id);var d=S.dat
  var h='<div class="card tsoc"><div class="tsbar">'
   +'<button type="button" class="tsb'+(d.my_heart?' on':'')+'" data-s="heart" data-id="'+esc(id)+'" aria-pressed="'+(d.my_heart?'true':'false')+'" aria-label="관심">'+HEART+'<b>'+fmt(d.hearts)+'</b></button>'
   +'<span class="tsb" aria-label="댓글">'+CMT+'<b>'+fmt(d.comments)+'</b></span>'
-  +'<span class="tsb up" aria-label="긍정">'+UP+'<b>'+fmt(d.ups)+'</b></span><span class="tsb dn" aria-label="부정">'+DN+'<b>'+fmt(d.downs)+'</b></span>'
+  +'<span class="tsb up" aria-label="좋아요">'+UP+'<b>'+fmt(d.ups)+'</b></span><span class="tsb dn" aria-label="싫어요">'+DN+'<b>'+fmt(d.downs)+'</b></span>'
   +'<span class="tsv">조회 '+fmt(d.views)+'</span></div>'
   +'<h3 style="margin:14px 0 8px">이 사고, 회사 대응은 어떻게 보세요?</h3><div class="tvote">'
-  +'<button type="button" class="tv up'+(d.my_vote==='up'?' on':'')+'" data-s="up" data-id="'+esc(id)+'" aria-pressed="'+(d.my_vote==='up'?'true':'false')+'"><span class="ic">'+UP+'</span><span class="lb">긍정</span><span class="pc">'+(tot?pu+'%':'-')+'</span></button>'
-  +'<button type="button" class="tv dn'+(d.my_vote==='down'?' on':'')+'" data-s="down" data-id="'+esc(id)+'" aria-pressed="'+(d.my_vote==='down'?'true':'false')+'"><span class="ic">'+DN+'</span><span class="lb">부정</span><span class="pc">'+(tot?pd+'%':'-')+'</span></button></div>'
+  +'<button type="button" class="tv up'+(d.my_vote==='up'?' on':'')+'" data-s="up" data-id="'+esc(id)+'" aria-pressed="'+(d.my_vote==='up'?'true':'false')+'"><span class="ic">'+UP+'</span><span class="lb">좋아요</span><span class="pc">'+(tot?pu+'%':'-')+'</span></button>'
+  +'<button type="button" class="tv dn'+(d.my_vote==='down'?' on':'')+'" data-s="down" data-id="'+esc(id)+'" aria-pressed="'+(d.my_vote==='down'?'true':'false')+'"><span class="ic">'+DN+'</span><span class="lb">싫어요</span><span class="pc">'+(tot?pd+'%':'-')+'</span></button></div>'
   +'<div class="tdis" style="margin-top:6px">회원 의견이에요. 회사의 공식 입장이나 기관 판단과는 달라요.</div>'
   +comments(id)+'</div>'+(S.report?reportSheet():'');
  return h}
