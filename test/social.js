@@ -46,16 +46,17 @@ function comments(id){var l=S.cm[id];if(!l)return '<div class="muted" style="mar
   if(S.reply===c.id)h+=composer(id,c.id)});
  h+=S.reply?'' :composer(id,null);
  return h}
-function one(c,id,sub){var dead=c.state!=='ok';
+function one(c,id,sub){var dead=c.state!=='ok'&&!(c.state==='pending'&&c.mine);
  return '<div class="tcm'+(sub?' sub':'')+'" id="cm-'+esc(c.id)+'"><div class="tcav" aria-hidden="true">'+AV+'</div><div class="tcbody">'
-  +(dead?'<div class="muted" style="font-style:italic">'+(c.state==='hidden'?'신고가 누적되어 삭제된 댓글이에요.':'작성자가 삭제한 댓글이에요.')+'</div>'
+  +(dead?'<div class="muted" style="font-style:italic">'+(c.state==='hidden'?'신고가 누적되어 삭제된 댓글이에요.':c.state==='pending'?'운영자 확인 중인 댓글이에요.':'작성자가 삭제한 댓글이에요.')+'</div>'
+   :c.state==='pending'?'<div class="tcnick">'+esc(c.nick||'회원')+' <span class="tag" style="font-size:11px;padding:1px 6px;background:#FEF3C7;color:#92400E">운영자 확인 중</span></div><div class="tctext">'+esc(c.body)+'</div><div class="tcmeta"><span>'+when(c.created_at)+'</span><span> · '+esc(c.reason||'확인 뒤 공개돼요.')+' 다른 사람에게는 아직 보이지 않아요.</span> · <button type="button" class="tlink" data-s="cmdel" data-id="'+esc(id)+'" data-c="'+esc(c.id)+'">삭제</button></div>'
    :'<div class="tcnick">'+esc(c.nick||'회원')+(c.mine?' <span class="tag" style="font-size:11px;padding:1px 6px">내 댓글</span>':'')+'</div><div class="tctext">'+esc(c.body)+'</div>'
     +'<div class="tcmeta"><span>'+when(c.created_at)+'</span>'+(sub?'':' · <button type="button" class="tlink" data-s="reply" data-id="'+esc(id)+'" data-c="'+esc(c.id)+'">답글달기</button>')
     +(c.mine?' · <button type="button" class="tlink" data-s="cmdel" data-id="'+esc(id)+'" data-c="'+esc(c.id)+'">삭제</button>':(c.reported?' · <span class="muted">신고함</span>':' · <button type="button" class="tlink" data-s="report" data-id="'+esc(id)+'" data-c="'+esc(c.id)+'">신고하기</button>'))+'</div>')
   +'</div></div>'}
 function composer(id,parent){var ph=parent?'답글을 입력해 보세요.':'댓글을 입력해 보세요.';
  if(!real())return '<div class="tcin off"><span class="muted">'+(parent?'답글':'댓글')+'을 쓰려면 로그인이 필요해요.</span><button type="button" class="btn sm" data-t="login">로그인</button>'+(parent?'<button type="button" class="btn sm sec" data-s="replyoff">취소</button>':'')+'</div>';
- return '<form class="tcin" data-s="cmform" data-id="'+esc(id)+'" data-p="'+esc(parent||'')+'"><div class="tcav" aria-hidden="true">'+AV+'</div><textarea name="body" rows="1" maxlength="500" placeholder="'+ph+'" required'+(parent?' autofocus':'')+'></textarea><button type="submit" class="tcsend" aria-label="등록"'+(S.busy?' disabled':'')+'>'+SEND+'</button>'+(parent?'<button type="button" class="tlink" data-s="replyoff">취소</button>':'')+'</form>'+(S.msg&&S.msgFor===(parent||id)?'<div class="err" role="alert">'+esc(S.msg)+'</div>':'')}
+ return '<form class="tcin" data-s="cmform" data-id="'+esc(id)+'" data-p="'+esc(parent||'')+'"><div class="tcav" aria-hidden="true">'+AV+'</div><textarea name="body" rows="1" maxlength="500" placeholder="'+ph+'" required'+(parent?' autofocus':'')+'></textarea><button type="submit" class="tcsend" aria-label="등록"'+(S.busy?' disabled':'')+'>'+SEND+'</button>'+(parent?'<button type="button" class="tlink" data-s="replyoff">취소</button>':'')+'</form>'+(parent?'':'<div class="tdis" style="margin-top:6px">링크·전화번호·욕설이 있는 댓글은 자동으로 보류되고 운영자 확인 뒤 공개돼요. 최종 판단은 운영자가 해요.</div>')+(S.msg&&S.msgFor===(parent||id)?'<div class="err" role="alert">'+esc(S.msg)+'</div>':'')}
 function reportSheet(){var r=S.report,len=(r.reason||'').length,ok=!!r.kind&&len>=10&&len<=150;
  return '<div class="tsheet" data-s="rclose"><div role="dialog" aria-modal="true" aria-label="댓글 신고"><h2 style="margin:0;font-size:20px">이 댓글을 신고할까요?</h2>'
   +'<div class="muted" style="font-size:13px">신고 유형을 고르고 사유를 10~150자로 적어 주세요. 같은 댓글은 한 번만 신고할 수 있어요.</div>'
@@ -71,8 +72,8 @@ function toggle(id,kind){if(!real()){HD.need(location.hash);return}var sb=sbc();
  rerender();sb.rpc('react_toggle',{p_incident:id,p_kind:kind}).then(function(r){if(r.error){HD.toast('잠시 뒤 다시 시도해 주세요.')}load(id,true)})}
 function submit(form){var id=form.getAttribute('data-id'),p=form.getAttribute('data-p')||null,body=String(form.body.value||'').trim();if(!body)return;if(!real()){HD.need(location.hash);return}
  var sb=sbc();if(!sb||S.busy)return;S.busy=true;S.msg='';rerender();
- sb.rpc('comment_add',{p_incident:id,p_body:body,p_parent:p}).then(function(r){S.busy=false;if(r.error){S.msg=String(r.error.message||'').indexOf('로그인')>=0?'로그인이 풀렸어요. 다시 로그인해 주세요.':'댓글을 저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.';S.msgFor=p||id;rerender();return}
-  S.reply=null;if(p)S['r:'+p]=true;load(id,true);HD.toast(p?'답글을 남겼어요.':'댓글을 남겼어요.')})}
+ sb.rpc('comment_add',{p_incident:id,p_body:body,p_parent:p}).then(function(r){S.busy=false;if(r.error){var em=String(r.error.message||'');S.msg=em.indexOf('로그인')>=0?'로그인이 풀렸어요. 다시 로그인해 주세요.':/요\.$/.test(em)&&em.length<80?em:'댓글을 저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.';S.msgFor=p||id;rerender();return}
+  var d=r.data||{};S.reply=null;if(p)S['r:'+p]=true;load(id,true);HD.toast(d.held?(d.reason||'운영자 확인 뒤 공개돼요.'):(p?'답글을 남겼어요.':'댓글을 남겼어요.'))})}
 function sendReport(){var r=S.report,sb=sbc();if(!r||!sb||S.busy)return;S.busy=true;r.msg='';rerender();
  sb.rpc('comment_report',{p_id:r.cid,p_kind:r.kind,p_reason:r.reason}).then(function(x){S.busy=false;if(x.error){var m=String(x.error.message||'');r.msg=/이미/.test(m)?'이미 신고한 댓글이에요.':/내 댓글/.test(m)?'내 댓글은 신고할 수 없어요.':'신고를 보내지 못했어요. 잠시 뒤 다시 시도해 주세요.';rerender();return}
   var id=r.inc;S.report=null;load(id,true);HD.toast(x.data==='hidden'?'신고가 접수됐어요. 신고가 누적되어 댓글이 숨겨졌어요.':'신고가 접수됐어요. 운영자가 확인할게요.')})}

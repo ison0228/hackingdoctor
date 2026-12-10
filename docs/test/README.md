@@ -122,3 +122,4 @@
 - 운영자: 관리자 화면 "댓글 신고 관리" 탭(처리 대기/문제 없음/삭제 확정/전체). 문제 없음=복구+이후 자동 숨김 제외(admin_kept), 삭제 확정=숨김 유지. 신고자 정보는 화면에 표시하지 않음.
 - 표는 RLS만 켜고 정책 없음 → 모든 접근은 security definer RPC(comment_add/comment_del/comments_list/comment_report/react_toggle/inc_view/inc_social/inc_social_all/report_list/report_resolve)로만.
 - 용어: 참여 신청(회원 행동) / 참여자 / 단계. 구 '모임방·게시글(posts)'은 보류 기능(글 0건) — 관리자 메뉴에서 글이 생길 때만 표시.
+- **자동 검토 1겹(규칙, 12-10)**: 저장 거부(도배·반복) / 보류(링크·전화번호·메신저 아이디·금칙어 → 작성자에게만 "운영자 확인 중", 남에게는 "운영자 확인 중인 댓글이에요"). 관리자 "댓글 신고 관리 → 자동 보류(규칙)" 큐에서 공개/삭제 확정, "금칙어 관리"에서 단어 추가·삭제(즉시 적용). 2겹(AI)은 API 키 준비 뒤 Edge Function으로 같은 큐에 올림.

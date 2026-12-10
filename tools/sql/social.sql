@@ -180,3 +180,11 @@ revoke all on function public.comment_add(text,text,uuid), public.comment_del(uu
 grant execute on function public.comment_add(text,text,uuid), public.comment_del(uuid), public.comment_report(uuid,text,text), public.react_toggle(text,text), public.report_list(text), public.report_resolve(uuid,text) to authenticated;
 revoke all on function public.comments_list(text), public.inc_view(text), public.inc_social(text), public.inc_social_all() from public;
 grant execute on function public.comments_list(text), public.inc_view(text), public.inc_social(text), public.inc_social_all() to anon, authenticated;
+
+-- ===== 2026-12-10 추가: 자동 검토 1겹(규칙) — Supabase에 적용됨 =====
+-- comments.review_state(none|pending|kept|removed), review_reason, norm. banned_words 표(기본 39개).
+-- cm_norm(t): 공백·특수문자 제거 소문자. cm_check(uid, body): 'reject:사유'(저장 거부: 1분 5개, 10분 내 같은 내용, 의미 없는 도배, 같은 글자 10회 반복)
+--   / 'hold:사유'(보류 저장: 링크, 전화번호, 메신저 아이디, 금칙어) / null(통과).
+-- comment_add → jsonb {id, held, reason}. comments_list: state 'pending' 추가(작성자 본인에게만 본문·사유).
+-- review_list(p_state), ban_list/ban_add/ban_del (운영자). report_resolve가 pending도 처리(keep→kept 공개, remove→removed).
+-- 2겹(AI 검토)은 Edge Function + Anthropic API 키 준비 뒤: hidden_by='ai', review_state='pending' 로 같은 큐 사용.
