@@ -194,10 +194,19 @@ function card(i,opt){opt=opt||{};var es=estOf(i),ap=applicationRepo.get(i.id),ac
 function loading(){return '<div class="card muted">불러오는 중이에요…</div>'}
 function sumComp(){var s=0;applicationRepo.list().forEach(function(a){var i=HD.byId(a.incidentId);var m=estOf(i).max;if(m)s+=m});return s}
 
+/* 올해(1월 1일~) 알려진 국내 사고의 유출 건수 합계. '곳'(기관 수) 단위와 규모 미확인은 제외 */
+function yearStat(){var y=new Date(Date.now()+9*3600000).getUTCFullYear(),from=y+'-01-01',l=(HD.sorted&&HD.sorted())||[],names={},tot=0,n=0;
+ l.forEach(function(i){if(String(i.date||'')<from)return;n++;names[i.name]=1;var v=Number(i.victims);if(v>0&&(i.unit==null||i.unit==='명'||i.unit==='건'||i.unit==='계정'))tot+=v});
+ return {y:y,orgs:Object.keys(names).length,tot:tot,n:n}}
+function heroYear(){var ys=yearStat();return '<h1>올해만 <span class="tcount" data-n="'+ys.orgs+'" data-u="개">'+ys.orgs+'</span>개 기업에서<br><span class="tcount" data-n="'+ys.tot+'" data-u="건">'+ys.tot.toLocaleString('ko-KR')+'</span>건의 정보가 털렸어요</h1><p class="lead" style="max-width:none">'+ys.y+'년 1월 1일부터 알려진 사고 '+ys.n+'건 · 유출 건수 합계(명·건·계정 기준, 규모 미확인 사고는 제외)</p>'}
+var COUNTED={};
+function countUp(){var els=document.querySelectorAll('.tcount[data-n]');if(!els.length)return;els.forEach(function(el){var target=+el.getAttribute('data-n')||0,key=el.getAttribute('data-u')+':'+target,a=COUNTED[key];
+  if(a){a.el=el;if(a.done)el.textContent=target.toLocaleString('ko-KR');return} /* 다시 그려도 진행 중인 카운트는 이어서 */
+  a=COUNTED[key]={el:el,done:false,t0:performance.now()};var dur=1400;
+  (function step(now){var p=Math.min(1,(now-a.t0)/dur),e=1-Math.pow(1-p,3),v=Math.round(target*e);if(a.el&&a.el.isConnected)a.el.textContent=v.toLocaleString('ko-KR');if(p<1)requestAnimationFrame(step);else a.done=true})(a.t0)})}
 /* ===== 화면 ===== */
 function vMain(){ /* T1 */
- var items=T.mb,orgs=items.length,tot=items.reduce(function(s,x){return s+(x.affected||0)},0);
- var h='<div class="top">'+bigBar()+'<h1>올해만 '+orgs+'개 기업에서<br>'+bigNum(tot)+'의 정보가 털렸어요</h1><p class="lead" style="max-width:none">최근 1년 · 100만 건 이상 유출 사고 기준 · 유출 건수 합계</p></div><div class="pg">';
+ var h='<div class="top">'+bigBar()+heroYear()+'</div><div class="pg">';
  if(!T.loaded||!HD.S.loaded)h+=loading();
  h+=items.slice(0,6).map(function(m){var i=HD.byId(m.incidentId||m.id)||{id:m.id,name:m.org,victims:m.affected,leaked:m.leakedSummary,date:m.date};var es=Number(m.expectedCompensationMax)>0?{max:m.expectedCompensationMax}:estOf(i);
   return '<a class="tcard" href="'+ROUTES.inc+esc(i.id)+'" data-t="gate" data-id="'+esc(i.id)+'"><div class="org">'+esc(m.org)+ddayChip(i)+'</div>'+firstLine(i)+'<div class="aff">'+esc(m.affectedLabel||HD.vic(i))+'</div><div class="lk"><b>유출</b> '+esc(m.leakedSummary?leakedShort({leaked:m.leakedSummary}):leakedShort(i))+'</div><div class="foot">'+compChip(es)+'<span class="tsub">'+esc(HD.dmd(m.date))+'</span></div></a>'}).join('');
@@ -207,7 +216,7 @@ function vFeed(){ /* T2 */
  var apps=applicationRepo.list(),sum=sumComp(),all=HD.sorted();
  var rec=all.slice(0,10);
  var mb=T.mb||[],tot=mb.reduce(function(a,x){return a+(x.affected||0)},0);
- var h='<div class="top">'+bigBar()+(apps.length?'<h1 style="font-size:24px">'+(HD.S.user?'반가워요':'내 참여 현황')+'</h1><p class="lead" style="max-width:none">참여 중 '+apps.length+'건 · 예상 보상 합계 '+(sum?'최대 '+E.manwon(sum):'–')+'</p>':'<h1>올해만 '+mb.length+'개 기업에서<br>'+(tot?bigNum(tot):'–')+'의 정보가 털렸어요</h1><p class="lead" style="max-width:none">최근 1년 · 100만 건 이상 유출 사고 기준 · 유출 건수 합계</p>')+'</div><div class="pg tpad">';
+ var h='<div class="top">'+bigBar()+(apps.length?'<h1 style="font-size:24px">'+(HD.S.user?'반가워요':'내 참여 현황')+'</h1><p class="lead" style="max-width:none">참여 중 '+apps.length+'건 · 예상 보상 합계 '+(sum?'최대 '+E.manwon(sum):'–')+'</p>':heroYear())+'</div><div class="pg tpad">';
  if(!HD.S.loaded||!T.loaded)h+=loading();
  var SL={new:'최초 피해일이 늦은 순',vic:'피해 규모가 큰 순',comp:'예상 보상액이 높은 순',app:'참여 신청이 많은 순',dday:'마감이 가까운 순'};
  h+='<div class="sec">피해 사건</div>'+sortBar()+'<div class="tlistnote">'+esc(SL[T.sort]||SL.new)+' 상위 <b>'+Math.min(5,all.length)+'건</b> · 전체 '+all.length+'건</div>'+sortList(all).slice(0,5).map(function(i){return card(i)}).join('')
@@ -337,7 +346,7 @@ function vSwitch(){ /* T0 운영자 패널 */
  +'<div class="tdis">신청 '+apps.length+'건 · 알림 '+notificationRepo.list().length+'건 · 사례집 '+T.pc.filter(function(c){return c.compensationPerPerson>0}).length+'건(금액 있음) · 메인 카드 '+T.mb.length+'건</div></div>'}
 
 /* ===== 라우팅 (index.html이 #/test/… 를 넘긴다) ===== */
-function view(p){srv.sync();if(HD.S.loaded&&T.loaded&&!T.swept){T.swept=true;try{watchRepo.sweep()}catch(x){}}var r=p[0]||'',id=p[1]||'';
+function view(p){srv.sync();if(HD.S.loaded&&T.loaded&&!T.swept){T.swept=true;try{watchRepo.sweep()}catch(x){}}var r=p[0]||'',id=p[1]||'';if(!r||r==='main'||r==='feed')setTimeout(countUp,0);
  if(r===''){location.replace(ROUTES.feed);return ''} /* 로그인 전에도 홈(피드)으로. 옛 랜딩(T1)은 #/test/intro */
  if(r==='intro')return vMain();
  if(r==='_switch')return vSwitch();

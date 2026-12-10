@@ -113,3 +113,4 @@
 .lkbtn.on{transform:rotate(180deg)}
 .tbasis summary .chev{display:grid;place-items:center;color:var(--ac);transition:transform .15s}
 .tbasis[open] summary .chev{transform:rotate(180deg)}
+.top h1{word-break:keep-all;overflow-wrap:anywhere}.tcount{font-variant-numeric:tabular-nums}
