@@ -2368,11 +2368,16 @@ document.addEventListener('click',function(e){
 },true);
 document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.target.id==='memq'){e.preventDefault();var b=document.querySelector('[data-act="memgo"]');if(b)b.click()}},true);
 
-/* ---------- /admin 전체 관리자 화면 (구글 운영자) ---------- */
+function admLoginForm(){return '<main><div class="wrap" style="max-width:420px"><div class="card"><h1 style="font-size:22px;text-align:center">운영자 로그인</h1><div class="muted" style="margin:6px 0 14px;line-height:1.7;text-align:center">운영자 전용 아이디(이메일)와 비밀번호로만 들어갈 수 있어요.</div><form id="admlogin" autocomplete="on" style="display:grid;gap:10px"><input class="inp" type="email" name="email" placeholder="운영자 이메일" required autocomplete="username" style="width:100%;padding:12px;border:1px solid #d6dbe3;border-radius:10px;font-size:15px"><input class="inp" type="password" name="pw" placeholder="비밀번호" required autocomplete="current-password" style="width:100%;padding:12px;border:1px solid #d6dbe3;border-radius:10px;font-size:15px"><button class="btn" type="submit" style="width:100%">로그인</button></form>'+(S.admErr?'<div class="muted" style="margin-top:10px;color:#b42318">'+esc(S.admErr)+'</div>':'')+'<div class="muted" style="margin-top:12px;font-size:12px;line-height:1.6">비밀번호를 잊었다면 최고관리자가 Supabase에서 다시 설정해 줘요. 5회 이상 틀리면 잠시 기다렸다가 다시 시도해요.</div></div></div></main>'}
+/* /admin 은 운영자 전용: 로그인 전에는 어느 화면이든 운영자 로그인 폼만 보여요 */
+var _vLoginA=vLogin, _vHomeA=vHome;
+vLogin=function(){return (S.static&&!S.uid)?admLoginForm():_vLoginA()};
+vHome=function(){return (S.static&&!S.uid)?admLoginForm():_vHomeA()};
+/* ---------- /admin 전체 관리자 화면 (이메일 운영자) ---------- */
 var _vAdmin3=vAdmin;
 vAdmin=function(){
   if(!S.static)return _vAdmin3();
-  if(!S.uid)return '<main><div class="wrap" style="max-width:420px"><div class="card"><h1 style="font-size:22px;text-align:center">운영자 로그인</h1><div class="muted" style="margin:6px 0 14px;line-height:1.7;text-align:center">운영자 전용 아이디(이메일)와 비밀번호로만 들어갈 수 있어요.</div><form id="admlogin" autocomplete="on" style="display:grid;gap:10px"><input class="inp" type="email" name="email" placeholder="운영자 이메일" required autocomplete="username" style="width:100%;padding:12px;border:1px solid #d6dbe3;border-radius:10px;font-size:15px"><input class="inp" type="password" name="pw" placeholder="비밀번호" required autocomplete="current-password" style="width:100%;padding:12px;border:1px solid #d6dbe3;border-radius:10px;font-size:15px"><button class="btn" type="submit" style="width:100%">로그인</button></form>'+(S.admErr?'<div class="muted" style="margin-top:10px;color:#b42318">'+esc(S.admErr)+'</div>':'')+'<div class="muted" style="margin-top:12px;font-size:12px;line-height:1.6">비밀번호를 잊었다면 최고관리자가 Supabase에서 다시 설정해 줘요. 5회 이상 틀리면 잠시 기다렸다가 다시 시도해요.</div></div></div></main>';
+  if(!S.uid)return admLoginForm();
   if(S.sbAdmin===null){sbCheckAdmin();return '<main><div class="wrap"><div class="muted">확인 중…</div></div></main>'}
   if(!S.sbAdmin)return '<main><div class="wrap" style="max-width:560px"><div class="card"><h2>운영자 권한이 없어요</h2><div class="muted" style="margin:8px 0 12px;line-height:1.7">운영자로 등록된 이메일 계정으로 로그인해야 해요. 지금 로그인한 계정은 운영자가 아니에요.</div><button class="btn sec" data-act="sblogout">로그아웃</button></div></div></main>';
   if(S.docs==null)docsLoad();
