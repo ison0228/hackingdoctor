@@ -1,8 +1,11 @@
 // data.json 에 새 사고가 생기면 폰 알림(웹 푸시)을 보낸다. GitHub Actions 에서 실행.
-// 환경: PUSH_SECRET(필수), SUPABASE_URL, SUPABASE_KEY(공개 키), PREV(이전 data.json 경로), MODE=send|test|setup, DRY=1
+// 환경: PUSH_SECRET(필수), SUPABASE_URL, SUPABASE_KEY(공개 키), PREV(이전 data.json 경로), MODE=send|stage|test|setup, DRY=1
+// 알림 종류: new(사고 발생) · upd(공식 절차 변동) · ready(신청 가능: '공식 확인'으로 바뀌고 예상 보상액이 나올 때) · stage(진행 상황: stage_events 큐, 30분마다)
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import webpush from 'web-push';
+import { createRequire } from 'node:module';
+const require_ = createRequire(import.meta.url);
 
 const SECRET = process.env.PUSH_SECRET || '';
 const URL_ = process.env.SUPABASE_URL, KEY = process.env.SUPABASE_KEY;
@@ -47,7 +50,29 @@ else if (MODE === 'send') {
   const newest = i => procs(i).map(p => String(p.d || '')).sort().pop() || '';
   const upd = cur.filter(i => prevMap.has(i.id) && procs(i).length && prevMap.get(i.id) !== sig(i) && Date.now() - Date.parse(newest(i) + 'T00:00:00+09:00') < 45 * 86400e3).slice(0, 10);
   if (upd.length) payloads.push({ k: 'upd', items: upd.map(i => { const p = procs(i).slice().sort((a, b) => String(b.d).localeCompare(String(a.d)))[0]; return { id: i.id, n: nameOf(i), t: String(p.t || '').slice(0, 60) }; }) });
-  if (!payloads.length) { console.log('새 사고·절차 변동 없음'); process.exit(0); }
+  // 신청 가능: 상태가 '공식 확인'으로 바뀐 사고 중 예상 보상액(estimate.js, 사례집 기준)이 나오는 것만. 숫자가 안 나오면 보내지 않는다.
+  try {
+    const E = require_('../test/estimate.js');
+    const cases = (JSON.parse(fs.readFileSync('data/test/past_cases.json', 'utf8')).cases || []);
+    let ext = {}; try { ext = JSON.parse(fs.readFileSync('data/test/incident_ext.json', 'utf8')).items || {}; } catch {}
+    const prevSt = new Map(prev.map(i => [i.id, i.status]));
+    const ready = cur.filter(i => i.status === '공식 확인' && prevSt.has(i.id) && prevSt.get(i.id) !== '공식 확인').map(i => {
+      const x = ext[i.id] || {}; let max = Number(x.expectedCompensationMax) || 0;
+      if (!max) { try { max = Number((E.estimate({ victims: i.victims, leaked: x.leakedShort ? x.leakedShort + ' ' + (i.leaked || '') : i.leaked }, cases) || {}).max) || 0; } catch { max = 0; } }
+      return { id: i.id, n: nameOf(i), m: max };
+    }).filter(i => i.m > 0).slice(0, 10);
+    if (ready.length) payloads.push({ k: 'ready', items: ready.map(i => ({ id: i.id, n: i.n, m: E.manwon(i.m) })) });
+  } catch (e) { console.log('ready 계산 건너뜀', e.message); }
+  if (!payloads.length) { console.log('새 사고·절차 변동·확정 없음'); process.exit(0); }
+} else if (MODE === 'stage') {
+  // 진행 상황: 관리자 화면(stage_set/deadline_set)·50명 도달 트리거가 쌓은 stage_events 큐를 비운다. 기기에서 '내가 신청한 사고'만 걸러 보여 준다.
+  const ev = await rpc('stage_events_pending', { p_secret: SECRET });
+  if (!ev || !ev.length) { console.log('보낼 단계 변경 없음'); process.exit(0); }
+  const cur = readInc('data.json') || [], nm = new Map(cur.map(i => [i.id, nameOf(i)]));
+  const last = new Map(); for (const e of ev) last.set(e.incident + '|' + e.kind, e); // 같은 사고·종류는 마지막 것만
+  const items = [...last.values()].map(e => ({ id: e.incident, n: nm.get(e.incident) || e.incident, kind: e.kind, st: e.stage || '' })).slice(0, 20);
+  payloads.push({ k: 'stage', items });
+  if (!DRY) globalThis.__stageIds = ev.map(e => e.id);
 } else { console.log('설정만 확인했어요.'); process.exit(0); }
 
 if (DRY) { console.log('보낼 내용', JSON.stringify(payloads)); process.exit(0); }
@@ -62,3 +87,4 @@ for (let i = 0; i < subs.length; i += 50) {
 }
 if (dead.length) console.log('만료 삭제', await rpc('push_prune', { p_secret: SECRET, p_endpoints: dead }));
 console.log('발송 완료', ok, '건');
+if (globalThis.__stageIds) console.log('단계 이벤트 보냄 처리', await rpc('stage_events_mark', { p_secret: SECRET, p_ids: globalThis.__stageIds }), '건');

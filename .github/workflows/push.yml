@@ -4,13 +4,15 @@ on:
   push:
     branches: [main]
     paths: [data.json]
+  schedule:
+    - cron: "7,37 * * * *"   # 30분마다: 단계 변경(stage_events) 큐 발송
   workflow_dispatch:
     inputs:
       mode:
-        description: "setup=설정 확인, test=테스트 알림 보내기"
+        description: "setup=설정 확인, test=테스트 알림 보내기, stage=단계 변경 큐 지금 보내기"
         default: setup
         type: choice
-        options: [setup, test]
+        options: [setup, test, stage]
 permissions:
   contents: read
 concurrency:
@@ -38,5 +40,5 @@ jobs:
           if [ -n "$B" ] && [ "$B" != "0000000000000000000000000000000000000000" ] && git cat-file -e "$B:data.json" 2>/dev/null; then git show "$B:data.json" > /tmp/prev.json; fi
       - name: 알림 보내기
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then export MODE="${{ github.event.inputs.mode }}"; else export MODE=send; fi
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then export MODE="${{ github.event.inputs.mode }}"; elif [ "${{ github.event_name }}" = "schedule" ]; then export MODE=stage; else export MODE=send; fi
           PREV=/tmp/prev.json node tools/push_send.mjs

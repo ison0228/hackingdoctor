@@ -104,3 +104,13 @@
 ## 카카오 연결 (12-10)
 - 채널 `https://pf.kakao.com/_fxlixmX`(빌드리머스). 채널 추가 버튼은 `/friend` 페이지를 새 창으로 열고, 돌아와서 '채널 추가했어요'(자기 신고, `hd_test_kch`). 실제 친구 여부 확인은 비즈 앱 전환(A3) + '카카오톡 채널 추가 상태 및 내역' 동의항목(A4) 승인 뒤 API로 교체.
 - 카카오톡 공유: JS SDK 2.8.4를 버튼 누를 때만 로드(`kakaoReady`), `Kakao.Share.sendDefault` feed 템플릿(제목·예상 보상액 한 줄·참여 신청 버튼). SDK 로드 실패 시 기존 `doShare`(OS 공유/복사)로 대체. JavaScript 키는 공개용 클라이언트 키라 코드에 둠. 디벨로퍼스 → 플랫폼 → Web에 `https://hackingdoctor365.co.kr` 등록돼 있어야 동작.
+
+## 푸시 3종 (12-10 구현, 기존 웹푸시 확장)
+- 구독은 익명(push_subs에 endpoint만). **누구에게 보일지는 기기 안에서 결정**: `flow.js pushMirror()`가 IndexedDB `hd-push`에 `tset`(알림 설정 3종)·`tapps`(내 신청 사고 ID)·`twatch`(관심 설정)를 복사하고, `sw.js`가 받은 푸시를 그 값으로 거른다. 서버에는 아무것도 안 보낸다.
+- 발송(`tools/push_send.mjs`, Actions `push.yml`):
+  - `new` 사고 발생: data.json 변경 푸시 때(기존). 새 화면 사용자(tset 있음)는 서비스 목록이 없으므로 모든 새 사고를 알리고, `newInc` 끄면 조용히.
+  - `ready` 신청 가능: data.json에서 status가 '공식 확인'으로 **바뀐** 사고 중 estimate.js(사례집)로 예상 보상액이 나오는 것만. 숫자 없으면 안 보냄. `applyReady` 끄면 조용히. 관심 설정한 사고가 있으면 그것만 표시.
+  - `stage` 진행 상황: 30분마다(cron 7,37분) `stage_events_pending` 큐를 비워 발송 → `stage_events_mark`. 같은 사고·종류는 마지막 것만. 기기에서 `tapps`에 있는 사고만 표시(reached=모임 성립, deadline=마감 변경, stage=단계). 수동: Actions → push → Run workflow(mode=stage).
+- 알림 탭 → '알림 설정'에 **앱 푸시 켜기/끄기/테스트** 카드(`pushCard`, 레거시 `pushInit/pushAct` 재사용, `HD.PUSH/pushOK/pushInit/pushAct/pSet` 브리지). 켤 때 mode='all'로.
+- 인앱 '진행 상황' 알림: `stageSweep()` — 내 신청 사고의 서버 단계가 마지막 본 값(`hd_test_stageseen:<uid>`)과 다르면 `notificationRepo.push`. 첫 확인은 기록만.
+- 12-10 정리: 실수로 커밋됐던 `node_modules/`(playwright) 제거, `.gitignore` 추가.

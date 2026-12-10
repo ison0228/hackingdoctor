@@ -22,12 +22,27 @@ self.addEventListener('push',function(e){
   var p={};try{p=e.data?e.data.json():{}}catch(x){}
   e.waitUntil(Promise.all([kvGet('names'),kvGet('mode')]).then(function(r){
     if(p.k==='test')return pshow('해킹닥터 알림 테스트','알림이 잘 도착했어요.','#home','hd-test');
+    /* 새 화면(#/test) 알림 3종 — 설정(tset)·내 신청(tapps)·관심 설정(twatch)은 기기 안 IndexedDB에만 있다 */
+    if(p.k==='ready'||p.k==='stage'||p.k==='new'){
+      return Promise.all([kvGet('tset'),kvGet('tapps'),kvGet('twatch')]).then(function(t){var ts=t[0]||null,apps=t[1]||[],watch=t[2]||[],items=p.items||[];
+        if(p.k==='ready'){ if(!ts||ts.applyReady===false)return pquiet(); var w=items.filter(function(i){return watch.indexOf(i.id)>=0}),use=w.length?w:items; if(!use.length)return pquiet(); var o=use[0];
+          return pshow(o.n+' 사고 내용이 확정됐어요 · 최대 '+(o.m||'')+' 보상 가능'+(use.length>1?' 외 '+(use.length-1)+'건':''),'비슷한 과거 사례 기준 추정 · 지금 참여 신청할 수 있어요','#/test/inc/'+encodeURIComponent(o.id),'hd-ready')}
+        if(p.k==='stage'){ if(ts&&ts.status===false)return pquiet(); var mine=items.filter(function(i){return apps.indexOf(i.id)>=0}); if(!mine.length)return pquiet(); var m=mine[0],
+            body=m.kind==='reached'?'참여자가 모여 모임이 성립됐어요. 진행 상황을 확인해 보세요':(m.kind==='deadline'?'신청 마감일이 바뀌었어요. 진행 상황을 확인해 보세요':'진행 상황과 예상 일정을 확인해 보세요');
+          return pshow(m.n+' 사건이 \''+(m.st||'다음')+'\' 단계로 넘어갔어요'+(mine.length>1?' 외 '+(mine.length-1)+'건':''),body,'#/test/applied/'+encodeURIComponent(m.id),'hd-stage')}
+        if(ts&&ts.newInc===false)return pquiet(); /* 새 화면에서 '사고 발생' 알림을 끈 기기 */
+        if(ts&&(r[1]||'mine')!=='all'){ /* 새 화면 사용자는 서비스 목록이 없으므로 모든 새 사고를 알린다 */ var one2=items.length===1; if(!items.length)return pquiet();
+          return pshow(one2?'새 해킹 사고: '+items[0].n:'새 해킹 사고 '+items.length+'건',(one2?'':items.slice(0,3).map(function(i){return i.n}).join(', ')+' · ')+'눌러서 유출 항목과 예상 보상액을 확인하세요',one2?'#/test/inc/'+encodeURIComponent(items[0].id):'#/test/feed')}
+        return legacyNew(r,items)})}
+    return legacyNew(r,p.items||[]);
+    function legacyNew(r,items){
     if(p.k==='upd')return kvGet('gnames').then(function(g){var gn=(g||[]).map(pnorm).filter(function(x){return x.length>=2}),it=(p.items||[]).filter(function(i){var n=pnorm(i.n);return n.length>=2&&gn.some(function(m){return n.indexOf(m)>=0||m.indexOf(n)>=0})});if(!it.length)return pquiet();return pshow('참여한 집단분쟁 새 소식: '+it[0].n+(it.length>1?' 외 '+(it.length-1)+'건':''),it[0].t||'공식 절차에 변동이 있어요.','#home','hd-upd')});
-    var names=(r[0]||[]).map(pnorm).filter(function(x){return x.length>=2}),all=(r[1]||'mine')==='all',items=p.items||[];
+    var names=(r[0]||[]).map(pnorm).filter(function(x){return x.length>=2}),all=(r[1]||'mine')==='all';
     var use=all?items:items.filter(function(i){var n=pnorm(i.n);return n.length>=2&&names.some(function(m){return n.indexOf(m)>=0||m.indexOf(n)>=0})});
     if(!use.length)return pquiet();
     var one=use.length===1;
     return pshow(one?'새 해킹 사고: '+use[0].n:'새 해킹 사고 '+use.length+'건',(one?'':use.slice(0,3).map(function(i){return i.n}).join(', ')+' · ')+'눌러서 출처와 해야 할 일을 확인하세요.',one?'#room-'+use[0].id:'#home')
+    }
   }))
 });
 self.addEventListener('notificationclick',function(e){
