@@ -100,6 +100,15 @@
 /* 접이식 카드(경과·출처) */
 .tfold summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:28px;font-weight:800;font-size:16px}
 .tfold summary::-webkit-details-marker{display:none}
-.tfold .tfoldbtn{width:32px;height:32px;display:grid;place-items:center;font-size:18px;font-weight:700;color:var(--ac);border:1px solid var(--line);border-radius:50%;background:#fff;transition:transform .15s,background .15s;line-height:1;padding-bottom:4px}
-.tfold[open] .tfoldbtn{background:var(--ac);color:#fff;border-color:var(--ac);transform:rotate(180deg);padding-bottom:0;padding-top:4px}
+.tfold .tfoldbtn{width:36px;height:36px;display:grid;place-items:center;color:var(--ac);transition:transform .15s}
+.tfold[open] .tfoldbtn{transform:rotate(180deg)}
 .tfold>*:not(summary){margin-top:6px}
+
+/* 유출 항목: 카드는 1줄, 상세는 버튼으로 전체 펼침 */
+.lkwrap{display:flex;align-items:flex-start;gap:8px}
+.lkwrap .lk{flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}
+.lkwrap .lk.open{display:block;-webkit-line-clamp:unset;overflow:visible}
+.lkbtn{flex:none;width:36px;height:36px;display:grid;place-items:center;color:var(--ac);border:0;background:none;cursor:pointer;padding:0;transition:transform .15s}
+.lkbtn.on{transform:rotate(180deg)}
+.tbasis summary .chev{display:grid;place-items:center;color:var(--ac);transition:transform .15s}
+.tbasis[open] summary .chev{transform:rotate(180deg)}
