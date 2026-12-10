@@ -16,7 +16,7 @@ function kpi(l,v,s,go){return '<div class="card kpi"><div class="muted">'+l+'</d
 function fmtS(x){return admKstT(x)}
 
 /* ---- 데이터 ---- */
-fetch('/data.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){S.inc=(d&&d.incidents)||[];S.gen=d&&d.generatedAt;S.loaded=true;render()}).catch(function(){S.loaded=true;render()});
+fetch('/data.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){S.inc=(d&&d.incidents)||[];S.gen=d&&d.generatedAt;S.meta=(d&&d.meta)||{};S.loaded=true;render()}).catch(function(){S.loaded=true;render()});
 
 /* ---- Supabase ---- */
 (function initSb(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
@@ -36,7 +36,7 @@ document.addEventListener('submit',function(e){var f=e.target;if(!f||f.id!=='adm
  sb.auth.signInWithPassword({email:em,password:pw}).then(function(r){if(r.error){var m=String(r.error.message||'');S.admErr=/invalid/i.test(m)?'이메일 또는 비밀번호가 맞지 않아요.':/rate|too many/i.test(m)?'너무 여러 번 시도했어요. 잠시 뒤 다시 해 주세요.':'로그인하지 못했어요. ('+m.slice(0,60)+')';render()}})});
 
 /* ---- 메뉴·라우팅 ---- */
-var MENU=[['현황',[['dash','대시보드']]],['회원',[['mem','회원'],['stage','참여 관리'],['crep','댓글 관리']]],['사고',[['inc','사고 관리']]],['시스템',[['sys','운영 설정'],['legacy','구 관리자 화면']]]];
+var MENU=[['현황',[['dash','대시보드']]],['회원',[['mem','회원'],['stage','참여 관리'],['crep','댓글 관리']]],['사고',[['inc','사고 관리'],['collect','수집']]],['시스템',[['sys','운영 설정'],['legacy','구 관리자 화면']]]];
 function tabFromHash(){var h=(location.hash||'').replace(/^#/,'');var ok=MENU.some(function(g){return g[1].some(function(t){return t[0]===h})});return ok?h:'dash'}
 window.addEventListener('hashchange',function(){S.otab=tabFromHash();render()});S.otab=tabFromHash();
 function side(){var nCr=(S.cmRep||[]).length+(S.cmRev||[]).length;
@@ -47,7 +47,7 @@ function topbar(){return '<header class="tb"><a href="/?ui=test" class="brand" t
 function render(){var app=document.getElementById('app');if(!app)return;
  if(!S.uid||!S.sbAdmin){app.innerHTML=admLoginForm();return}
  var pane='';
- switch(S.otab){case 'dash':pane=admDashPane();break;case 'inc':pane=admIncPane();break;case 'stage':pane=admStagePane();break;case 'crep':pane=admCrepPane();break;case 'mem':pane=admMemPane();break;case 'sys':pane=admSysPane();break;case 'legacy':pane=admLegacyPane();break;default:pane=admDashPane()}
+ switch(S.otab){case 'dash':pane=admDashPane();break;case 'inc':pane=admIncPane();break;case 'collect':pane=admCollectPane();break;case 'stage':pane=admStagePane();break;case 'crep':pane=admCrepPane();break;case 'mem':pane=admMemPane();break;case 'sys':pane=admSysPane();break;case 'legacy':pane=admLegacyPane();break;default:pane=admDashPane()}
  app.innerHTML=topbar()+'<div class="wrap">'+side()+'<main class="main">'+(S.msg?'<div class="note" style="margin-bottom:10px">'+esc(S.msg)+' <button class="tlink" data-act="msgx">닫기</button></div>':'')+pane+'</main></div>'+memModal()}
 window.render=render;
 
@@ -61,8 +61,7 @@ function collectCard(){if(S.collect===undefined){S.collect=null;collectLoad()}va
  return h}
 function admDashPane(){var d=S.dash||{},today=new Date(Date.now()+9*3600000).toISOString().slice(0,10),newToday=S.inc.filter(function(i){return String(i.date||'')===today}).length;
  var h='<h2>대시보드</h2><div class="kgrid">'+kpi('회원',d.members==null?'…':admNum(d.members)+'명','','mem')+kpi('참여 신청',(d.apps==null?'…':admNum(d.apps))+'명','사고 '+(d.incs==null?'…':d.incs)+'건','stage')+kpi('댓글 처리 대기',((S.cmRev||[]).length+(S.cmRep||[]).length)+'건','자동 보류 '+(S.cmRev||[]).length+' · 신고 '+(S.cmRep||[]).length,'crep')+kpi('오늘 알려진 사고',newToday+'건','전체 '+S.inc.length+'건 · 데이터 '+(S.gen?admKstT(S.gen):'-'),'inc')+kpi('운영 설정',S.cfg?'성립 '+S.cfg.group_min+'명':'…',S.cfg?'마감 '+S.cfg.deadline_days+'일 · 자동 숨김 '+S.cfg.report_hide_n+'명':'','sys')+'</div>';
- h+=collectCard();
- h+='<div class="row"><a class="btn sm sec" href="/?ui=test#/test/feed" target="_blank" rel="noopener">공개 화면 ↗</a><a class="btn sm sec" href="#legacy">구 관리자 화면</a></div>';
+ h+='<div class="row"><a class="btn sm" href="#collect">수집 현황·지금 수집하기 ›</a><a class="btn sm sec" href="/?ui=test#/test/feed" target="_blank" rel="noopener">공개 화면 ↗</a><a class="btn sm sec" href="#legacy">구 관리자 화면</a></div>';
  return h}
 function admIncPane(){var q=(S.incQ||'').trim(),srt=S.incSort||'new',stf=S.incSt||'';
  var pn=S.pubN||{},vic=function(i){var v=Number(i.victims);return v>0&&i.unit!=='곳'?v:0};
@@ -75,6 +74,24 @@ function admIncPane(){var q=(S.incQ||'').trim(),srt=S.incSort||'new',stf=S.incSt
  h+='<div class="tabs">'+[['new','최신순'],['name','가나다순'],['status','상태 기준'],['vic','피해 규모 기준'],['apps','참여 신청 기준']].map(function(t){return '<button data-act="incsort" data-v="'+t[0]+'" class="'+(srt===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')+'</div>';
  h+='<div class="card" style="padding:0;overflow:auto"><table class="inct"><tr><th>사고</th><th>알려진 날</th><th>상태</th><th style="text-align:right">피해 규모</th><th style="text-align:right">참여 신청</th><th></th></tr>'+l.map(function(i){return '<tr><td><b>'+esc(nameOf(i))+'</b><br><span class="muted">'+esc(i.id)+'</span></td><td style="white-space:nowrap">'+esc(i.date||'-')+'</td><td><span class="tag">'+esc(i.status||'-')+'</span></td><td style="text-align:right">'+(vic(i)?esc(admNum(vic(i))+(i.unit||'명')):'<span class="muted">미확인</span>')+'</td><td style="text-align:right">'+(pn[i.id]||0)+'명</td><td class="act"><a class="btn sm sec" href="/?ui=test#/test/inc/'+encodeURIComponent(i.id)+'" target="_blank" rel="noopener">화면 ↗</a><a class="btn sm sec" href="#stage">단계</a></td></tr>'}).join('')+'</table></div>';
  h+='<div class="muted" style="margin-top:8px">'+(l.length<total?'최근 '+l.length+'건만 보여요(전체 '+total+'건). 검색·필터로 좁혀 주세요.':total+'건')+'</div>';
+ return h}
+/* ---------- 수집 (자동 수집 설정·실행 기록·지금 수집하기) ---------- */
+var SCHED=[
+ ['국내 사고 수집(시간별)','매시 7분 (06~18시, 22시)','기관 게시판 5곳(개인정보위·KISA·과기정통부·보호나라·분쟁조정위) + 속보 검색 27회 이상(일반 12·날짜 4·매체 지정 8+풀·순환 3) → 신규 등록·경과 갱신·해요체 전환 25건. 06·12·18시엔 과거 사고 백필·시각 채우기 추가','아티팩트 DB'],
+ ['공개판 데이터 동기화','매시 25분 (06~18시, 22시)','DB → data.json 내보내 GitHub Pages 반영. 06시·18시대엔 KISA 보호나라 RSS(경보 단계·점검 공지·주의 공지)로 boho.json 갱신','GitHub'],
+ ['국외 사고 수집(영문)','월·수·금 04:43','해외 보안 매체 8곳·HIBP·CISA·NVD → global.json','GitHub'],
+ ['공식 공지·처분 원문 링크 보강','화·금 10:12','기관 본인 공지·개인정보위 보도자료/결과 공표 링크를 사고에 연결(각 10건)','아티팩트 DB'],
+ ['진행 절차 점검','매일 19:52','집단분쟁조정·소송·처분 불복 진행 상황 → 사고 라벨·경과·공지 반영(5건)','아티팩트 DB'],
+ ['월별 정기수집 현황 통계','매월 1일 09:23','전월 통계 이메일 1통','Gmail'],
+ ['수동 수집 요청 확인','15분마다 (승인 대기)','운영자가 "지금 수집하기"를 누르면 수집 → 동기화를 차례로 호출','—'],
+ ['Actions: 푸시 발송','매시 7·37분','단계 변경·신규·신청 가능 푸시','GitHub Actions'],
+ ['Actions: 신선도 점검','2시간마다','data.json 생성 시각이 3.5시간(밤 11.5시간) 넘으면 실패 메일','GitHub Actions']
+];
+function admCollectPane(){var m=S.meta||{},log=(m.log||[]).slice().sort(function(a,b){return (b.at||0)-(a.at||0)});
+ var h='<h2>수집</h2>'+collectCard();
+ h+='<div class="card"><h3>자동 수집 설정</h3><div class="muted" style="margin-bottom:8px">예약 작업은 Claude 예약 작업(세션 외부)과 GitHub Actions로 돌아가요. 주기·항목을 바꾸려면 오실장에게 말씀해 주세요.</div><table><tr><th>작업</th><th>주기</th><th>하는 일</th><th>기록 위치</th></tr>'+SCHED.map(function(r){return '<tr><td><b>'+esc(r[0])+'</b></td><td style="white-space:nowrap">'+esc(r[1])+'</td><td>'+esc(r[2])+'</td><td class="muted">'+esc(r[3])+'</td></tr>'}).join('')+'</table></div>';
+ h+='<div class="card"><h3>현재 상태</h3><div class="muted" style="line-height:1.8">누적 실행 <b>'+(m.runs||'-')+'</b>차 · 마지막 수집 <b>'+(m.lastRunAt?admKstT(m.lastRunAt):'-')+'</b> · 다음 예정 '+(m.nextRunAt?admKstT(m.nextRunAt):'-')+' · 데이터 생성 '+(S.gen?admKstT(S.gen):'-')+'<br>추가 매체 풀: '+esc(((m.mediaPool||[]).map(function(x){return x.name||x}).join(', '))||'없음')+' · 순환 위치 '+esc(String(m.mediaRot==null?'-':m.mediaRot))+'</div>'+(m.note?'<div style="margin-top:8px;padding:10px;background:#F7FAFB;border-radius:10px;font-size:13.5px;line-height:1.7;white-space:pre-wrap;word-break:break-word">'+esc(m.note)+'</div>':'')+'</div>';
+ h+='<div class="card" style="padding:0;overflow:auto"><div style="padding:14px 16px 0"><h3 style="margin:0">실행 기록 <span class="muted" style="font-weight:400">최근 '+log.length+'회</span></h3></div><table class="inct"><tr><th>차수</th><th>시작</th><th style="text-align:right">소요</th><th>점검</th><th style="text-align:right">검색</th><th style="text-align:right">신규</th><th style="text-align:right">갱신</th><th>채우기</th><th>경고</th></tr>'+(log.length?log.map(function(x){return '<tr><td>'+esc(String(x.n||''))+'</td><td style="white-space:nowrap">'+esc(admKstT(x.at))+'</td><td style="text-align:right;white-space:nowrap">'+(x.min!=null?esc(String(x.min))+'분':'-')+'</td><td>'+esc(x.media||'')+'</td><td style="text-align:right">'+esc(String(x.hits==null?'-':x.hits))+'</td><td style="text-align:right">'+(x.added?'<b>'+x.added+'</b>':'0')+'</td><td style="text-align:right">'+esc(String(x.updated||0))+'</td><td class="muted">'+esc(x.fill||'')+'</td><td class="muted" style="max-width:260px">'+esc(x.warn||'')+'</td></tr>'}).join(''):'<tr><td colspan="9" class="muted">기록이 없어요.</td></tr>')+'</table></div>';
  return h}
 function admSysPane(){var c=S.cfg||{};
  var h='<h2>운영 설정</h2>';
