@@ -2307,10 +2307,36 @@ function admGmPane(){
   var ks=Object.keys(by).sort(function(a,b){return by[b].length-by[a].length});
   return '<div class="note" style="margin:10px 0;line-height:1.7">사고별 집단분쟁 참여 의사 접수예요. 연락처는 가려서 보여 주고, 법무법인·기관에 전달하기 전에는 별도 동의 절차를 거쳐요. 전체 연락처 열람은 열람 기록(감사 로그)을 도입한 뒤에 열어요.</div>'
    +(ks.length?ks.map(function(k){var a=by[k];return '<div class="card" style="margin-bottom:10px"><h3>'+esc(admIncName(k))+' <span class="badge">'+a.length+'명</span></h3><div class="scroll" style="margin-top:8px"><table><thead><tr><th>닉네임</th><th>연락처(가림)</th><th>접수일</th></tr></thead><tbody>'+a.slice(0,50).map(function(x){return '<tr><td>'+esc(x.nick||'(닉네임 없음)')+'</td><td>'+esc(x.contact_masked||'-')+'</td><td>'+esc(admKst(x.created_at))+'</td></tr>'}).join('')+'</tbody></table></div>'+(a.length>50?'<div class="muted" style="margin-top:6px">50명까지 보여요.</div>':'')+'</div>'}).join(''):'<div class="card muted">접수된 참여 의사가 없어요.</div>')}
+/* ---------- 참여 신청·단계 관리 (incident_public / stage_set / deadline_set / gi_admin_list / app_cfg) ---------- */
+var STG=['접수','모임 성립','조정 신청','조정 진행','조정 결과','종료'];
+function admKstT(x){var t=typeof x==='number'?x:Date.parse(x);if(!t)return '-';var d=new Date(t+9*3600000).toISOString();return d.slice(0,10)+' '+d.slice(11,16)}
+function stgLoad(){if(!sb)return;S.stg=null;
+  Promise.all([sb.rpc('incident_public'),sb.from('incident_stage').select('incident,note,updated_at'),sb.from('app_cfg').select('*').eq('id',1).maybeSingle()]).then(function(r){
+    var p=r[0],n=r[1],c=r[2];if(p.error){S.stg={err:String(p.error.message||p.error.code||'오류')};render();return}
+    var notes={};((n&&n.data)||[]).forEach(function(x){notes[x.incident]=x});
+    S.stg={rows:(p.data||[]).map(function(x){x.note=(notes[x.incident]||{}).note||'';return x}).sort(function(a,b){return (b.n-a.n)||String(a.incident).localeCompare(b.incident)}),cfg:(c&&c.data)||null};render()},function(e){S.stg={err:String(e&&e.message||e)};render()})}
+function stgDateVal(x){if(!x)return '';var t=Date.parse(x);if(!t)return '';return new Date(t+9*3600000).toISOString().slice(0,10)}
+function admStagePane(){
+  if(S.stg===undefined)stgLoad();var g=S.stg;
+  if(g&&g.err)return /function|schema cache|42883|PGRST202|does not exist/i.test(g.err)?'<div class="note" style="margin:10px 0;line-height:1.7"><b>서버 함수가 아직 없어요.</b> <code>tools/sql/incident_stage.sql</code>을 Supabase에서 한 번 실행하면 이 화면이 켜져요.</div>':'<div class="note">불러오지 못했어요: '+esc(g.err)+'</div>';
+  if(!g)return '<div class="muted">불러오는 중…</div>';
+  var cfg=g.cfg||{},tot=g.rows.reduce(function(a,x){return a+(+x.n||0)},0),t24=g.rows.reduce(function(a,x){return a+(+x.n24||0)},0);
+  var h='<div class="note" style="margin:10px 0;line-height:1.7">새 화면(#/test)의 <b>참여 신청</b>이에요. 서버에는 회원 번호·사고·신청 시각만 있어요. 단계를 바꾸면 <code>stage_events</code> 큐에 쌓여 푸시(진행 상황 알림)로 나가요. 마감은 '+(cfg.group_min||50)+'명 도달 시각 + '+(cfg.deadline_days||7)+'일이 자동으로 들어가고, 여기서 직접 바꿀 수 있어요.'+(S.stgMsg?'<br><b style="color:'+(S.stgErr?'#b42318':'var(--teal2)')+'">'+esc(S.stgMsg)+'</b>':'')+'</div>';
+  h+='<div class="kgrid">'+kpi('참여 신청 합계',tot+'명','사고 '+g.rows.length+'건')+kpi('최근 24시간',t24+'명','')+kpi('모임 성립 이상',g.rows.filter(function(x){return x.stage&&x.stage!=='접수'}).length+'건','50명 도달 또는 운영자 변경')+'</div>';
+  h+='<div class="card" style="margin-top:14px"><h3>운영 설정 (app_cfg)</h3><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-top:8px"><label>모임 성립 인원<br><input id="stg_min" type="number" min="2" max="1000" value="'+esc(String(cfg.group_min||50))+'" style="width:110px"></label><label>도달 후 마감까지(일)<br><input id="stg_days" type="number" min="1" max="90" value="'+esc(String(cfg.deadline_days||7))+'" style="width:110px"></label><button class="btn sm" data-act="stgcfg">저장</button></div><div class="muted" style="margin-top:6px">이미 마감이 정해진 사고에는 영향이 없고, 이후 도달하는 사고부터 적용돼요. 화면의 안내 문구용 <code>data/test/config.json</code>도 같은 값으로 맞춰 주세요.</div></div>';
+  if(!g.rows.length)return h+'<div class="card muted" style="margin-top:14px">아직 참여 신청이 없어요.</div>';
+  h+=g.rows.map(function(x){var id=x.incident,o=S.stgOpen&&S.stgOpen.id===id?S.stgOpen:null;
+    return '<div class="card" style="margin-top:12px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><h3 style="margin:0">'+esc(admIncName(id))+' <span class="muted" style="font-weight:400;font-size:13px">'+esc(id)+'</span></h3><span><span class="badge">'+(+x.n||0)+'명</span> '+(+x.n24?'<span class="badge ok">24h +'+x.n24+'</span>':'')+'<span class="badge blue">'+esc(x.stage||'접수')+'</span></span></div>'
+     +'<div class="muted" style="margin:6px 0 10px">단계 시작 '+esc(admKstT(x.stage_at))+' · '+(x.reached_at?'50명 도달 '+esc(admKstT(x.reached_at)):'아직 도달 전')+' · 마감 '+(x.deadline_at?esc(admKstT(x.deadline_at)):'-')+(x.note?' · 메모: '+esc(x.note):'')+'</div>'
+     +'<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end"><label>단계<br><select id="stgsel_'+esc(id)+'">'+STG.map(function(k){return '<option value="'+k+'"'+((x.stage||'접수')===k?' selected':'')+'>'+k+'</option>'}).join('')+'</select></label><label style="flex:1 1 180px">메모(선택, 300자)<br><input id="stgnote_'+esc(id)+'" maxlength="300" value="'+esc(x.note||'')+'" style="width:100%"></label><button class="btn sm" data-act="stgset" data-id="'+esc(id)+'">단계 저장</button></div>'
+     +'<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-top:8px"><label>마감일(한국시간 자정 기준)<br><input id="stgdl_'+esc(id)+'" type="date" value="'+stgDateVal(x.deadline_at)+'"></label><button class="btn sm sec" data-act="stgdl" data-id="'+esc(id)+'">마감 저장</button><button class="btn sm sec" data-act="stglist" data-id="'+esc(id)+'">'+(o?'신청자 닫기':'신청자 보기')+'</button></div>'
+     +(o?(o.rows==null?'<div class="muted" style="margin-top:8px">불러오는 중…</div>':o.err?'<div class="note" style="margin-top:8px">'+esc(o.err)+'</div>':'<div class="scroll" style="margin-top:8px"><table><thead><tr><th>회원 번호(앞 8자리)</th><th>신청 시각</th></tr></thead><tbody>'+o.rows.map(function(r){return '<tr><td>'+esc(r.user_short)+'…</td><td>'+esc(admKstT(r.created_at))+'</td></tr>'}).join('')+'</tbody></table></div><div class="muted" style="margin-top:4px">개인정보 최소화: 회원 번호 앞 8자리와 신청 시각만 보여요.</div>'):'')+'</div>'}).join('');
+  return h}
+function stgDone(msg,err){S.stgMsg=msg;S.stgErr=!!err;stgLoad()}
 function admSide(tab){
   var rep=S.sbRep||[],pr=S.sbPR||{},ps=S.sbAllPosts||[];
   var nNew=rep.filter(function(r){return r.status==='new'}).length,nRp=ps.filter(function(p){return pr[p.id]&&!p.hidden}).length;
-  var G=[['현황',[['dash','대시보드']]],['회원',[['mem','회원현황'],['gm','집단분쟁 참여'],['post','모임방·게시글',nRp]]],['사고',[['inc','사고·방패 점수'],['crit','평가 기준'],['ntc','기관 공지']]],['접수',[['rep','접수 큐',nNew]]],['시스템',[['runs','수집·동기화 상태'],['col','수집 메모'],['doc','사이트 문서']]]];
+  var G=[['현황',[['dash','대시보드']]],['회원',[['mem','회원현황'],['stage','참여 신청·단계'],['gm','집단분쟁 참여(구)'],['post','모임방·게시글',nRp]]],['사고',[['inc','사고·방패 점수'],['crit','평가 기준'],['ntc','기관 공지']]],['접수',[['rep','접수 큐',nNew]]],['시스템',[['runs','수집·동기화 상태'],['col','수집 메모'],['doc','사이트 문서']]]];
   return '<nav class="adm-side" aria-label="관리자 메뉴">'+G.map(function(g){return '<div class="adm-g"><div class="adm-h">'+g[0]+'</div>'+g[1].map(function(t){return '<button data-act="otab" data-v="'+t[0]+'" class="'+(tab===t[0]?'on':'')+'">'+t[1]+(t[2]?'<i>'+t[2]+'</i>':'')+'</button>'}).join('')+'</div>'}).join('')+'</nav>'}
 document.addEventListener('click',function(e){
   if(!S.static)return;var t=e.target.closest&&e.target.closest('[data-act]');if(!t)return;var a=t.getAttribute('data-act');
@@ -2318,6 +2344,17 @@ document.addEventListener('click',function(e){
   else if(a==='memgo'){e.stopImmediatePropagation();var q=document.getElementById('memq');S.memQ=q?q.value.trim().slice(0,40):'';S.memPg=0;S.memOpen=null;memLoad()}
   else if(a==='mempg'){e.stopImmediatePropagation();S.memPg=Math.max(0,S.memPg+Number(t.getAttribute('data-v')||0));S.memOpen=null;memLoad()}
   else if(a==='memclose'){e.stopImmediatePropagation();S.memOpen=null;render()}
+  else if(a==='stgset'){e.stopImmediatePropagation();var id=t.getAttribute('data-id'),sel=document.getElementById('stgsel_'+id),nt=document.getElementById('stgnote_'+id);if(!sel||!sb)return;var stv=sel.value,note=(nt&&nt.value.trim())||null;
+    if(!confirm(admIncName(id)+' 단계를 \''+stv+'\'(으)로 바꿀까요? 신청자에게 진행 상황 알림이 나가요.'))return;S.stgMsg='저장 중…';S.stgErr=false;render();
+    sb.rpc('stage_set',{p_incident:id,p_stage:stv,p_note:note}).then(function(r){if(r.error||r.data!==true)stgDone('단계를 저장하지 못했어요: '+String((r.error&&r.error.message)||'권한 없음'),true);else stgDone(admIncName(id)+' 단계를 \''+stv+'\'(으)로 저장했어요.')})}
+  else if(a==='stgdl'){e.stopImmediatePropagation();var id2=t.getAttribute('data-id'),dl=document.getElementById('stgdl_'+id2);if(!dl||!sb)return;if(!dl.value){alert('마감일을 고르세요.');return}var iso=dl.value+'T23:59:59+09:00';
+    if(!confirm(admIncName(id2)+' 마감을 '+dl.value+' 23:59(KST)로 바꿀까요?'))return;S.stgMsg='저장 중…';S.stgErr=false;render();
+    sb.rpc('deadline_set',{p_incident:id2,p_deadline:iso}).then(function(r){if(r.error||r.data!==true)stgDone('마감을 저장하지 못했어요: '+String((r.error&&r.error.message)||'권한 없음'),true);else stgDone(admIncName(id2)+' 마감을 '+dl.value+'로 저장했어요.')})}
+  else if(a==='stglist'){e.stopImmediatePropagation();var id3=t.getAttribute('data-id');if(S.stgOpen&&S.stgOpen.id===id3){S.stgOpen=null;render();return}S.stgOpen={id:id3,rows:null};render();
+    sb.rpc('gi_admin_list',{p_incident:id3}).then(function(r){if(!(S.stgOpen&&S.stgOpen.id===id3))return;S.stgOpen.rows=r.error?[]:(r.data||[]);if(r.error)S.stgOpen.err=String(r.error.message||'오류');render()})}
+  else if(a==='stgcfg'){e.stopImmediatePropagation();var mn=+document.getElementById('stg_min').value,dy=+document.getElementById('stg_days').value;if(!(mn>=2&&mn<=1000&&dy>=1&&dy<=90)){alert('인원 2~1000, 일수 1~90 범위로 넣어 주세요.');return}
+    if(!confirm('모임 성립 '+mn+'명 · 마감 '+dy+'일로 저장할까요?'))return;S.stgMsg='저장 중…';S.stgErr=false;render();
+    sb.from('app_cfg').update({group_min:mn,deadline_days:dy,updated_at:new Date().toISOString()}).eq('id',1).select().then(function(r){if(r.error||!(r.data&&r.data.length))stgDone('설정을 저장하지 못했어요: '+String((r.error&&r.error.message)||'권한 없음'),true);else stgDone('운영 설정을 저장했어요.')})}
   else if(a==='memopen'){e.stopImmediatePropagation();e.preventDefault();var k=t.getAttribute('data-k')==='gm'?'gm':'rooms',u=t.getAttribute('data-u');S.memOpen={k:k,u:u,n:t.getAttribute('data-n'),rows:null};render();
     if(k==='gm')sb.rpc('admin_gm_list',{p_user:u}).then(function(r){if(S.memOpen&&S.memOpen.u===u){S.memOpen.rows=r.error?[]:(r.data||[]);if(r.error)S.memOpen.err=String(r.error.message||'오류');render()}});
     else sb.from('posts').select('incident,created_at').eq('user_id',u).limit(500).then(function(r){if(!(S.memOpen&&S.memOpen.u===u))return;var by={};(r.data||[]).forEach(function(x){var o=by[x.incident]=by[x.incident]||{incident:x.incident,c:0,last:x.created_at};o.c++;if(x.created_at>o.last)o.last=x.created_at});S.memOpen.rows=Object.keys(by).map(function(i){return by[i]});if(r.error)S.memOpen.err=String(r.error.message||'오류');render()})}
@@ -2332,7 +2369,7 @@ vAdmin=function(){
   if(S.sbAdmin===null){sbCheckAdmin();return '<main><div class="wrap"><div class="muted">확인 중…</div></div></main>'}
   if(!S.sbAdmin)return '<main><div class="wrap" style="max-width:560px"><div class="card"><h2>운영자 권한이 없어요</h2><div class="muted" style="margin:8px 0 12px;line-height:1.7">운영자 구글 계정으로 로그인해야 해요. 지금 로그인한 계정은 운영자가 아니에요.</div><button class="btn sec" data-act="sblogout">로그아웃</button></div></div></main>';
   if(S.docs==null)docsLoad();
-  var tab=S.opsTab;if(!/^(dash|inc|crit|ntc|rep|post|doc|col|mem|gm|runs)$/.test(tab||''))tab='dash';
+  var tab=S.opsTab;if(!/^(dash|inc|crit|ntc|rep|post|doc|col|mem|gm|stage|runs)$/.test(tab||''))tab='dash';
   var head='<main><div class="wrap wide"><h1 style="font-size:26px">관리자 모드</h1><div class="muted">회원 · 접수 · 모임방 · 사이트 문서 · 수집·동기화 상태</div><div class="adm">'+admSide(tab)+'<div class="adm-main">',pane='';
   var ro='<div class="note" style="margin:10px 0">공개 사이트에서는 <b>읽기 전용</b>이에요. 사고·방패 점수, 평가 기준, 기관 공지 수정은 claude.ai 아티팩트의 관리자 화면에서 하고, 매시 25분에 이 사이트로 복사돼요.</div>';
   if(tab==='rep'){
@@ -2350,6 +2387,8 @@ vAdmin=function(){
     pane=admMemPane();
   }else if(tab==='gm'){
     pane=admGmPane();
+  }else if(tab==='stage'){
+    pane=admStagePane();
   }else if(tab==='runs'){
     pane=admRunsPane();
   }else if(tab==='doc'){
