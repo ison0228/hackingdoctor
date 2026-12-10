@@ -20,6 +20,9 @@ function load(id,force){var sb=sbc();if(!sb)return;var d=S.data[id];if(d&&!force
 function viewOnce(id){var sb=sbc();if(!sb||S.viewed[id])return;S.viewed[id]=true;var k='hd_test_viewed',m={};try{m=JSON.parse(localStorage.getItem(k)||'{}')}catch(x){}var today=new Date(Date.now()+9*3600000).toISOString().slice(0,10);
  if(m[id]===today)return;m[id]=today;var keys=Object.keys(m);if(keys.length>400)keys.slice(0,keys.length-400).forEach(function(q){delete m[q]});try{localStorage.setItem(k,JSON.stringify(m))}catch(x){}
  sb.rpc('inc_view',{p_incident:id}).then(function(){},function(){})}
+var ALL={at:0,m:{}};
+function loadAll(){var sb=sbc();if(!sb||Date.now()-ALL.at<300000)return;ALL.at=Date.now();sb.rpc('inc_social_all').then(function(r){if(r&&!r.error){var m={};(r.data||[]).forEach(function(x){m[x.incident]=x});ALL.m=m;rerender()}})}
+function counts(id){loadAll();var d=S.data[id];if(d&&d.ok)return d;return ALL.m[id]||null}
 function fmt(n){n=+n||0;return n>=10000?(n/10000).toFixed(1).replace(/\.0$/,'')+'만':n.toLocaleString('ko-KR')}
 function when(iso){var t=Date.parse(iso),d=Date.now()-t;if(d<60000)return '방금';if(d<3600000)return Math.floor(d/60000)+'분 전';if(d<86400000)return Math.floor(d/3600000)+'시간 전';var x=new Date(t+9*3600000);return x.getUTCFullYear()+'.'+('0'+(x.getUTCMonth()+1)).slice(-2)+'.'+('0'+x.getUTCDate()).slice(-2)}
 
@@ -102,5 +105,5 @@ var DN='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="curr
 var AV='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7z"/></svg>';
 var SEND='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 11.5L21 3l-8.5 18-2.3-7.2z"/></svg>';
 
-window.HDSocial={section:section,load:load,state:S,KIND_KO:KIND_KO};
+window.HDSocial={section:section,load:load,counts:counts,fmt:fmt,state:S,KIND_KO:KIND_KO};
 })();
