@@ -5,7 +5,7 @@
 var SB_URL='https://uvtsdamfxdrjwkuildqm.supabase.co',SB_KEY='sb_publishable_OSGe-HcxHinPfc7b46EDTQ_CfCd2P34',sb=null;
 var S={uid:null,sbEmail:'',sbNick:'',sbProv:'',sbAdmin:null,sbSuper:false,admErr:'',msg:'',inc:[],loaded:false,otab:'dash',
   mem:undefined,memQ:'',memProv:'',memGm:'',memRole:'',memPg:0,memTab:'all',memOpen:null,memStat:undefined,sbRep:[],
-  stg:undefined,stgOpen:null,stgMsg:'',stgErr:false,cmRep:null,cmRepSt:'auto',cmRev:null,banList:null,admList:null,pubN:null,dash:null};
+  stg:undefined,stgOpen:null,stgMsg:'',stgErr:false,cmRep:null,cmRepSt:'auto',cmRev:null,banList:null,admList:null,pubN:null,dash:null,docs:null,docSel:'terms',docDraft:{},docMsg:''};
 window.S=S;
 var SEEN_ON=false;var STG=['접수','모임 성립','조정 신청','조정 진행','조정 결과','종료'];
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
@@ -72,8 +72,17 @@ function admIncPane(){var q=(S.incQ||'').trim(),srt=S.incSort||'new',stf=S.incSt
 function admSysPane(){var c=S.cfg||{};
  var h='<h2>운영 설정</h2>';
  h+='<div class="card"><h3>운영 설정 (app_cfg)</h3><div class="row"><label>모임 성립 인원<br><input id="stg_min" type="number" min="2" max="1000" value="'+esc(String(c.group_min||50))+'"></label><label>기본 마감(일)<br><input id="stg_days" type="number" min="1" max="90" value="'+esc(String(c.deadline_days||7))+'"></label><label>댓글 자동 숨김 신고 수<br><input id="stg_rep" type="number" min="1" max="50" value="'+esc(String(c.report_hide_n||3))+'"></label></div><div style="margin-top:10px">'+(S.sbSuper?'<button class="btn sm" data-act="stgcfg">저장</button>':'<span class="muted">최고관리자만 저장할 수 있어요</span>')+'</div></div>';
+ h+='<div class="card"><h3>법적 문서 — 이용약관 · 개인정보처리방침 · 사업자 정보</h3>'+admDocsCard()+'</div>';
  h+='<div class="card"><h3>운영자 계정</h3>'+admAccountsCard()+'</div>';
  h+='<div class="card"><h3>데이터·자동화</h3><div class="muted" style="line-height:1.8">data.json 생성 시각: <b>'+(S.gen?admKstT(S.gen):'-')+'</b> · 사고 '+S.inc.length+'건<br>수집기(매시) → 동기화(25분) → GitHub Pages. 3.5시간 넘게 갱신이 없으면 GitHub Actions(freshness)가 메일로 알려요.<br><a href="https://github.com/ison0228/hackingdoctor/actions" target="_blank" rel="noopener">GitHub Actions ↗</a> · <a href="https://supabase.com/dashboard/project/uvtsdamfxdrjwkuildqm" target="_blank" rel="noopener">Supabase ↗</a></div></div>';
+ return h}
+var DOCN={terms:'이용약관',privacy:'개인정보처리방침',biz:'사업자 정보'},DOCURL={terms:'/terms.html',privacy:'/privacy.html',biz:'/biz.html'};
+function docsLoad(){if(!sb)return;S.docs={};sb.from('legal_docs').select('slug,title,body,updated_at').then(function(r){S.docs={};(r.data||[]).forEach(function(d){S.docs[d.slug]=d});S.docsErr=r.error?String(r.error.message||''):'';render()})}
+function admDocsCard(){if(S.docs===null)docsLoad();var d=(S.docs||{})[S.docSel]||{},draft=S.docDraft[S.docSel],val=draft!=null?draft:(d.body||''),dirty=draft!=null&&draft!==(d.body||'');
+ var h='<div class="muted" style="line-height:1.7;margin-bottom:8px">여기서 저장하면 <b>공개 화면에 바로 반영</b>돼요(이용약관·개인정보처리방침·사업자 정보 페이지는 이 내용을 우선 보여 줘요). 법률 문구를 바꿀 때는 저장 전에 법무 확인을 거치고, 시행일과 개정 이력을 본문 맨 위에 적어 주세요. 빈 줄로 문단을 나누고, 줄 앞에 <code>## </code>는 제목, <code>- </code>는 목록으로 보여요.</div>';
+ h+='<div class="row" style="margin-bottom:8px"><select id="docsel">'+Object.keys(DOCN).map(function(k){return '<option value="'+k+'"'+(S.docSel===k?' selected':'')+'>'+DOCN[k]+'</option>'}).join('')+'</select><span class="muted">마지막 저장 '+(d.updated_at?admKstT(d.updated_at):'기록 없음')+' · '+val.length.toLocaleString('ko-KR')+'자'+(dirty?' · <b style="color:var(--amber)">저장 안 된 변경 있음</b>':'')+'</span><a class="btn sm sec" style="margin-left:auto" href="'+DOCURL[S.docSel]+'" target="_blank" rel="noopener">공개 화면 ↗</a></div>';
+ h+='<textarea id="docbody" rows="22" style="width:100%;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.6" placeholder="'+DOCN[S.docSel]+' 본문">'+esc(val)+'</textarea>';
+ h+='<div class="row" style="margin-top:8px">'+(S.sbSuper?'<button class="btn sm" data-act="docsave"'+(dirty?'':' disabled')+'>저장(공개 반영)</button><button class="btn sm sec" data-act="docreset"'+(dirty?'':' disabled')+'>변경 취소</button>':'<span class="muted">최고관리자만 저장할 수 있어요(관리자는 읽기만).</span>')+(S.docMsg?'<span class="muted" style="margin-left:6px">'+esc(S.docMsg)+'</span>':'')+(S.docsErr?'<span class="err">'+esc(S.docsErr)+'</span>':'')+'</div>';
  return h}
 function admAccountsCard(){var l=S.admList;
  return '<div class="muted" style="line-height:1.7;margin-bottom:8px">최고관리자(super)는 운영자 지정·해제와 운영 설정 변경, 관리자(admin)는 단계·마감·신청자·댓글 관리를 해요. 계정은 Supabase &gt; Authentication &gt; Users 에서 이메일·비밀번호로 먼저 만들고 여기서 지정해요.</div>'
@@ -84,12 +93,18 @@ function admLegacyPane(){return '<h2>구 관리자 화면</h2><div class="card">
 /* ---- 공통 클릭 ---- */
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-act]');if(!t)return;var a=t.getAttribute('data-act');
  if(a==='logout'){e.stopImmediatePropagation();sb&&sb.auth.signOut();return}
+ if(a==='docsave'){e.stopImmediatePropagation();if(!sb||!S.sbSuper)return;var ta=document.getElementById('docbody'),body=ta?ta.value:'';if(!body.trim()){S.docMsg='내용이 비어 있어요.';render();return}if(!confirm(DOCN[S.docSel]+'을(를) 저장하고 공개 화면에 바로 반영할까요?'))return;S.docMsg='저장 중…';render();sb.from('legal_docs').upsert({slug:S.docSel,title:DOCN[S.docSel],body:body,updated_at:new Date().toISOString()}).then(function(r){if(r.error){S.docMsg='저장하지 못했어요: '+String(r.error.message||'')}else{delete S.docDraft[S.docSel];S.docMsg='저장했어요. 공개 화면에 반영됐어요.';docsLoad()}render()});return}
+ if(a==='docreset'){e.stopImmediatePropagation();delete S.docDraft[S.docSel];S.docMsg='';render();return}
  if(a==='msgx'){e.stopImmediatePropagation();S.msg='';render();return}
  if(a==='incgo'){e.stopImmediatePropagation();S.incQ=(document.getElementById('incq')||{}).value||'';S.incSt=(document.getElementById('incst')||{}).value||'';render();return}
  if(a==='memone'){S.memOne={uid:t.getAttribute('data-uid'),row:null};S.memOpen=null;if(sb)sb.rpc('admin_member_one',{p_uid:S.memOne.uid}).then(function(r){if(!S.memOne)return;S.memOne.row=r.error?null:((r.data||[])[0]||null);S.memOne.err=r.error?String(r.error.message||''):'';render()});return}
  if(a==='memoneX'){e.stopImmediatePropagation();S.memOne=null;render();return}
  if(a==='incsort'){e.stopImmediatePropagation();S.incSort=t.getAttribute('data-v');render();return}
 },true);
+document.addEventListener('input',function(e){if(e.target&&e.target.id==='docbody'){S.docDraft[S.docSel]=e.target.value;var b=document.querySelector('[data-act="docsave"]'),c=document.querySelector('[data-act="docreset"]');var cur=((S.docs||{})[S.docSel]||{}).body||'';var dirty=e.target.value!==cur;if(b)b.disabled=!dirty;if(c)c.disabled=!dirty}},true);
+document.addEventListener('change',function(e){var t=e.target;if(!t||!t.id)return;if(t.id==='docsel'){S.docSel=t.value;S.docMsg='';render();return}
+ if(t.id==='memProv'||t.id==='memGm'||t.id==='memRole'){S[t.id]=t.value;S.memPg=0;S.memOpen=null;var q=document.getElementById('memq');S.memQ=q?q.value.trim().slice(0,40):'';memLoad();return}
+ if(t.id==='incst'){S.incSt=t.value;S.incQ=(document.getElementById('incq')||{}).value||'';render();return}},true);
 document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.target.id==='incq'){e.preventDefault();S.incQ=e.target.value;S.incSt=(document.getElementById('incst')||{}).value||'';render()}},true);
 
 /* ===== 아래는 구 관리자 화면에서 그대로 옮긴 기능(참여 신청·단계 / 댓글·신고 / 회원 / 엑셀) ===== */
