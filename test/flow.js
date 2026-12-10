@@ -198,7 +198,7 @@ function sumComp(){var s=0;applicationRepo.list().forEach(function(a){var i=HD.b
 function yearStat(){var y=new Date(Date.now()+9*3600000).getUTCFullYear(),from=y+'-01-01',l=(HD.sorted&&HD.sorted())||[],names={},tot=0,n=0;
  l.forEach(function(i){if(String(i.date||'')<from)return;n++;names[i.name]=1;var v=Number(i.victims);if(v>0&&(i.unit==null||i.unit==='명'||i.unit==='건'||i.unit==='계정'))tot+=v});
  return {y:y,orgs:Object.keys(names).length,tot:tot,n:n}}
-function heroYear(){var ys=yearStat();return '<h1>올해만 <span class="tcount" data-n="'+ys.orgs+'" data-u="개">'+ys.orgs+'</span>개 기업에서<br><span class="tcount" data-n="'+ys.tot+'" data-u="건">'+ys.tot.toLocaleString('ko-KR')+'</span>건의 정보가 털렸어요</h1><p class="lead" style="max-width:none">'+ys.y+'년 1월 1일부터 알려진 사고 '+ys.n+'건 · 유출 건수 합계(명·건·계정 기준, 규모 미확인 사고는 제외)</p>'}
+function heroYear(){var ys=yearStat();return '<h1>올해만 <span class="tcount" data-n="'+ys.orgs+'" data-u="개">'+ys.orgs+'</span>개 기업에서<br><span class="tcount" data-n="'+ys.tot+'" data-u="건">'+ys.tot.toLocaleString('ko-KR')+'</span>건의 정보가 털렸어요</h1>'} /* 기준 설명은 화면에 쓰지 않음(대표 지시 12-10). 산출 기준은 docs/test/README.md */
 var COUNTED={};
 function countUp(){var els=document.querySelectorAll('.tcount[data-n]');if(!els.length)return;els.forEach(function(el){var target=+el.getAttribute('data-n')||0,key=el.getAttribute('data-u')+':'+target,a=COUNTED[key];
   if(a){a.el=el;if(a.done)el.textContent=target.toLocaleString('ko-KR');return} /* 다시 그려도 진행 중인 카운트는 이어서 */
