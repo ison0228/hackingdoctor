@@ -21,10 +21,23 @@ function kakaoReady(){ /* SDK를 필요할 때만 불러온다 → Promise<Kakao
  kkLoad=new Promise(function(res){var sc=document.createElement('script');sc.src=KAKAO_SDK;sc.async=true;sc.crossOrigin='anonymous';
   sc.onload=function(){try{if(window.Kakao&&!window.Kakao.isInitialized())window.Kakao.init(KAKAO_JS_KEY);res(window.Kakao||null)}catch(e){res(null)}};sc.onerror=function(){kkLoad=null;res(null)};document.head.appendChild(sc)});
  return kkLoad}
-function doShareKakao(i){var es=estOf(i),url=shareUrl(i);
+var SHARE_IDX=null;function shareIdx(){if(SHARE_IDX===null){SHARE_IDX={};fetch('/img/share/index.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){SHARE_IDX={};(j&&j.ids||[]).forEach(function(x){SHARE_IDX[x]=1})}).catch(function(){})}return SHARE_IDX}
+function shareImg(i){var m=shareIdx();return location.origin+'/img/share/'+(m&&m[i.id]?encodeURIComponent(i.id):'default')+'.png'}
+function shareDesc(i){var es=estOf(i),items=leakedItems(i),vt=vicApprox(i),cnt=applicantCounts(i.id).count,parts=[];
+ if(vt&&vt!=='확인 중')parts.push(vt+' 피해');
+ if(items.length)parts.push((items.length<=3?items.map(function(x){return x.t}).join('·'):items.slice(0,2).map(function(x){return x.t}).join('·')+' 등 '+items.length+'개 항목')+' 유출');
+ if(cnt>0)parts.push('지금 '+cnt+'명이 함께 참여 중');
+ if(es.max)parts.push('비슷한 사례 최대 '+E.manwon(es.max));
+ return parts.join(' · ')}
+function doShareKakao(i){var url=shareUrl(i),lk={mobileWebUrl:url,webUrl:url};
  kakaoReady().then(function(K){if(!K||!K.Share){doShare(i);return}
-  try{K.Share.sendDefault({objectType:'feed',content:{title:'['+short(i.name)+'] 개인정보 유출 사고',description:(es.max?'과거 분쟁조정 사례 기준 최대 '+E.manwon(es.max)+' 보상 가능(추정, 실제와 다를 수 있음). ':'보상액 산정 중. ')+'같이 참여 신청해요.',imageUrl:location.origin+'/icon-512.png',link:{mobileWebUrl:url,webUrl:url}},buttons:[{title:'참여 신청하기',link:{mobileWebUrl:url,webUrl:url}}]})}
-  catch(e){doShare(i)}})}
+  var soc=(window.HDSocial&&HDSocial.counts)?HDSocial.counts(i.id):null,st=(T.pub[i.id]||{}).stage||STAGES[0],items=leakedItems(i),fd=firstDate(i),social={};
+  if(soc){if(soc.ups>0)social.likeCount=soc.ups;if(soc.comments>0)social.commentCount=soc.comments;if(soc.views>0)social.viewCount=soc.views}
+  var pay={objectType:'feed',content:{title:short(i.name)+' 쓰셨나요? 내 정보도 털렸는지 확인해 보세요',description:shareDesc(i),imageUrl:shareImg(i),imageWidth:800,imageHeight:400,link:lk},
+   itemContent:{profileText:'해킹닥터',profileImageUrl:location.origin+'/icon-512.png',items:[{item:'피해 발생',itemOp:fd||'확인 중'},{item:'유출 항목',itemOp:items.length?items.length+'개':'확인 중'},{item:'진행 단계',itemOp:st}]},
+   buttons:[{title:'내 피해 확인하기',link:lk},{title:'같이 참여하기',link:lk}]};
+  if(Object.keys(social).length)pay.social=social;
+  try{K.Share.sendDefault(pay)}catch(e){doShare(i)}})}
 var CHEV='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 var ROUTES={main:'#/test',feed:'#/test/feed',list:'#/test/list',inc:'#/test/inc/',applied:'#/test/applied',appliedOne:'#/test/applied/',notice:'#/test/notice',sw:'#/test/_switch',menu:'#/test/menu',me:'#/test/me'};
 var STAGES=['접수','모임 성립','조정 신청','조정 진행','조정 결과'];
@@ -132,7 +145,7 @@ function firstTs(i){var d=firstDate(i);var t=Date.parse(d.length===7?d+'-01':d);
 function voteMini(i){var c=window.HDSocial&&window.HDSocial.counts(i.id);var u=c?+c.ups||0:0,d=c?+c.downs||0:0;return '<span class="tvm" aria-label="좋아요 '+u+' 싫어요 '+d+'"><span class="up">▲ '+u+'</span><span class="dn">▼ '+d+'</span></span>'}
 function firstLine(i){var d=firstDate(i);if(!d)return '';return '<span class="tfirst"><span>피해 발생 '+esc(d)+(/^\d{4}-\d{2}$/.test(d)?' (일자 미공개)':'')+(i.occurred?'':' (알려진 날 기준)')+'</span>'+voteMini(i)+'</span>'}
 function shareUrl(i){return location.origin+'/?ui=test#/test/inc/'+encodeURIComponent(i.id)}
-function shareText(i){var es=estOf(i);return '['+short(i.name)+'] 개인정보 유출 사고 — '+(es.max?'최대 '+E.manwon(es.max)+' 보상 가능(과거 분쟁조정 사례 기반 추정, 실제와 다를 수 있음)':'보상액 산정 중')+'. 나도 참여 신청했어요. 같이 신청해요 👉 '+shareUrl(i)}
+function shareText(i){var d=shareDesc(i);return short(i.name)+' 쓰셨나요? 내 정보도 털렸는지 확인해 보세요'+(d?' — '+d:'')+' #해킹닥터'}
 function shareBtn(i,cls){ /* 공유 버튼은 카카오톡 스타일 하나로 통일(12-10 대표 지시). 카카오 SDK가 안 열리면 OS 공유/복사로 자동 대체 */
  return '<button class="btn kk tshare '+(cls||'')+'" data-t="kshare" data-id="'+esc(i.id)+'">'+KK_ICO+' 공유하기</button>'}
 function kakaoShareBtn(i,cls){return ''}
@@ -413,6 +426,7 @@ function j(u){return fetch(u,{cache:'no-cache'}).then(function(r){if(!r.ok)throw
 Promise.all([j('/data/test/major_breaches.json').catch(function(){return {items:[]}}),j('/data/test/past_cases.json').catch(function(){return {cases:[]}}),j('/data/test/incident_ext.json').catch(function(){return {items:{}}}),j('/data/test/stage_stats.json').catch(function(){return null}),j('/data/test/config.json').catch(function(){return null})]).then(function(r){T.mb=r[0].items||[];T.pc=r[1].cases||[];T.ext=r[2].items||{};T.st=r[3];if(r[4])T.cfg=r[4];T.loaded=true;try{if(HD.S.loaded)watchRepo.sweep()}catch(x){}if(/^#\/test/.test(location.hash))HD.render()});
 srv.pub();setInterval(function(){if(document.visibilityState==='visible'&&/^#\/test/.test(location.hash))srv.pub()},300000);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&/^#\/test/.test(location.hash))srv.pub()});
+setTimeout(function(){try{shareIdx()}catch(e){}},1500);
 window.HDT={view:view,ROUTES:ROUTES,applicationRepo:applicationRepo,notificationRepo:notificationRepo,applicantCounts:applicantCounts,srv:srv,state:T};
 if(/^#\/test/.test(location.hash))HD.render();
 })();

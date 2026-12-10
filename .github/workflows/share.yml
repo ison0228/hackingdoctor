@@ -1,0 +1,28 @@
+name: share
+# data.json 이 갱신되면 카카오톡 공유 카드 이미지(img/share/*.png)를 다시 만든다. 내용이 바뀐 사건만 새로 그린다.
+on:
+  push:
+    branches: [main]
+    paths: [data.json, data/test/incident_ext.json, tools/share_img.py]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: share
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk python3-pil >/dev/null
+      - run: python3 tools/share_img.py
+      - name: commit if changed
+        run: |
+          git add img/share
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git config user.name "hackingdoctor-bot"
+          git config user.email "noreply@hackingdoctor365.co.kr"
+          git commit -m "share: 공유 카드 이미지 갱신 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
+          git pull --rebase origin main
+          git push origin HEAD:main
