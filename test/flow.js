@@ -219,11 +219,11 @@ function vFeed(){ /* T2 */
  var h='<div class="top">'+bigBar()+heroYear()+(apps.length?'<a class="tag" href="'+ROUTES.applied+'" style="display:inline-block;margin-top:8px;background:rgba(255,255,255,.18);color:#fff;text-decoration:none">참여 중 '+apps.length+'건 · 예상 보상 '+(sum?'최대 '+esc(E.manwon(sum)):'산정 중')+' ›</a>':'')+'</div><div class="pg tpad">';
  if(!HD.S.loaded||!T.loaded)h+=loading();
  var SL={new:'최초 피해일이 늦은 순',vic:'피해 규모가 큰 순',comp:'예상 보상액이 높은 순',app:'참여 신청이 많은 순',dday:'마감이 가까운 순'};
- h+='<div class="sec">피해 사건</div>'+sortBar()+'<div class="tlistnote">'+esc(SL[T.sort]||SL.new)+' 상위 <b>'+Math.min(5,all.length)+'건</b> · 전체 '+all.length+'건</div>'+sortList(all).slice(0,5).map(function(i){return card(i)}).join('')
+ h+='<div class="sec">피해 사건</div>'+sortBar()+sortList(all).slice(0,5).map(function(i){return card(i)}).join('')
   +'<a class="btn sec" href="'+ROUTES.list+'">피해 사건 전체 보기 ('+all.length+'건) ›</a>';
  h+='<div class="tdis">'+DIS+'</div></div>'+tnav('feed');return h}
 function vListT(){var tot=HD.sorted().length,all=sortList(filterList(HD.sorted())),n=T.more||30,show=all.slice(0,n);
- return bar('피해 사건',ROUTES.feed)+'<div class="pg tpad">'+searchBox()+catBar()+sortBar()+'<div class="tlistnote">'+(all.length===tot?'전체 '+tot+'건 중 '+Math.min(n,all.length)+'건':'조건에 맞는 '+all.length+'건(전체 '+tot+'건) 중 '+Math.min(n,all.length)+'건')+'</div>'+(HD.S.loaded?(show.length?show.map(function(i){return card(i)}).join(''):'<div class="card muted">조건에 맞는 사고가 없어요.</div>')+(all.length>n?'<button class="btn sec" data-t="more">더 보기 ('+(all.length-n)+'건 남음)</button>':''):loading())+'<div class="tdis">'+DIS+'</div></div>'+tnav('list')}
+ return bar('피해 사건',ROUTES.feed)+'<div class="pg tpad">'+searchBox()+catBar()+sortBar()+(all.length!==tot?'<div class="tlistnote">'+all.length+'건</div>':'')+(HD.S.loaded?(show.length?show.map(function(i){return card(i)}).join(''):'<div class="card muted">조건에 맞는 사고가 없어요.</div>')+(all.length>n?'<button class="btn sec" data-t="more">더 보기 ('+(all.length-n)+'건 남음)</button>':''):loading())+'<div class="tdis">'+DIS+'</div></div>'+tnav('list')}
 function vIncT(id){ /* T3 */
  var i=HD.byId(id);if(!HD.S.loaded)return bar('사고 상세',ROUTES.feed)+'<div class="pg">'+loading()+'</div>';
  if(!i)return bar('사고 상세',ROUTES.feed)+'<div class="pg"><div class="card">사고를 찾지 못했어요.</div></div>';
@@ -304,7 +304,7 @@ function vNoticeT(){ /* T5 */
  var h=bar('알림',ROUTES.feed)+'<div class="pg tpad">';
  var wl=watchRepo.all();
  h+='<div class="tsort tcat" role="tablist" aria-label="알림 종류"><button class="'+(f==='all'?'on':'')+'" data-t="nf" data-k="all">전체</button><button class="'+(f==='watch'?'on':'')+'" data-t="nf" data-k="watch">관심 사건'+(wl.length?' '+wl.length:'')+'</button>'+NTYPES.map(function(t){return '<button class="'+(f===t[0]?'on':'')+'" data-t="nf" data-k="'+t[0]+'">'+t[1]+(st[t[2]]?'':' (끔)')+'</button>'}).join('')+'</div>';
- if(f==='watch'){h+='<div class="tlistnote">관심 사건 '+wl.length+'건 · 유출 항목이 확인되면 "신청 가능" 알림을 보내요</div>';
+ if(f==='watch'){
   h+=wl.length?wl.map(function(w){var wi=HD.byId(w.id);if(!wi)return '';return '<div class="tnoti"><div class="t" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><a href="'+ROUTES.inc+esc(w.id)+'" style="color:inherit;text-decoration:none"><b>'+esc(short(wi.name))+'</b></a><label class="tsw" style="margin:0;padding:0;border:0"><span class="muted" style="font-size:12.5px">알림 '+(w.on?'켬':'끔')+'</span><input type="checkbox" data-t="wtoggle" data-id="'+esc(w.id)+'"'+(w.on?' checked':'')+'></label></div><div class="b">'+(pending(wi)?'유출 항목 확인 중':'유출 항목 확인됨 · 참여 신청 가능')+' · '+(firstDate(wi)?'피해 발생 '+esc(firstDate(wi)):'')+'</div><div class="r"><a class="btn sm sec" href="'+ROUTES.inc+esc(w.id)+'">자세히 보기 ›</a><button type="button" class="tlink" data-t="wforget" data-id="'+esc(w.id)+'">목록에서 빼기</button></div></div>'}).join(''):'<div class="card muted">아직 관심 사건이 없어요. 유출 항목이 확인되지 않은 사고 화면에서 "피해 사실 확인되면 알림 받기"를 누르면 여기에 모여요.</div>';
   return h+'</div>'+tnav('')}
  h+='<div class="tlistnote" style="display:flex;justify-content:space-between;align-items:center">'+(f==='all'?'최근 알림':ntLabel(f)+' 알림')+' '+l.length+'건<button type="button" class="tlink" data-t="ntoggle">알림 설정'+(T.nset?' 닫기':'')+'</button></div>';
