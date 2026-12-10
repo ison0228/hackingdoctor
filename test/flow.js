@@ -216,7 +216,7 @@ function vFeed(){ /* T2 */
  var apps=applicationRepo.list(),sum=sumComp(),all=HD.sorted();
  var rec=all.slice(0,10);
  var mb=T.mb||[],tot=mb.reduce(function(a,x){return a+(x.affected||0)},0);
- var h='<div class="top">'+bigBar()+(apps.length?'<h1 style="font-size:24px">'+(HD.S.user?'반가워요':'내 참여 현황')+'</h1><p class="lead" style="max-width:none">참여 중 '+apps.length+'건 · 예상 보상 합계 '+(sum?'최대 '+E.manwon(sum):'–')+'</p>':heroYear())+'</div><div class="pg tpad">';
+ var h='<div class="top">'+bigBar()+heroYear()+(apps.length?'<a class="tag" href="'+ROUTES.applied+'" style="display:inline-block;margin-top:8px;background:rgba(255,255,255,.18);color:#fff;text-decoration:none">참여 중 '+apps.length+'건 · 예상 보상 '+(sum?'최대 '+esc(E.manwon(sum)):'산정 중')+' ›</a>':'')+'</div><div class="pg tpad">';
  if(!HD.S.loaded||!T.loaded)h+=loading();
  var SL={new:'최초 피해일이 늦은 순',vic:'피해 규모가 큰 순',comp:'예상 보상액이 높은 순',app:'참여 신청이 많은 순',dday:'마감이 가까운 순'};
  h+='<div class="sec">피해 사건</div>'+sortBar()+'<div class="tlistnote">'+esc(SL[T.sort]||SL.new)+' 상위 <b>'+Math.min(5,all.length)+'건</b> · 전체 '+all.length+'건</div>'+sortList(all).slice(0,5).map(function(i){return card(i)}).join('')
