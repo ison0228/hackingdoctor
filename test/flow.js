@@ -216,11 +216,12 @@ function vIncT(id){ /* T3 */
  var wc=''; if(!ap&&pending(i)){var w=watchRepo.has(i.id);
   wc='<div class="card" style="border:2px solid #F59E0B;background:#FFFBEB"><h3 style="margin-bottom:6px">아직 어떤 개인정보가 유출됐는지 확인되지 않았어요</h3><div style="font-size:14px">유출 항목과 피해 사실이 확인되면 참여 신청이 열려요. 알림을 설정하면 그때 바로 알려 드려요.</div>'
    +(w?'<div class="tag ok" style="margin-top:10px;font-size:13px;padding:6px 10px">🔔 알림 설정됨 · 확인되면 신청 가능 알림을 보내요</div><button class="btn sm sec" style="margin-top:8px" data-t="unwatch" data-id="'+esc(i.id)+'">알림 해제</button>':'<button class="btn" style="margin-top:10px" data-t="watch" data-id="'+esc(i.id)+'">피해 사실 확인되면 알림 받기</button>')+'</div>'}
- h+=wc+reliefBox(i);
+ h+=wc;
  h+='<div class="card"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap"><h3 style="margin:0;font-size:18px">'+esc(short(i.name))+' 개인정보 유출 사고</h3><span>'+(pending(i)?'<span class="tag" style="background:#EEF3F5;color:var(--soft)">유출 확인 중</span>':'')+(i.status&&i.status!=='확인 중'?'<span class="tag">'+esc(i.status)+'</span>':'')+(ac.count?'<span class="tag blue">'+ac.count.toLocaleString('ko-KR')+'명 신청 중</span>':'')+'</span></div><p style="margin:8px 0">'+esc(i.summary||'')+'</p>'
   +row('피해 발생',firstDate(i)+(i.occurred?' · '+i.occurred:' (알려진 날 기준)'))+row('알려진 날',HD.dfull(i.date)+(i.dateKind?' · '+i.dateKind+' 기준':''))+row('피해 규모',vicApprox(i))+(i.leaked?'<div style="display:grid;grid-template-columns:78px 1fr;gap:8px;padding:6px 0;border-top:1px solid var(--line)"><span class="muted">유출 항목</span><span class="lk" style="font-size:14px;white-space:normal">'+esc(i.leaked)+'</span></div>':'')+row('원인',i.cause)+row('처분·결과',i.outcome)+'</div>';
+ h+=reliefBox(i); /* 회사 자체 보상안: 처분·결과 바로 아래 */
  if(HD.procs(i).length)h+='<div class="card"><h3>공식 절차</h3>'+HD.procs(i).map(function(p){return '<div style="padding:6px 0;border-top:1px solid var(--line)"><b style="font-size:14px">'+esc(p.t||'')+'</b><div class="muted">'+HD.dfull(p.d)+' · '+esc(p.m||'')+(p.sub?' · '+esc(p.sub):'')+'</div></div>'}).join('')+'</div>';
- var fold=function(title,n,body){return '<details class="card tfold"><summary><span>'+title+' <span class="muted" style="font-weight:400">'+n+'</span></span><span class="tfoldbtn">펼치기 ⌄</span></summary>'+body+'</details>'};
+ var fold=function(title,n,body){return '<details class="card tfold"><summary><span>'+title+' <span class="muted" style="font-weight:400">'+n+'</span></span><span class="tfoldbtn" aria-hidden="true">⌄</span></summary>'+body+'</details>'};
  if(tl.length)h+=fold('경과',tl.length+'건',tl.map(function(t){return '<div style="padding:6px 0;border-top:1px solid var(--line);font-size:14px"><span class="muted">'+HD.dfull(t.d)+'</span> '+esc(t.t||'')+' '+HD.srcLink(t.s)+'</div>'}).join(''));
  h+=fold('출처',(i.sources||[]).length+'곳','<div style="font-size:14px;display:grid;gap:4px;padding-top:6px">'+(i.sources||[]).slice(0,12).map(function(s){return '<div>'+HD.srcLink(s)+' <span class="muted">'+esc(s.k||'')+'</span></div>'}).join('')+'</div>');
  /* 행동 버튼: 출처 바로 아래 */
@@ -365,7 +366,7 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
  if(a==='mkstatus'){var ap=applicationRepo.list()[0];if(!ap)return;var k=Math.min(STAGES.length-1,stageIdx(ap)+1);applicationRepo.setStatus(ap.incidentId,STAGES[k]);HD.toast('단계를 바꾸고 알림을 만들었어요.');return}
  if(a==='reset'){Object.keys(localStorage).forEach(function(k){if(/^hd_test_(apps|notis|watch|kch)/.test(k))try{localStorage.removeItem(k)}catch(x){}});HD.toast('초기화했어요.');HD.render();return}
 });
-document.addEventListener('toggle',function(e){var d=e.target;if(d&&d.classList&&d.classList.contains('tfold')){var b=d.querySelector('.tfoldbtn');if(b)b.textContent=d.open?'접기 ⌃':'펼치기 ⌄'}},true);
+document.addEventListener('toggle',function(e){var d=e.target;if(d&&d.classList&&d.classList.contains('tfold')){var b=d.querySelector('.tfoldbtn');if(b)b.textContent='⌄'}},true);
 document.addEventListener('change',function(e){var t=e.target;if(t.getAttribute&&t.getAttribute('data-t')==='set'){var s=settings();s[t.getAttribute('data-k')]=!!t.checked;LSset(KEY.set,s);pushMirror();HD.render()}});
 
 /* ===== 데이터 ===== */
