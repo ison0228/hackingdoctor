@@ -53,7 +53,7 @@ function sbc(){return (HD.sb&&HD.sb())||null}
 function real(){return !!HD.S.user} /* 실제 로그인(서버 계정) 여부. 테스트 모드(openTest)는 로그인 없이도 화면을 쓰지만 서버에는 저장하지 않음 */
 var srv={
  pub:function(){var sb=sbc();if(!sb){if((T.pubWait=(T.pubWait||0)+1)<40)setTimeout(srv.pub,500);return Promise.resolve()} /* supabase-js가 아직 로드 전이면 잠시 뒤 다시 */
-  return sb.rpc('incident_public').then(function(r){if(r&&!r.error&&r.data){var m={};r.data.forEach(function(x){m[x.incident]=x});T.pub=m;T.pubOk=true;stageSweep();if(/^#\/test/.test(location.hash))HD.render()}},function(){})},
+  return sb.rpc('incident_public2').then(function(r){if(r&&!r.error&&r.data){var m={};r.data.forEach(function(x){m[x.incident]=x});T.pub=m;T.pubOk=true;stageSweep();if(/^#\/test/.test(location.hash))HD.render()}},function(){})},
  mine:function(){var sb=sbc(),u=HD.S.user||null;if(u&&!sb){setTimeout(srv.mine,500);return Promise.resolve()}T.mineUser=u;if(!u){T.mine=null;return Promise.resolve()}
   return sb.from('group_interest').select('incident,created_at').then(function(r){if(r&&!r.error&&HD.S.user===u){var m={};(r.data||[]).forEach(function(x){m[x.incident]=x.created_at});T.mine=m;stageSweep();pushMirror();if(/^#\/test/.test(location.hash))HD.render()}},function(){})},
  sync:function(){if(T.mineUser!==(HD.S.user||null))srv.mine()}};
@@ -196,7 +196,7 @@ function estOf(i){if(!i)return {max:null,basis:[],confidence:'low'};if(pending(i
  if(Number(x.expectedCompensationMax)>0)return {max:Number(x.expectedCompensationMax),basis:(x.expectedCompensationBasis||[]).map(function(id){return T.pc.filter(function(c){return c.id===id})[0]}).filter(Boolean),confidence:'manual'};
  return E.estimate({victims:i.victims,leaked:x.leakedShort?x.leakedShort+' '+(i.leaked||''):i.leaked},T.pc)}
 function compChip(es,big){return es.max?'<span class="tcomp">최대 <b>'+E.manwon(es.max)+'</b> 보상 가능</span>':'<span class="tcomp na">보상액 산정 중</span>'}
-function stageIdx(a){return Math.max(0,STAGES.indexOf(a.status))}
+function stageIdx(a){var p=T.pub&&T.pub[a.incidentId];return Math.max(0,STAGES.indexOf((p&&p.stage)||a.status))}
 function bar(title,back){var n=notificationRepo.unread();
  return '<div class="top sm"><a class="ib" href="'+(back||ROUTES.feed)+'" data-a="back" aria-label="뒤로">‹</a><b style="font-size:17px;flex:1">'+title+'<span class="tbadge">TEST</span></b><a class="hbell" href="'+ROUTES.notice+'" aria-label="알림">'+BELL+(n?'<em>'+(n>9?'9+':n)+'</em>':'')+'</a><a class="ib" href="'+ROUTES.menu+'" aria-label="마이페이지">☰</a></div>'}
 var BELL='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4z"/><path d="M10 21h4"/></svg>';
@@ -274,12 +274,14 @@ function ym(ms){return ymd(ms).slice(0,7)}
 function daysSince(iso){return Math.max(0,Math.floor((Date.now()-Date.parse(iso))/86400000))}
 function stageAt(a){ /* 단계 시작 시각: 사고 단위(모든 신청자 공통). 서버 incident_stage.stage_at(접수 단계면 첫 신청 시각) → 없으면 신청자 기록 */
  var p=T.pub[a.incidentId]||{};if(p.stage_at)return p.stage_at;return a.stageAt||a.appliedAt}
-function timeline(a){var cur=stageIdx(a),ds=daysSince(stageAt(a));
- return '<div class="ttl">'+STAGES.map(function(s,k){var si=stageInfo(s),md=si&&si.median_days;var sub='',right='';
-  if(k===cur)sub='<em>'+(md>0?ds+'일째 진행 중':'현재 단계')+' · '+HD.dfull(stageAt(a))+'</em>';
-  if(k>=cur&&si&&md>0)right='<b class="tmed'+(k===cur?' on':'')+'">중앙값 '+md+'일</b>';
-  else if(k<cur)right='<b class="tmed done">완료</b>';
-  return '<div class="'+(k<=cur?'d':'')+(k===cur?' cur':'')+'"><i>'+(k<cur?'✓':k+1)+'</i><span><b>'+s+'</b>'+sub+'</span>'+right+'</div>'}).join('')+'</div>'}
+function dplus(fromIso,toIso){if(!fromIso||!toIso)return null;return Math.max(0,Math.floor((Date.parse(toIso)-Date.parse(fromIso))/86400000))}
+function timeline(a){var cur=stageIdx(a),p=T.pub[a.incidentId]||{},hist=p.hist||{},open=p.opened_at||hist['접수']||stageAt(a);
+ return '<div class="ttl">'+STAGES.map(function(s,k){var si=stageInfo(s),md=si&&si.median_days,sub='',right='',at=hist[s]||(k===cur?stageAt(a):null),nx=k<cur?(hist[STAGES[k+1]]||null):null;
+  if(k<cur){var dn=dplus(open,nx);sub='<em>'+(at?HD.dfull(at):'')+(nx?' → '+HD.dfull(nx):'')+(dn!=null?' · <span class="dp">D+'+dn+'</span>':'')+'</em>';right='<b class="tmed done">완료</b>'}
+  else if(k===cur){var d0=dplus(open,at),ds=at?daysSince(at):0;sub='<em>'+(at?HD.dfull(at):'')+(d0!=null?' · <span class="dp">D+'+d0+'</span>':'')+(at?' · '+ds+'일째 진행 중':'')+'</em>';if(si&&md>0)right='<b class="tmed on">중앙값 '+md+'일</b>'}
+  else if(si&&md>0)right='<b class="tmed">중앙값 '+md+'일</b>';
+  return '<div class="'+(k<=cur?'d':'')+(k===cur?' cur':'')+'"><i>'+(k<cur?'✓':k+1)+'</i><span><b>'+s+'</b>'+sub+'</span>'+right+'</div>'}).join('')+'</div>'
+}
 function schedule(a){var st=(T.st&&T.st.stages)||[];if(!st.length)return '';var cur=stageIdx(a),t=Math.max(Date.parse(stageAt(a)),Date.now()),rows='',tot=0;
  st.forEach(function(x,k){var md=x.median_days||0;if(!md&&!x.legal_days)return;if(k>=cur){tot+=md;t+=md*86400000}
   rows+='<tr'+(k<cur?' class="done"':(k===cur?' class="cur"':''))+'><td>'+esc(x.label)+' → '+esc(x.next||'종료(수락 여부 통지)')+'</td><td class="r"><b>'+(k<cur?'완료':ym(t))+'</b></td><td class="r muted">'+(x.legal_days?x.legal_days+'일':'–')+'</td></tr>'});
@@ -325,7 +327,8 @@ function vNoticeT(){ /* T5 */
  if(T.nset)h+='<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">어떤 알림을 받을까요</h3><button type="button" class="tlink" data-t="ntoggle">닫기</button></div>'+NTYPES.map(function(t){return '<label class="tsw"><span><b>'+t[1]+'</b><br><small class="muted">'+t[3]+'</small></span><input type="checkbox" data-t="set" data-k="'+t[2]+'"'+(st[t[2]]?' checked':'')+'></label>'}).join('')+'</div>'+pushCard()+'<div class="tdis">카카오톡으로도 받으려면 마이페이지에서 채널을 추가하세요.</div>';
  h+=l.length?l.map(function(n){var i=HD.byId(n.incidentId),ap=i&&applicationRepo.get(n.incidentId),cls=' style="margin-right:6px;'+(n.type==='apply_ready'?'background:#FFF4D6;color:#7A4B00':(n.type==='status_update'?'background:#E6F4EA;color:#1B6B3A':''))+'"';
   var cta=n.type==='status_update'?'<a class="btn sm sec" href="'+ROUTES.appliedOne+esc(n.incidentId)+'">진행 상황 보기 ›</a>':(ap?'<a class="btn sm sec" href="'+ROUTES.appliedOne+esc(n.incidentId)+'">신청 완료 ›</a>':'<a class="btn sm'+(n.type==='apply_ready'?'':' sec')+'" href="'+ROUTES.inc+esc(n.incidentId)+'" data-t="read" data-n="'+esc(n.id)+'">자세히 보기 ›</a>');
-  return '<div class="tnoti'+(n.read?'':' new')+'"><div class="th"><span class="tag"'+cls+'>'+ntLabel(n.type)+'</span>'+(n.read?'':'<span class="tag hot">NEW</span>')+'<time>'+esc(HD.dfull(n.createdAt))+'</time></div><div class="t">'+esc(n.title)+'</div><div class="b">'+esc(n.body)+'</div><div class="r">'+cta+'</div></div>'}).join(''):'<div class="card muted">아직 알림이 없어요.</div>';
+  var op=!!(T.nopen&&T.nopen[n.id]);
+  return '<div class="tnoti'+(n.read?'':' new')+(op?' open':'')+'"><button type="button" class="thd" data-t="nopen" data-n="'+esc(n.id)+'" aria-expanded="'+(op?'true':'false')+'"><span class="th"><span class="tag"'+cls+'>'+ntLabel(n.type)+'</span>'+(n.read?'':'<span class="tag hot">NEW</span>')+'<time>'+esc(HD.dfull(n.createdAt))+'</time></span><span class="t">'+esc(n.title)+'</span><span class="chev" aria-hidden="true">'+CHEV+'</span></button>'+(op?'<div class="b">'+esc(n.body)+'</div><div class="r">'+cta+'</div>':'')+'</div>'}).join(''):'<div class="card muted">아직 알림이 없어요.</div>';
  if(lall.length>l.length)h+='<button type="button" class="btn sec tmore" data-t="nmore">더보기 <span class="muted">(남은 '+(lall.length-l.length)+'건)</span></button>';
  if(T.sheet){var si=HD.byId(T.sheet);if(si)h+=sheet(si,estOf(si))}
  return h+'</div>'+tnav('')}
@@ -448,6 +451,7 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
  if(a==='deltoggle'){T.delOpen=!T.delOpen;HD.S.msg='';HD.render();return}
  if(a==='acctdel2'){var dc=document.getElementById('delc');if(!dc||dc.value.trim()!=='삭제'){HD.S.msg='확인 칸에 “삭제”라고 입력해 주세요.';HD.render();return}var sb=HD.sb&&HD.sb();if(!sb||!confirm('정말 계정을 삭제할까요? 되돌릴 수 없어요.'))return;sb.rpc('delete_my_account').then(function(r){if(r.error||r.data!==true){HD.S.msg='삭제하지 못했어요. 잠시 뒤 다시 시도해 주세요.';HD.render();return}Object.keys(localStorage).forEach(function(k){if(/^hd_test_/.test(k))try{localStorage.removeItem(k)}catch(x){}});['hd3-gsig','hd-agree','hd-agree-sent'].forEach(function(k){try{localStorage.removeItem(k)}catch(x){}});sb.auth.signOut().finally(function(){HD.S.msg='';HD.S.user=null;HD.S.mine={};T.delOpen=false;location.hash='#/page/deleted'})});return}
  if(a==='nf'){T.nshow=5;T.nfilter=t.getAttribute('data-k');HD.render();return}
+ if(a==='nopen'){var nid=t.getAttribute('data-n');T.nopen=T.nopen||{};T.nopen[nid]=!T.nopen[nid];if(T.nopen[nid])notificationRepo.markRead(nid);HD.render();return}
  if(a==='nmore'){T.nshow=(T.nshow||5)+5;HD.render();return}
  if(a==='nsetgo'){T.nset=true;T.nfilter='all';return}
  if(a==='ntoggle'){T.nset=!T.nset;HD.render();return}

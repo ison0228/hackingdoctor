@@ -132,3 +132,8 @@
 .tnoti .t{font-weight:800;font-size:15px;line-height:1.4;word-break:keep-all}.tnoti .b{margin-top:4px;line-height:1.5}.tnoti .r{display:flex;justify-content:flex-end;margin-top:8px}
 .tmore{width:100%;margin-top:10px}
 .tdoc{line-height:1.75;font-size:14.5px;word-break:keep-all}.tdoc h1{font-size:20px;margin:0 0 10px}.tdoc h2{font-size:16px;margin:22px 0 6px;color:var(--ac)}.tdoc h3{font-size:15px;margin:16px 0 4px}.tdoc p{margin:6px 0}.tdoc table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0}.tdoc td,.tdoc th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.tdoc .note{background:#FFFBEB;color:#78350F;border:1px solid #F3D9A4;border-radius:10px;padding:10px 12px;font-size:13.5px}.tdoc ul,.tdoc ol{padding-left:20px}.tdoc a{color:var(--ac)}
+.tnoti .thd{display:block;width:100%;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;position:relative;padding-right:30px}
+.tnoti .thd .th{display:flex;align-items:center;gap:6px;margin-bottom:4px}.tnoti .thd .t{display:block}
+.tnoti .chev{position:absolute;right:0;top:50%;transform:translateY(-50%);color:#B7C4BF;transition:transform .15s}.tnoti.open .chev{transform:translateY(-50%) rotate(180deg)}
+.tnoti .b{margin-top:8px}
+.ttl em .dp{display:inline;font-weight:800;color:var(--ac);font-style:normal}
