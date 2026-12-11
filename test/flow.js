@@ -39,7 +39,7 @@ function doShareKakao(i){var url=shareUrl(i),lk={mobileWebUrl:url,webUrl:url};
   if(Object.keys(social).length)pay.social=social;
   try{K.Share.sendDefault(pay)}catch(e){doShare(i)}})}
 var CHEV='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
-var ROUTES={main:'#/test',feed:'#/test/feed',list:'#/test/list',inc:'#/test/inc/',applied:'#/test/applied',appliedOne:'#/test/applied/',notice:'#/test/notice',sw:'#/test/_switch',menu:'#/test/menu',me:'#/test/me'};
+var ROUTES={main:'#/test',feed:'#/test/feed',list:'#/test/list',inc:'#/test/inc/',applied:'#/test/applied',appliedOne:'#/test/applied/',notice:'#/test/notice',sw:'#/test/_switch',menu:'#/test/menu',me:'#/test/me',doc:'#/test/doc/'};
 var STAGES=['접수','모임 성립','조정 신청','조정 진행','조정 결과'];
 var DIS='과거 사례 기반 AI 추정치이며 실제 결과와 다를 수 있어요. 법률 판단이 아니에요.';
 var T={mb:[],pc:[],ext:{},st:null,cfg:{groupMin:50,deadlineDays:7,openTest:true},loaded:false,sheet:null,agree:true,msg:'',sort:LS('hd_test_sort','new'),cat:LS('hd_test_cat','all'),q:'',
@@ -360,11 +360,27 @@ function vMenuT(){ /* T6 마이페이지 */
   mitem('#/b','biz','기업·기관 서비스','거래처 사고 조회 · 사고 대응 안내'),
   mitem(KAKAO_CHANNEL||'','help','문의하기','카카오톡 채널로 의견을 남겨요')]);
  if(HD.S.admin)h+=mgroup('운영',[mitem('/admin/','admin','운영자 화면','운영자 전용')]);
- h+='<div class="tmpf"><a href="/terms.html" target="_blank" rel="noopener noreferrer">이용약관</a><span>|</span><a href="/privacy.html" target="_blank" rel="noopener noreferrer">개인정보처리방침</a>'+(real?'<span>|</span><button type="button" class="tlink" data-a="logout">로그아웃</button><span>|</span><a href="'+ROUTES.me+'">계정 삭제</a>':'')+'</div>';
+ h+='<div class="tmpf"><a href="'+ROUTES.doc+'terms">이용약관</a><span>|</span><a href="'+ROUTES.doc+'privacy">개인정보처리방침</a>'+(real?'<span>|</span><button type="button" class="tlink" data-a="logout">로그아웃</button><span>|</span><a href="'+ROUTES.me+'">계정 삭제</a>':'')+'</div>';
  h+='<div class="tfoot"><div>운영 빌드리머스 · 대표 조혜성 · 사업자등록번호 301-41-68319</div><div>화면 버전 '+esc((HD.UI_VERSION&&HD.UI_VERSION.test)||'')+'</div></div>';
  if(T.nickSheet&&real)h+=nickSheet();
  return h+'</div>'+tnav('menu')}
 function nickLoad(force){var sb=HD.sb&&HD.sb(),uid=HD.S.userObj&&HD.S.userObj.id;if(!sb||!uid)return;if(T.nick&&T.nickUid!==uid){T.nick=null}if(T.nick&&!force)return;if(T.nickBusy)return;T.nickBusy=true;T.nickUid=uid;sb.rpc('nick_me').then(function(r){T.nickBusy=false;if(r&&!r.error&&r.data){T.nick=r.data;HD.render()}})}
+var DOCS={terms:['이용약관','/terms.html'],privacy:['개인정보처리방침','/privacy.html']};
+function docLoad(slug){T.docs=T.docs||{};if(T.docs[slug]&&T.docs[slug].state!=='err')return;T.docs[slug]={state:'loading'};
+ var done=function(d){T.docs[slug]=d;HD.render()};
+ var fromStatic=function(){fetch(DOCS[slug][1],{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/<div id="b">([\s\S]*?)<\/div>\s*<p class="upd"|<div id="b">([\s\S]*?)<\/main>/);var body=m?(m[1]||m[2]):'';if(!body)throw 0;done({state:'ok',title:DOCS[slug][0],body:body,updated_at:null})}).catch(function(){done({state:'err'})})};
+ var sb=HD.sb&&HD.sb();
+ if(sb){sb.from('legal_docs').select('title,body,updated_at').eq('slug',slug).limit(1).then(function(r){var d=r&&r.data&&r.data[0];if(d&&d.body){done({state:'ok',title:d.title||DOCS[slug][0],body:d.body,updated_at:d.updated_at})}else fromStatic()},fromStatic)}
+ else if(!T.docWait){T.docWait=true;setTimeout(function(){T.docs[slug]=null;docLoad(slug)},500)} /* 서버 연결 전이면 잠깐 기다렸다 다시 */
+ else fromStatic()}
+function vDocT(slug){ /* 약관·방침 앱 내 보기 */
+ if(!DOCS[slug]){location.replace(ROUTES.menu);return ''}
+ docLoad(slug);var d=(T.docs||{})[slug]||{};
+ var h=bar(DOCS[slug][0],ROUTES.menu)+'<div class="pg tpad">';
+ if(d.state==='ok')h+='<div class="card tdoc">'+d.body+(d.updated_at?'<div class="muted" style="font-size:12.5px;margin-top:18px">최종 수정 '+esc(HD.dfull(d.updated_at))+'</div>':'')+'</div>';
+ else if(d.state==='err')h+='<div class="card">문서를 불러오지 못했어요. <a href="'+DOCS[slug][1]+'" target="_blank" rel="noopener noreferrer">새 창에서 보기</a></div>';
+ else h+='<div class="card muted">불러오는 중…</div>';
+ return h+'</div>'+tnav('menu')}
 function vMeT(){ /* T7 계정 삭제 */
  var u=HD.S.userObj,on=logged();
  var h=bar('계정 삭제',ROUTES.menu)+'<div class="pg tpad">';
@@ -390,6 +406,7 @@ function view(p){srv.sync();if(HD.S.loaded&&T.loaded&&!T.swept){T.swept=true;try
  if(r==='intro')return vMain();
  if(r==='_switch')return vSwitch();
  if(r==='menu')return vMenuT();
+ if(r==='doc')return vDocT(id);
  if(r==='me')return vMeT();
  if(r==='applied'&&!logged()){HD.need(location.hash);return vFeed()} /* 내 참여만 로그인 필요. 홈·목록·상세·알림은 로그인 없이 열람 */
  if(r==='feed')return vFeed();if(r==='list')return vListT();if(r==='inc')return vIncT(id);if(r==='applied')return vApplied(id);if(r==='notice')return vNoticeT();
