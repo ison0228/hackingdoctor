@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Fri, 11 Dec 2026 10:26:32 +0900</lastBuildDate><item><title>[새 사고] 숭실대학교</title><link>https://hackingdoctor365.co.kr/#room-ssu_univ</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-ssu_univ</guid><pubDate>Fri, 11 Dec 2026 09:56:35 +0900</pubDate><category>교육</category><category>확인 중</category><description>숭실대학교가 클라우드 인프라에서 운영하던 일부 서버가 외부 공격을 받아 학생·교직원·졸업생 31,718명의 정보가 유출됐다고 12월 10일 홈페이지에 알렸어요. 클라우드 사업자가 공격 차단과 침해 경로 제거를 마쳤고, 학교는 추가 피해를 조사 중이에요.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Fri, 11 Dec 2026 11:26:33 +0900</lastBuildDate><item><title>[새 사고] 숭실대학교</title><link>https://hackingdoctor365.co.kr/#room-ssu_univ</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-ssu_univ</guid><pubDate>Fri, 11 Dec 2026 09:56:35 +0900</pubDate><category>교육</category><category>확인 중</category><description>숭실대학교가 클라우드 인프라에서 운영하던 일부 서버가 외부 공격을 받아 학생·교직원·졸업생 31,718명의 정보가 유출됐다고 12월 10일 홈페이지에 알렸어요. 클라우드 사업자가 공격 차단과 침해 경로 제거를 마쳤고, 학교는 추가 피해를 조사 중이에요.
 
 해야 할 일: 숭실대를 사칭한 문자·메일의 링크를 누르지 마세요 / 같은 비밀번호를 쓰는 다른 서비스 비밀번호를 바꾸세요
 
@@ -107,7 +107,7 @@
 
 해야 할 일: 성우 임직원·협력사를 사칭한 메일의 첨부파일·링크를 열지 마세요 / 해커 주장만 보도된 단계이며 실제 유출 여부는 확인되지 않았습니다. 조사 결과에 따라 달라질 수 있습니다
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-sungwoo</description></item><item><title>[새 사고] 한국예탁결제원</title><link>https://hackingdoctor365.co.kr/#room-ksd</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-ksd</guid><pubDate>Tue, 08 Dec 2026 15:07:22 +0900</pubDate><category>금융</category><category>확인 중</category><description>한국예탁결제원이 12월 8일 오전 외부 해킹 정황을 인지해 대응 중이라고 밝혔고, 증권대행 홈페이지에서 개인주주의 주소 정보가 유출된 정황이 있다고 보도됐습니다. 의심 IP 3건을 차단하고 증권대행 홈페이지 접속을 막았으며, 유출 규모는 확인 중입니다.
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-sungwoo</description></item><item><title>[새 사고] 한국예탁결제원</title><link>https://hackingdoctor365.co.kr/#room-ksd</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-ksd</guid><pubDate>Tue, 08 Dec 2026 15:07:22 +0900</pubDate><category>금융</category><category>확인 중</category><description>한국예탁결제원이 12월 8일 오전 외부 해킹 정황을 인지해 대응했고, 증권대행 홈페이지에서 개인주주 정보가 유출됐다고 보도됐어요. 12월 11일 보도에서는 유출 대상이 주주 63명으로 전해졌어요.
 
 해야 할 일: 예탁결제원·증권사를 사칭한 문자·전화의 링크를 누르지 마세요 / 조사 결과에 따라 유출 범위가 달라질 수 있습니다 / 주소 정보를 이용한 사칭 우편·택배·전화에 주의하세요
 
