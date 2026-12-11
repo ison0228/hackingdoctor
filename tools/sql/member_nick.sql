@@ -63,7 +63,10 @@ begin
   if n !~ '^[가-힣A-Za-z0-9]+$' then return '한글·영문·숫자만 쓸 수 있어요.'; end if;
   nn := public.cm_norm(n);
   if exists(select 1 from public.banned_words b where position(b.word in nn) > 0) then return '쓸 수 없는 말이 들어 있어요.'; end if;
-  if nn ~ '(운영자|관리자|admin|해킹닥터|빌드리머스)' then return '운영진으로 오해될 수 있는 닉네임은 쓸 수 없어요.'; end if;
+  -- 운영진·기관·전문가로 오해될 수 있는 말(띄어쓰기·기호 제거 후 비교, 영문은 소문자). 2026-12-11 확대
+  if nn ~ '(운영자|운영진|관리자|관리인|최고관리|admin|administrator|manager|매니저|master|마스터|moderator|모더|staff|스태프|official|공식|system|시스템|support|서포트|고객센터|상담원|상담사|해킹닥터|hackingdoctor|빌드리머스|buildreamers|개인정보위|보호위원회|분쟁조정|kisa|경찰|검찰|정부|변호사|법무법인|로펌|판사|검사|기자|대표님|대표이사)' then
+    return '운영진·기관·전문가로 오해될 수 있는 닉네임은 쓸 수 없어요.';
+  end if;
   if exists(select 1 from public.member_nick p where lower(p.nick)=lower(n) and (p_self is null or p.user_id<>p_self)) then return '이미 쓰고 있는 닉네임이에요.'; end if;
   return null;
 end $$;
