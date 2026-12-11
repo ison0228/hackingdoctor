@@ -181,7 +181,7 @@ function sortList(list,key){var k=key||T.sort,l=list.slice();
  else if(k==='app')l.sort(function(a,b){return applicantCounts(b.id).count-applicantCounts(a.id).count||HD.ts(b)-HD.ts(a)});
  else if(k==='vic')l.sort(function(a,b){var x=Number(a.victims)||0,y=Number(b.victims)||0;return (y-x)||(HD.ts(b)-HD.ts(a))});
  else if(k==='dday')l.sort(function(a,b){var x=ddayOf(a),y=ddayOf(b);if(x==null&&y==null)return HD.ts(b)-HD.ts(a);if(x==null)return 1;if(y==null)return -1;return x-y});
- else l.sort(function(a,b){return firstTs(b)-firstTs(a)||HD.ts(b)-HD.ts(a)});return l}
+ else l.sort(function(a,b){return HD.ts(b)-HD.ts(a)||firstTs(b)-firstTs(a)});return l} /* 최신순 = 세상에 알려진 순(firstAt). 피해 발생일이 오래된 새 사고도 위로 */
 var CATS=[['all','전체'],['fin','금융'],['corp','사기업'],['pub','공공기관']];
 function catOf(i){var sc=String(i.sector||''),nm=String(i.name||'');
  if(/공공|정부|지자체|행정|사법|국가|군|경찰|소방|지방/.test(sc))return 'pub';
