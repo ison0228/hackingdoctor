@@ -271,7 +271,7 @@ function admStagePane(){
   if(!g)return '<div class="muted">불러오는 중…</div>';
   var cfg=g.cfg||{},gm=cfg.group_min||50,tot=g.rows.reduce(function(a,x){return a+(+x.n||0)},0),gs=S.giStats||{};
   var h='<h2>사고·참여 관리</h2><div class="muted" style="margin:0 0 10px;line-height:1.7">모든 사고가 한 줄씩 나와요. 접수는 첫 신청과 함께 자동 시작, <b>모임 성립</b>은 '+gm+'명이 되는 순간 자동(마감 = +'+(cfg.deadline_days||7)+'일, 참여자에게 푸시). 조정 신청·진행·결과는 공식 통지를 받은 날 단계를 바꿔요(참여자에게 푸시). 단계·마감·메모는 바꾸면 바로 저장되고, 날짜 칸을 누르면 고칠 수 있어요.'+(S.stgMsg?'<br><b style="color:'+(S.stgErr?'#b42318':'var(--teal2)')+'">'+esc(S.stgMsg)+'</b>':'')+'</div>';
-  h+='<div class="kgrid">'+kpi('사고',(S.inc||[]).length+'건','')+kpi('참여 신청',tot+'건',(gs.members!=null?'신청 회원 '+gs.members+'명':''))+kpi('참여 신청 사고',g.rows.length+'건','')+kpi('모임 성립 ('+gm+'명)',g.rows.filter(function(x){return x.stage&&x.stage!=='접수'}).length+'건','')+'</div>';
+  h+='<div class="kgrid">'+kpi('사고',(S.inc||[]).length+'건','')+kpi('총 참여 수',tot+'건',(gs.members!=null?'신청 회원 '+gs.members+'명':''))+kpi('신청 사고 건수',g.rows.filter(function(x){return +x.n>0}).length+'건','')+kpi('모임 성립 ('+gm+'명)',g.rows.filter(function(x){return x.stage&&x.stage!=='접수'}).length+'건','')+'</div>';
   var q=(S.stgQ||'').trim(),fs=S.stgF||'',st=S.incSt||'',only=S.stgOnly===true;
   var sts={};(S.inc||[]).forEach(function(i){var k=String(i.status||'');if(k)sts[k]=(sts[k]||0)+1});
   var all=stgRowsAll(g),vic=function(i){var v=Number(i.victims);return v>0&&i.unit!=='곳'?v:0};
