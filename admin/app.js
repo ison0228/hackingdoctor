@@ -36,7 +36,7 @@ document.addEventListener('submit',function(e){var f=e.target;if(!f||f.id!=='adm
  sb.auth.signInWithPassword({email:em,password:pw}).then(function(r){if(r.error){var m=String(r.error.message||'');S.admErr=/invalid/i.test(m)?'이메일 또는 비밀번호가 맞지 않아요.':/rate|too many/i.test(m)?'너무 여러 번 시도했어요. 잠시 뒤 다시 해 주세요.':'로그인하지 못했어요. ('+m.slice(0,60)+')';render()}})});
 
 /* ---- 메뉴·라우팅 ---- */
-var MENU=[['현황',[['dash','대시보드']]],['회원',[['mem','회원'],['stage','참여 관리'],['crep','댓글 관리']]],['사고',[['inc','사고 관리'],['collect','수집']]],['시스템',[['sys','운영 설정'],['legacy','구 관리자 화면']]]];
+var MENU=[['현황',[['dash','대시보드']]],['회원',[['mem','회원'],['stage','참여 관리'],['crep','댓글 관리']]],['사고',[['inc','사고 관리'],['collect','수집']]],['시스템',[['notice','공지사항'],['sys','운영 설정'],['legacy','구 관리자 화면']]]];
 function tabFromHash(){var h=(location.hash||'').replace(/^#/,'');var ok=MENU.some(function(g){return g[1].some(function(t){return t[0]===h})});return ok?h:'dash'}
 window.addEventListener('hashchange',function(){S.otab=tabFromHash();render()});S.otab=tabFromHash();
 function side(){var nCr=(S.cmRep||[]).length+(S.cmRev||[]).length;
@@ -47,7 +47,7 @@ function topbar(){return '<header class="tb"><a href="/?ui=test" class="brand" t
 function render(){var app=document.getElementById('app');if(!app)return;
  if(!S.uid||!S.sbAdmin){app.innerHTML=admLoginForm();return}
  var pane='';
- switch(S.otab){case 'dash':pane=admDashPane();break;case 'inc':pane=admIncPane();break;case 'collect':pane=admCollectPane();break;case 'stage':pane=admStagePane();break;case 'crep':pane=admCrepPane();break;case 'mem':pane=admMemPane();break;case 'sys':pane=admSysPane();break;case 'legacy':pane=admLegacyPane();break;default:pane=admDashPane()}
+ switch(S.otab){case 'dash':pane=admDashPane();break;case 'inc':pane=admIncPane();break;case 'collect':pane=admCollectPane();break;case 'stage':pane=admStagePane();break;case 'crep':pane=admCrepPane();break;case 'mem':pane=admMemPane();break;case 'sys':pane=admSysPane();break;case 'notice':pane=admNoticePane();break;case 'legacy':pane=admLegacyPane();break;default:pane=admDashPane()}
  app.innerHTML=topbar()+'<div class="wrap">'+side()+'<main class="main">'+(S.msg?'<div class="note" style="margin-bottom:10px">'+esc(S.msg)+' <button class="tlink" data-act="msgx">닫기</button></div>':'')+pane+'</main></div>'+memModal()}
 window.render=render;
 
@@ -112,11 +112,29 @@ function admAccountsCard(){var l=S.admList;
  return '<div class="muted" style="line-height:1.7;margin-bottom:8px">최고관리자(super)는 운영자 지정·해제와 운영 설정 변경, 관리자(admin)는 단계·마감·신청자·댓글 관리를 해요. 계정은 Supabase &gt; Authentication &gt; Users 에서 이메일·비밀번호로 먼저 만들고 여기서 지정해요.</div>'
  +(l&&l.length?'<table><tr><th>이메일</th><th>역할</th><th>마지막 로그인</th><th></th></tr>'+l.map(function(a){return '<tr><td>'+esc(a.email||'(소셜 계정)')+(a.nick?' <span class="muted">'+esc(a.nick)+'</span>':'')+'</td><td style="text-align:center">'+(a.role==='super'?'최고관리자':'관리자')+'</td><td style="text-align:center">'+(a.last_sign_in_at?admKst(a.last_sign_in_at):'-')+'</td><td style="text-align:right">'+(S.sbSuper&&a.role!=='super'&&a.email?'<button class="btn sm sec" data-act="admrevoke" data-v="'+esc(a.email)+'">해제</button>':'')+'</td></tr>'}).join('')+'</table>':'<div class="muted">불러오는 중…</div>')
  +(S.sbSuper?'<div class="row" style="margin-top:10px"><input id="adm_em" type="email" placeholder="운영자 이메일" style="flex:1;min-width:200px"><select id="adm_role"><option value="admin">관리자</option><option value="super">최고관리자</option></select><button class="btn sm" data-act="admgrant">지정</button></div>':'')}
+/* ---------- 공지사항 ---------- */
+function noticeLoad(){if(!sb)return;S.ntBusy=true;sb.rpc('admin_notices').then(function(r){S.ntBusy=false;S.nts=r.error?[]:(r.data||[]);S.ntErr=r.error?String(r.error.message||''):'';render()})}
+function admNoticePane(){if(S.nts===undefined){S.nts=null;noticeLoad()}var l=S.nts||[],ed=S.ntEd;
+ var h='<h2>공지사항</h2><div class="muted" style="margin-bottom:10px">마이페이지 → 도움 → 공지사항에 보여요. 공개로 저장한 것만 회원에게 보이고, 고정은 목록 맨 위에 올라가요. 본문은 줄바꿈 그대로 표시되고 링크(https://…)는 자동으로 눌러져요.</div>';
+ if(ed){var n=ed.id?l.filter(function(x){return x.id===ed.id})[0]||{}:{};
+  h+='<div class="card"><h3 style="margin-top:0">'+(ed.id?'공지 수정':'새 공지')+'</h3><label class="f">제목<input id="ntt" maxlength="80" value="'+esc(ed.title!=null?ed.title:(n.title||''))+'"></label><label class="f" style="margin-top:8px">본문<textarea id="ntb" rows="12" style="width:100%">'+esc(ed.body!=null?ed.body:(n.body||''))+'</textarea></label>'
+   +'<div class="row" style="margin-top:8px"><label><input type="checkbox" id="ntp"'+((ed.published!=null?ed.published:n.published)?' checked':'')+'> 공개</label><label><input type="checkbox" id="ntn"'+((ed.pinned!=null?ed.pinned:n.pinned)?' checked':'')+'> 상단 고정</label></div>'
+   +'<div class="row" style="margin-top:10px"><button class="btn sm" data-act="ntsave"'+(S.ntBusy?' disabled':'')+'>저장</button><button class="btn sm sec" data-act="ntcancel">취소</button>'+(ed.id?'<button class="btn sm sec" style="margin-left:auto;color:var(--red)" data-act="ntdel" data-id="'+ed.id+'">삭제</button>':'')+(S.ntMsg?'<span class="muted">'+esc(S.ntMsg)+'</span>':'')+'</div></div>'}
+ else h+='<div class="row" style="margin-bottom:10px"><button class="btn sm" data-act="ntnew">새 공지 쓰기</button>'+(S.ntErr?'<span class="err">'+esc(S.ntErr)+'</span>':'')+(S.ntMsg?'<span class="muted">'+esc(S.ntMsg)+'</span>':'')+'</div>';
+ h+='<div class="card" style="padding:0"><table><thead><tr><th>제목</th><th>상태</th><th>공개일</th><th>수정일</th><th></th></tr></thead><tbody>'+(S.nts===null?'<tr><td colspan="5" class="muted">불러오는 중…</td></tr>':(l.length?l.map(function(x){return '<tr><td>'+(x.pinned?'<span class="tag">고정</span> ':'')+esc(x.title)+'</td><td>'+(x.published?'<span class="tag ok">공개</span>':'<span class="tag">비공개</span>')+'</td><td>'+(x.published_at?admKst(x.published_at):'-')+'</td><td>'+admKst(x.updated_at)+'</td><td><button class="btn sm sec" data-act="ntedit" data-id="'+x.id+'">수정</button></td></tr>'}).join(''):'<tr><td colspan="5" class="muted">공지가 없어요.</td></tr>'))+'</tbody></table></div>';
+ return h}
 function admLegacyPane(){return '<h2>구 관리자 화면</h2><div class="card"><div class="muted" style="line-height:1.8">2026-12-10까지 쓰던 관리자 화면을 <b>/admin-legacy/</b>에 그대로 보존했어요(기능 추가 없음, 참고용). 로그인은 같은 운영자 계정으로 돼요. 방패 점수·평가 기준·모임방·접수 큐·사이트 문서 같은 옛 기능은 거기서 볼 수 있어요.</div><div class="row" style="margin-top:12px"><a class="btn" href="/admin-legacy/" target="_blank" rel="noopener">구 관리자 화면 열기 ↗</a></div></div>'}
 
 /* ---- 공통 클릭 ---- */
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-act]');if(!t)return;var a=t.getAttribute('data-act');
  if(a==='logout'){e.stopImmediatePropagation();sb&&sb.auth.signOut();return}
+ if(a==='ntnew'){S.ntEd={id:null};S.ntMsg='';render();return}
+ if(a==='ntedit'){S.ntEd={id:+t.getAttribute('data-id')};S.ntMsg='';render();return}
+ if(a==='ntcancel'){S.ntEd=null;S.ntMsg='';render();return}
+ if(a==='ntsave'){e.stopImmediatePropagation();if(!sb||!S.ntEd||S.ntBusy)return;var tt=document.getElementById('ntt'),tb=document.getElementById('ntb'),tp=document.getElementById('ntp'),tn=document.getElementById('ntn');if(!tt||!tt.value.trim()){S.ntMsg='제목을 적어 주세요.';render();return}
+  S.ntEd.title=tt.value;S.ntEd.body=tb?tb.value:'';S.ntEd.published=!!(tp&&tp.checked);S.ntEd.pinned=!!(tn&&tn.checked);S.ntBusy=true;S.ntMsg='저장 중…';render();
+  sb.rpc('notice_save',{p_id:S.ntEd.id,p_title:S.ntEd.title.trim(),p_body:S.ntEd.body,p_published:S.ntEd.published,p_pinned:S.ntEd.pinned}).then(function(r){S.ntBusy=false;if(r.error){S.ntMsg='저장하지 못했어요: '+String(r.error.message||'');render();return}S.ntEd=null;S.ntMsg='저장했어요.';noticeLoad()});return}
+ if(a==='ntdel'){e.stopImmediatePropagation();if(!sb)return;var did=+t.getAttribute('data-id');if(!confirm('이 공지를 삭제할까요? 회원 화면에서 바로 사라져요.'))return;sb.rpc('notice_del',{p_id:did}).then(function(r){if(r.error){S.ntMsg='삭제하지 못했어요: '+String(r.error.message||'');render();return}S.ntEd=null;S.ntMsg='삭제했어요.';noticeLoad()});return}
  if(a==='docsave'){e.stopImmediatePropagation();if(!sb||!S.sbSuper)return;var ta=document.getElementById('docbody'),body=ta?ta.value:'';if(!body.trim()){S.docMsg='내용이 비어 있어요.';render();return}if(!confirm(DOCN[S.docSel]+'을(를) 저장하고 공개 화면에 바로 반영할까요?'))return;S.docMsg='저장 중…';render();sb.from('legal_docs').upsert({slug:S.docSel,title:DOCN[S.docSel],body:body,updated_at:new Date().toISOString()}).then(function(r){if(r.error){S.docMsg='저장하지 못했어요: '+String(r.error.message||'')}else{delete S.docDraft[S.docSel];S.docMsg='저장했어요. 공개 화면에 반영됐어요.';docsLoad()}render()});return}
  if(a==='nickset'){e.stopImmediatePropagation();var nuid=t.getAttribute('data-uid'),cur=t.getAttribute('data-n')||'';var nv=prompt('새 닉네임(2~12자, 한글·영문·숫자). 비워 두면 새 랜덤 닉네임을 줘요.',cur);if(nv===null||!sb)return;
   sb.rpc('admin_nick_set',{p_uid:nuid,p_nick:nv.trim()}).then(function(r){if(r.error){alert(r.error.message||'바꾸지 못했어요.');return}alert('닉네임을 "'+r.data+'"(으)로 바꿨어요.');

@@ -1,0 +1,3 @@
+-- 공지사항 (2026-12-11). Supabase에 적용됨.
+-- 표 notices: 운영자가 쓰고(admin_notices/notice_save/notice_del), 회원은 공개된 것만(notices_list/notice_one).
+-- 삭제는 deleted_at 표시(소프트). 본문은 줄바꿈 그대로, https 링크는 화면에서 자동 링크.

@@ -41,7 +41,7 @@ function doShareKakao(i){var url=shareUrl(i),lk={mobileWebUrl:url,webUrl:url};
   if(Object.keys(social).length)pay.social=social;
   try{K.Share.sendDefault(pay)}catch(e){doShare(i)}})}
 var CHEV='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
-var ROUTES={main:'#/test',feed:'#/test/feed',list:'#/test/list',inc:'#/test/inc/',applied:'#/test/applied',appliedOne:'#/test/applied/',notice:'#/test/notice',sw:'#/test/_switch',menu:'#/test/menu',me:'#/test/me',doc:'#/test/doc/'};
+var ROUTES={main:'#/test',feed:'#/test/feed',list:'#/test/list',inc:'#/test/inc/',applied:'#/test/applied',appliedOne:'#/test/applied/',notice:'#/test/notice',sw:'#/test/_switch',menu:'#/test/menu',me:'#/test/me',doc:'#/test/doc/',notices:'#/test/notices',noticeOne:'#/test/notices/'};
 var STAGES=['접수','모임 성립','조정 신청','조정 진행','조정 결과'];
 var DIS='과거 사례 기반 AI 추정치이며 실제 결과와 다를 수 있어요. 법률 판단이 아니에요.';
 var T={mb:[],pc:[],ext:{},st:null,cfg:{groupMin:50,deadlineDays:7,openTest:true},loaded:false,sheet:null,agree:true,msg:'',sort:LS('hd_test_sort','new'),cat:LS('hd_test_cat','all'),q:'',
@@ -335,7 +335,7 @@ var MI={user:'<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/><path d="M4 21c0-4 
  chat:'<path d="M21 12a8 8 0 0 1-8 8H6l-3 3V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/>',bell:'<path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4z"/><path d="M10 21h4"/>',
  card:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="12" r="2"/><path d="M13 10h5M13 14h5"/>',doc:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
  shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7"/><path d="M12 17h.01"/>',
- biz:'<path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-5h6v5"/>',pen:'<path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M13 7l3 3"/>',admin:'<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.5-2.4.9a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.5a7 7 0 0 0-2 1.2l-2.4-.9-2 3.5 2 1.5A7 7 0 0 0 5 12a7 7 0 0 0 .1 1.2l-2 1.5 2 3.5 2.4-.9a7 7 0 0 0 2 1.2L10 21h4l.5-2.5a7 7 0 0 0 2-1.2l2.4.9 2-3.5-2-1.5A7 7 0 0 0 19 12z"/>'};
+ notice:'<path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a3 3 0 0 1 0 6"/><path d="M18 6a7 7 0 0 1 0 12"/>',biz:'<path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-5h6v5"/>',pen:'<path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M13 7l3 3"/>',admin:'<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.5-2.4.9a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.5a7 7 0 0 0-2 1.2l-2.4-.9-2 3.5 2 1.5A7 7 0 0 0 5 12a7 7 0 0 0 .1 1.2l-2 1.5 2 3.5 2.4-.9a7 7 0 0 0 2 1.2L10 21h4l.5-2.5a7 7 0 0 0 2-1.2l2.4.9 2-3.5-2-1.5A7 7 0 0 0 19 12z"/>'};
 function mico(k){return '<span class="tmic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+MI[k]+'</svg></span>'}
 function mitem(h,ic,t,d,right,act){var ext=/^\//.test(h)&&!/^\/#/.test(h);var tag=h?'a':'div';return '<'+tag+' class="tmi"'+(h?' href="'+esc(h)+'"':'')+(ext?' target="_blank" rel="noopener noreferrer"':'')+(act?' data-t="'+act+'"':'')+'>'+mico(ic)+'<span class="tmix"><b>'+t+'</b>'+(d?'<small>'+d+'</small>':'')+'</span>'+(right||'')+'<span class="tmiv" aria-hidden="true">›</span></'+tag+'>'}
 function mgroup(title,items){return '<div class="tmg"><div class="tmgt">'+title+'</div><div class="card tmgc">'+items.join('')+'</div></div>'}
@@ -359,7 +359,8 @@ function vMenuT(){ /* T6 마이페이지 */
   mitem(ROUTES.notice,'bell','알림 설정','앱 알림 켜기 · 받을 알림 종류 고르기','','nsetgo'),
   mitem(KAKAO_CHANNEL?kakaoChannelUrl():'','chat','카카오톡 채널',kf?'추가됨 · 새 소식을 카톡으로 받아요':'채널을 추가하면 새 소식을 카톡으로 받아요',kf?'<span class="tag ok">추가됨</span>':'',KAKAO_CHANNEL?'kch':'')]);
  h+=mgroup('도움',[
-  mitem('#/b','biz','기업·기관 서비스','거래처 사고 조회 · 사고 대응 안내'),
+  mitem(ROUTES.notices,'notice','공지사항','서비스 소식 · 점검 안내'),
+  /* mitem('#/b','biz','기업·기관 서비스','거래처 사고 조회 · 사고 대응 안내'),  기관 페이지 손본 뒤 다시 켬 (12-11 대표) */
   mitem(KAKAO_CHANNEL||'','help','문의하기','카카오톡 채널로 의견을 남겨요')]);
  if(HD.S.admin)h+=mgroup('운영',[mitem('/admin/','admin','운영자 화면','운영자 전용')]);
  h+='<div class="tmpf"><a href="'+ROUTES.doc+'terms">이용약관</a><span>|</span><a href="'+ROUTES.doc+'privacy">개인정보처리방침</a>'+(real?'<span>|</span><button type="button" class="tlink" data-a="logout">로그아웃</button><span>|</span><a href="'+ROUTES.me+'">계정 삭제</a>':'')+'</div>';
@@ -367,6 +368,21 @@ function vMenuT(){ /* T6 마이페이지 */
  if(T.nickSheet&&real)h+=nickSheet();
  return h+'</div>'+tnav('menu')}
 function nickLoad(force){var sb=HD.sb&&HD.sb(),uid=HD.S.userObj&&HD.S.userObj.id;if(!sb||!uid)return;if(T.nick&&T.nickUid!==uid){T.nick=null}if(T.nick&&!force)return;if(T.nickBusy)return;T.nickBusy=true;T.nickUid=uid;sb.rpc('nick_me').then(function(r){T.nickBusy=false;if(r&&!r.error&&r.data){T.nick=r.data;HD.render()}})}
+function fmtBody(t){return esc(t||'').replace(/(https?:\/\/[^\s<]+)/g,function(u){return '<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+u+'</a>'}).replace(/\n/g,'<br>')}
+function noticesLoad(force){var sb=HD.sb&&HD.sb();if(!sb){if(!T.ntWait){T.ntWait=true;setTimeout(function(){HD.render()},500)}return}if(T.nts&&!force)return;if(T.ntsBusy)return;T.ntsBusy=true;sb.rpc('notices_list',{p_limit:50,p_offset:0}).then(function(r){T.ntsBusy=false;T.nts=r.error?[]:(r.data||[]);HD.render()},function(){T.ntsBusy=false;T.nts=[];HD.render()})}
+function vNoticesT(){noticesLoad();var l=T.nts;
+ var h=bar('공지사항',ROUTES.menu)+'<div class="pg tpad">';
+ if(!l)h+='<div class="card muted">불러오는 중…</div>';
+ else if(!l.length)h+='<div class="card muted">아직 공지가 없어요.</div>';
+ else h+='<div class="card tmgc">'+l.map(function(n){return '<a class="tmi" href="'+ROUTES.noticeOne+n.id+'"><span class="tmix"><b>'+(n.pinned?'<span class="tag" style="margin-right:6px">고정</span>':'')+esc(n.title)+'</b><small>'+esc(HD.dfull(n.published_at))+'</small></span><span class="tmiv" aria-hidden="true">›</span></a>'}).join('')+'</div>';
+ return h+'</div>'+tnav('menu')}
+function vNoticeOneT(id){var sb=HD.sb&&HD.sb();T.ntOne=T.ntOne||{};var d=T.ntOne[id];
+ if(!d){if(sb){T.ntOne[id]={state:'loading'};sb.rpc('notice_one',{p_id:+id}).then(function(r){T.ntOne[id]=(r.error||!r.data||!r.data[0])?{state:'err'}:r.data[0];HD.render()})}else if(!T.ntWait){T.ntWait=true;setTimeout(function(){HD.render()},500)}}
+ var h=bar('공지사항',ROUTES.notices)+'<div class="pg tpad">';
+ if(!d||d.state==='loading')h+='<div class="card muted">불러오는 중…</div>';
+ else if(d.state==='err')h+='<div class="card muted">공지를 찾지 못했어요.</div>';
+ else h+='<div class="card tdoc"><h1 style="font-size:18px">'+esc(d.title)+'</h1><div class="muted" style="font-size:12.5px;margin-bottom:12px">'+esc(HD.dfull(d.published_at))+(d.updated_at&&d.updated_at.slice(0,10)!==(d.published_at||'').slice(0,10)?' · 수정 '+esc(HD.dfull(d.updated_at)):'')+'</div><div>'+fmtBody(d.body)+'</div></div>';
+ return h+'</div>'+tnav('menu')}
 var DOCS={terms:['이용약관','/terms.html'],privacy:['개인정보처리방침','/privacy.html']};
 function docLoad(slug){T.docs=T.docs||{};if(T.docs[slug]&&T.docs[slug].state!=='err')return;T.docs[slug]={state:'loading'};
  var done=function(d){T.docs[slug]=d;HD.render()};
@@ -409,6 +425,7 @@ function view(p){srv.sync();if(HD.S.loaded&&T.loaded&&!T.swept){T.swept=true;try
  if(r==='_switch')return vSwitch();
  if(r==='menu')return vMenuT();
  if(r==='doc')return vDocT(id);
+ if(r==='notices')return id?vNoticeOneT(id):vNoticesT();
  if(r==='me')return vMeT();
  if(r==='applied'&&!logged()){HD.need(location.hash);return vFeed()} /* 내 참여만 로그인 필요. 홈·목록·상세·알림은 로그인 없이 열람 */
  if(r==='feed')return vFeed();if(r==='list')return vListT();if(r==='inc')return vIncT(id);if(r==='applied')return vApplied(id);if(r==='notice')return vNoticeT();
