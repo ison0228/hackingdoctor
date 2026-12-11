@@ -64,6 +64,9 @@ def leaked_items(i, ext):
         t = re.sub(r'^[^:]{1,8}:\s*', '', t)
         t = re.sub(r'^\s*(등|외)\s*|[()\s]+$', '', t).strip()
         t = re.sub(r'\s*(등|외)\s*\d*\s*(건|종|개|가지)?$', '', t).strip()
+        t = re.sub(r'\s*(약\s*)?\d[\d,.]*\s*(만|천)?\s*(건|명|개|종|가지|회)$', '', t).strip()
+        if len(t) > 12 and re.search(r'의\s+\S', t):
+            t = re.sub(r'^.*의\s+', '', t)
         if not t or len(t) > 18 or re.match(r'^\d+(명|건|개|만|천)', t):
             continue
         if re.search(r'확인|미공개|불명|조사|보도|정황|규모|추정|여부|않|없|가능성|기준|전해짐|협박|함께|주로|열람', t):
