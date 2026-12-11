@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Fri, 11 Dec 2026 15:26:45 +0900</lastBuildDate><item><title>[새 사고] 숭실대학교</title><link>https://hackingdoctor365.co.kr/#room-ssu_univ</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-ssu_univ</guid><pubDate>Fri, 11 Dec 2026 09:56:35 +0900</pubDate><category>교육</category><category>확인 중</category><description>숭실대학교가 클라우드 인프라에서 운영하던 일부 서버가 외부 공격을 받아 학생·교직원·졸업생 31,718명의 정보가 유출됐다고 12월 10일 홈페이지에 알렸어요. 클라우드 사업자가 공격 차단과 침해 경로 제거를 마쳤고, 학교는 추가 피해를 조사 중이에요.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Fri, 11 Dec 2026 16:26:52 +0900</lastBuildDate><item><title>[새 사고] 숭실대학교</title><link>https://hackingdoctor365.co.kr/#room-ssu_univ</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-ssu_univ</guid><pubDate>Fri, 11 Dec 2026 09:56:35 +0900</pubDate><category>교육</category><category>확인 중</category><description>숭실대학교가 클라우드 인프라에서 운영하던 일부 서버가 외부 공격을 받아 학생·교직원·졸업생 31,718명의 정보가 유출됐다고 12월 10일 홈페이지에 알렸어요. 클라우드 사업자가 공격 차단과 침해 경로 제거를 마쳤고, 학교는 추가 피해를 조사 중이에요.
 
 해야 할 일: 숭실대를 사칭한 문자·메일의 링크를 누르지 마세요 / 같은 비밀번호를 쓰는 다른 서비스 비밀번호를 바꾸세요
 
@@ -75,7 +75,7 @@
 
 해야 할 일: 링크를 사칭한 안내 문자·메일의 링크를 누르지 마세요 / 매장 관리 계정 비밀번호를 바꾸고 같은 비밀번호를 쓰는 다른 서비스도 함께 바꾸세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-lynk_pos</description></item><item><title>[새 사고] 웅진프리드라이프</title><link>https://hackingdoctor365.co.kr/#room-woongjin_freedlife</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-woongjin_freedlife</guid><pubDate>Wed, 09 Dec 2026 15:15:43 +0900</pubDate><category>상조·서비스</category><category>확인 중</category><description>웅진프리드라이프가 12월 7일 비정상적인 외부 접근을 확인했다고 밝혀 12월 9일 보도됐습니다. 개인정보 유출 여부와 범위는 확인되지 않았고, 회사는 개인정보위·KISA 신고 절차를 진행하며 전체 고객에게 안내 중이라고 전해졌습니다.
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-lynk_pos</description></item><item><title>[새 사고] 웅진프리드라이프</title><link>https://hackingdoctor365.co.kr/#room-woongjin_freedlife</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-woongjin_freedlife</guid><pubDate>Wed, 09 Dec 2026 15:15:43 +0900</pubDate><category>상조·서비스</category><category>확인 중</category><description>웅진프리드라이프가 12월 7일 비정상적인 외부 접근을 확인했다고 밝혀 12월 9일 보도됐어요. 개인정보 유출 여부와 범위는 확인되지 않았고, 회사는 개인정보위·KISA 신고 절차를 진행하며 전체 고객에게 안내 중이라고 전해졌어요.
 
 해야 할 일: 웅진프리드라이프를 사칭한 문자·전화의 링크와 요구에 응하지 마세요
 
@@ -95,7 +95,7 @@
 
 해야 할 일: KCC를 사칭한 연락·문자의 링크를 누르지 마세요 / 차량번호와 연락처가 포함됐으므로 운송·배송을 사칭한 연락에 주의하세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-kcc</description></item><item><title>[새 사고] 현대카드</title><link>https://hackingdoctor365.co.kr/#room-hyundaicard</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-hyundaicard</guid><pubDate>Tue, 08 Dec 2026 18:12:11 +0900</pubDate><category>금융</category><category>확인 중</category><description>현대카드의 가맹점 적립률 조회 페이지에서 외부의 대량 조회로 가맹점주 약 80만 명의 정보가 유출됐다고 2026년 12월 8일 보도됐습니다. 회사는 금융감독원과 개인정보위에 신고하고 대상 가맹점주에게 이메일·문자로 개별 안내 중이라고 밝혔습니다.
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-kcc</description></item><item><title>[새 사고] 현대카드</title><link>https://hackingdoctor365.co.kr/#room-hyundaicard</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-hyundaicard</guid><pubDate>Tue, 08 Dec 2026 18:12:11 +0900</pubDate><category>금융</category><category>확인 중</category><description>현대카드의 가맹점 적립률 조회 페이지에서 외부의 대량 조회로 가맹점주 약 80만 명의 정보가 유출됐다고 2026년 12월 8일 보도됐어요. 회사는 금융감독원과 개인정보위에 신고하고 대상 가맹점주에게 이메일·문자로 개별 안내 중이라고 밝혔어요.
 
 해야 할 일: 현대카드·가맹점 계약을 사칭해 계좌·적립 관련 정보를 묻는 문자·전화에 주의하세요 / 자택 주소·연락처가 포함됐으므로 낯선 방문·연락에 응하지 마세요
 
@@ -167,7 +167,7 @@
 
 해야 할 일: LG에너지솔루션 임직원을 사칭한 전화·메일에 주의하세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-lgensol_staff</description></item><item><title>[새 사고] LG에너지솔루션</title><link>https://hackingdoctor365.co.kr/#room-lgensol</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-lgensol</guid><pubDate>Mon, 07 Dec 2026 11:42:00 +0900</pubDate><category>제조·배터리</category><category>확인 중</category><description>LG에너지솔루션이 12월 6일 새벽 외부 사이버 공격을 확인하고 국내외 네트워크를 차단해 오창 공장 등 15개 생산시설의 가동이 멈췄다고 12월 7일 공시했습니다. 회사는 랜섬웨어로 추정하며, 개인정보 유출은 확인되지 않았다고 밝혔습니다.
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-lgensol_staff</description></item><item><title>[새 사고] LG에너지솔루션</title><link>https://hackingdoctor365.co.kr/#room-lgensol</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-lgensol</guid><pubDate>Mon, 07 Dec 2026 11:42:00 +0900</pubDate><category>제조·배터리</category><category>확인 중</category><description>LG에너지솔루션이 12월 6일 새벽 외부 사이버 공격을 확인하고 국내외 네트워크를 차단해 오창 공장 등 15개 생산시설의 가동이 멈췄다고 12월 7일 공시했어요. 회사는 랜섬웨어로 추정하며, 개인정보 유출은 확인되지 않았다고 밝혔어요.
 
 해야 할 일: LG에너지솔루션 임직원·협력사를 사칭한 메일·문자의 링크와 첨부파일을 열지 마세요 / 이번 사고는 개인정보 유출이 확인되지 않은 사이버 공격 사고입니다. 조사 결과에 따라 달라질 수 있습니다
 
@@ -175,7 +175,7 @@
 
 해야 할 일: NHN클라우드를 쓰는 서비스라면 접속 키·계정 비밀번호를 점검하고 공식 공지를 확인하세요 / NHN클라우드를 사칭한 안내 메일·문자의 링크는 누르지 마세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-nhncloud</description></item><item><title>[새 사고] DHL코리아</title><link>https://hackingdoctor365.co.kr/#room-dhl_korea</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-dhl_korea</guid><pubDate>Mon, 07 Dec 2026 06:10:05 +0900</pubDate><category>물류</category><category>확인 중</category><description>DHL코리아 임직원 정보가 두 차례 유출된 사실이 12월 7일 보도됐습니다. 설문조사 위탁업체 사고와 교육관리 시스템(위탁사 운영 DB) 무단 접근이 각각 있었고, 후자는 최소 1,031명 정보가 해당합니다.
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-nhncloud</description></item><item><title>[새 사고] DHL코리아</title><link>https://hackingdoctor365.co.kr/#room-dhl_korea</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-dhl_korea</guid><pubDate>Mon, 07 Dec 2026 06:10:05 +0900</pubDate><category>물류</category><category>확인 중</category><description>DHL코리아 임직원 정보가 두 차례 유출된 사실이 12월 7일 보도됐어요. 설문조사 위탁업체 사고와 교육관리 시스템(위탁사 운영 DB) 무단 접근이 각각 있었고, 후자는 최소 1,031명 정보가 해당해요.
 
 해야 할 일: DHL을 사칭한 이메일·메신저의 링크와 첨부파일에 주의하세요
 
