@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'img', 'share')
-W, H = 800, 400
+W, H = 1200, 630
 
 def font_path(weight):
     cands = [f'/usr/share/fonts/opentype/noto/NotoSansCJK-{weight}.ttc',
@@ -95,8 +95,8 @@ def bg():
             r = int(15 + (31 - 15) * t); g = int(61 + (111 - 61) * t); b = int(62 + (107 - 62) * t)
             px[x, y] = (r, g, b)
     d = ImageDraw.Draw(im, 'RGBA')
-    d.ellipse((560, -160, 980, 260), fill=(255, 255, 255, 14))
-    d.ellipse((-120, 260, 240, 620), fill=(255, 255, 255, 10))
+    d.ellipse((840, -240, 1470, 390), fill=(255, 255, 255, 14))
+    d.ellipse((-180, 410, 360, 950), fill=(255, 255, 255, 10))
     return im
 
 def fit(draw, text, weight, max_w, start, min_size=28):
@@ -115,46 +115,48 @@ def ellipsize(draw, text, f, max_w):
         text = text[:-1]
     return text + '…'
 
+# 카카오톡이 위아래를 잘라 보여줄 수 있어 글자는 세로 15%~85% 띠(95~535) 안에만 둔다
 def brand(d):
-    d.rounded_rectangle((40, 36, 262, 76), radius=20, fill=(255, 255, 255, 28))
-    d.text((60, 44), '해킹닥터 · 개인정보 유출 사고', font=F('Medium', 20), fill=(234, 246, 241))
+    d.rounded_rectangle((60, 100, 420, 150), radius=25, fill=(255, 255, 255, 34))
+    d.text((84, 109), '해킹닥터 · 개인정보 유출 사고', font=F('Medium', 25), fill=(240, 250, 246))
 
 def card_incident(i, ext):
     im = bg(); d = ImageDraw.Draw(im, 'RGBA')
     brand(d)
     name = str(i.get('name') or '').split(' (')[0]
-    f1 = fit(d, name, 'Black', 700, 66, 40)
-    d.text((40, 96), name, font=f1, fill=(255, 255, 255))
-    y = 96 + f1.size + 18
+    f1 = fit(d, name, 'Black', 1080, 96, 56)
+    d.text((60, 168), name, font=f1, fill=(255, 255, 255))
+    y = 168 + f1.size + 22
     vt = vic_text(i)
     if vt:
-        f2 = F('Bold', 40)
-        d.text((40, y), vt + ' 피해', font=f2, fill=(255, 221, 87))
-        y += 58
+        f2 = F('Bold', 58)
+        d.text((60, y), vt + ' 피해', font=f2, fill=(255, 224, 92))
+        y += 80
     items = leaked_items(i, ext)
     if items:
-        f3 = F('Regular', 26)
-        txt = ' · '.join(items[:4]) + (f' 외 {len(items) - 4}개' if len(items) > 4 else '') + ' 유출'
-        d.text((40, y), ellipsize(d, txt, f3, 720), font=f3, fill=(214, 232, 226))
+        f3 = F('Medium', 36)
+        txt = ' · '.join(items[:3]) + (f' 외 {len(items) - 3}건' if len(items) > 3 else '') + ' 유출'
+        d.text((60, y), ellipsize(d, txt, f3, 1080), font=f3, fill=(226, 240, 234))
+        y += 54
     fd = first_date(i)
-    if fd:
-        d.text((40, 340), '피해 발생 ' + fd, font=F('Regular', 20), fill=(180, 208, 200))
     cta = '내 정보도 털렸을까? →'
-    fc = F('Bold', 22); tw = d.textlength(cta, font=fc)
-    d.rounded_rectangle((W - 40 - tw - 36, 326, W - 40, 370), radius=22, fill=(255, 221, 87))
-    d.text((W - 40 - tw - 18, 334), cta, font=fc, fill=(20, 40, 40))
+    fc = F('Bold', 30); tw = d.textlength(cta, font=fc)
+    d.rounded_rectangle((W - 60 - tw - 52, 468, W - 60, 532), radius=32, fill=(255, 224, 92))
+    d.text((W - 60 - tw - 26, 481), cta, font=fc, fill=(20, 40, 40))
+    if fd:
+        d.text((60, 488), '피해 발생 ' + fd, font=F('Regular', 27), fill=(190, 214, 206))
     return im
 
 def card_default():
     im = bg(); d = ImageDraw.Draw(im, 'RGBA')
     brand(d)
-    d.text((40, 120), '내 정보도', font=F('Black', 72), fill=(255, 255, 255))
-    d.text((40, 206), '털렸을까?', font=F('Black', 72), fill=(255, 221, 87))
-    d.text((40, 318), '개인정보 유출 사고를 함께 확인하고 참여해요', font=F('Regular', 24), fill=(214, 232, 226))
+    d.text((60, 190), '내 정보도', font=F('Black', 104), fill=(255, 255, 255))
+    d.text((60, 310), '털렸을까?', font=F('Black', 104), fill=(255, 224, 92))
+    d.text((60, 460), '개인정보 유출 사고를 함께 확인하고 참여해요', font=F('Medium', 34), fill=(226, 240, 234))
     return im
 
 def content_hash(i, ext):
-    key = json.dumps({'n': i.get('name'), 'v': i.get('victims'), 'u': i.get('unit'), 'vx': i.get('victimsExact'), 'vt': i.get('victimsText'),
+    key = json.dumps({'v': 2, 'n': i.get('name'), 'v': i.get('victims'), 'u': i.get('unit'), 'vx': i.get('victimsExact'), 'vt': i.get('victimsText'),
                       'l': (ext or {}).get('leakedShort') or i.get('leaked'), 'o': i.get('occurred'), 'd': i.get('date')}, ensure_ascii=False, sort_keys=True)
     return hashlib.sha1(key.encode('utf-8')).hexdigest()[:12]
 

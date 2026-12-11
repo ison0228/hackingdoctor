@@ -21,21 +21,23 @@ function kakaoReady(){ /* SDK를 필요할 때만 불러온다 → Promise<Kakao
  kkLoad=new Promise(function(res){var sc=document.createElement('script');sc.src=KAKAO_SDK;sc.async=true;sc.crossOrigin='anonymous';
   sc.onload=function(){try{if(window.Kakao&&!window.Kakao.isInitialized())window.Kakao.init(KAKAO_JS_KEY);res(window.Kakao||null)}catch(e){res(null)}};sc.onerror=function(){kkLoad=null;res(null)};document.head.appendChild(sc)});
  return kkLoad}
-var SHARE_IDX=null;function shareIdx(){if(SHARE_IDX===null){SHARE_IDX={};fetch('/img/share/index.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){SHARE_IDX={};(j&&j.ids||[]).forEach(function(x){SHARE_IDX[x]=1})}).catch(function(){})}return SHARE_IDX}
-function shareImg(i){var m=shareIdx();return location.origin+'/img/share/'+(m&&m[i.id]?encodeURIComponent(i.id):'default')+'.png'}
-function shareDesc(i){var es=estOf(i),items=leakedItems(i),vt=vicApprox(i),cnt=applicantCounts(i.id).count,parts=[];
+var SHARE_IDX=null;function shareIdx(){if(SHARE_IDX===null){SHARE_IDX={};fetch('/img/share/index.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){SHARE_IDX=(j&&j.hash)||{}}).catch(function(){})}return SHARE_IDX}
+function shareImg(i){var m=shareIdx(),h=m&&m[i.id];return location.origin+'/img/share/'+(h?encodeURIComponent(i.id)+'.png?v='+h:'default.png')}
+function leakedShare(i){var items=leakedItems(i);if(!items.length)return '';return items.slice(0,3).map(function(x){return x.t}).join('·')+(items.length>3?' 외 '+(items.length-3)+'건':'')}
+function shareDesc(i){var vt=vicApprox(i),cnt=applicantCounts(i.id).count,parts=[];
  if(vt&&vt!=='확인 중')parts.push(vt+' 피해');
- if(items.length)parts.push((items.length<=3?items.map(function(x){return x.t}).join('·'):items.slice(0,2).map(function(x){return x.t}).join('·')+' 등 '+items.length+'개 항목')+' 유출');
+ var lk=leakedShare(i);if(lk)parts.push(lk+' 유출');
  if(cnt>0)parts.push('지금 '+cnt+'명이 함께 참여 중');
- if(es.max)parts.push('비슷한 사례 최대 '+E.manwon(es.max));
  return parts.join(' · ')}
 function doShareKakao(i){var url=shareUrl(i),lk={mobileWebUrl:url,webUrl:url};
  kakaoReady().then(function(K){if(!K||!K.Share){doShare(i);return}
-  var soc=(window.HDSocial&&HDSocial.counts)?HDSocial.counts(i.id):null,st=(T.pub[i.id]||{}).stage||STAGES[0],items=leakedItems(i),fd=firstDate(i),social={};
+  var soc=(window.HDSocial&&HDSocial.counts)?HDSocial.counts(i.id):null,es=estOf(i),fd=firstDate(i),lks=leakedShare(i),social={};
   if(soc){if(soc.ups>0)social.likeCount=soc.ups;if(soc.comments>0)social.commentCount=soc.comments;if(soc.views>0)social.viewCount=soc.views}
-  var pay={objectType:'feed',content:{title:short(i.name)+' 쓰셨나요? 내 정보도 털렸는지 확인해 보세요',description:shareDesc(i),imageUrl:shareImg(i),imageWidth:800,imageHeight:400,link:lk},
-   itemContent:{profileText:'해킹닥터',profileImageUrl:location.origin+'/icon-512.png',items:[{item:'피해 발생',itemOp:fd||'확인 중'},{item:'유출 항목',itemOp:items.length?items.length+'개':'확인 중'},{item:'진행 단계',itemOp:st}]},
-   buttons:[{title:'내 피해 확인하기',link:lk},{title:'같이 참여하기',link:lk}]};
+  var items=[{item:'피해 발생',itemOp:fd||'확인 중'},{item:'유출 항목',itemOp:lks||'확인 중'}];
+  if(es.max)items.push({item:'예상 보상액',itemOp:'최대 '+E.manwon(es.max)});
+  var pay={objectType:'feed',content:{title:short(i.name)+' 쓰셨나요? 내 정보도 털렸는지 확인해 보세요',description:shareDesc(i),imageUrl:shareImg(i),imageWidth:1200,imageHeight:630,link:lk},
+   itemContent:{profileText:'해킹닥터',profileImageUrl:location.origin+'/icon-512.png',items:items},
+   buttons:[{title:'내 피해 확인하고 같이 참여하기',link:lk}]};
   if(Object.keys(social).length)pay.social=social;
   try{K.Share.sendDefault(pay)}catch(e){doShare(i)}})}
 var CHEV='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
