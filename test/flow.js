@@ -125,7 +125,6 @@ function sendAlimtalk(ev){ /* TODO: 카카오 알림톡 발송 — 비즈니스 
 function applicantCounts(id){var p=T.pub[id];return {count:p?Number(p.n)||0:0,c24:p?Number(p.n24)||0:0}}
 
 /* ===== 공통 ===== */
-function bigNum(n){var eok=Math.floor(n/100000000),rest=n%100000000,cm=Math.round(rest/10000000);if(cm===10){eok++;cm=0}return (eok?eok+'억 ':'')+(cm?cm+'천만 ':'')+'건'}
 function short(n){return String(n||'').split(' (')[0]}
 function openTest(){return !!(T.cfg&&T.cfg.openTest)}
 function logged(){return !!(HD.S.user||LS(KEY.mock,false)||openTest())}
@@ -150,10 +149,8 @@ function shareUrl(i){return location.origin+'/?ui=test#/test/inc/'+encodeURIComp
 function shareText(i){var d=shareDesc(i);return short(i.name)+' 쓰셨나요? 내 정보도 털렸는지 확인해 보세요'+(d?' — '+d:'')+' #해킹닥터'}
 function shareBtn(i,cls){ /* 공유 버튼은 카카오톡 스타일 하나로 통일(12-10 대표 지시). 카카오 SDK가 안 열리면 OS 공유/복사로 자동 대체 */
  return '<button class="btn kk tshare '+(cls||'')+'" data-t="kshare" data-id="'+esc(i.id)+'">'+KK_ICO+' 공유하기</button>'}
-function kakaoShareBtn(i,cls){return ''}
 var KK_ICO='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.5 2 10.8c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.4.3.7.6.5l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.5 10-7.8S17.5 3 12 3z" fill="#191919"/></svg>';
 var SHARE_ICO='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>';
-function isMobile(){return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.userAgentData&&navigator.userAgentData.mobile)}
 function doShare(i){var text=shareText(i),url=shareUrl(i);
  var copy=function(){var done=function(){HD.toast('공유 문구를 복사했어요. 카톡·SNS에 붙여넣기 하세요.')};
   try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){prompt('아래 문구를 복사해 공유하세요',text)})}else prompt('아래 문구를 복사해 공유하세요',text)}catch(e){prompt('아래 문구를 복사해 공유하세요',text)}};
@@ -161,10 +158,6 @@ function doShare(i){var text=shareText(i),url=shareUrl(i);
  copy()}
 /* TODO: 카카오톡 전용 공유(카카오 JS SDK, 앱 키 등록 필요) — navigator.share 가 없는 PC 브라우저용. docs/test/README.md 참고 */
 var RELIEF_RULE='개인정보처리자와 분쟁해결이나 피해보상에 관한 <b>합의가 이루어진</b> 정보주체는 집단분쟁조정 대상에서 제외돼요. 회사 지원금을 받는 것이 \'합의\'에 해당하는지는 수령 조건(합의서·이의 제기 포기 조항)에 따라 달라질 수 있어요. 받기 전에 안내문의 조건을 확인하세요. 법률 판단이 아니에요.';
-function reliefBox(i){var r=extOf(i).companyRelief;if(!r)return '<div class="card" style="border-left:4px solid #F59E0B"><div style="font-size:14px"><b>회사 자체 보상안: 공개된 자료 없음</b></div><div class="muted" style="font-size:12.5px;margin-top:4px">회사가 지원금·쿠폰·보험 가입 등을 안내하면 <b>받기 전에</b> 합의서·이의 제기 포기 조항이 있는지 확인하세요. 피해보상에 관해 회사와 합의한 정보주체는 집단분쟁조정 대상에서 제외될 수 있어요. 확인되는 대로 이 자리에 표시해요. 법률 판단이 아니에요.</div></div>';
- return '<div class="card trelief"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">회사 자체 지원·보상안</h3><span class="tag">'+esc(r.announced||'')+' 발표</span></div><ul style="margin:8px 0 0;padding-left:18px;font-size:14px">'+(r.items||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'
- +'<div class="twarn"><b>받기 전에 확인</b> 합의서·이의 제기 포기 조항: <b>'+esc(r.agreementClause||'공개된 자료 없음')+'</b><br>'+RELIEF_RULE+'</div>'
- +'<div class="muted" style="font-size:12px;margin-top:6px">출처: '+(r.sources||[]).map(function(x){return '<a href="'+esc(x.u)+'" target="_blank" rel="noopener noreferrer">'+esc(x.n)+' ↗</a>'}).join(' · ')+'</div></div>'}
 function reliefRow(i){var r=extOf(i).companyRelief;var lab='<span class="muted">회사 보상안</span>';
  if(!r)return '<div style="display:grid;grid-template-columns:78px 1fr;gap:8px;padding:6px 0;border-top:1px solid var(--line)">'+lab+'<span style="font-size:14px">공개된 자료 없음<div class="muted" style="font-size:12.5px;margin-top:4px">회사가 지원금·쿠폰·보험 가입 등을 안내하면 <b>받기 전에</b> 합의서·이의 제기 포기 조항이 있는지 확인하세요. 회사와 피해보상에 합의하면 집단분쟁조정 대상에서 제외될 수 있어요. 확인되는 대로 여기에 표시해요. 법률 판단이 아니에요.</div></span></div>';
  return '<div style="display:grid;grid-template-columns:78px 1fr;gap:8px;padding:6px 0;border-top:1px solid var(--line)">'+lab+'<span style="font-size:14px"><span class="tag" style="background:#FFF4D6;color:#7A4B00">'+esc(r.announced||'')+' 발표</span><ul style="margin:6px 0 0;padding-left:18px">'+(r.items||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><div class="twarn" style="margin-top:6px"><b>받기 전에 확인</b> 합의서·이의 제기 포기 조항: <b>'+esc(r.agreementClause||'공개된 자료 없음')+'</b><br>'+RELIEF_RULE+'</div><div class="muted" style="font-size:12px;margin-top:4px">출처: '+(r.sources||[]).map(function(x){return '<a href="'+esc(x.u)+'" target="_blank" rel="noopener noreferrer">'+esc(x.n)+' ↗</a>'}).join(' · ')+'</div></span></div>'}
@@ -332,7 +325,6 @@ function vNoticeT(){ /* T5 */
  if(lall.length>l.length)h+='<button type="button" class="btn sec tmore" data-t="nmore">더보기 <span class="muted">(남은 '+(lall.length-l.length)+'건)</span></button>';
  if(T.sheet){var si=HD.byId(T.sheet);if(si)h+=sheet(si,estOf(si))}
  return h+'</div>'+tnav('')}
-function mrowT(h,t,d,right){var ext=/^\//.test(h)&&!/^\/#/.test(h);return '<a class="tmrow" href="'+esc(h)+'"'+(ext?' target="_blank" rel="noopener noreferrer"':'')+'><span><b>'+t+'</b>'+(d?'<small>'+d+'</small>':'')+'</span>'+(right||'')+'<i>›</i></a>'}
 var MI={user:'<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>',
  flag:'<path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/>',heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
  chat:'<path d="M21 12a8 8 0 0 1-8 8H6l-3 3V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/>',bell:'<path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4z"/><path d="M10 21h4"/>',
