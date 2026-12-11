@@ -292,9 +292,9 @@ function vApplied(id){ /* T4 */
  var apps=applicationRepo.list();
  if(!id){var mine={};apps.forEach(function(a){mine[a.incidentId]=1});
   var rec=sortList(HD.sorted().filter(function(i){return !mine[i.id]&&!HD.inMed(i)&&!pending(i)&&applicantCounts(i.id).count>0}),'app').slice(0,3);
-  return bar('내 참여',ROUTES.feed)+'<div class="pg tpad">'+(apps.length?apps.map(function(a){var i=HD.byId(a.incidentId);if(!i)return '';var es=estOf(i);return '<div class="tcard tmine"><a href="'+ROUTES.appliedOne+esc(i.id)+'"><div class="org">'+esc(short(i.name))+'</div>'+firstLine(i)+'<div class="aff">현재 단계 · '+esc(a.status)+' · 신청 '+HD.dfull(a.appliedAt)+'</div></a><div class="foot" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="tag ok">신청 완료 · '+esc(a.status)+'</span>'+shareBtn(i,'sm')+'</div></div>'}).join(''):'<div class="card muted">아직 신청한 사고가 없어요.</div>')
+  return bar('내 참여',ROUTES.feed)+'<div class="pg tpad">'+(apps.length?'<h3 style="margin:4px 0 8px">내가 참여 중인 사건</h3>':'')+(apps.length?apps.map(function(a){var i=HD.byId(a.incidentId);if(!i)return '';var es=estOf(i);return '<div class="tcard tmine"><a href="'+ROUTES.appliedOne+esc(i.id)+'"><div class="org">'+esc(short(i.name))+'</div>'+firstLine(i)+'<div class="aff">현재 단계 · '+esc(a.status)+' · 신청 '+HD.dfull(a.appliedAt)+'</div></a><div class="foot" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="tag ok">신청 완료 · '+esc(a.status)+'</span>'+shareBtn(i,'sm')+'</div></div>'}).join(''):'<div class="card muted">아직 신청한 사고가 없어요.</div>')
   +(function(){var ws=watchRepo.list().map(HD.byId).filter(Boolean);return ws.length?'<h3 style="margin:18px 0 6px">알림 설정한 사고</h3><div class="muted" style="font-size:12.5px;margin-bottom:8px">유출 항목이 확인되면 신청 가능 알림을 보내요</div>'+ws.map(function(i){return card(i)}).join(''):''})()
-  +(rec.length?'<h3 style="margin:18px 0 6px">지금 참여자가 많은 사고</h3><div class="muted" style="font-size:12.5px;margin-bottom:8px">참여자 많은순 상위 '+rec.length+'건 · 내가 신청하지 않은 사고</div>'+rec.map(function(i){return card(i)}).join(''):'')
+  +(rec.length?'<h3 style="margin:18px 0 8px">지금 참여자가 많은 사고</h3>'+rec.map(function(i){return card(i)}).join(''):'')
   +'<a class="btn sec" href="'+ROUTES.feed+'">다른 사고도 확인하기</a><div class="tdis">'+DIS+'</div></div>'+tnav('applied')}
  var a=apps.filter(function(x){return x.incidentId===id})[0],i=HD.byId(id);
  if(!a||!i)return bar('참여 신청',ROUTES.feed)+'<div class="pg"><div class="card">신청 기록이 없어요. <a href="'+ROUTES.inc+esc(id)+'">사고 보기 ›</a></div></div>';
@@ -346,7 +346,7 @@ function vMenuT(){ /* T6 마이페이지 */
  var h=bar('마이페이지',ROUTES.feed)+'<div class="pg tpad">';
  h+='<div class="tmp"><div class="tmpav" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+MI.user+'</svg></div>'
   +'<div class="tmpn">'+(real?'<a href="'+ROUTES.me+'" data-t="nickgo" class="tmpnick">'+esc(nick)+'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="닉네임 바꾸기">'+MI.pen+'</svg></a>':'<b>'+esc(nick)+'</b>')+'</div>'
-  +(real?'<div class="tmpk"><span class="kdot"></span>카카오로 로그인</div>':'<div class="muted" style="font-size:13px">'+(on?'테스트 기간 · 로그인 없이 이용 중':'로그인하면 참여 신청과 알림을 쓸 수 있어요')+'</div>')
+  +(real?'<div class="tmpk"><span class="kdot"></span>카카오</div>':'<div class="muted" style="font-size:13px">'+(on?'테스트 기간 · 로그인 없이 이용 중':'로그인하면 참여 신청과 알림을 쓸 수 있어요')+'</div>')
   +(real?'<div class="tmps"><span>참여 중 <b>'+apps.length+'</b>건</span><span>받은 추천 <b>'+(st2.likes||0)+'</b></span><span>내 댓글 <b>'+(st2.comments||0)+'</b></span></div>':'<div style="margin-top:12px"><button class="btn sm" data-t="login">로그인</button></div>')
   +'</div>';
  h+=mgroup('내 활동',[
