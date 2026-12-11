@@ -359,10 +359,8 @@ function vMenuT(){ /* T6 마이페이지 */
  h+=mgroup('도움',[
   mitem('#/b','biz','기업·기관 서비스','거래처 사고 조회 · 사고 대응 안내'),
   mitem(KAKAO_CHANNEL||'','help','문의하기','카카오톡 채널로 의견을 남겨요')]);
- h+=mgroup('계정',[
-  mitem('/terms.html','doc','이용약관',''),
-  mitem('/privacy.html','shield','개인정보처리방침','')].concat(HD.S.admin?[mitem('/admin/','admin','운영자 화면','운영자 전용')]:[]));
- h+='<div class="tmpf">'+(real?'<button type="button" class="tlink" data-a="logout">로그아웃</button><span>|</span><a href="'+ROUTES.me+'">계정 삭제</a>':'')+'</div>';
+ if(HD.S.admin)h+=mgroup('운영',[mitem('/admin/','admin','운영자 화면','운영자 전용')]);
+ h+='<div class="tmpf"><a href="/terms.html" target="_blank" rel="noopener noreferrer">이용약관</a><span>|</span><a href="/privacy.html" target="_blank" rel="noopener noreferrer">개인정보처리방침</a>'+(real?'<span>|</span><button type="button" class="tlink" data-a="logout">로그아웃</button><span>|</span><a href="'+ROUTES.me+'">계정 삭제</a>':'')+'</div>';
  h+='<div class="tfoot"><div>운영 빌드리머스 · 대표 조혜성 · 사업자등록번호 301-41-68319</div><div>화면 버전 '+esc((HD.UI_VERSION&&HD.UI_VERSION.test)||'')+'</div></div>';
  if(T.nickSheet&&real)h+=nickSheet();
  return h+'</div>'+tnav('menu')}
