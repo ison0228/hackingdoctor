@@ -275,13 +275,13 @@ function daysSince(iso){return Math.max(0,Math.floor((Date.now()-Date.parse(iso)
 function stageAt(a){ /* 단계 시작 시각: 사고 단위(모든 신청자 공통). 서버 incident_stage.stage_at(접수 단계면 첫 신청 시각) → 없으면 신청자 기록 */
  var p=T.pub[a.incidentId]||{};if(p.stage_at)return p.stage_at;return a.stageAt||a.appliedAt}
 function dplus(fromIso,toIso){if(!fromIso||!toIso)return null;return Math.max(0,Math.floor((Date.parse(toIso)-Date.parse(fromIso))/86400000))}
-function timeline(a){var cur=stageIdx(a),p=T.pub[a.incidentId]||{},hist=p.hist||{},open=p.opened_at||hist['접수']||stageAt(a);
- return '<div class="ttl">'+STAGES.map(function(s,k){var si=stageInfo(s),md=si&&si.median_days,sub='',right='',at=hist[s]||(k===cur?stageAt(a):null),nx=k<cur?(hist[STAGES[k+1]]||null):null;
-  if(k<cur){var dn=dplus(open,nx);sub='<em>'+(at?HD.dfull(at):'')+(nx?' → '+HD.dfull(nx):'')+(dn!=null?' · <span class="dp">D+'+dn+'</span>':'')+'</em>';right='<b class="tmed done">완료</b>'}
-  else if(k===cur){var d0=dplus(open,at),ds=at?daysSince(at):0;sub='<em>'+(at?HD.dfull(at):'')+(d0!=null?' · <span class="dp">D+'+d0+'</span>':'')+(at?' · '+ds+'일째 진행 중':'')+'</em>';if(si&&md>0)right='<b class="tmed on">중앙값 '+md+'일</b>'}
+function timeline(a){var cur=stageIdx(a),p=T.pub[a.incidentId]||{},hist=p.hist||{},base=hist['모임 성립']||p.reached_at||null,gm=T.cfg.groupMin||50,cnt=applicantCounts(a.incidentId).count;
+ return '<div class="ttl">'+STAGES.map(function(s,k){var si=stageInfo(s),md=si&&si.median_days,sub='',right='',at=k===0?null:(hist[s]||(k===cur?stageAt(a):null));
+  if(k===0){if(cur===0){sub='<em>모집 중 · '+cnt+'명 / '+gm+'명</em>';if(si&&md>0)right='<b class="tmed on">중앙값 '+md+'일</b>'}else right='<b class="tmed done">완료</b>'}
+  else if(k<cur){var dn=dplus(base,at);sub='<em>'+(at?HD.dfull(at):'')+(dn!=null&&k>1?' · <span class="dp">D+'+dn+'</span>':'')+'</em>';right='<b class="tmed done">완료</b>'}
+  else if(k===cur){var d0=dplus(base,at),ds=at?daysSince(at):0;sub='<em>'+(at?HD.dfull(at):'')+(d0!=null&&k>1?' · <span class="dp">D+'+d0+'</span>':'')+(at?' · '+ds+'일째 진행 중':'')+'</em>';if(si&&md>0)right='<b class="tmed on">중앙값 '+md+'일</b>'}
   else if(si&&md>0)right='<b class="tmed">중앙값 '+md+'일</b>';
-  return '<div class="'+(k<=cur?'d':'')+(k===cur?' cur':'')+'"><i>'+(k<cur?'✓':k+1)+'</i><span><b>'+s+'</b>'+sub+'</span>'+right+'</div>'}).join('')+'</div>'
-}
+  return '<div class="'+(k<=cur?'d':'')+(k===cur?' cur':'')+'"><i>'+(k<cur?'✓':k+1)+'</i><span><b>'+s+'</b>'+sub+'</span>'+right+'</div>'}).join('')+'</div>'}
 function schedule(a){var st=(T.st&&T.st.stages)||[];if(!st.length)return '';var cur=stageIdx(a),t=Math.max(Date.parse(stageAt(a)),Date.now()),rows='',tot=0;
  st.forEach(function(x,k){var md=x.median_days||0;if(!md&&!x.legal_days)return;if(k>=cur){tot+=md;t+=md*86400000}
   rows+='<tr'+(k<cur?' class="done"':(k===cur?' class="cur"':''))+'><td>'+esc(x.label)+' → '+esc(x.next||'종료(수락 여부 통지)')+'</td><td class="r"><b>'+(k<cur?'완료':ym(t))+'</b></td><td class="r muted">'+(x.legal_days?x.legal_days+'일':'–')+'</td></tr>'});

@@ -70,7 +70,9 @@ else if (MODE === 'send') {
   if (!ev || !ev.length) { console.log('보낼 단계 변경 없음'); process.exit(0); }
   const cur = readInc('data.json') || [], nm = new Map(cur.map(i => [i.id, nameOf(i)]));
   const last = new Map(); for (const e of ev) last.set(e.incident + '|' + e.kind, e); // 같은 사고·종류는 마지막 것만
-  const items = [...last.values()].map(e => ({ id: e.incident, n: nm.get(e.incident) || e.incident, kind: e.kind, st: e.stage || '' })).slice(0, 20);
+  // 모임 성립 알림에는 마감일(한국 날짜)을 함께 싣는다
+  let dl = new Map(); try { const pub = await rpc('incident_public2', {}); for (const x of (pub || [])) if (x.deadline_at) dl.set(x.incident, new Date(Date.parse(x.deadline_at) + 9 * 3600000).toISOString().slice(0, 10)); } catch (e) { console.log('마감일 조회 실패', e.message || e); }
+  const items = [...last.values()].map(e => ({ id: e.incident, n: nm.get(e.incident) || e.incident, kind: e.kind, st: e.stage || '', dl: e.kind === 'reached' ? (dl.get(e.incident) || '') : '' })).slice(0, 20);
   payloads.push({ k: 'stage', items });
   if (!DRY) globalThis.__stageIds = ev.map(e => e.id);
 } else { console.log('설정만 확인했어요.'); process.exit(0); }
