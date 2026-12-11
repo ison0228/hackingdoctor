@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Fri, 11 Dec 2026 18:37:20 +0900</lastBuildDate><item><title>[새 사고] 기아샵</title><link>https://hackingdoctor365.co.kr/#room-kiashop</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-kiashop</guid><pubDate>Fri, 11 Dec 2026 17:50:04 +0900</pubDate><category>이커머스</category><category>확인 중</category><description>기아샵을 운영하는 NHN커머스가 클라우드 업체 서버 운영 시설에 대한 외부의 무단 접근으로 회원 정보 약 90만 명분이 유출됐다고 12월 11일 밝혔다고 보도됐어요. 회사는 이용자에게 개별 안내했고 관계기관에 신고했다고 전해졌어요.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Fri, 11 Dec 2026 22:26:40 +0900</lastBuildDate><item><title>[새 사고] 기아샵</title><link>https://hackingdoctor365.co.kr/#room-kiashop</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-kiashop</guid><pubDate>Fri, 11 Dec 2026 17:50:04 +0900</pubDate><category>이커머스</category><category>확인 중</category><description>기아샵을 운영하는 NHN커머스가 클라우드 업체 서버 운영 시설에 대한 외부의 무단 접근으로 회원 정보 약 90만 명분이 유출됐다고 12월 11일 밝혔다고 보도됐어요. 회사는 이용자에게 개별 안내했고 관계기관에 신고했다고 전해졌어요.
 
 해야 할 일: 기아·NHN을 사칭한 문자·전화의 링크를 누르지 마세요 / 차량 정보를 이용한 사칭 연락에 주의하세요
 
@@ -9,7 +9,11 @@
 
 해야 할 일: 숭실대를 사칭한 문자·메일의 링크를 누르지 마세요 / 같은 비밀번호를 쓰는 다른 서비스 비밀번호를 바꾸세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-ssu_univ</description></item><item><title>[새 사고] LG전자</title><link>https://hackingdoctor365.co.kr/#room-lgelec_202612</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-lgelec_202612</guid><pubDate>Thu, 10 Dec 2026 18:40:00 +0900</pubDate><category>제조·전자</category><category>확인 중</category><description>LG전자가 12월 8일 침해사고를 신고했다고 12월 10일 보도됐어요. 과기정통부는 LG CNS·LG에너지솔루션 사고와 함께 민관합동조사단을 꾸려 12월 11일부터 조사해요.
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-ssu_univ</description></item><item><title>[새 사고] 딸기콩</title><link>https://hackingdoctor365.co.kr/#room-ddalgikong</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-ddalgikong</guid><pubDate>Fri, 11 Dec 2026 00:00:00 +0900</pubDate><category>교육</category><category>확인 중</category><description>딸기콩의 클라우드 서버에 12월 6일 비인가 접속이 있어 개인정보 DB에 접근한 정황이 확인됐다고 12월 11일 보도됐어요. 실제 유출 여부는 조사 중이에요.
+
+해야 할 일: 딸기콩을 사칭한 문자·이메일의 링크를 누르지 마세요 / 같은 비밀번호를 쓰는 다른 서비스 비밀번호를 바꾸세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-ddalgikong</description></item><item><title>[새 사고] LG전자</title><link>https://hackingdoctor365.co.kr/#room-lgelec_202612</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-lgelec_202612</guid><pubDate>Thu, 10 Dec 2026 18:40:00 +0900</pubDate><category>제조·전자</category><category>확인 중</category><description>LG전자가 12월 8일 침해사고를 신고했다고 12월 10일 보도됐어요. 과기정통부는 LG CNS·LG에너지솔루션 사고와 함께 민관합동조사단을 꾸려 12월 11일부터 조사해요.
 
 해야 할 일: LG전자를 사칭한 메일·문자의 링크와 첨부파일을 열지 마세요 / 이번 사고는 개인정보 유출이 확인되지 않은 침해 사고예요. 조사 결과에 따라 달라질 수 있어요
 
@@ -193,8 +197,4 @@
 
 해야 할 일: 교회·교구 관계자를 사칭한 문자·전화에 주의하세요 / 종교·가족 관계 정보가 포함돼 지인 사칭 연락에 특히 주의하세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-pyeonggang_church</description></item><item><title>[새 사고] 세계일보</title><link>https://hackingdoctor365.co.kr/#room-segye</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-segye</guid><pubDate>Sun, 06 Dec 2026 10:38:48 +0900</pubDate><category>언론</category><category>확인 중</category><description>세계일보 채용 홈페이지가 외부 공격을 받아 2016년 9월 이후 입사 지원자 정보가 유출됐고, 회사가 12월 4일 지원자에게 이메일로 알리고 사과했다고 보도됐어요.
-
-해야 할 일: 채용 합격·서류 안내를 사칭한 메일·문자에 주의하세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-segye</description></item></channel></rss>
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-pyeonggang_church</description></item></channel></rss>
