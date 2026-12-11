@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Fri, 11 Dec 2026 16:26:52 +0900</lastBuildDate><item><title>[새 사고] 숭실대학교</title><link>https://hackingdoctor365.co.kr/#room-ssu_univ</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-ssu_univ</guid><pubDate>Fri, 11 Dec 2026 09:56:35 +0900</pubDate><category>교육</category><category>확인 중</category><description>숭실대학교가 클라우드 인프라에서 운영하던 일부 서버가 외부 공격을 받아 학생·교직원·졸업생 31,718명의 정보가 유출됐다고 12월 10일 홈페이지에 알렸어요. 클라우드 사업자가 공격 차단과 침해 경로 제거를 마쳤고, 학교는 추가 피해를 조사 중이에요.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Fri, 11 Dec 2026 17:26:28 +0900</lastBuildDate><item><title>[새 사고] BGF리테일</title><link>https://hackingdoctor365.co.kr/#room-bgfretail_cu_cs</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-bgfretail_cu_cs</guid><pubDate>Fri, 11 Dec 2026 15:52:00 +0900</pubDate><category>유통</category><category>확인 중</category><description>편의점 CU를 운영하는 BGF리테일이 고객센터 서버에 외부 침입이 있었고 고객 개인정보 497건이 유출됐다고 12월 11일 밝혔어요. CU 회원 정보와는 별도 시스템이라고 전해졌어요.
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-bgfretail_cu_cs</description></item><item><title>[새 사고] 숭실대학교</title><link>https://hackingdoctor365.co.kr/#room-ssu_univ</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-ssu_univ</guid><pubDate>Fri, 11 Dec 2026 09:56:35 +0900</pubDate><category>교육</category><category>확인 중</category><description>숭실대학교가 클라우드 인프라에서 운영하던 일부 서버가 외부 공격을 받아 학생·교직원·졸업생 31,718명의 정보가 유출됐다고 12월 10일 홈페이지에 알렸어요. 클라우드 사업자가 공격 차단과 침해 경로 제거를 마쳤고, 학교는 추가 피해를 조사 중이에요.
 
 해야 할 일: 숭실대를 사칭한 문자·메일의 링크를 누르지 마세요 / 같은 비밀번호를 쓰는 다른 서비스 비밀번호를 바꾸세요
 
@@ -195,8 +197,4 @@
 
 해야 할 일: 옴니커넥트·마인드게이즈를 사칭해 비밀번호·인증번호·송금을 요구하는 이메일·문자·전화에 응하지 마세요 / 같거나 비슷한 비밀번호를 쓰는 다른 사이트 비밀번호를 바꾸세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-omniconnect</description></item><item><title>[새 사고] 웅진씽크빅</title><link>https://hackingdoctor365.co.kr/#room-woongjin_think</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-woongjin_think</guid><pubDate>Sat, 05 Dec 2026 20:06:46 +0900</pubDate><category>교육</category><category>확인 중</category><description>웅진씽크빅의 진단 서비스와 내부 업무 시스템에 12월 3일 새벽 외부의 비정상 접근이 있어 고객·교사·직원 정보 212건이 유출됐다고 회사가 홈페이지로 알렸어요.
-
-해야 할 일: 웅진씽크빅·학습 서비스를 사칭한 문자의 링크를 누르지 마세요 / 자녀 정보가 포함됐으므로 낯선 연락에 응하지 마세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-woongjin_think</description></item></channel></rss>
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-omniconnect</description></item></channel></rss>
