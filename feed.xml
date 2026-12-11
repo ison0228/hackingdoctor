@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Fri, 11 Dec 2026 11:26:33 +0900</lastBuildDate><item><title>[새 사고] 숭실대학교</title><link>https://hackingdoctor365.co.kr/#room-ssu_univ</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-ssu_univ</guid><pubDate>Fri, 11 Dec 2026 09:56:35 +0900</pubDate><category>교육</category><category>확인 중</category><description>숭실대학교가 클라우드 인프라에서 운영하던 일부 서버가 외부 공격을 받아 학생·교직원·졸업생 31,718명의 정보가 유출됐다고 12월 10일 홈페이지에 알렸어요. 클라우드 사업자가 공격 차단과 침해 경로 제거를 마쳤고, 학교는 추가 피해를 조사 중이에요.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Fri, 11 Dec 2026 14:26:28 +0900</lastBuildDate><item><title>[새 사고] 숭실대학교</title><link>https://hackingdoctor365.co.kr/#room-ssu_univ</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-ssu_univ</guid><pubDate>Fri, 11 Dec 2026 09:56:35 +0900</pubDate><category>교육</category><category>확인 중</category><description>숭실대학교가 클라우드 인프라에서 운영하던 일부 서버가 외부 공격을 받아 학생·교직원·졸업생 31,718명의 정보가 유출됐다고 12월 10일 홈페이지에 알렸어요. 클라우드 사업자가 공격 차단과 침해 경로 제거를 마쳤고, 학교는 추가 피해를 조사 중이에요.
 
 해야 할 일: 숭실대를 사칭한 문자·메일의 링크를 누르지 마세요 / 같은 비밀번호를 쓰는 다른 서비스 비밀번호를 바꾸세요
 
@@ -123,11 +123,11 @@
 
 해야 할 일: 학교 계정 비밀번호를 바꾸고, 성적·학사 정보를 언급하는 낯선 연락에 주의하세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-ksa_busan</description></item><item><title>[새 사고] 레고랜드 코리아</title><link>https://hackingdoctor365.co.kr/#room-legoland_korea</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-legoland_korea</guid><pubDate>Mon, 07 Dec 2026 23:02:00 +0900</pubDate><category>관광·레저</category><category>확인 중</category><description>레고랜드 코리아의 예약 시스템 운영사(Accesso)에서 외부 무단 접근이 두 차례 있었고, 11월 16일에 이어 12월 7일 홈페이지에 고객 정보 열람 사실을 알렸다고 보도됐습니다.
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-ksa_busan</description></item><item><title>[새 사고] 레고랜드 코리아</title><link>https://hackingdoctor365.co.kr/#room-legoland_korea</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-legoland_korea</guid><pubDate>Mon, 07 Dec 2026 23:02:00 +0900</pubDate><category>관광·레저</category><category>확인 중</category><description>레고랜드 코리아의 예약 시스템 운영사(Accesso)에서 외부 무단 접근이 두 차례 있었고, 11월 16일에 이어 12월 7일 홈페이지에 고객 정보 열람 사실을 알렸다고 보도됐어요.
 
 해야 할 일: 레고랜드·예약 대행을 사칭한 메일·문자의 링크를 누르지 마세요 / 이용권 바코드 이미지를 다른 사람에게 보내지 마세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-legoland_korea</description></item><item><title>[새 사고] 부산시설공단</title><link>https://hackingdoctor365.co.kr/#room-busan_sisul</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-busan_sisul</guid><pubDate>Mon, 07 Dec 2026 22:51:00 +0900</pubDate><category>공공</category><category>확인 중</category><description>부산시설공단이 공영주차장의 이전 주차정보 시스템에서 악성코드로 인한 개인정보 유출 의심 정황을 확인해 12월 7일 홈페이지에 알렸다고 보도됐습니다.
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-legoland_korea</description></item><item><title>[새 사고] 부산시설공단</title><link>https://hackingdoctor365.co.kr/#room-busan_sisul</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-busan_sisul</guid><pubDate>Mon, 07 Dec 2026 22:51:00 +0900</pubDate><category>공공</category><category>확인 중</category><description>부산시설공단이 공영주차장의 이전 주차정보 시스템에서 악성코드로 인한 개인정보 유출 의심 정황을 확인해 12월 7일 홈페이지에 알렸다고 보도됐어요.
 
 해야 할 일: 주차요금 정산·미납을 사칭한 문자의 링크를 누르지 마세요 / 주차장에서 쓴 카드의 결제 내역을 확인하세요
 
@@ -135,7 +135,7 @@
 
 해야 할 일: 같은 비밀번호를 쓰는 다른 사이트의 비밀번호를 바꾸고 2단계 인증을 설정하세요 / 진흥원을 사칭한 연락에 주의하세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-busan_design</description></item><item><title>[새 사고] 행복ICT</title><link>https://hackingdoctor365.co.kr/#room-haengbok_ict</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-haengbok_ict</guid><pubDate>Mon, 07 Dec 2026 22:30:00 +0900</pubDate><category>유통·IT</category><category>확인 중</category><description>행복ICT가 운영하는 스마트로컬푸드 시스템에 비정상 접근이 있어 세종로컬푸드·김포로컬푸드 회원과 판매자 정보가 유출됐을 가능성을 12월 7일 알렸다고 보도됐습니다. 실제 반출 여부와 규모는 조사 중입니다.
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-busan_design</description></item><item><title>[새 사고] 행복ICT</title><link>https://hackingdoctor365.co.kr/#room-haengbok_ict</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-haengbok_ict</guid><pubDate>Mon, 07 Dec 2026 22:30:00 +0900</pubDate><category>유통·IT</category><category>확인 중</category><description>행복ICT가 운영하는 스마트로컬푸드 시스템에 비정상 접근이 있어 세종로컬푸드·김포로컬푸드 회원과 판매자 정보가 유출됐을 가능성을 12월 7일 알렸다고 보도됐어요. 실제 반출 여부와 규모는 조사 중이에요.
 
 해야 할 일: 로컬푸드 직매장·정산을 사칭한 문자·전화에 주의하세요 / 판매자는 정산 계좌의 거래 내역을 확인하세요
 
@@ -147,7 +147,7 @@
 
 해야 할 일: 파르나스호텔을 사칭한 문자·전화의 링크 클릭과 개인정보 제공에 주의하세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-parnas</description></item><item><title>[새 사고] 대웅그룹</title><link>https://hackingdoctor365.co.kr/#room-daewoong</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-daewoong</guid><pubDate>Mon, 07 Dec 2026 17:24:00 +0900</pubDate><category>제약</category><category>확인 중</category><description>대웅그룹 일부 시스템에서 11월 30일 비인가 접근 정황이 확인됐고, 임직원 중심의 개인정보 유출 가능성을 파악해 개인정보위에 신고했다고 12월 7일 보도됐습니다.
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-parnas</description></item><item><title>[새 사고] 대웅그룹</title><link>https://hackingdoctor365.co.kr/#room-daewoong</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-daewoong</guid><pubDate>Mon, 07 Dec 2026 17:24:00 +0900</pubDate><category>제약</category><category>확인 중</category><description>대웅그룹 일부 시스템에서 11월 30일 비인가 접근 정황이 확인됐고, 임직원 중심의 개인정보 유출 가능성을 파악해 개인정보위에 신고했다고 12월 7일 보도됐어요.
 
 해야 할 일: 회사 직원·IT 담당자를 사칭한 메일·문자의 링크와 첨부파일을 열지 마세요
 
