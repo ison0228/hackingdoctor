@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Sat, 12 Dec 2026 14:27:18 +0900</lastBuildDate><item><title>[새 사고] 에어프레미아</title><link>https://hackingdoctor365.co.kr/#room-airpremia_mixpanel</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-airpremia_mixpanel</guid><pubDate>Sat, 12 Dec 2026 12:10:55 +0900</pubDate><category>항공</category><category>확인 중</category><description>항공사 에어프레미아가 웹·앱 이용 분석을 맡긴 외부 업체 믹스패널의 해킹으로 고객 관련 데이터가 외부로 반출됐다고 12월 11일 알렸어요. 에어프레미아 자체 시스템이 직접 뚫린 것은 아니라고 설명됐어요.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Sat, 12 Dec 2026 15:26:48 +0900</lastBuildDate><item><title>[새 사고] 풀무원</title><link>https://hackingdoctor365.co.kr/#room-pulmuone</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-pulmuone</guid><pubDate>Sat, 12 Dec 2026 14:19:00 +0900</pubDate><category>식품·커머스</category><category>확인 중</category><description>풀무원이 12월 9일 오후 8시 32분께 외부 공격자의 불법 시스템 접근으로 고객 개인정보가 무단 조회됐다고 12월 12일 홈페이지 공지와 문자로 알렸어요. 회사는 침해 경로를 차단하고 신규 서버를 구성했으며 개인정보위와 KISA에 신고했다고 밝혔어요.
+
+해야 할 일: 풀무원을 사칭한 문자·이메일의 링크를 누르지 마세요 / 배송 정보에 공동현관 비밀번호를 등록했다면 비밀번호를 바꾸세요 / 같은 비밀번호를 쓰는 다른 사이트 비밀번호도 바꾸세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-pulmuone</description></item><item><title>[새 사고] 에어프레미아</title><link>https://hackingdoctor365.co.kr/#room-airpremia_mixpanel</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-airpremia_mixpanel</guid><pubDate>Sat, 12 Dec 2026 12:10:55 +0900</pubDate><category>항공</category><category>확인 중</category><description>항공사 에어프레미아가 웹·앱 이용 분석을 맡긴 외부 업체 믹스패널의 해킹으로 고객 관련 데이터가 외부로 반출됐다고 12월 11일 알렸어요. 에어프레미아 자체 시스템이 직접 뚫린 것은 아니라고 설명됐어요.
 
 해야 할 일: 에어프레미아를 사칭한 환불·보상 안내 전화·문자·이메일의 링크를 누르지 마세요
 
@@ -193,8 +197,4 @@
 
 해야 할 일: LG에너지솔루션 임직원·협력사를 사칭한 메일·문자의 링크와 첨부파일을 열지 마세요 / 이번 사고는 개인정보 유출이 확인되지 않은 사이버 공격 사고입니다. 조사 결과에 따라 달라질 수 있습니다
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-lgensol</description></item><item><title>[새 사고] NHN클라우드</title><link>https://hackingdoctor365.co.kr/#room-nhncloud</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-nhncloud</guid><pubDate>Mon, 07 Dec 2026 07:42:57 +0900</pubDate><category>IT·클라우드</category><category>확인 중</category><description>NHN클라우드가 광주리전 컨테이너 환경에 외부인의 비인가 접근과 악성코드 설치가 있었다고 12월 7일 밝혔어요. 현재까지 개인정보 유출은 확인되지 않았고 KISA에 침해사고를 신고했어요. 일부 고객 가상 서버가 외부 서버와 통신한 흔적이 발견돼 조사가 이어지고 있어요.
-
-해야 할 일: NHN클라우드를 쓰는 서비스라면 접속 키·계정 비밀번호를 점검하고 공식 공지를 확인하세요 / NHN클라우드를 사칭한 안내 메일·문자의 링크는 누르지 마세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-nhncloud</description></item></channel></rss>
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-lgensol</description></item></channel></rss>
