@@ -1,5 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Sat, 12 Dec 2026 09:27:02 +0900</lastBuildDate><item><title>[새 사고] 기아샵</title><link>https://hackingdoctor365.co.kr/#room-kiashop</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-kiashop</guid><pubDate>Fri, 11 Dec 2026 17:50:04 +0900</pubDate><category>이커머스</category><category>확인 중</category><description>기아샵을 운영하는 NHN커머스가 클라우드 업체 서버 운영 시설에 대한 외부의 무단 접근으로 회원 정보 약 90만 명분이 유출됐다고 12월 11일 밝혔다고 보도됐어요. 회사는 이용자에게 개별 안내했고 관계기관에 신고했다고 전해졌어요.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Sat, 12 Dec 2026 14:27:18 +0900</lastBuildDate><item><title>[새 사고] 에어프레미아</title><link>https://hackingdoctor365.co.kr/#room-airpremia_mixpanel</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-airpremia_mixpanel</guid><pubDate>Sat, 12 Dec 2026 12:10:55 +0900</pubDate><category>항공</category><category>확인 중</category><description>항공사 에어프레미아가 웹·앱 이용 분석을 맡긴 외부 업체 믹스패널의 해킹으로 고객 관련 데이터가 외부로 반출됐다고 12월 11일 알렸어요. 에어프레미아 자체 시스템이 직접 뚫린 것은 아니라고 설명됐어요.
+
+해야 할 일: 에어프레미아를 사칭한 환불·보상 안내 전화·문자·이메일의 링크를 누르지 마세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-airpremia_mixpanel</description></item><item><title>[새 사고] 퀀티파이드이에스지</title><link>https://hackingdoctor365.co.kr/#room-qesg</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-qesg</guid><pubDate>Fri, 11 Dec 2026 21:22:36 +0900</pubDate><category>IT·ESG 서비스</category><category>확인 중</category><description>ESG 보고서 작성 서비스를 운영하는 퀀티파이드이에스지가 외부 공격으로 회원 개인정보가 유출됐다고 12월 10일 홈페이지에 알렸어요. 유출 항목은 이름·이메일 주소·회원번호 3가지예요.
+
+해야 할 일: 퀀티파이드이에스지를 사칭한 이메일의 링크를 누르지 마세요 / 같은 비밀번호를 쓰는 다른 사이트 비밀번호도 바꾸세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-qesg</description></item><item><title>[새 사고] 글로벌금융판매</title><link>https://hackingdoctor365.co.kr/#room-globalfin</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-globalfin</guid><pubDate>Fri, 11 Dec 2026 20:27:00 +0900</pubDate><category>보험(GA)</category><category>확인 중</category><description>보험 대리점 글로벌금융판매의 영업지원시스템에 12월 8일 약 4시간 25분 동안 비인가 접근이 있었고, 고객 보험계약 정보와 설계사 주민등록번호·계좌정보가 유출됐을 가능성이 있다고 12월 11일 보도됐어요. 실제 유출 항목과 규모는 확정되지 않았어요.
+
+해야 할 일: 보험사·금융기관을 사칭한 전화·문자·이메일의 링크를 누르지 마세요 / 설계사는 비밀번호를 바꾸고 명의도용 방지서비스 가입을 검토하세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-globalfin</description></item><item><title>[새 사고] 기아샵</title><link>https://hackingdoctor365.co.kr/#room-kiashop</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-kiashop</guid><pubDate>Fri, 11 Dec 2026 17:50:04 +0900</pubDate><category>이커머스</category><category>확인 중</category><description>기아샵을 운영하는 NHN커머스가 클라우드 업체 서버 운영 시설에 대한 외부의 무단 접근으로 회원 정보 약 90만 명분이 유출됐다고 12월 11일 밝혔다고 보도됐어요. 회사는 이용자에게 개별 안내했고 관계기관에 신고했다고 전해졌어요.
 
 해야 할 일: 기아·NHN을 사칭한 문자·전화의 링크를 누르지 마세요 / 차량 정보를 이용한 사칭 연락에 주의하세요
 
@@ -185,16 +197,4 @@
 
 해야 할 일: NHN클라우드를 쓰는 서비스라면 접속 키·계정 비밀번호를 점검하고 공식 공지를 확인하세요 / NHN클라우드를 사칭한 안내 메일·문자의 링크는 누르지 마세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-nhncloud</description></item><item><title>[새 사고] DHL코리아</title><link>https://hackingdoctor365.co.kr/#room-dhl_korea</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-dhl_korea</guid><pubDate>Mon, 07 Dec 2026 06:10:05 +0900</pubDate><category>물류</category><category>확인 중</category><description>DHL코리아 임직원 정보가 두 차례 유출된 사실이 12월 7일 보도됐어요. 설문조사 위탁업체 사고와 교육관리 시스템(위탁사 운영 DB) 무단 접근이 각각 있었고, 후자는 최소 1,031명 정보가 해당해요.
-
-해야 할 일: DHL을 사칭한 이메일·메신저의 링크와 첨부파일에 주의하세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-dhl_korea</description></item><item><title>[새 사고] 공소청</title><link>https://hackingdoctor365.co.kr/#room-gongsocheong</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-gongsocheong</guid><pubDate>Sun, 06 Dec 2026 15:50:03 +0900</pubDate><category>공공·사법</category><category>확인 중</category><description>공소청 직원이 연수시설·예식장 등 복지시설을 예약할 때 쓰는 복지 사이트(복지징검다리)에 외부 비정상 접근이 있어 전·현직 직원 1만 3,927명의 정보가 유출됐다고 12월 6일 보도됐어요. 기관은 내부 업무시스템과 분리된 사이트라 사건 처리에는 영향이 없다고 밝혔어요.
-
-해야 할 일: 공소청·검찰 직원을 사칭한 전화·문자(보이스피싱, 표적형 피싱)에 주의하고, 금전 이체나 특정 사이트 접속을 유도하는 연락에는 응하지 마세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-gongsocheong</description></item><item><title>[새 사고] 평강제일교회</title><link>https://hackingdoctor365.co.kr/#room-pyeonggang_church</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-pyeonggang_church</guid><pubDate>Sun, 06 Dec 2026 13:59:00 +0900</pubDate><category>종교</category><category>확인 중</category><description>평강제일교회가 위탁업체의 이메일 계정을 도용당해 위탁업체가 보관하던 작업 문서가 복제되면서 교인 4,788명의 정보가 유출됐다고 12월 4일 홈페이지에 공지했어요. 교회 교적·헌금 DB 자체에서는 침해 흔적이 없었다고 밝혔어요.
-
-해야 할 일: 교회·교구 관계자를 사칭한 문자·전화에 주의하세요 / 종교·가족 관계 정보가 포함돼 지인 사칭 연락에 특히 주의하세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-pyeonggang_church</description></item></channel></rss>
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-nhncloud</description></item></channel></rss>
