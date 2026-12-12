@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Sat, 12 Dec 2026 06:32:05 +0900</lastBuildDate><item><title>[새 사고] 기아샵</title><link>https://hackingdoctor365.co.kr/#room-kiashop</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-kiashop</guid><pubDate>Fri, 11 Dec 2026 17:50:04 +0900</pubDate><category>이커머스</category><category>확인 중</category><description>기아샵을 운영하는 NHN커머스가 클라우드 업체 서버 운영 시설에 대한 외부의 무단 접근으로 회원 정보 약 90만 명분이 유출됐다고 12월 11일 밝혔다고 보도됐어요. 회사는 이용자에게 개별 안내했고 관계기관에 신고했다고 전해졌어요.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Sat, 12 Dec 2026 09:27:02 +0900</lastBuildDate><item><title>[새 사고] 기아샵</title><link>https://hackingdoctor365.co.kr/#room-kiashop</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-kiashop</guid><pubDate>Fri, 11 Dec 2026 17:50:04 +0900</pubDate><category>이커머스</category><category>확인 중</category><description>기아샵을 운영하는 NHN커머스가 클라우드 업체 서버 운영 시설에 대한 외부의 무단 접근으로 회원 정보 약 90만 명분이 유출됐다고 12월 11일 밝혔다고 보도됐어요. 회사는 이용자에게 개별 안내했고 관계기관에 신고했다고 전해졌어요.
 
 해야 할 일: 기아·NHN을 사칭한 문자·전화의 링크를 누르지 마세요 / 차량 정보를 이용한 사칭 연락에 주의하세요
 
@@ -129,7 +129,7 @@
 
 해야 할 일: 의료정보시스템·백업 서버를 외부와 분리하고 관리자 비밀번호를 바꾸세요 / 병원을 사칭해 진료 내역을 언급하는 연락에 주의하세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-nightspire_clinics</description></item><item><title>[새 사고] 한국과학영재학교</title><link>https://hackingdoctor365.co.kr/#room-ksa_busan</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-ksa_busan</guid><pubDate>Tue, 08 Dec 2026 06:11:00 +0900</pubDate><category>교육</category><category>확인 중</category><description>한국과학영재학교의 재학생 1명이 학교 서버에 권한 없이 접속해 공개 전 성적 등 내부 정보를 열람한 것을 학교가 확인했다고 12월 8일 보도됐습니다. 시험지 유출은 확인되지 않았고 기말고사는 예정대로 진행된다고 전해졌습니다.
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-nightspire_clinics</description></item><item><title>[새 사고] 한국과학영재학교</title><link>https://hackingdoctor365.co.kr/#room-ksa_busan</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-ksa_busan</guid><pubDate>Tue, 08 Dec 2026 06:11:00 +0900</pubDate><category>교육</category><category>확인 중</category><description>한국과학영재학교의 재학생 1명이 학교 서버에 권한 없이 접속해 공개 전 성적 등 내부 정보를 열람한 것을 학교가 확인했다고 12월 8일 보도됐어요. 시험지 유출은 확인되지 않았고 기말고사는 예정대로 진행된다고 전해졌어요.
 
 해야 할 일: 학교 계정 비밀번호를 바꾸고, 성적·학사 정보를 언급하는 낯선 연락에 주의하세요
 
@@ -165,7 +165,7 @@
 
 해야 할 일: 페이소프트·가맹 기관을 사칭한 결제·환불 안내 문자의 링크를 누르지 마세요 / 카드번호·생년월일이 포함됐을 수 있으니 카드 이상 거래 알림을 확인하세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-paysoft</description></item><item><title>[새 사고] LF</title><link>https://hackingdoctor365.co.kr/#room-lfmall</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-lfmall</guid><pubDate>Mon, 07 Dec 2026 14:25:00 +0900</pubDate><category>패션·커머스</category><category>확인 중</category><description>LF가 운영하는 LF몰에 외부 제3자의 비인가 접근이 있어 고객 15만 3,376명의 개인정보가 유출됐다고 12월 7일 보도됐습니다. 회사는 개인정보위·KISA·수사기관에 신고하고 대상 고객에게 개별 통지했으며, 2차 피해는 아직 확인되지 않았다고 밝혔습니다.
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-paysoft</description></item><item><title>[새 사고] LF</title><link>https://hackingdoctor365.co.kr/#room-lfmall</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-lfmall</guid><pubDate>Mon, 07 Dec 2026 14:25:00 +0900</pubDate><category>패션·커머스</category><category>확인 중</category><description>LF가 운영하는 LF몰에 외부 제3자의 비인가 접근이 있어 고객 15만 3,376명의 개인정보가 유출됐다고 12월 7일 보도됐어요. 회사는 개인정보위·KISA·수사기관에 신고하고 대상 고객에게 개별 통지했으며, 2차 피해는 아직 확인되지 않았다고 밝혔어요.
 
 해야 할 일: LF몰을 사칭한 문자·이메일의 링크를 누르지 마세요 / LF몰과 같은 비밀번호를 쓰는 다른 서비스 비밀번호도 바꾸세요
 
@@ -181,7 +181,7 @@
 
 해야 할 일: LG에너지솔루션 임직원·협력사를 사칭한 메일·문자의 링크와 첨부파일을 열지 마세요 / 이번 사고는 개인정보 유출이 확인되지 않은 사이버 공격 사고입니다. 조사 결과에 따라 달라질 수 있습니다
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-lgensol</description></item><item><title>[새 사고] NHN클라우드</title><link>https://hackingdoctor365.co.kr/#room-nhncloud</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-nhncloud</guid><pubDate>Mon, 07 Dec 2026 07:42:57 +0900</pubDate><category>IT·클라우드</category><category>확인 중</category><description>NHN클라우드가 광주리전 컨테이너 환경에 외부인의 비인가 접근과 악성코드 설치가 있었다고 12월 7일 밝혔습니다. 현재까지 개인정보 유출은 확인되지 않았고 KISA에 침해사고를 신고했습니다. 일부 고객 가상 서버가 외부 서버와 통신한 흔적이 발견돼 조사가 이어지고 있습니다.
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-lgensol</description></item><item><title>[새 사고] NHN클라우드</title><link>https://hackingdoctor365.co.kr/#room-nhncloud</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-nhncloud</guid><pubDate>Mon, 07 Dec 2026 07:42:57 +0900</pubDate><category>IT·클라우드</category><category>확인 중</category><description>NHN클라우드가 광주리전 컨테이너 환경에 외부인의 비인가 접근과 악성코드 설치가 있었다고 12월 7일 밝혔어요. 현재까지 개인정보 유출은 확인되지 않았고 KISA에 침해사고를 신고했어요. 일부 고객 가상 서버가 외부 서버와 통신한 흔적이 발견돼 조사가 이어지고 있어요.
 
 해야 할 일: NHN클라우드를 쓰는 서비스라면 접속 키·계정 비밀번호를 점검하고 공식 공지를 확인하세요 / NHN클라우드를 사칭한 안내 메일·문자의 링크는 누르지 마세요
 
