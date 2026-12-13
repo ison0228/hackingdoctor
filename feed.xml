@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Sun, 13 Dec 2026 18:32:11 +0900</lastBuildDate><item><title>[새 사고] 식품의약품안전처 식의약 데이터포털</title><link>https://hackingdoctor365.co.kr/#room-mfds_datapotal</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-mfds_datapotal</guid><pubDate>Sun, 13 Dec 2026 06:20:03 +0900</pubDate><category>공공·의료</category><category>확인 중</category><description>식약처가 식의약 데이터포털 오픈API로 제공된 처분 자료에 비식별 처리되지 않은 개인정보가 포함돼 의료인 등 118명 정보가 노출됐다고 12월 11일 사과문으로 알렸어요. 일부 데이터는 민간 플랫폼으로 흘러가 회원들에게 다시 퍼졌다고 12월 13일 보도됐어요.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Sun, 13 Dec 2026 22:26:33 +0900</lastBuildDate><item><title>[새 사고] 나이스정보통신</title><link>https://hackingdoctor365.co.kr/#room-niceinfotech</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-niceinfotech</guid><pubDate>Sun, 13 Dec 2026 21:34:00 +0900</pubDate><category>결제·금융 인프라</category><category>확인 중</category><description>나이스정보통신의 가맹점 부가서비스와 단말기 출고관리 시스템에 외부인이 비정상 접근해 임직원 개인정보가 유출됐다고 12월 13일 보도됐어요. 회사는 개인정보위·금융위·금감원에 신고했고 대상자에게 개별 통지를 시작했다고 밝혔어요.
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-niceinfotech</description></item><item><title>[새 사고] 식품의약품안전처 식의약 데이터포털</title><link>https://hackingdoctor365.co.kr/#room-mfds_datapotal</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-mfds_datapotal</guid><pubDate>Sun, 13 Dec 2026 06:20:03 +0900</pubDate><category>공공·의료</category><category>확인 중</category><description>식약처가 식의약 데이터포털 오픈API로 제공된 처분 자료에 비식별 처리되지 않은 개인정보가 포함돼 의료인 등 118명 정보가 노출됐다고 12월 11일 사과문으로 알렸어요. 일부 데이터는 민간 플랫폼으로 흘러가 회원들에게 다시 퍼졌다고 12월 13일 보도됐어요.
 
 해야 할 일: 식약처를 사칭한 문자·전화의 링크를 누르지 마세요 / 명의도용 방지 서비스 이용을 검토하세요
 
@@ -193,8 +195,4 @@
 
 해야 할 일: 예약 확정을 이유로 예약금·추가 결제를 요구하는 메시지의 링크는 누르지 말고 삭제하세요 / 파르나스호텔을 사칭한 연락에 주의하세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-parnas_hotel</description></item><item><title>[새 사고] 파르나스호텔</title><link>https://hackingdoctor365.co.kr/#room-parnas</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-parnas</guid><pubDate>Mon, 07 Dec 2026 19:45:49 +0900</pubDate><category>호텔·숙박</category><category>확인 중</category><description>파르나스호텔이 외부의 비인가 접근을 12월 4일 인지했고, 식음 예약 고객의 이름·전화번호·이메일·예약 내역 등이 유출됐다고 알렸다고 12월 7~8일 보도됐어요. 피해 규모는 확인 중이에요.
-
-해야 할 일: 파르나스호텔을 사칭한 문자·전화의 링크 클릭과 개인정보 제공에 주의하세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-parnas</description></item></channel></rss>
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-parnas_hotel</description></item></channel></rss>
