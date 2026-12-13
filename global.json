@@ -1,8 +1,56 @@
 {
- "generatedAt": 1796932543968,
- "lastRunAt": 1796932543968,
- "runs": 4,
+ "generatedAt": 1797192113035,
+ "lastRunAt": 1797192113035,
+ "runs": 5,
  "incidents": [
+  {
+   "id": "github-202612",
+   "date": "2026-12-11",
+   "at": "2026-12-11T07:01:44+09:00",
+   "ak": "pub",
+   "ap": "s",
+   "company": "GitHub (Microsoft)",
+   "sector": "Developer platform",
+   "country": "US",
+   "what": "GitHub completed its review of the May 2026 intrusion, in which a malicious Nx Console VS Code extension update on an employee laptop let an attacker copy about 4,300 internal repositories, and notified enterprise customers whose information was in those repositories.",
+   "data": "Customer account setup, support and configuration records; some names and business contact details; no customer-hosted repository data",
+   "scale": "Not disclosed (about 4,300 internal repositories copied)",
+   "status": "confirmed",
+   "sources": [
+    {
+     "n": "GitHub",
+     "u": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/"
+    },
+    {
+     "n": "SecurityWeek",
+     "u": "https://www.securityweek.com/github-confirms-customer-data-stolen-in-may-cyberattack/"
+    },
+    {
+     "n": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/github-confirms-enterprise-customer.html"
+    }
+   ]
+  },
+  {
+   "id": "binance-202612",
+   "date": "2026-12-10",
+   "at": "2026-12-10T02:51:59+09:00",
+   "ak": "pub",
+   "ap": "s",
+   "company": "Binance",
+   "sector": "Crypto exchange",
+   "country": "N/A",
+   "what": "Researchers found that Binance's push notification system did not verify user identity, letting outsiders intercept other users' notifications; Binance said it fixed the issue immediately after the December 8 report and that no funds were affected.",
+   "data": "Order, trade, position, deposit and withdrawal notifications; account security alerts",
+   "scale": "Not disclosed (researchers accessed over 63,000 notifications in a test)",
+   "status": "reported",
+   "sources": [
+    {
+     "n": "The Block",
+     "u": "https://www.theblock.co/news/ecosystems/2026-12-09-binance-patches-security-flaw-let-outsiders-see-users-trades-positions-real-time-452665"
+    }
+   ]
+  },
   {
    "id": "1password-202611",
    "date": "2026-11-26",
