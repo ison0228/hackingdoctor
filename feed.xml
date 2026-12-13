@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Sun, 13 Dec 2026 13:26:44 +0900</lastBuildDate><item><title>[새 사고] 식품의약품안전처 식의약 데이터포털</title><link>https://hackingdoctor365.co.kr/#room-mfds_datapotal</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-mfds_datapotal</guid><pubDate>Sun, 13 Dec 2026 06:20:03 +0900</pubDate><category>공공·의료</category><category>확인 중</category><description>식약처가 식의약 데이터포털 오픈API로 제공된 처분 자료에 비식별 처리되지 않은 개인정보가 포함돼 의료인 등 118명 정보가 노출됐다고 12월 11일 사과문으로 알렸어요. 일부 데이터는 민간 플랫폼으로 흘러가 회원들에게 다시 퍼졌다고 12월 13일 보도됐어요.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Sun, 13 Dec 2026 18:32:11 +0900</lastBuildDate><item><title>[새 사고] 식품의약품안전처 식의약 데이터포털</title><link>https://hackingdoctor365.co.kr/#room-mfds_datapotal</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-mfds_datapotal</guid><pubDate>Sun, 13 Dec 2026 06:20:03 +0900</pubDate><category>공공·의료</category><category>확인 중</category><description>식약처가 식의약 데이터포털 오픈API로 제공된 처분 자료에 비식별 처리되지 않은 개인정보가 포함돼 의료인 등 118명 정보가 노출됐다고 12월 11일 사과문으로 알렸어요. 일부 데이터는 민간 플랫폼으로 흘러가 회원들에게 다시 퍼졌다고 12월 13일 보도됐어요.
 
 해야 할 일: 식약처를 사칭한 문자·전화의 링크를 누르지 마세요 / 명의도용 방지 서비스 이용을 검토하세요
 
@@ -113,7 +113,11 @@
 
 해야 할 일: 대학을 사칭한 문자·메일의 링크를 누르지 마세요 / 주민등록번호가 포함됐으므로 명의도용 방지서비스(엠세이퍼) 가입을 검토하세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-suncheon_jeil</description></item><item><title>[새 사고] 링크(LYNK)</title><link>https://hackingdoctor365.co.kr/#room-lynk_pos</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-lynk_pos</guid><pubDate>Wed, 09 Dec 2026 15:22:00 +0900</pubDate><category>IT·POS 솔루션</category><category>확인 중</category><description>POS 솔루션 기업 링크가 해킹을 당해 매장 계정 정보와 고객 결제 내역 등이 유출됐다고 12월 9일 보도됐어요. 회사는 안내 및 사과문에서 공격이 12월 5~6일 있었고 6일 침해를 확인했다고 밝힌 것으로 전해졌으며, 피해 규모는 공개되지 않았어요.
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-suncheon_jeil</description></item><item><title>[새 사고] 링크</title><link>https://hackingdoctor365.co.kr/#room-lynk</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-lynk</guid><pubDate>Wed, 09 Dec 2026 15:22:00 +0900</pubDate><category>POS·결제 솔루션</category><category>확인 중</category><description>POS 솔루션 업체 링크가 12월 5~6일 시스템 취약점을 이용한 무단 접속을 받았고, 12월 6일 침해 사실을 확인했다고 12월 9일 보도됐어요. 가맹점 정보와 매장 회원 정보, 일부 결제 내역이 유출됐다고 전해졌어요.
+
+해야 할 일: 링크·매장을 사칭한 문자·전화의 링크와 요구에 응하지 마세요 / 매장 PIN을 쓰는 곳은 PIN을 바꾸세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-lynk</description></item><item><title>[새 사고] 링크(LYNK)</title><link>https://hackingdoctor365.co.kr/#room-lynk_pos</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-lynk_pos</guid><pubDate>Wed, 09 Dec 2026 15:22:00 +0900</pubDate><category>IT·POS 솔루션</category><category>확인 중</category><description>POS 솔루션 기업 링크가 해킹을 당해 매장 계정 정보와 고객 결제 내역 등이 유출됐다고 12월 9일 보도됐어요. 회사는 안내 및 사과문에서 공격이 12월 5~6일 있었고 6일 침해를 확인했다고 밝힌 것으로 전해졌으며, 피해 규모는 공개되지 않았어요.
 
 해야 할 일: 링크를 사칭한 안내 문자·메일의 링크를 누르지 마세요 / 매장 관리 계정 비밀번호를 바꾸고 같은 비밀번호를 쓰는 다른 서비스도 함께 바꾸세요
 
@@ -193,8 +197,4 @@
 
 해야 할 일: 파르나스호텔을 사칭한 문자·전화의 링크 클릭과 개인정보 제공에 주의하세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-parnas</description></item><item><title>[새 사고] 대웅그룹</title><link>https://hackingdoctor365.co.kr/#room-daewoong</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-daewoong</guid><pubDate>Mon, 07 Dec 2026 17:24:00 +0900</pubDate><category>제약</category><category>확인 중</category><description>대웅그룹 일부 시스템에서 11월 30일 비인가 접근 정황이 확인됐고, 임직원 중심의 개인정보 유출 가능성을 파악해 개인정보위에 신고했다고 12월 7일 보도됐어요.
-
-해야 할 일: 회사 직원·IT 담당자를 사칭한 메일·문자의 링크와 첨부파일을 열지 마세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-daewoong</description></item></channel></rss>
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-parnas</description></item></channel></rss>
