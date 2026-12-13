@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Sun, 13 Dec 2026 12:26:37 +0900</lastBuildDate><item><title>[새 사고] 식품의약품안전처 식의약 데이터포털</title><link>https://hackingdoctor365.co.kr/#room-mfds_datapotal</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-mfds_datapotal</guid><pubDate>Sun, 13 Dec 2026 06:20:03 +0900</pubDate><category>공공·의료</category><category>확인 중</category><description>식약처가 식의약 데이터포털 오픈API로 제공된 처분 자료에 비식별 처리되지 않은 개인정보가 포함돼 의료인 등 118명 정보가 노출됐다고 12월 11일 사과문으로 알렸어요. 일부 데이터는 민간 플랫폼으로 흘러가 회원들에게 다시 퍼졌다고 12월 13일 보도됐어요.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Sun, 13 Dec 2026 13:26:44 +0900</lastBuildDate><item><title>[새 사고] 식품의약품안전처 식의약 데이터포털</title><link>https://hackingdoctor365.co.kr/#room-mfds_datapotal</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-mfds_datapotal</guid><pubDate>Sun, 13 Dec 2026 06:20:03 +0900</pubDate><category>공공·의료</category><category>확인 중</category><description>식약처가 식의약 데이터포털 오픈API로 제공된 처분 자료에 비식별 처리되지 않은 개인정보가 포함돼 의료인 등 118명 정보가 노출됐다고 12월 11일 사과문으로 알렸어요. 일부 데이터는 민간 플랫폼으로 흘러가 회원들에게 다시 퍼졌다고 12월 13일 보도됐어요.
 
 해야 할 일: 식약처를 사칭한 문자·전화의 링크를 누르지 마세요 / 명의도용 방지 서비스 이용을 검토하세요
 
@@ -33,7 +33,11 @@
 
 모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-kiashop</description></item><item><title>[새 사고] BGF리테일</title><link>https://hackingdoctor365.co.kr/#room-bgfretail_cu_cs</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-bgfretail_cu_cs</guid><pubDate>Fri, 11 Dec 2026 15:52:00 +0900</pubDate><category>유통</category><category>확인 중</category><description>편의점 CU를 운영하는 BGF리테일이 고객센터 서버에 외부 침입이 있었고 고객 개인정보 497건이 유출됐다고 12월 11일 밝혔어요. CU 회원 정보와는 별도 시스템이라고 전해졌어요.
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-bgfretail_cu_cs</description></item><item><title>[새 사고] 숭실대학교</title><link>https://hackingdoctor365.co.kr/#room-ssu_univ</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-ssu_univ</guid><pubDate>Fri, 11 Dec 2026 09:56:35 +0900</pubDate><category>교육</category><category>확인 중</category><description>숭실대학교가 클라우드 인프라에서 운영하던 일부 서버가 외부 공격을 받아 학생·교직원·졸업생 31,718명의 정보가 유출됐다고 12월 10일 홈페이지에 알렸어요. 클라우드 사업자가 공격 차단과 침해 경로 제거를 마쳤고, 학교는 추가 피해를 조사 중이에요.
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-bgfretail_cu_cs</description></item><item><title>[새 사고] 보이저엑스</title><link>https://hackingdoctor365.co.kr/#room-voyagerx_ownglyph</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-voyagerx_ownglyph</guid><pubDate>Fri, 11 Dec 2026 13:46:46 +0900</pubDate><category>IT·콘텐츠</category><category>확인 중</category><description>보이저엑스가 운영하는 손글씨 글꼴 제작 서비스 온글잎에서 외부 접근자가 글꼴 파일을 내려받는 과정에서 이용자 개인정보가 함께 유출된 사실을 12월 10일 알렸어요. 12월 12일 추가 안내에서 피해 대상과 유출 항목이 늘었어요.
+
+해야 할 일: 보이저엑스·온글잎을 사칭한 문자·이메일의 링크를 누르지 마세요 / 현금영수증 발급에 쓴 휴대전화번호가 유출됐을 수 있으니 낯선 연락에 주의하세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-voyagerx_ownglyph</description></item><item><title>[새 사고] 숭실대학교</title><link>https://hackingdoctor365.co.kr/#room-ssu_univ</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-ssu_univ</guid><pubDate>Fri, 11 Dec 2026 09:56:35 +0900</pubDate><category>교육</category><category>확인 중</category><description>숭실대학교가 클라우드 인프라에서 운영하던 일부 서버가 외부 공격을 받아 학생·교직원·졸업생 31,718명의 정보가 유출됐다고 12월 10일 홈페이지에 알렸어요. 클라우드 사업자가 공격 차단과 침해 경로 제거를 마쳤고, 학교는 추가 피해를 조사 중이에요.
 
 해야 할 일: 숭실대를 사칭한 문자·메일의 링크를 누르지 마세요 / 같은 비밀번호를 쓰는 다른 서비스 비밀번호를 바꾸세요
 
@@ -193,8 +197,4 @@
 
 해야 할 일: 회사 직원·IT 담당자를 사칭한 메일·문자의 링크와 첨부파일을 열지 마세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-daewoong</description></item><item><title>[새 사고] 페이소프트</title><link>https://hackingdoctor365.co.kr/#room-paysoft</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-paysoft</guid><pubDate>Mon, 07 Dec 2026 17:14:26 +0900</pubDate><category>IT·결제</category><category>확인 중</category><description>정기결제 서비스 업체 페이소프트에서 외부 침입으로 결제 동의서 이미지 파일이 유출돼 6,694명의 정보가 노출됐다고 12월 7일 보도됐어요. 회사는 12월 1일 KISA와 개인정보위에 신고하고 12월 3일까지 대상 납부자에게 문자를 보냈어요.
-
-해야 할 일: 페이소프트·가맹 기관을 사칭한 결제·환불 안내 문자의 링크를 누르지 마세요 / 카드번호·생년월일이 포함됐을 수 있으니 카드 이상 거래 알림을 확인하세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-paysoft</description></item></channel></rss>
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-daewoong</description></item></channel></rss>
