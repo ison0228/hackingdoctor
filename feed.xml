@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Sun, 13 Dec 2026 07:27:00 +0900</lastBuildDate><item><title>[새 사고] 식품의약품안전처 식의약 데이터포털</title><link>https://hackingdoctor365.co.kr/#room-mfds_datapotal</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-mfds_datapotal</guid><pubDate>Sun, 13 Dec 2026 06:20:03 +0900</pubDate><category>공공·의료</category><category>확인 중</category><description>식약처가 식의약 데이터포털 오픈API로 제공된 처분 자료에 비식별 처리되지 않은 개인정보가 포함돼 의료인 등 118명 정보가 노출됐다고 12월 11일 사과문으로 알렸어요. 일부 데이터는 민간 플랫폼으로 흘러가 회원들에게 다시 퍼졌다고 12월 13일 보도됐어요.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Sun, 13 Dec 2026 09:26:45 +0900</lastBuildDate><item><title>[새 사고] 식품의약품안전처 식의약 데이터포털</title><link>https://hackingdoctor365.co.kr/#room-mfds_datapotal</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-mfds_datapotal</guid><pubDate>Sun, 13 Dec 2026 06:20:03 +0900</pubDate><category>공공·의료</category><category>확인 중</category><description>식약처가 식의약 데이터포털 오픈API로 제공된 처분 자료에 비식별 처리되지 않은 개인정보가 포함돼 의료인 등 118명 정보가 노출됐다고 12월 11일 사과문으로 알렸어요. 일부 데이터는 민간 플랫폼으로 흘러가 회원들에게 다시 퍼졌다고 12월 13일 보도됐어요.
 
 해야 할 일: 식약처를 사칭한 문자·전화의 링크를 누르지 마세요 / 명의도용 방지 서비스 이용을 검토하세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-mfds_datapotal</description></item><item><title>[새 사고] 언론중재위원회</title><link>https://hackingdoctor365.co.kr/#room-kpcc</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-kpcc</guid><pubDate>Sun, 13 Dec 2026 02:00:00 +0900</pubDate><category>공공</category><category>확인 중</category><description>언론중재위원회 전자신청시스템 서버에 12월 10일 새벽 외부 공격자가 운영체제 취약점으로 접속해 데이터베이스를 조회한 정황이 확인됐다고 12월 13일 보도됐어요. 기관은 실제 유출 여부는 확인되지 않았다고 밝혔고, 조사를 이어가고 있어요.
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-mfds_datapotal</description></item><item><title>[새 사고] 식품의약품안전처 식의약 데이터포털</title><link>https://hackingdoctor365.co.kr/#room-mfds_dataportal</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-mfds_dataportal</guid><pubDate>Sun, 13 Dec 2026 06:20:00 +0900</pubDate><category>공공·의료</category><category>공식 확인</category><description>식약처가 식의약 데이터포털 오픈API로 개방한 의료제품 행정처분 정보에 의료인 등의 성명·소속 118건이 비식별 처리 없이 담겨 민간 플랫폼에 공개된 사실을 12월 8일 발견했다고 12월 11일 사과문으로 알렸어요. 포털이 열린 2021년 3월 이후 5년 9개월 만에 확인됐다고 보도됐어요.
+
+해야 할 일: 식약처·민간 플랫폼을 사칭한 문자·전화(보이스피싱, 파밍)에 주의하세요 / 본인 정보 노출이 걱정되면 식약처 데이터혁신기획팀 문의 창구에 알아보세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-mfds_dataportal</description></item><item><title>[새 사고] 언론중재위원회</title><link>https://hackingdoctor365.co.kr/#room-kpcc</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-kpcc</guid><pubDate>Sun, 13 Dec 2026 02:00:00 +0900</pubDate><category>공공</category><category>확인 중</category><description>언론중재위원회 전자신청시스템 서버에 12월 10일 새벽 외부 공격자가 운영체제 취약점으로 접속해 데이터베이스를 조회한 정황이 확인됐다고 12월 13일 보도됐어요. 기관은 실제 유출 여부는 확인되지 않았다고 밝혔고, 조사를 이어가고 있어요.
 
 해야 할 일: 언론중재위원회를 사칭한 문자·이메일의 링크와 첨부파일을 열지 마세요 / 조정 신청 시 낸 신분확인 문서가 있다면 이후 안내를 확인하세요
 
@@ -193,8 +197,4 @@
 
 해야 할 일: LF몰을 사칭한 문자·이메일의 링크를 누르지 마세요 / LF몰과 같은 비밀번호를 쓰는 다른 서비스 비밀번호도 바꾸세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-lfmall</description></item><item><title>[새 사고] LG CNS</title><link>https://hackingdoctor365.co.kr/#room-lgcns</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-lgcns</guid><pubDate>Mon, 07 Dec 2026 12:07:24 +0900</pubDate><category>IT·클라우드</category><category>확인 중</category><description>LG CNS가 운영하는 일부 LG 계열사 클라우드PC 환경에서 침해 의심 정황이 확인돼 시스템을 차단하고 접속을 일시 중단했다고 12월 7일 밝혔어요. 개인정보 유출은 확인되지 않았고, 일부 시스템은 복구됐어요.
-
-해야 할 일: 사칭 메일·문자의 링크와 첨부파일을 열지 마세요 / 이번 사고는 개인정보 유출이 확인되지 않은 침해 의심 사고입니다. 조사 결과에 따라 달라질 수 있습니다
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-lgcns</description></item></channel></rss>
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-lfmall</description></item></channel></rss>
