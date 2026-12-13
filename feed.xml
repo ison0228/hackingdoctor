@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Sun, 13 Dec 2026 09:26:45 +0900</lastBuildDate><item><title>[새 사고] 식품의약품안전처 식의약 데이터포털</title><link>https://hackingdoctor365.co.kr/#room-mfds_datapotal</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-mfds_datapotal</guid><pubDate>Sun, 13 Dec 2026 06:20:03 +0900</pubDate><category>공공·의료</category><category>확인 중</category><description>식약처가 식의약 데이터포털 오픈API로 제공된 처분 자료에 비식별 처리되지 않은 개인정보가 포함돼 의료인 등 118명 정보가 노출됐다고 12월 11일 사과문으로 알렸어요. 일부 데이터는 민간 플랫폼으로 흘러가 회원들에게 다시 퍼졌다고 12월 13일 보도됐어요.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Sun, 13 Dec 2026 12:26:37 +0900</lastBuildDate><item><title>[새 사고] 식품의약품안전처 식의약 데이터포털</title><link>https://hackingdoctor365.co.kr/#room-mfds_datapotal</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-mfds_datapotal</guid><pubDate>Sun, 13 Dec 2026 06:20:03 +0900</pubDate><category>공공·의료</category><category>확인 중</category><description>식약처가 식의약 데이터포털 오픈API로 제공된 처분 자료에 비식별 처리되지 않은 개인정보가 포함돼 의료인 등 118명 정보가 노출됐다고 12월 11일 사과문으로 알렸어요. 일부 데이터는 민간 플랫폼으로 흘러가 회원들에게 다시 퍼졌다고 12월 13일 보도됐어요.
 
 해야 할 일: 식약처를 사칭한 문자·전화의 링크를 누르지 마세요 / 명의도용 방지 서비스 이용을 검토하세요
 
@@ -145,7 +145,11 @@
 
 해야 할 일: 성우 임직원·협력사를 사칭한 메일의 첨부파일·링크를 열지 마세요 / 해커 주장만 보도된 단계이며 실제 유출 여부는 확인되지 않았습니다. 조사 결과에 따라 달라질 수 있습니다
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-sungwoo</description></item><item><title>[새 사고] 한국예탁결제원</title><link>https://hackingdoctor365.co.kr/#room-ksd</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-ksd</guid><pubDate>Tue, 08 Dec 2026 15:07:22 +0900</pubDate><category>금융</category><category>확인 중</category><description>한국예탁결제원이 12월 8일 오전 외부 해킹 정황을 인지해 대응했고, 증권대행 홈페이지에서 개인주주 정보가 유출됐다고 보도됐어요. 12월 11일 보도에서는 유출 대상이 주주 63명으로 전해졌어요.
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-sungwoo</description></item><item><title>[새 사고] 투믹스</title><link>https://hackingdoctor365.co.kr/#room-toomics_202612</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-toomics_202612</guid><pubDate>Tue, 08 Dec 2026 15:10:42 +0900</pubDate><category>콘텐츠·플랫폼</category><category>확인 중</category><description>웹툰 플랫폼 투믹스가 12월 3일 오전 9시께 외부 공격으로 서비스 오류가 생겨 긴급 점검을 했고, 약 6시간 뒤 정상화했다고 12월 8일 보도됐어요. 회사는 12월 4일 홈페이지에 공지하고 회원에게 보상안을 안내했어요.
+
+해야 할 일: 투믹스를 사칭한 문자·메일의 링크는 누르지 마세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-toomics_202612</description></item><item><title>[새 사고] 한국예탁결제원</title><link>https://hackingdoctor365.co.kr/#room-ksd</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-ksd</guid><pubDate>Tue, 08 Dec 2026 15:07:22 +0900</pubDate><category>금융</category><category>확인 중</category><description>한국예탁결제원이 12월 8일 오전 외부 해킹 정황을 인지해 대응했고, 증권대행 홈페이지에서 개인주주 정보가 유출됐다고 보도됐어요. 12월 11일 보도에서는 유출 대상이 주주 63명으로 전해졌어요.
 
 해야 할 일: 예탁결제원·증권사를 사칭한 문자·전화의 링크를 누르지 마세요 / 조사 결과에 따라 유출 범위가 달라질 수 있습니다 / 주소 정보를 이용한 사칭 우편·택배·전화에 주의하세요
 
@@ -193,8 +197,4 @@
 
 해야 할 일: 페이소프트·가맹 기관을 사칭한 결제·환불 안내 문자의 링크를 누르지 마세요 / 카드번호·생년월일이 포함됐을 수 있으니 카드 이상 거래 알림을 확인하세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-paysoft</description></item><item><title>[새 사고] LF</title><link>https://hackingdoctor365.co.kr/#room-lfmall</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-lfmall</guid><pubDate>Mon, 07 Dec 2026 14:25:00 +0900</pubDate><category>패션·커머스</category><category>확인 중</category><description>LF가 운영하는 LF몰에 외부 제3자의 비인가 접근이 있어 고객 15만 3,376명의 개인정보가 유출됐다고 12월 7일 보도됐어요. 회사는 개인정보위·KISA·수사기관에 신고하고 대상 고객에게 개별 통지했으며, 2차 피해는 아직 확인되지 않았다고 밝혔어요.
-
-해야 할 일: LF몰을 사칭한 문자·이메일의 링크를 누르지 마세요 / LF몰과 같은 비밀번호를 쓰는 다른 서비스 비밀번호도 바꾸세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-lfmall</description></item></channel></rss>
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-paysoft</description></item></channel></rss>
