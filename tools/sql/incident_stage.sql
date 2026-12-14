@@ -146,3 +146,9 @@ begin
   return query select left(g.user_id::text, 8), g.created_at from public.group_interest g where g.incident = p_incident order by g.created_at;
 end $$;
 grant execute on function public.gi_admin_list(text) to authenticated;
+
+-- 2026-12-14 추가: 마감 14일, 마감 뒤 신청은 받되 '마감 후'로 따로 관리
+-- app_cfg.deadline_days = 14. group_interest.override ('include'|'exclude'|null) + override_by/at.
+-- gi_admin_detail2(p_incident): late(마감 뒤 신청), override, listed(명단 포함 여부: override 우선, 없으면 마감 기준)
+-- gi_override(p_incident, p_user, p_override): 운영자 포함/제외/자동(null)
+-- incident_public3(): n(전체), n_in(명단 포함), n_late(마감 후·제외), n24, 단계·hist. 관리자 표는 이걸 씀.
