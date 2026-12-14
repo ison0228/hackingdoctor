@@ -1,6 +1,6 @@
 {
- "_comment": "운영 설정. 서버 app_cfg 와 같은 값. deadlineDays: 참여자 groupMin명 도달 후 신청 마감까지 일수(대표 결정 2026-12-09: 7일, 추후 변경 가능) openTest: true면 테스트 기간 동안 로그인 없이 모든 기능 사용(참여 신청은 이 기기에만 저장). 정식 전환 시 false.",
+ "_comment": "운영 설정. 서버 app_cfg 와 같은 값. deadlineDays: 참여자 groupMin명 도달 후 신청 마감까지 일수(대표 결정 2026-12-13: 14일). openTest: 정식 공개(2026-12-14) 후 false 고정 — 참여 신청·내 참여는 로그인 필요.",
  "groupMin": 50,
- "deadlineDays": 7,
+ "deadlineDays": 14,
  "openTest": false
 }
