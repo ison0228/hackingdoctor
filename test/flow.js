@@ -457,7 +457,8 @@ function pickAll(){var now=Date.now(),all=notApplied(notMuted(HD.sorted())),seen
  [recent,mid,old].forEach(function(g){g.sort(function(a,b){return score(b)-score(a)});g.forEach(function(i){if(seen[i.name])return;seen[i.name]=1;out.push(i)})});
  return out} /* 최근 90일 → 1년 → 그 이전 순, 각 묶음 안에서는 고정·공식 확인·규모·참여자 순 */
 function pickList(){var all=pickAll(),PS=12,pages=Math.max(1,Math.ceil(all.length/PS)),pg=((T.pickPage||0)%pages+pages)%pages;T.pickPage=pg;T.pickPages=pages;return all.slice(pg*PS,pg*PS+PS)}
-function pickShouldShow(){if(T.pickShown||pickDone()||!HD.S.loaded||!T.loaded)return false;if(real()){if(!T.nick)return false;return !T.nick.onboard_at}return openTest()}
+/* 추천 사고 창을 띄울지: 로그인 회원은 서버 onboard_at(계정 단위)만 본다 — 같은 폰에서 다른 계정으로 새로 가입해도 뜨게. 동의 창이 떠 있으면 그 뒤에. 비로그인은 기기 플래그 */
+function pickShouldShow(){if(T.pickShown||!HD.S.loaded||!T.loaded||T.sheet)return false;if(real()){if(HD.S.consent==='need')return false;if(!T.nick){nickLoad();return false}if(T.nickUid!==HD.S.user)return false;return !T.nick.onboard_at}return !pickDone()&&openTest()}
 function pickIntro(){return '<div class="sheet tpick tpintro" data-t="pickbg"><div role="dialog" aria-modal="true" aria-label="안내" data-t="noop" style="text-align:center"><h2 style="margin:4px 0 6px;font-size:19px">최근 다른 사람들이 관심 많은<br>사고를 먼저 둘러볼까요?</h2><div class="muted" style="font-size:13.5px;margin-bottom:14px">내가 쓰는 서비스를 고르면 새 소식을 알려 드려요.</div><button class="btn" data-t="pickyes">확인하기</button><button class="btn sec" data-t="pickskip">괜찮아요</button></div></div>'}
 function pickSheet(){if(!T.pickStep)return pickIntro();var l=pickList();if(!l.length)return '';var pk=T.pick||(T.pick={sel:{},app:{}}),n=Object.keys(pk.sel).filter(function(k){return pk.sel[k]}).length;
  var h='<div class="sheet tpick" data-t="pickbg"><div role="dialog" aria-modal="true" aria-label="추천 사고 보기" data-t="noop"><h2 style="margin:0 0 4px;font-size:20px">추천 사고 보기</h2><div class="muted" style="font-size:13.5px">내가 쓰는 서비스를 고르면 관심 사건으로 등록되고 새 소식이 오면 알려 드려요.</div><div class="tpickl">';
@@ -481,14 +482,15 @@ function view(p){srv.sync();try{muteRepo.sync()}catch(x){}try{pickResume()}catch
  if(r===''){location.replace(ROUTES.feed);return ''} /* 로그인 전에도 홈(피드)으로. 옛 랜딩(T1)은 #/intro */
  if(r==='intro')return vMain();
  if(r==='_switch')return vSwitch();
- if(r==='menu')return vMenuT();
+ if(r==='menu')return vMenuT()+(!T.pickOpen&&pickShouldShow()?pickSheet():'');
  if(r==='doc')return vDocT(id);
  if(r==='notices')return id?vNoticeOneT(id):vNoticesT();
  if(r==='muted')return vMutedT();
  if(r==='me')return vMeT();
  if(r==='applied'&&!logged()){HD.need(location.hash);return vFeed()} /* 내 참여만 로그인 필요. 홈·목록·상세·알림은 로그인 없이 열람 */
- if(r==='feed')return vFeed()+(pickShouldShow()||T.pickOpen?pickSheet():'');if(r==='list')return vListT();if(r==='inc')return vIncT(id);if(r==='applied')return vApplied(id);if(r==='notice')return id==='settings'?vNotiSetT():vNoticeT();
- return vFeed()}
+ var pk=function(h){return h+(pickShouldShow()||T.pickOpen?pickSheet():'')}; /* 첫 로그인 뒤 어느 화면에 있든 추천 사고 창을 먼저 */
+ if(r==='feed')return pk(vFeed());if(r==='list')return pk(vListT());if(r==='inc')return pk(vIncT(id));if(r==='applied')return pk(vApplied(id));if(r==='notice')return pk(id==='settings'?vNotiSetT():vNoticeT());
+ return pk(vFeed())}
 
 /* ===== 이벤트 ===== */
 document.addEventListener('input',function(e){if(e.target&&e.target.id==='tq'){var v=e.target.value;clearTimeout(T._qt);T._qt=setTimeout(function(){T.q=v;T.more=10;var el=document.getElementById('tq'),pos=el&&el.selectionStart;HD.render();var n=document.getElementById('tq');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}}},250)}});
