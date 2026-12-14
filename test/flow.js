@@ -329,7 +329,7 @@ function vNoticeT(){ /* T5 */
  if(lall.length>l.length)h+='<button type="button" class="btn sec tmore" data-t="nmore">더보기 <span class="muted">(남은 '+(lall.length-l.length)+'건)</span></button>';
  if(T.sheet){var si=HD.byId(T.sheet);if(si)h+=sheet(si,estOf(si))}
  return h+'</div>'+tnav('')}
-var MI={user:'<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>',
+var MI={pick:'<path d="M4 6h16M4 12h10M4 18h7"/><path d="M16 16l2 2 4-4"/>',user:'<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>',
  flag:'<path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/>',heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
  chat:'<path d="M21 12a8 8 0 0 1-8 8H6l-3 3V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/>',bell:'<path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4z"/><path d="M10 21h4"/>',
  card:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="12" r="2"/><path d="M13 10h5M13 14h5"/>',doc:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
@@ -351,6 +351,7 @@ function vMenuT(){ /* T6 마이페이지 */
   +(real?'<div class="tmps"><span>참여 중 <b>'+apps.length+'</b>건</span><span>받은 추천 <b>'+(st2.likes||0)+'</b></span><span>내 댓글 <b>'+(st2.comments||0)+'</b></span></div>':'<div style="margin-top:12px"><button class="btn sm" data-t="login">로그인</button></div>')
   +'</div>';
  h+=mgroup('내 활동',[
+  mitem('#','pick','내 서비스 고르기','내가 쓰는 서비스를 골라 관심 등록해요','','pickopen'),
   mitem(ROUTES.applied,'flag','참여 중인 사건','신청한 사고의 진행 단계를 봐요',apps.length?'<span class="tag ok">'+apps.length+'건</span>':''),
   mitem(ROUTES.notice,'heart','관심 사건','알림을 켜 둔 사고 모아 보기'),
   mitem(ROUTES.notice,'bell','알림함','사고 발생 · 참여 신청 가능 · 진행 상황',n?'<span class="tag hot">'+n+'</span>':'')]);
@@ -418,6 +419,30 @@ function vSwitch(){ /* T0 운영자 패널 */
  +'<div class="tdis">신청 '+apps.length+'건 · 알림 '+notificationRepo.list().length+'건 · 사례집 '+T.pc.filter(function(c){return c.compensationPerPerson>0}).length+'건(금액 있음) · 메인 카드 '+T.mb.length+'건</div></div>'}
 
 /* ===== 라우팅 (index.html이 #/test/… 를 넘긴다) ===== */
+/* ---------- 첫 방문: 내가 쓰는 서비스 고르기 (A방식: 체크=관심, 토글=참여 신청까지) ---------- */
+var PICK_KEY='hd_pick_done';
+function pickDone(){return !!LS(PICK_KEY,null)}
+function pickList(){var now=Date.now(),all=HD.sorted(),seen={},out=[];
+ function take(days){return all.filter(function(i){if(seen[i.name])return false;var t=HD.ts(i);if(!(t>now-days*86400000))return false;return true})}
+ function score(i){var v=Number(i.victims)||0,ap=applicantCounts(i.id).count||0;return (i.pinned?1e12:0)+(/공식/.test(String(i.status||''))?1e9:0)+Math.log10(1+v)*1e6+ap*1e4+(pending(i)?0:1e3)}
+ var cand=take(90);if(cand.length<8)cand=take(180);
+ cand.sort(function(a,b){return score(b)-score(a)});
+ cand.forEach(function(i){if(out.length>=12)return;if(seen[i.name])return;seen[i.name]=1;out.push(i)});
+ return out}
+function pickShouldShow(){if(T.pickShown||pickDone()||!HD.S.loaded||!T.loaded)return false;if(real()){if(!T.nick)return false;return !T.nick.onboard_at}return openTest()}
+function pickSheet(){var l=pickList();if(!l.length)return '';var pk=T.pick||(T.pick={sel:{},app:{}}),n=Object.keys(pk.sel).filter(function(k){return pk.sel[k]}).length;
+ var h='<div class="sheet tpick" data-t="pickbg"><div role="dialog" aria-modal="true" aria-label="내가 쓰는 서비스 고르기" data-t="noop"><h2 style="margin:0 0 4px;font-size:20px">내가 쓰는 서비스를 골라 주세요</h2><div class="muted" style="font-size:13.5px">고른 사고는 관심 사건으로 등록되고 새 소식이 오면 알려 드려요.</div><div class="tpickl">';
+ l.forEach(function(i){var on=!!pk.sel[i.id],ap=!!pk.app[i.id],can=!pending(i)&&!applicationRepo.get(i.id);
+  h+='<label class="tpk'+(on?' on':'')+'"><input type="checkbox" data-t="picksel" data-id="'+esc(i.id)+'"'+(on?' checked':'')+'><span class="tpkb"><b>'+esc(short(i.name))+'</b><small>'+esc((i.date||'').slice(5).replace('-','.'))+' 알려짐 · '+esc(vicApprox(i)||'규모 확인 중')+'</small>'+(leakedShare(i)?'<small class="lk">'+esc(leakedShare(i))+'</small>':'<small class="lk">유출 항목 확인 중</small>')+'</span>'+vicChip(i)+'</label>';
+  if(on&&can)h+='<label class="tpka"><input type="checkbox" data-t="pickapp" data-id="'+esc(i.id)+'"'+(ap?' checked':'')+'> 참여 신청도 할래요</label>'});
+ h+='</div><button class="btn" data-t="pickgo"'+(n?'':' disabled')+'>'+(n?'선택한 '+n+'개 관심 등록':'서비스를 골라 주세요')+'</button><button class="btn sec" data-t="pickskip">나중에 할게요</button></div></div>';
+ return h}
+function pickFinish(skip){LSset(PICK_KEY,{at:Date.now()});T.pickShown=true;var sb=HD.sb&&HD.sb();if(real()&&sb){sb.rpc('onboard_done').then(function(){if(T.nick)T.nick.onboard_at=new Date().toISOString()},function(){})}
+ if(skip){T.pick=null;HD.render();return}
+ var pk=T.pick||{sel:{},app:{}},ids=Object.keys(pk.sel).filter(function(k){return pk.sel[k]}),na=0,nw=ids.length;
+ ids.forEach(function(id){var i=HD.byId(id);if(!i)return;if(pending(i))watchRepo.on(id);if(real()&&sb)sb.rpc('react_set',{p_incident:id,p_kind:'heart',p_on:true}).then(function(){},function(){});
+  if(pk.app[id]&&!applicationRepo.get(id)){na++;applicationRepo.add(id)}});
+ T.pick=null;HD.toast('관심 '+nw+'건'+(na?' · 참여 신청 '+na+'건':'')+' 등록했어요.');HD.render()}
 function view(p){srv.sync();if(HD.S.loaded&&T.loaded&&!T.swept){T.swept=true;try{watchRepo.sweep()}catch(x){}}var r=p[0]||'',id=p[1]||'';if(!r||r==='main'||r==='feed')setTimeout(countUp,0);
  if(r===''){location.replace(ROUTES.feed);return ''} /* 로그인 전에도 홈(피드)으로. 옛 랜딩(T1)은 #/test/intro */
  if(r==='intro')return vMain();
@@ -427,7 +452,7 @@ function view(p){srv.sync();if(HD.S.loaded&&T.loaded&&!T.swept){T.swept=true;try
  if(r==='notices')return id?vNoticeOneT(id):vNoticesT();
  if(r==='me')return vMeT();
  if(r==='applied'&&!logged()){HD.need(location.hash);return vFeed()} /* 내 참여만 로그인 필요. 홈·목록·상세·알림은 로그인 없이 열람 */
- if(r==='feed')return vFeed();if(r==='list')return vListT();if(r==='inc')return vIncT(id);if(r==='applied')return vApplied(id);if(r==='notice')return vNoticeT();
+ if(r==='feed')return vFeed()+(pickShouldShow()||T.pickOpen?pickSheet():'');if(r==='list')return vListT();if(r==='inc')return vIncT(id);if(r==='applied')return vApplied(id);if(r==='notice')return vNoticeT();
  return vFeed()}
 
 /* ===== 이벤트 ===== */
@@ -454,6 +479,12 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
  if(a==='cat'){T.cat=t.getAttribute('data-k');LSset('hd_test_cat',T.cat);T.more=30;HD.render();return}
  if(a==='qclear'){T.q='';T.more=30;HD.render();return}
  if(a==='sort'){var sk=t.getAttribute('data-k');if(T.sort===sk)T.sortAsc=!T.sortAsc;else{T.sort=sk;T.sortAsc=false}LSset('hd_test_sort',T.sort);T.more=30;T.homeN=5;HD.render();return}
+ if(a==='picksel'){T.pick=T.pick||{sel:{},app:{}};var pid=t.getAttribute('data-id');T.pick.sel[pid]=t.checked;if(!t.checked)T.pick.app[pid]=false;var box=document.querySelector('.tpick>div'),sc=box?box.scrollTop:0;HD.render();var box2=document.querySelector('.tpick>div');if(box2)box2.scrollTop=sc;return}
+ if(a==='pickapp'){T.pick=T.pick||{sel:{},app:{}};T.pick.app[t.getAttribute('data-id')]=t.checked;return}
+ if(a==='pickgo'){T.pickOpen=false;pickFinish(false);return}
+ if(a==='pickskip'){T.pickOpen=false;pickFinish(true);return}
+ if(a==='pickbg'){if(e.target!==t)return;T.pickOpen=false;pickFinish(true);return}
+ if(a==='pickopen'){e.preventDefault();T.pickOpen=true;T.pickShown=false;T.pick=null;location.hash=ROUTES.feed;HD.render();return}
  if(a==='homemore'){T.homeN=(T.homeN||5)+10;HD.render();setTimeout(function(){var el=document.querySelectorAll('.tcard');var k=el[(T.homeN-10)];if(k)k.scrollIntoView({behavior:'smooth',block:'start'})},30);return}
  if(a==='more'){T.more=(T.more||30)+30;HD.render();return}
  if(a==='watch'){watchRepo.on(id);pushMirror();HD.toast('알림을 설정했어요. 피해 사실이 확인되면 알려 드려요.');HD.render();return}

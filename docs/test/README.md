@@ -158,3 +158,8 @@
 - 관리자 사고·참여 관리 → 기업명 팝업 → **내용 고치기**: 기관명·상태·피해 규모·단위·규모 설명·요약·유출 항목·원인·처분을 덮어써요(`incident_override`). 비우면 원본. 회원 화면은 `incident_overrides()`를 받아 data.json 값을 덮어써요(원본은 `_orig`).
 - 마감 = 모임 성립 +14일(`app_cfg.deadline_days`). 마감 뒤 신청은 받되 `gi_admin_detail2`가 `late`로 표시, 운영자가 `gi_override`로 포함/제외/자동. 표는 `incident_public3`(n_in·n_late).
 - 보관기간 정리는 `tools/sql/retention.sql`(대표님이 SQL Editor에서 실행: pg_cron 매일 03:17 KST).
+
+## 첫 방문 "내 서비스 고르기" (2026-12-14)
+- 홈 첫 방문(비로그인 테스트 모드 포함) 또는 로그인 뒤 서버 `member_nick.onboard_at`이 비어 있으면 1회 표시. 완료/건너뛰기 → 기기 `hd_pick_done` + 서버 `onboard_done()`.
+- 목록: 알려진 날 90일 안(8개 미만이면 180일) 사고를 추천 고정(`incident_override.fields.pinned`) → 공식 확인 → 피해 규모 → 참여자 수 순으로 8~12개, 같은 기업 중복 제거.
+- 체크 = 관심(로그인 시 서버 하트 `react_set`, 유출 항목 미확인이면 관심 목록·신청 가능 알림), 체크한 사고에 "참여 신청도 할래요" 토글 = 참여 신청(A방식). 마이페이지 → 내 활동 → 내 서비스 고르기에서 다시 열 수 있어요.
