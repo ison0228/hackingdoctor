@@ -152,3 +152,6 @@ grant execute on function public.gi_admin_list(text) to authenticated;
 -- gi_admin_detail2(p_incident): late(마감 뒤 신청), override, listed(명단 포함 여부: override 우선, 없으면 마감 기준)
 -- gi_override(p_incident, p_user, p_override): 운영자 포함/제외/자동(null)
 -- incident_public3(): n(전체), n_in(명단 포함), n_late(마감 후·제외), n24, 단계·hist. 관리자 표는 이걸 씀.
+
+-- 2026-12-14 stage_set2: 관리자가 단계를 바꿀 때 시작 날짜를 직접 골라 확정. 모임 성립이면 reached_at=날짜, 마감이 비어 있으면 날짜+deadline_days.
+-- (DB에 적용됨. 관리자 화면 '단계 바꾸기' 대화창에서 호출. 날짜만 고칠 때는 stage_date_set.)

@@ -47,7 +47,7 @@ function render(){var app=document.getElementById('app');if(!app)return;
  if(!S.uid||!S.sbAdmin){app.innerHTML=admLoginForm();return}
  var pane='';
  switch(S.otab){case 'dash':pane=admDashPane();break;case 'inc':case 'stage':pane=admStagePane();break;case 'collect':pane=admCollectPane();break;case 'crep':pane=admCrepPane();break;case 'mem':pane=admMemPane();break;case 'sys':pane=admSysPane();break;case 'notice':pane=admNoticePane();break;case 'legacy':pane=admLegacyPane();break;default:pane=admDashPane()}
- app.innerHTML=topbar()+'<div class="wrap">'+side()+'<main class="main">'+(S.msg?'<div class="note" style="margin-bottom:10px">'+esc(S.msg)+' <button class="tlink" data-act="msgx">닫기</button></div>':'')+pane+'</main></div>'+memModal()+incModal()}
+ app.innerHTML=topbar()+'<div class="wrap">'+side()+'<main class="main">'+(S.msg?'<div class="note" style="margin-bottom:10px">'+esc(S.msg)+' <button class="tlink" data-act="msgx">닫기</button></div>':'')+pane+'</main></div>'+memModal()+incModal()+stgDateModal()}
 window.render=render;
 
 function dashLoad(){if(!sb)return;S.dash={};sb.rpc('incident_public').then(function(r){var rows=r.error?[]:(r.data||[]);var m={};rows.forEach(function(x){m[x.incident]=+x.n||0});S.pubN=m;S.dash.apps=rows.reduce(function(a,x){return a+(+x.n||0)},0);S.dash.incs=rows.length;render()});
@@ -115,7 +115,7 @@ function admLegacyPane(){return '<h2>구 관리자 화면</h2><div class="card">
 /* ---- 공통 클릭 ---- */
 document.addEventListener('input',function(e){var t=e.target;if(t&&t.id==='stgq'){S.stgQ=t.value;S.stgPg=0;clearTimeout(S.stgQT);S.stgQT=setTimeout(function(){var el=document.getElementById('stgq'),pos=el?el.selectionStart:0;render();var n=document.getElementById('stgq');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}}},250)}});
 document.addEventListener('change',function(e){var t=e.target;if(!t||!t.getAttribute)return;if(t.id==='stgf'){S.stgF=t.value;S.stgPg=0;render();return}if(t.id==='incst'){S.incSt=t.value;S.stgPg=0;render();return}if(t.id==='stgonly'){S.stgOnly=t.checked;S.stgPg=0;render();return}var a=t.getAttribute('data-act'),id=t.getAttribute('data-id');if(!a||!id||!sb)return;
- if(a==='stgchg'){var stv=t.value,row=(S.stg&&S.stg.rows||[]).filter(function(x){return x.incident===id})[0]||{stage:'접수',note:''};if(!confirm(admIncName(id)+' 단계를 "'+stv+'"(으)로 바꿀까요? 참여자에게 푸시가 나가요.')){t.value=row.stage||'접수';return}sb.rpc('stage_set',{p_incident:id,p_stage:stv,p_note:row.note||null}).then(function(r){if(r.error){stgDone('단계를 바꾸지 못했어요: '+String(r.error.message||''),true);return}stgDone(admIncName(id)+' → '+stv)})}
+ if(a==='stgchg'){var stv=t.value,row=(S.stg&&S.stg.rows||[]).filter(function(x){return x.incident===id})[0]||{stage:'접수',note:''};var hv=(row.hist||{})[stv];S.sdm={mode:'set',id:id,stage:stv,prev:row.stage||'접수',note:row.note||'',at:hv?admKst(hv):admKst(Date.now())};render()}
  else if(a==='stgdlchg'){if(!t.value){return}var iso=new Date(t.value+'T23:59:59+09:00').toISOString();sb.rpc('deadline_set',{p_incident:id,p_deadline:iso}).then(function(r){if(r.error){stgDone('마감을 바꾸지 못했어요: '+String(r.error.message||''),true);return}stgDone(admIncName(id)+' 마감 '+t.value)})}
 });
 document.addEventListener('focusout',function(e){var t=e.target;if(!t||!t.classList||!t.classList.contains('stgnote')||!sb)return;var id=t.getAttribute('data-id'),row=(S.stg&&S.stg.rows||[]).filter(function(x){return x.incident===id})[0]||{stage:t.getAttribute('data-stage')||'접수',note:''};if((row.note||'')===t.value.trim())return;row.note=t.value.trim();sb.rpc('stage_set',{p_incident:id,p_stage:row.stage||'접수',p_note:row.note||null}).then(function(r){if(r.error){S.stgMsg='메모를 저장하지 못했어요: '+String(r.error.message||'');S.stgErr=true}else{S.stgMsg='메모 저장';S.stgErr=false}render()})});
@@ -145,6 +145,13 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
   sb.rpc('incident_override_set',{p_incident:sid,p_fields:f,p_note:note||null}).then(function(r){S.ovBusy=false;if(r.error){S.ovMsg='저장하지 못했어요: '+String(r.error.message||'');render();return}S.ov=S.ov||{};if(r.data&&Object.keys(r.data).length)S.ov[sid]=r.data;else delete S.ov[sid];S.incEdit=null;S.ovMsg='';S.stgMsg=admIncName(sid)+' 내용을 저장했어요.';S.stgErr=false;render()});return}
  if(a==='incovclear'){e.stopImmediatePropagation();if(!sb)return;var cid=t.getAttribute('data-id');if(!confirm('운영자가 고친 값을 모두 지우고 원본으로 돌릴까요?'))return;sb.rpc('incident_override_set',{p_incident:cid,p_fields:{},p_note:null}).then(function(r){if(r.error){S.ovMsg='지우지 못했어요: '+String(r.error.message||'');render();return}if(S.ov)delete S.ov[cid];S.stgMsg=admIncName(cid)+' 수정값을 지웠어요.';S.stgErr=false;render()});return}
  if(a==='incmodalx'){if(t.classList.contains('modal')&&e.target!==t)return;e.stopImmediatePropagation();S.incModal=null;render();return}
+ if(a==='sdmx'){if(t.classList.contains('modal')&&e.target!==t)return;e.stopImmediatePropagation();S.sdm=null;stgLoad();return}
+ if(a==='sdmok'||a==='sdmclear'){e.stopImmediatePropagation();var m=S.sdm;if(!m||!sb)return;var dv=(document.getElementById('sdmat')||{}).value||'';var iso=null;
+  if(a==='sdmok'){if(!/^\d{4}-\d{2}-\d{2}$/.test(dv)){m.err='날짜를 골라 주세요.';render();return}var td=admKst(Date.now());iso=dv===td?new Date().toISOString():new Date(dv+'T12:00:00+09:00').toISOString()}
+  m.busy=true;m.err='';render();
+  var q=m.mode==='set'?sb.rpc('stage_set2',{p_incident:m.id,p_stage:m.stage,p_at:iso,p_note:m.note||null}):sb.rpc('stage_date_set',{p_incident:m.id,p_stage:m.stage,p_at:iso});
+  q.then(function(r){if(r.error){m.busy=false;m.err='저장하지 못했어요: '+String(r.error.message||'');render();return}S.sdm=null;stgDone(admIncName(m.id)+(m.mode==='set'?' → '+m.stage+' ('+dv+')':' '+m.stage+' 날짜 '+(iso?dv:'지움')))});return}
+ if(a==='stgdate'){e.stopImmediatePropagation();S.sdm={mode:'fix',id:t.getAttribute('data-id'),stage:t.getAttribute('data-k'),at:t.getAttribute('data-at')?admKst(t.getAttribute('data-at')):admKst(Date.now())};render();return}
  if(a==='memmodalx'){if(t.classList.contains('modal')&&e.target!==t)return;e.stopImmediatePropagation();S.memModal=null;render();return}
  if(a==='docreset'){e.stopImmediatePropagation();delete S.docDraft[S.docSel];S.docMsg='';render();return}
  if(a==='banpg'){e.stopImmediatePropagation();S.banPg=(S.banPg||0)+Number(t.getAttribute('data-v')||0);render();return}
@@ -211,6 +218,15 @@ function giStatsLoad(){if(!sb)return;sb.rpc('gi_stats').then(function(r){S.giSta
 function vicText(i){var v=Number(i.victims);if(!(v>0))return i.victimsText||'미확인';var u=i.unit||'명';var t=v>=10000?(String(Math.round(v/1000)/10).replace(/\.0$/,''))+'만'+(u==='명'?' 명':u):admNum(v)+u;var exact=String(i.victimsExact||'')==='1'||(v<1000&&v%10!==0);return (exact?'':'약 ')+t}
 function ovLoad(){if(!sb||S.ov!==undefined)return;S.ov=null;sb.rpc('incident_overrides').then(function(r){var m={};(r.error?[]:(r.data||[])).forEach(function(x){m[x.incident]=x.fields||{}});S.ov=m;render()})}
 function ovVal(i,k){var o=(S.ov||{})[i.id]||{};return (k in o)?o[k]:i[k]}
+/* 단계 확정·날짜 고치기 대화창: 날짜를 직접 골라 확정한다(기본값 오늘, 한국시간). mode set=단계 바꾸기, fix=기록된 날짜만 고치기 */
+function stgDateModal(){var m=S.sdm;if(!m)return '';var set=m.mode==='set';
+ return '<div class="modal" data-act="sdmx"><div class="mbox" role="dialog" aria-modal="true" aria-label="단계 날짜" style="width:min(420px,100%)"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">'+(set?'단계 바꾸기':'날짜 고치기')+'</h3><button class="tlink" data-act="sdmx">닫기</button></div>'
+  +'<div style="margin-top:10px"><b>'+esc(admIncName(m.id))+'</b><div class="muted" style="font-size:12.5px;margin-top:2px">'+(set?esc(m.prev)+' → <b>'+esc(m.stage)+'</b>':'<b>'+esc(m.stage)+'</b> 단계 시작일')+'</div></div>'
+  +'<label class="f" style="display:block;margin-top:12px">'+(set?'이 단계가 시작된 날짜':'날짜')+'<input type="date" id="sdmat" value="'+esc(m.at||'')+'" style="display:block;margin-top:4px"></label>'
+  +(set&&m.stage==='모임 성립'?'<div class="muted" style="font-size:12px;margin-top:6px">마감이 비어 있으면 이 날짜 + '+((S.cfg&&S.cfg.deadline_days)||14)+'일로 채워요.</div>':'')
+  +(set?'<div class="muted" style="font-size:12px;margin-top:6px">확정하면 참여자에게 단계 변경 푸시가 나가요.</div>':'')
+  +(m.err?'<div class="err" style="margin-top:8px">'+esc(m.err)+'</div>':'')
+  +'<div class="row" style="margin-top:14px;gap:8px"><button class="btn sm" data-act="sdmok"'+(m.busy?' disabled':'')+'>'+(set?'확정':'저장')+'</button>'+(set?'':'<button class="btn sm sec" data-act="sdmclear">기록 지우기</button>')+'<button class="btn sm sec" data-act="sdmx">취소</button></div></div></div>'}
 function incModal(){var id=S.incModal;if(!id)return '';var i=(S.inc||[]).filter(function(x){return x.id===id})[0];if(!i)return '';
  var o=(S.ov||{})[id]||{},ed=S.incEdit,F=function(k){return ed&&ed.f&&(k in ed.f)?ed.f[k]:ovVal(i,k)};
  var row=function(k,v){return v?'<tr><th style="width:92px;white-space:nowrap;vertical-align:top">'+k+'</th><td>'+v+'</td></tr>':''};
