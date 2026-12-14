@@ -1,6 +1,5 @@
--- 해킹닥터 정식 공개 전 시험 데이터 정리 (2026-12-14)
--- 실행: Supabase SQL Editor (프로젝트 uvtsdamfxdrjwkuildqm) — 대표님이 직접 실행.
--- 한 블록씩 실행하고, 각 블록 아래 '확인' 쿼리로 결과를 본다. 되돌릴 수 없으니 실행 전 1번 블록(현황)을 먼저 본다.
+-- 해킹닥터 정식 공개 전 시험 데이터 정리 (2026-12-14) — **12-14 14:35 오실장이 커넥터로 실행 완료** (기록용으로 남김)
+-- 다시 실행할 일은 없음. 참고: 삭제 전 현황 group_interest 11·incident_stage 9·stage_hist 9·comments 3·notices 1·reports 1.
 -- 지우지 않는 것: admins(운영자), push_subs(푸시 구독), member_nick(닉네임), consents(동의 기록), legal_docs, app_cfg, banned_words.
 
 -- 1) 현황
