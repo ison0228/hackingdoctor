@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Sun, 13 Dec 2026 22:26:33 +0900</lastBuildDate><item><title>[새 사고] 나이스정보통신</title><link>https://hackingdoctor365.co.kr/#room-niceinfotech</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-niceinfotech</guid><pubDate>Sun, 13 Dec 2026 21:34:00 +0900</pubDate><category>결제·금융 인프라</category><category>확인 중</category><description>나이스정보통신의 가맹점 부가서비스와 단말기 출고관리 시스템에 외부인이 비정상 접근해 임직원 개인정보가 유출됐다고 12월 13일 보도됐어요. 회사는 개인정보위·금융위·금감원에 신고했고 대상자에게 개별 통지를 시작했다고 밝혔어요.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Mon, 14 Dec 2026 09:26:37 +0900</lastBuildDate><item><title>[새 사고] 그린피스</title><link>https://hackingdoctor365.co.kr/#room-greenpeace_kr</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-greenpeace_kr</guid><pubDate>Sun, 13 Dec 2026 22:34:03 +0900</pubDate><category>비영리·위탁</category><category>공식 확인</category><description>그린피스가 12월 11일 과거 후원 증액 안내 전화를 위탁했던 메타엠의 상담 시스템 해킹으로 후원자 15명의 휴대전화번호가 유출됐다고 공지했어요. 위탁 업무는 2024년 종료됐지만 상담 이력이 파기되지 않은 채 남아 있었다고 보도됐어요.
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-greenpeace_kr</description></item><item><title>[새 사고] 나이스정보통신</title><link>https://hackingdoctor365.co.kr/#room-niceinfotech</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-niceinfotech</guid><pubDate>Sun, 13 Dec 2026 21:34:00 +0900</pubDate><category>결제·금융 인프라</category><category>확인 중</category><description>나이스정보통신의 가맹점 부가서비스와 단말기 출고관리 시스템에 외부인이 비정상 접근해 임직원 개인정보가 유출됐다고 12월 13일 보도됐어요. 회사는 개인정보위·금융위·금감원에 신고했고 대상자에게 개별 통지를 시작했다고 밝혔어요.
 
 모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-niceinfotech</description></item><item><title>[새 사고] 식품의약품안전처 식의약 데이터포털</title><link>https://hackingdoctor365.co.kr/#room-mfds_datapotal</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-mfds_datapotal</guid><pubDate>Sun, 13 Dec 2026 06:20:03 +0900</pubDate><category>공공·의료</category><category>확인 중</category><description>식약처가 식의약 데이터포털 오픈API로 제공된 처분 자료에 비식별 처리되지 않은 개인정보가 포함돼 의료인 등 118명 정보가 노출됐다고 12월 11일 사과문으로 알렸어요. 일부 데이터는 민간 플랫폼으로 흘러가 회원들에게 다시 퍼졌다고 12월 13일 보도됐어요.
 
@@ -9,7 +11,9 @@
 
 해야 할 일: 식약처·민간 플랫폼을 사칭한 문자·전화(보이스피싱, 파밍)에 주의하세요 / 본인 정보 노출이 걱정되면 식약처 데이터혁신기획팀 문의 창구에 알아보세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-mfds_dataportal</description></item><item><title>[새 사고] 언론중재위원회</title><link>https://hackingdoctor365.co.kr/#room-kpcc</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-kpcc</guid><pubDate>Sun, 13 Dec 2026 02:00:00 +0900</pubDate><category>공공</category><category>확인 중</category><description>언론중재위원회 전자신청시스템 서버에 12월 10일 새벽 외부 공격자가 운영체제 취약점으로 접속해 데이터베이스를 조회한 정황이 확인됐다고 12월 13일 보도됐어요. 기관은 실제 유출 여부는 확인되지 않았다고 밝혔고, 조사를 이어가고 있어요.
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-mfds_dataportal</description></item><item><title>[새 사고] 머스트잇</title><link>https://hackingdoctor365.co.kr/#room-mustit_seller2026</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-mustit_seller2026</guid><pubDate>Sun, 13 Dec 2026 02:25:00 +0900</pubDate><category>이커머스·플랫폼</category><category>공식 확인</category><description>명품 거래 플랫폼 머스트잇이 12월 11일 홈페이지에 개인 판매자 정보 노출 가능성을 공지하고 사과했어요. 판매자 정보를 제공하는 API에 마스킹 처리가 빠져 있어, 2022년 6월 20일부터 2026년 12월 8일까지 주민등록번호가 다른 이용자에게 보일 수 있었다고 보도됐어요.
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-mustit_seller2026</description></item><item><title>[새 사고] 언론중재위원회</title><link>https://hackingdoctor365.co.kr/#room-kpcc</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-kpcc</guid><pubDate>Sun, 13 Dec 2026 02:00:00 +0900</pubDate><category>공공</category><category>확인 중</category><description>언론중재위원회 전자신청시스템 서버에 12월 10일 새벽 외부 공격자가 운영체제 취약점으로 접속해 데이터베이스를 조회한 정황이 확인됐다고 12월 13일 보도됐어요. 기관은 실제 유출 여부는 확인되지 않았다고 밝혔고, 조사를 이어가고 있어요.
 
 해야 할 일: 언론중재위원회를 사칭한 문자·이메일의 링크와 첨부파일을 열지 마세요 / 조정 신청 시 낸 신분확인 문서가 있다면 이후 안내를 확인하세요
 
@@ -187,12 +191,4 @@
 
 해야 할 일: 같은 비밀번호를 쓰는 다른 사이트의 비밀번호를 바꾸고 2단계 인증을 설정하세요 / 진흥원을 사칭한 연락에 주의하세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-busan_design</description></item><item><title>[새 사고] 행복ICT</title><link>https://hackingdoctor365.co.kr/#room-haengbok_ict</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-haengbok_ict</guid><pubDate>Mon, 07 Dec 2026 22:30:00 +0900</pubDate><category>유통·IT</category><category>확인 중</category><description>행복ICT가 운영하는 스마트로컬푸드 시스템에 비정상 접근이 있어 세종로컬푸드·김포로컬푸드 회원과 판매자 정보가 유출됐을 가능성을 12월 7일 알렸다고 보도됐어요. 실제 반출 여부와 규모는 조사 중이에요.
-
-해야 할 일: 로컬푸드 직매장·정산을 사칭한 문자·전화에 주의하세요 / 판매자는 정산 계좌의 거래 내역을 확인하세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-haengbok_ict</description></item><item><title>[새 사고] 파르나스호텔앤리조트</title><link>https://hackingdoctor365.co.kr/#room-parnas_hotel</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-parnas_hotel</guid><pubDate>Mon, 07 Dec 2026 19:58:00 +0900</pubDate><category>호텔·관광</category><category>확인 중</category><description>파르나스호텔앤리조트의 식음 예약 시스템에 12월 4일 외부 비인가 접근이 있어 일부 고객 예약 정보가 조회됐다고 12월 7일 홈페이지에 공지했어요. 회사는 접근 경로를 차단하고 관계기관과 경위를 조사 중이에요.
-
-해야 할 일: 예약 확정을 이유로 예약금·추가 결제를 요구하는 메시지의 링크는 누르지 말고 삭제하세요 / 파르나스호텔을 사칭한 연락에 주의하세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-parnas_hotel</description></item></channel></rss>
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-busan_design</description></item></channel></rss>
