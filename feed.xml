@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Mon, 14 Dec 2026 16:26:35 +0900</lastBuildDate><item><title>[새 사고] 다올투자증권</title><link>https://hackingdoctor365.co.kr/#room-daol_sec</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-daol_sec</guid><pubDate>Mon, 14 Dec 2026 11:40:10 +0900</pubDate><category>금융·증권</category><category>확인 중</category><description>다올투자증권 홈페이지에서 해킹 시도가 감지돼 12월 13일부터 홈페이지 서비스가 중단됐어요. 회사는 고객정보 유출과 자산 피해는 없다고 밝혔어요.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Mon, 14 Dec 2026 17:26:40 +0900</lastBuildDate><item><title>[새 사고] 한미사이언스</title><link>https://hackingdoctor365.co.kr/#room-hanmi_science</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-hanmi_science</guid><pubDate>Mon, 14 Dec 2026 16:45:50 +0900</pubDate><category>제약·지주</category><category>확인 중</category><description>한미사이언스가 12월 10일 새벽 외부 비인가자가 시스템에 무단 접근해 개인정보가 담긴 문서가 유출됐다고 12월 14일 사고문으로 알렸다고 보도됐어요. 회사는 12월 11일 인지해 공격 IP와 불법 로그인을 차단하고 관계기관에 신고했어요. 규모와 개인별 항목은 확인 중이에요.
+
+해야 할 일: 한미사이언스를 사칭한 문자·전화·링크에 주의하세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-hanmi_science</description></item><item><title>[새 사고] 다올투자증권</title><link>https://hackingdoctor365.co.kr/#room-daol_sec</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-daol_sec</guid><pubDate>Mon, 14 Dec 2026 11:40:10 +0900</pubDate><category>금융·증권</category><category>확인 중</category><description>다올투자증권 홈페이지에서 해킹 시도가 감지돼 12월 13일부터 홈페이지 서비스가 중단됐어요. 회사는 고객정보 유출과 자산 피해는 없다고 밝혔어요.
 
 모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-daol_sec</description></item><item><title>[새 사고] 본그룹</title><link>https://hackingdoctor365.co.kr/#room-bonfg</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-bonfg</guid><pubDate>Mon, 14 Dec 2026 11:30:20 +0900</pubDate><category>외식·프랜차이즈</category><category>확인 중</category><description>본죽·본도시락을 운영하는 본그룹이 랜섬웨어 공격을 받아 일부 서버가 차단됐어요. 키오스크와 POS 이용에 차질이 생겼고, 회사는 관계 당국에 신고했다고 알려졌어요.
 
@@ -183,8 +187,4 @@
 
 해야 할 일: 의료정보시스템·백업 서버를 외부와 분리하고 관리자 비밀번호를 바꾸세요 / 병원을 사칭해 진료 내역을 언급하는 연락에 주의하세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-nightspire_clinics</description></item><item><title>[새 사고] 한국과학영재학교</title><link>https://hackingdoctor365.co.kr/#room-ksa_busan</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-ksa_busan</guid><pubDate>Tue, 08 Dec 2026 06:11:00 +0900</pubDate><category>교육</category><category>확인 중</category><description>한국과학영재학교의 재학생 1명이 학교 서버에 권한 없이 접속해 공개 전 성적 등 내부 정보를 열람한 것을 학교가 확인했다고 12월 8일 보도됐어요. 시험지 유출은 확인되지 않았고 기말고사는 예정대로 진행된다고 전해졌어요.
-
-해야 할 일: 학교 계정 비밀번호를 바꾸고, 성적·학사 정보를 언급하는 낯선 연락에 주의하세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-ksa_busan</description></item></channel></rss>
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-nightspire_clinics</description></item></channel></rss>
