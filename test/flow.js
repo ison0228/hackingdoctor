@@ -294,9 +294,13 @@ function stageAt(a){ /* 단계 시작 시각: 사고 단위(모든 신청자 공
  var p=T.pub[a.incidentId]||{};if(p.stage_at)return p.stage_at;return a.stageAt||a.appliedAt}
 function dplus(fromIso,toIso){if(!fromIso||!toIso)return null;return Math.max(0,Math.floor((Date.parse(toIso)-Date.parse(fromIso))/86400000))}
 function timeline(a){var cur=stageIdx(a),p=T.pub[a.incidentId]||{},hist=p.hist||{},base=hist['모임 성립']||p.reached_at||null,gm=T.cfg.groupMin||50,cnt=applicantCounts(a.incidentId).count;
+ if(base&&!hist['모임 성립'])hist['모임 성립']=base;
+ /* 완료 날짜 = 다음 단계가 시작된 날(단계는 시작일만 기록). 다음 단계 날짜가 없으면 그 뒤 단계 중 가장 가까운 날짜, 그것도 없으면 '완료'만 */
+ var doneAt=function(k){for(var j=k+1;j<STAGES.length;j++){var t=hist[STAGES[j]]||(j===cur?stageAt(a):null);if(t)return t}return null};
+ var doneTag=function(k){var t=doneAt(k);return '<b class="tmed done">'+(t?HD.dfull(t)+' ':'')+'완료</b>'};
  return '<div class="ttl">'+STAGES.map(function(s,k){var si=stageInfo(s),md=si&&si.median_days,sub='',right='',at=k===0?null:(hist[s]||(k===cur?stageAt(a):null));
-  if(k===0){if(cur===0){sub='<em>모집 중 · '+cnt+'명 / '+gm+'명</em>';if(si&&md>0)right='<b class="tmed on">중앙값 '+md+'일</b>'}else right='<b class="tmed done">완료</b>'}
-  else if(k<cur){var dn=dplus(base,at);sub='<em>'+(at?HD.dfull(at):'')+(dn!=null&&k>1?' · <span class="dp">D+'+dn+'</span>':'')+'</em>';right='<b class="tmed done">완료</b>'}
+  if(k===0){if(cur===0){sub='<em>모집 중 · '+cnt+'명 / '+gm+'명</em>';if(si&&md>0)right='<b class="tmed on">중앙값 '+md+'일</b>'}else right=doneTag(0)}
+  else if(k<cur){var dn=dplus(base,at);sub='<em>'+(at?HD.dfull(at)+' 시작':'')+(dn!=null&&k>1?' · <span class="dp">D+'+dn+'</span>':'')+'</em>';right=doneTag(k)}
   else if(k===cur){var d0=dplus(base,at),ds=at?daysSince(at):0;sub='<em>'+(at?HD.dfull(at):'')+(d0!=null&&k>1?' · <span class="dp">D+'+d0+'</span>':'')+(at?' · '+ds+'일째 진행 중':'')+'</em>';if(si&&md>0)right='<b class="tmed on">중앙값 '+md+'일</b>'}
   else if(si&&md>0)right='<b class="tmed">중앙값 '+md+'일</b>';
   return '<div class="'+(k<=cur?'d':'')+(k===cur?' cur':'')+'"><i>'+(k<cur?'✓':k+1)+'</i><span><b>'+s+'</b>'+sub+'</span>'+right+'</div>'}).join('')+'</div>'}
