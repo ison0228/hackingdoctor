@@ -1,5 +1,5 @@
 /* 해킹닥터 서비스워커: 화면 틀만 캐시하고 데이터는 항상 최신으로 받습니다. */
-var V='hd-shell-v5',SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','offline.html'];
+var V='hd-shell-v6',SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','offline.html'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(V).then(function(c){return c.addAll(SHELL)}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==V}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener('fetch',function(e){
@@ -24,7 +24,7 @@ self.addEventListener('push',function(e){
     if(p.k==='test')return pshow('해킹닥터 알림 테스트','알림이 잘 도착했어요.','#/test/notice','hd-test');
     /* 새 화면(#/test) 알림 3종 — 설정(tset)·내 신청(tapps)·관심 설정(twatch)은 기기 안 IndexedDB에만 있다 */
     if(p.k==='ready'||p.k==='stage'||p.k==='new'){
-      return Promise.all([kvGet('tset'),kvGet('tapps'),kvGet('twatch')]).then(function(t){var ts=t[0]||null,apps=t[1]||[],watch=t[2]||[],items=p.items||[];
+      return Promise.all([kvGet('tset'),kvGet('tapps'),kvGet('twatch'),kvGet('tmute')]).then(function(t){var ts=t[0]||null,apps=t[1]||[],watch=t[2]||[],mute=t[3]||[],items=(p.items||[]).filter(function(i){return mute.indexOf(i.id)<0}); /* 관심 없어요로 숨긴 사고는 알리지 않음 */
         if(p.k==='ready'){ if(!ts||ts.applyReady===false)return pquiet(); var w=items.filter(function(i){return watch.indexOf(i.id)>=0}),use=w.length?w:items; if(!use.length)return pquiet(); var o=use[0];
           return pshow(o.n+' 사고 내용이 확정됐어요 · 최대 '+(o.m||'')+' 보상 가능'+(use.length>1?' 외 '+(use.length-1)+'건':''),'비슷한 과거 사례 기준 추정 · 지금 참여 신청할 수 있어요','#/test/inc/'+encodeURIComponent(o.id),'hd-ready')}
         if(p.k==='stage'){ if(ts&&ts.status===false)return pquiet(); var mine=items.filter(function(i){return apps.indexOf(i.id)>=0}); if(!mine.length)return pquiet(); var m=mine[0],

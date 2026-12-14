@@ -4,10 +4,10 @@
 (function(){"use strict";
 var HD=window.HD,E=window.HDEstimate;if(!HD||!E)return;
 var esc=HD.esc,LS=HD.LS,LSset=HD.LSset;
-var KEY0={apps:'hd_test_apps',notis:'hd_test_notis',set:'hd_test_settings',mock:'hd_test_mocklogin',ui:'hd_ui_variant',kch:'hd_test_kch',watch:'hd_test_watch',watchOff:'hd_test_watchoff'};
+var KEY0={mute:'hd_test_mute',apps:'hd_test_apps',notis:'hd_test_notis',set:'hd_test_settings',mock:'hd_test_mocklogin',ui:'hd_ui_variant',kch:'hd_test_kch',watch:'hd_test_watch',watchOff:'hd_test_watchoff'};
 /* 참여·알림·관심·카톡 상태는 로그인 사용자별로 분리 저장(로그아웃하면 안 보이고 다시 로그인하면 보임). 서버 연동 후에는 서버 값으로 교체. */
 var KEY={set:KEY0.set,mock:KEY0.mock,ui:KEY0.ui};
-['apps','notis','kch','watch','watchOff'].forEach(function(k){Object.defineProperty(KEY,k,{get:function(){var u=(window.HD&&HD.S&&HD.S.user)||'';return KEY0[k]+(u?':'+String(u).slice(0,12):'')},enumerable:true})});
+['apps','notis','kch','watch','watchOff','mute'].forEach(function(k){Object.defineProperty(KEY,k,{get:function(){var u=(window.HD&&HD.S&&HD.S.user)||'';return KEY0[k]+(u?':'+String(u).slice(0,12):'')},enumerable:true})});
 /* 카카오톡 채널 — 개설 뒤 채널 URL(https://pf.kakao.com/_xxxx)을 넣는다. 비어 있으면 안내만 표시. 친구 여부 실제 확인은 카카오 비즈 앱 + '카카오톡 채널 추가 상태 및 내역' 동의항목 승인 뒤 kakaoFriendCheck()에 연결 */
 var KAKAO_CHANNEL='https://pf.kakao.com/_fxlixmX'; /* 빌드리머스 채널 (12-10 대표 전달). 친구 추가 페이지는 /friend */
 var KAKAO_CHANNEL_ID='_fxlixmX',KAKAO_JS_KEY='157d3b4061706918c0f98818695a15d7'; /* JavaScript 키(공개용 클라이언트 키). 디벨로퍼스 Web 플랫폼에 hackingdoctor365.co.kr 등록 필요 */
@@ -41,7 +41,7 @@ function doShareKakao(i){var url=shareUrl(i),lk={mobileWebUrl:url,webUrl:url};
   if(Object.keys(social).length)pay.social=social;
   try{K.Share.sendDefault(pay)}catch(e){doShare(i)}})}
 var CHEV='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
-var ROUTES={main:'#/test',feed:'#/test/feed',list:'#/test/list',inc:'#/test/inc/',applied:'#/test/applied',appliedOne:'#/test/applied/',notice:'#/test/notice',sw:'#/test/_switch',menu:'#/test/menu',me:'#/test/me',doc:'#/test/doc/',notices:'#/test/notices',noticeOne:'#/test/notices/'};
+var ROUTES={main:'#/test',feed:'#/test/feed',list:'#/test/list',inc:'#/test/inc/',applied:'#/test/applied',appliedOne:'#/test/applied/',notice:'#/test/notice',sw:'#/test/_switch',menu:'#/test/menu',me:'#/test/me',doc:'#/test/doc/',notices:'#/test/notices',noticeOne:'#/test/notices/',muted:'#/test/muted'};
 var STAGES=['접수','모임 성립','조정 신청','조정 진행','조정 결과'];
 var DIS='과거 사례 기반 AI 추정치이며 실제 결과와 다를 수 있어요. 법률 판단이 아니에요.';
 var T={mb:[],pc:[],ext:{},st:null,cfg:{groupMin:50,deadlineDays:7,openTest:true},loaded:false,sheet:null,agree:true,msg:'',sort:LS('hd_test_sort','new'),cat:LS('hd_test_cat','all'),q:'',
@@ -74,6 +74,11 @@ var watchRepo={ /* 관심 설정: 유출 항목이 아직 안 밝혀진 사고. 
  all:function(){var on=this.list(),off=this.offList();return on.map(function(id){return {id:id,on:true}}).concat(off.filter(function(id){return on.indexOf(id)<0}).map(function(id){return {id:id,on:false}}))},
  sweep:function(){ /* 유출 항목이 확인된 관심 사고 → 신청 가능 알림 */
   var self=this;this.list().forEach(function(id){var i=HD.byId(id);if(i&&!pending(i)){notificationRepo.push({type:'INCIDENT_CONFIRMED',incidentId:id});self.remove(id)}})}};
+var muteRepo={ /* 관심 없어요: 홈·목록·추천에서 숨기고 알림도 안 보냄. 로그인이면 서버(inc_mute)에도 저장 */
+ list:function(){return LS(KEY.mute,[])},has:function(id){return this.list().indexOf(id)>=0},
+ set:function(id,on){var l=this.list().filter(function(x){return x!==id});if(on)l.unshift(id);LSset(KEY.mute,l);pushMirror();var sb=sbc();if(real()&&sb)sb.rpc('mute_set',{p_incident:id,p_on:!!on}).then(function(){},function(){})},
+ sync:function(){var sb=sbc();if(!real()||!sb||this._synced===HD.S.user)return;this._synced=HD.S.user;var self=this;sb.rpc('mute_list').then(function(r){if(r&&!r.error&&Array.isArray(r.data)){var loc=self.list(),merged=r.data.slice();loc.forEach(function(id){if(merged.indexOf(id)<0){merged.push(id);sb.rpc('mute_set',{p_incident:id,p_on:true}).then(function(){},function(){})}});LSset(KEY.mute,merged);pushMirror();HD.render()}},function(){})}};
+function notMuted(l){var m=muteRepo.list();if(!m.length)return l;return l.filter(function(i){return m.indexOf(i.id)<0})}
 function pending(i){return leakedItems(i).length===0} /* 유출 항목 미확인 */
 var applicationRepo={ /* 로그인 상태: 서버(T.mine + T.pub). 비로그인 테스트 모드: localStorage */
  list:function(){if(real()){var m=T.mine||{};return Object.keys(m).map(function(id){var p=T.pub[id]||{};return {incidentId:id,appliedAt:m[id],status:p.stage||STAGES[0],stageAt:p.stage_at||null,server:true}}).sort(function(a,b){return Date.parse(b.appliedAt)-Date.parse(a.appliedAt)})}return LS(KEY.apps,[])},
@@ -100,6 +105,7 @@ var notificationRepo={
  markRead:function(id){var l=this.list();l.forEach(function(n){if(!id||n.id===id)n.read=true});LSset(KEY.notis,l)},
  clear:function(){LSset(KEY.notis,[])},
  push:function(ev){ /* 이벤트 → 인앱 알림 + 알림톡 스텁 */
+  if(ev.incidentId&&muteRepo.has(ev.incidentId)&&ev.type!=='STAGE_CHANGED')return;
   var i=HD.byId(ev.incidentId),nm=i?short(i.name):ev.incidentId,st=settings();
   if(ev.type==='NEW_INCIDENT_PUBLISHED'&&st.newInc){var es=estOf(i);this.add({type:'new_incident',incidentId:ev.incidentId,title:nm+'에서 '+(i&&Number(i.victims)>0?HD.vic(i)+' 정보 유출':'정보 유출(규모 확인 중)'),body:es.max?'최대 '+E.manwon(es.max)+' 보상 가능':'보상액 산정 중',expectedCompensationMax:es.max||null})}
   if(ev.type==='INCIDENT_CONFIRMED'&&st.applyReady){var es2=estOf(i);this.add({type:'apply_ready',incidentId:ev.incidentId,title:nm+' 사고 내용이 확정됐어요 · '+(es2.max?'최대 '+E.manwon(es2.max)+' 보상 가능':'보상액 산정 중'),body:'지금 참여 신청하면 집단분쟁조정 모임에 함께해요',expectedCompensationMax:es2.max||null})}
@@ -108,7 +114,7 @@ var notificationRepo={
 var NTYPES=[['new_incident','사고 발생','newInc','사고가 처음 보도되면 바로 알려요'],['apply_ready','신청 가능','applyReady','사고 내용이 확정되고 예상 보상액이 나오면 신청을 안내해요'],['status_update','참여 중인 사건','status','내가 참여 신청한 사건의 단계가 바뀌면 알려요']];
 function settings(){var d={newInc:true,applyReady:true,status:true},v=LS(KEY.set,d);NTYPES.forEach(function(t){if(typeof v[t[2]]!=='boolean')v[t[2]]=d[t[2]]});return v}
 /* 푸시용 미러: 알림 설정·내 신청·관심 설정을 기기 안 IndexedDB(hd-push)에 복사 → sw.js가 받은 푸시를 걸러 보여 준다. 서버로는 가지 않는다. */
-function pushMirror(){try{if(!HD.pSet)return;HD.pSet('tset',settings());HD.pSet('tapps',applicationRepo.list().map(function(a){return a.incidentId}));HD.pSet('twatch',watchRepo.list())}catch(e){}}
+function pushMirror(){try{if(!HD.pSet)return;HD.pSet('tset',settings());HD.pSet('tapps',applicationRepo.list().map(function(a){return a.incidentId}));HD.pSet('twatch',watchRepo.list());HD.pSet('tmute',muteRepo.list())}catch(e){}}
 function pushCard(){var P=HD.PUSH;if(!P||!HD.pushOK||!HD.pushOK())return '<div class="tdis">이 브라우저에서는 앱 푸시를 쓸 수 없어요. 안드로이드 크롬이나 홈 화면에 추가한 앱에서 켤 수 있어요.</div>';
  if(!P.inited&&HD.pushInit)HD.pushInit();
  if(!P.key)return '<div class="tdis">알림 서버 준비 중이에요. 잠시 뒤 다시 열어 보세요.</div>';
@@ -201,7 +207,7 @@ function bigBar(){var n=notificationRepo.unread();
 function tnav(on){var n=notificationRepo.unread();return '<nav class="tnav" aria-label="하단 메뉴"><div>'+[['feed','홈',ROUTES.feed],['list','사고',ROUTES.list],['applied','내 참여',ROUTES.applied],['menu','마이페이지',ROUTES.menu]].map(function(x){return '<a href="'+x[2]+'"'+(on===x[0]?' class="on" aria-current="page"':'')+'>'+x[1]+'</a>'}).join('')+'</div></nav>'}
 function card(i,opt){opt=opt||{};var es=estOf(i),ap=applicationRepo.get(i.id),ac=applicantCounts(i.id),joinable=!HD.inMed(i);
  return '<a class="tcard'+(ap?' done':'')+'" href="'+ROUTES.inc+esc(i.id)+'"><div class="org"><span>'+esc(short(i.name))+knownChip(i)+ddayChip(i)+'</span>'+vicChip(i)+'</div>'+firstLine(i)+lkLine(i)
- +'<div class="foot">'+compChip(es)+'<span class="tsub">'+(ac.count?'<span>'+ac.count.toLocaleString('ko-KR')+'명 신청 중</span>':'')+(ap?'<span class="tag ok">신청 완료 · '+esc(ap.status)+'</span>':(pending(i)?'<span class="tag'+(watchRepo.has(i.id)?' ok':'')+'" style="'+(watchRepo.has(i.id)?'':'background:#EEF3F5;color:var(--soft)')+'">'+(watchRepo.has(i.id)?'🔔 알림 설정됨':'유출 확인 중')+'</span>':'<span class="tag'+(joinable?' ok':'')+'">'+(joinable?'참여 가능':'모임 중')+'</span>'))+reliefChip(i)+'</span></div></a>'}
+ +'<div class="foot">'+compChip(es)+'<span class="tsub">'+(ac.count?'<span>'+ac.count.toLocaleString('ko-KR')+'명 신청 중</span>':'')+(ap?'<span class="tag ok">신청 완료 · '+esc(ap.status)+'</span>':(pending(i)?'<span class="tag'+(watchRepo.has(i.id)?' ok':'')+'" style="'+(watchRepo.has(i.id)?'':'background:#EEF3F5;color:var(--soft)')+'">'+(watchRepo.has(i.id)?'🔔 알림 설정됨':'유출 확인 중')+'</span>':'<span class="tag'+(joinable?' ok':'')+'">'+(joinable?'참여 가능':'모임 중')+'</span>'))+reliefChip(i)+'</span></div>'+(opt.nomute?'':'<div class="tmuter"><button type="button" class="tmute" data-t="mute" data-id="'+esc(i.id)+'" title="이 사고는 더 추천하지 않고 알림도 보내지 않아요">관심 없어요 ×</button></div>')+'</a>'}
 function loading(){return '<div class="card muted">불러오는 중이에요…</div>'}
 function sumComp(){var s=0;applicationRepo.list().forEach(function(a){var i=HD.byId(a.incidentId);var m=estOf(i).max;if(m)s+=m});return s}
 
@@ -230,12 +236,15 @@ function vFeed(){ /* T2 */
  var h='<div class="top">'+bigBar()+heroYear()+(apps.length?'<a class="tag" href="'+ROUTES.applied+'" style="display:inline-block;margin-top:8px;background:rgba(255,255,255,.18);color:#fff;text-decoration:none">참여 중 '+apps.length+'건 · 예상 보상 '+(sum?'최대 '+esc(E.manwon(sum)):'산정 중')+' ›</a>':'')+'</div><div class="pg tpad">';
  if(!HD.S.loaded||!T.loaded)h+=loading();
  var SL={new:'최초 피해일이 늦은 순',vic:'피해 규모가 큰 순',comp:'예상 보상액이 높은 순',app:'참여 신청이 많은 순',dday:'마감이 가까운 순'};
- var hn=T.homeN||5,hs=sortList(all);
+ var hn=T.homeN||5,hs=sortList(notMuted(all)),mn=muteRepo.list().length;
  h+='<div class="sec">피해 사건</div>'+sortBar()+hs.slice(0,hn).map(function(i){return card(i)}).join('')
-  +(hs.length>hn?'<button type="button" class="btn sec" data-t="homemore">10건 더 보기 <span class="muted">(남은 '+(hs.length-hn)+'건)</span></button>':'<div class="muted" style="text-align:center;margin-top:8px">전체 '+hs.length+'건을 다 봤어요</div>');
+  +(hs.length>hn?'<button type="button" class="btn sec" data-t="homemore">10건 더 보기 <span class="muted">(남은 '+(hs.length-hn)+'건)</span></button>':'<div class="muted" style="text-align:center;margin-top:8px">전체 '+hs.length+'건을 다 봤어요</div>')
+  +(mn?'<div style="text-align:center;margin-top:8px"><a class="tlink" href="'+ROUTES.muted+'">관심 없음으로 숨긴 사고 '+mn+'건</a></div>':'');
  h+='</div>'+tnav('feed');return h}
-function vListT(){var tot=HD.sorted().length,all=sortList(filterList(HD.sorted())),n=T.more||30,show=all.slice(0,n);
- return bar('피해 사건',ROUTES.feed)+'<div class="pg tpad">'+searchBox()+catBar()+sortBar()+(all.length!==tot?'<div class="tlistnote">'+all.length+'건</div>':'')+(HD.S.loaded?(show.length?show.map(function(i){return card(i)}).join(''):'<div class="card muted">조건에 맞는 사고가 없어요.</div>')+(all.length>n?'<button class="btn sec" data-t="more">더 보기 ('+(all.length-n)+'건 남음)</button>':''):loading())+'</div>'+tnav('list')}
+function vListT(){var tot=HD.sorted().length,all=sortList(filterList(notMuted(HD.sorted()))),n=T.more||30,show=all.slice(0,n),mn=muteRepo.list().length;
+ return bar('피해 사건',ROUTES.feed)+'<div class="pg tpad">'+searchBox()+catBar()+sortBar()+(all.length!==tot?'<div class="tlistnote">'+all.length+'건</div>':'')+(HD.S.loaded?(show.length?show.map(function(i){return card(i)}).join(''):'<div class="card muted">조건에 맞는 사고가 없어요.</div>')+(all.length>n?'<button class="btn sec" data-t="more">더 보기 ('+(all.length-n)+'건 남음)</button>':'')+(mn?'<div style="text-align:center;margin-top:8px"><a class="tlink" href="'+ROUTES.muted+'">관심 없음으로 숨긴 사고 '+mn+'건</a></div>':''):loading())+'</div>'+tnav('list')}
+function vMutedT(){var l=muteRepo.list().map(function(id){return HD.byId(id)}).filter(Boolean);
+ return bar('관심 없는 사고',ROUTES.feed)+'<div class="pg tpad">'+(l.length?'<div class="muted" style="margin-bottom:8px">홈·목록·추천에서 숨기고 알림도 보내지 않아요. 되돌리면 다시 보여요.</div>'+l.map(function(i){return '<div class="card" style="display:flex;align-items:center;gap:10px"><div style="flex:1;min-width:0"><b>'+esc(short(i.name))+'</b><div class="muted" style="font-size:12.5px">'+esc(HD.dfull(i.date))+' 알려짐 · '+esc(vicApprox(i)||'규모 확인 중')+'</div></div><button class="btn sm sec" data-t="unmute" data-id="'+esc(i.id)+'">되돌리기</button></div>'}).join(''):'<div class="card muted">숨긴 사고가 없어요.</div>')+'</div>'+tnav('list')}
 function vIncT(id){ /* T3 */
  var i=HD.byId(id);if(!HD.S.loaded)return bar('사고 상세',ROUTES.feed)+'<div class="pg">'+loading()+'</div>';
  if(!i)return bar('사고 상세',ROUTES.feed)+'<div class="pg"><div class="card">사고를 찾지 못했어요.</div></div>';
@@ -329,7 +338,7 @@ function vNoticeT(){ /* T5 */
  if(lall.length>l.length)h+='<button type="button" class="btn sec tmore" data-t="nmore">더보기 <span class="muted">(남은 '+(lall.length-l.length)+'건)</span></button>';
  if(T.sheet){var si=HD.byId(T.sheet);if(si)h+=sheet(si,estOf(si))}
  return h+'</div>'+tnav('')}
-var MI={pick:'<path d="M4 6h16M4 12h10M4 18h7"/><path d="M16 16l2 2 4-4"/>',user:'<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>',
+var MI={mute:'<path d="M3 3l18 18"/><path d="M6 17V11a6 6 0 0 1 9-5.2M18 13v4l2 2H4z"/><path d="M10 21h4"/>',pick:'<path d="M4 6h16M4 12h10M4 18h7"/><path d="M16 16l2 2 4-4"/>',user:'<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>',
  flag:'<path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/>',heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
  chat:'<path d="M21 12a8 8 0 0 1-8 8H6l-3 3V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/>',bell:'<path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4z"/><path d="M10 21h4"/>',
  card:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="12" r="2"/><path d="M13 10h5M13 14h5"/>',doc:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
@@ -352,6 +361,7 @@ function vMenuT(){ /* T6 마이페이지 */
   +'</div>';
  h+=mgroup('내 활동',[
   mitem('#','pick','내 서비스 고르기','내가 쓰는 서비스를 골라 관심 등록해요','','pickopen'),
+  mitem(ROUTES.muted,'mute','관심 없는 사고','숨긴 사고 보기 · 되돌리기',muteRepo.list().length?'<span class="tag">'+muteRepo.list().length+'건</span>':''),
   mitem(ROUTES.applied,'flag','참여 중인 사건','신청한 사고의 진행 단계를 봐요',apps.length?'<span class="tag ok">'+apps.length+'건</span>':''),
   mitem(ROUTES.notice,'heart','관심 사건','알림을 켜 둔 사고 모아 보기'),
   mitem(ROUTES.notice,'bell','알림함','사고 발생 · 참여 신청 가능 · 진행 상황',n?'<span class="tag hot">'+n+'</span>':'')]);
@@ -422,7 +432,7 @@ function vSwitch(){ /* T0 운영자 패널 */
 /* ---------- 첫 방문: 내가 쓰는 서비스 고르기 (A방식: 체크=관심, 토글=참여 신청까지) ---------- */
 var PICK_KEY='hd_pick_done';
 function pickDone(){return !!LS(PICK_KEY,null)}
-function pickList(){var now=Date.now(),all=HD.sorted(),seen={},out=[];
+function pickList(){var now=Date.now(),all=notMuted(HD.sorted()),seen={},out=[];
  function take(days){return all.filter(function(i){if(seen[i.name])return false;var t=HD.ts(i);if(!(t>now-days*86400000))return false;return true})}
  function score(i){var v=Number(i.victims)||0,ap=applicantCounts(i.id).count||0;return (i.pinned?1e12:0)+(/공식/.test(String(i.status||''))?1e9:0)+Math.log10(1+v)*1e6+ap*1e4+(pending(i)?0:1e3)}
  var cand=take(90);if(cand.length<8)cand=take(180);
@@ -443,13 +453,14 @@ function pickFinish(skip){LSset(PICK_KEY,{at:Date.now()});T.pickShown=true;var s
  ids.forEach(function(id){var i=HD.byId(id);if(!i)return;if(pending(i))watchRepo.on(id);if(real()&&sb)sb.rpc('react_set',{p_incident:id,p_kind:'heart',p_on:true}).then(function(){},function(){});
   if(pk.app[id]&&!applicationRepo.get(id)){na++;applicationRepo.add(id)}});
  T.pick=null;HD.toast('관심 '+nw+'건'+(na?' · 참여 신청 '+na+'건':'')+' 등록했어요.');HD.render()}
-function view(p){srv.sync();if(HD.S.loaded&&T.loaded&&!T.swept){T.swept=true;try{watchRepo.sweep()}catch(x){}}var r=p[0]||'',id=p[1]||'';if(!r||r==='main'||r==='feed')setTimeout(countUp,0);
+function view(p){srv.sync();try{muteRepo.sync()}catch(x){}if(HD.S.loaded&&T.loaded&&!T.swept){T.swept=true;try{watchRepo.sweep()}catch(x){}}var r=p[0]||'',id=p[1]||'';if(!r||r==='main'||r==='feed')setTimeout(countUp,0);
  if(r===''){location.replace(ROUTES.feed);return ''} /* 로그인 전에도 홈(피드)으로. 옛 랜딩(T1)은 #/test/intro */
  if(r==='intro')return vMain();
  if(r==='_switch')return vSwitch();
  if(r==='menu')return vMenuT();
  if(r==='doc')return vDocT(id);
  if(r==='notices')return id?vNoticeOneT(id):vNoticesT();
+ if(r==='muted')return vMutedT();
  if(r==='me')return vMeT();
  if(r==='applied'&&!logged()){HD.need(location.hash);return vFeed()} /* 내 참여만 로그인 필요. 홈·목록·상세·알림은 로그인 없이 열람 */
  if(r==='feed')return vFeed()+(pickShouldShow()||T.pickOpen?pickSheet():'');if(r==='list')return vListT();if(r==='inc')return vIncT(id);if(r==='applied')return vApplied(id);if(r==='notice')return vNoticeT();
@@ -485,6 +496,8 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
  if(a==='pickskip'){T.pickOpen=false;pickFinish(true);return}
  if(a==='pickbg'){if(e.target!==t)return;T.pickOpen=false;pickFinish(true);return}
  if(a==='pickopen'){e.preventDefault();T.pickOpen=true;T.pickShown=false;T.pick=null;location.hash=ROUTES.feed;HD.render();return}
+ if(a==='mute'){e.preventDefault();e.stopPropagation();var mid=t.getAttribute('data-id'),mi=HD.byId(mid);muteRepo.set(mid,true);HD.toast((mi?short(mi.name):'이 사고')+'을(를) 숨겼어요. 마이페이지 → 관심 없는 사고에서 되돌릴 수 있어요.');HD.render();return}
+ if(a==='unmute'){muteRepo.set(t.getAttribute('data-id'),false);HD.toast('다시 보여요.');HD.render();return}
  if(a==='homemore'){T.homeN=(T.homeN||5)+10;HD.render();setTimeout(function(){var el=document.querySelectorAll('.tcard');var k=el[(T.homeN-10)];if(k)k.scrollIntoView({behavior:'smooth',block:'start'})},30);return}
  if(a==='more'){T.more=(T.more||30)+30;HD.render();return}
  if(a==='watch'){watchRepo.on(id);pushMirror();HD.toast('알림을 설정했어요. 피해 사실이 확인되면 알려 드려요.');HD.render();return}
