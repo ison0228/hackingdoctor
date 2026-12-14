@@ -280,7 +280,7 @@ function vIncT(id){ /* T3 */
  /* 행동 버튼: 출처 바로 아래 */
  h+='<div class="tgrid" style="margin:10px 0">'+(ap?'<a class="btn" href="'+ROUTES.appliedOne+esc(i.id)+'">진행 단계 확인하기</a>':(!pending(i)?'<button class="btn" data-t="apply" data-id="'+esc(i.id)+'">참여 신청하기</button>':''))+shareBtn(i,'')+'</div>';
  if(window.HDSocial)h+=window.HDSocial.section(i); /* 관심·댓글·긍정/부정·조회 (test/social.js) */
- h+='</div>'+(T.sheet===i.id?sheet(i,es):'');return h}
+ h+='</div>'+tnav('list')+(T.sheet===i.id?sheet(i,es):'');return h}
 function sheet(i,es){return '<div class="tsheet" data-t="sheetclose"><div role="dialog" aria-modal="true" aria-label="참여 신청 확인"><h2 style="margin:0;font-size:20px">참여 신청을 확인해 주세요</h2><div class="card" style="margin:0"><b>'+esc(short(i.name))+'</b><div style="margin-top:4px">예상 보상액 '+(es.max?'<b style="color:var(--ac)">최대 '+E.manwon(es.max)+'</b>':'<b>산정 중</b>')+'</div><div class="tdis">'+DIS+'</div></div>'
  +(extOf(i).companyRelief?'<div class="twarn">이 회사는 자체 지원금·보상안을 발표했어요. 그 지원을 받으면서 \'합의\'로 처리되면 집단분쟁조정 대상에서 빠질 수 있어요. 수령 조건을 먼저 확인하세요.</div>':'')
  +(real()?'':'<div class="twarn" style="background:#EEF3F5;color:var(--soft)">로그인하지 않아 신청이 <b>이 기기에만</b> 저장돼요. 로그인하면 서버에 기록되고 참여자 수에 반영돼요. <button type="button" class="tlink" data-t="login">로그인</button></div>')
