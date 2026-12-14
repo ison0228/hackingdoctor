@@ -3,7 +3,7 @@ name: freshness
 # 12-09 12:30 ~ 12-10 14:36 동안 동기화가 멈춘 것을 아무도 몰랐던 일의 재발 방지. 외부 서비스·비밀값 없음.
 on:
   schedule:
-    - cron: "15 */2 * * *"   # 2시간마다(UTC 기준 분 15)
+    - cron: "50 * * * *"   # 매시(UTC 분 50). 실측 12-10~13: GitHub가 schedule 실행을 8~15시간씩 늦춰 2시간 간격이 안 지켜짐 → 매시로 올려 기회를 늘림
   workflow_dispatch:
 permissions:
   contents: read

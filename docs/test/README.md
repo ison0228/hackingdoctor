@@ -175,3 +175,8 @@
 - sw.js `hd-shell-v7`: 알림 URL `#/…`, 옛 `#/test/…` 데이터도 `#/…`로 변환해 연다.
 - manifest 바로가기: 사고 목록·내 참여·알림함. 스크린샷(shot-1~4)은 옛 화면 — 교체 필요.
 - 파일 경로(`test/flow.js`, `data/test/*`)와 localStorage 키(`hd_test_*`)는 그대로(바꾸면 기기 저장값이 날아감).
+
+## 자동 갱신 중단 감지·단계 푸시 보강 (2026-12-14)
+- `freshness.yml`(12-10 작성): data.json generatedAt이 3.5시간(야간 11.5시간) 넘으면 실패 → 저장소 소유자에게 GitHub 실패 메일. **실측 문제**: GitHub가 schedule 실행을 8~15시간씩 늦춰(12-10~13 6회만 실행) 2시간 cron이 안 지켜짐 → 매시 cron으로 변경해 기회를 늘림. 그래도 보장은 아님.
+- `push.yml`: 단계 변경 큐(stage_events) 발송이 30분 schedule에만 묶여 있어 같은 지연을 받음 → 매시 data.json 커밋(push 이벤트) 때도 `MODE=stage`를 함께 실행. 사고 동기화가 살아 있는 한 단계 푸시는 1시간 안에 나감.
+- 남은 약점: 동기화 자체가 멈추면 둘 다 schedule에만 의존. 관리자 현황 화면의 '수집·동기화 상태'가 2차 확인.

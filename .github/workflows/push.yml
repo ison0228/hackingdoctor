@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths: [data.json]
   schedule:
-    - cron: "7,37 * * * *"   # 30분마다: 단계 변경(stage_events) 큐 발송
+    - cron: "7,37 * * * *"   # 30분마다: 단계 변경(stage_events) 큐 발송(실측: GitHub가 schedule을 8~15시간씩 늦춤 → 매시 data.json 커밋 때도 같이 보냄)
   workflow_dispatch:
     inputs:
       mode:
@@ -42,3 +42,6 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then export MODE="${{ github.event.inputs.mode }}"; elif [ "${{ github.event_name }}" = "schedule" ]; then export MODE=stage; else export MODE=send; fi
           PREV=/tmp/prev.json node tools/push_send.mjs
+      - name: 단계 변경 큐도 함께 발송 (매시 data.json 커밋 때 — schedule이 GitHub 쪽에서 자주 늦어져 보조)
+        if: github.event_name == 'push'
+        run: MODE=stage node tools/push_send.mjs
