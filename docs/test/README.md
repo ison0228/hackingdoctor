@@ -153,3 +153,8 @@
 - 버튼 2개(내 피해 확인하기 / 같이 참여하기), itemContent(피해 발생·유출 항목 수·진행 단계), social(좋아요·댓글·조회).
 - 이미지: `tools/share_img.py`가 `img/share/<사건id>.png`(800×400, 글자만, 로고 없음)와 `default.png`, `index.json`을 만들어요. 사이트는 index.json에 있는 사건만 사건별 이미지를 쓰고 나머지는 default.
 - 자동 갱신: `.github/workflows/share.yml` — data.json·incident_ext.json이 바뀌면 내용이 바뀐 사건만 다시 그려 커밋.
+
+## 사고 내용 수정 · 마감 후 신청 · 보관기간 (2026-12-14)
+- 관리자 사고·참여 관리 → 기업명 팝업 → **내용 고치기**: 기관명·상태·피해 규모·단위·규모 설명·요약·유출 항목·원인·처분을 덮어써요(`incident_override`). 비우면 원본. 회원 화면은 `incident_overrides()`를 받아 data.json 값을 덮어써요(원본은 `_orig`).
+- 마감 = 모임 성립 +14일(`app_cfg.deadline_days`). 마감 뒤 신청은 받되 `gi_admin_detail2`가 `late`로 표시, 운영자가 `gi_override`로 포함/제외/자동. 표는 `incident_public3`(n_in·n_late).
+- 보관기간 정리는 `tools/sql/retention.sql`(대표님이 SQL Editor에서 실행: pg_cron 매일 03:17 KST).

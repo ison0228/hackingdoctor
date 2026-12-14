@@ -1,0 +1,5 @@
+-- 사고 내용 운영자 수정(2026-12-14). Supabase에 적용됨.
+-- 표 incident_override(incident pk, fields jsonb, note, updated_by, updated_at). 허용 키: name, summary, victims, unit, victimsText, leaked, cause, outcome, status.
+-- 공개 RPC incident_overrides() → 회원 화면이 data.json을 읽은 뒤 덮어씀(index.html ovLoad/ovApply, 원본은 i._orig에 보관).
+-- 운영자 RPC incident_override_set(p_incident, p_fields, p_note): 빈 값은 제거, 전부 비면 행 삭제(=원본 복귀). incident_override_get(p_incident).
+-- 수집기가 data.json을 다시 써도 수정값은 남는다(별도 표). 동기화 작업에 합치는 것은 추후.
