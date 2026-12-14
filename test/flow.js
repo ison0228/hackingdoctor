@@ -444,7 +444,7 @@ function pickSheet(){var l=pickList();if(!l.length)return '';var pk=T.pick||(T.p
  var h='<div class="sheet tpick" data-t="pickbg"><div role="dialog" aria-modal="true" aria-label="내가 쓰는 서비스 고르기" data-t="noop"><h2 style="margin:0 0 4px;font-size:20px">내가 쓰는 서비스를 골라 주세요</h2><div class="muted" style="font-size:13.5px">고른 사고는 관심 사건으로 등록되고 새 소식이 오면 알려 드려요.</div><div class="tpickl">';
  l.forEach(function(i){var on=!!pk.sel[i.id],ap=!!pk.app[i.id],can=!pending(i)&&!applicationRepo.get(i.id);
   h+='<label class="tpk'+(on?' on':'')+'"><input type="checkbox" data-t="picksel" data-id="'+esc(i.id)+'"'+(on?' checked':'')+'><span class="tpkb"><b>'+esc(short(i.name))+'</b><small>'+esc((i.date||'').slice(5).replace('-','.'))+' 알려짐 · '+esc(vicApprox(i)||'규모 확인 중')+'</small>'+(leakedShare(i)?'<small class="lk">'+esc(leakedShare(i))+'</small>':'<small class="lk">유출 항목 확인 중</small>')+'</span>'+vicChip(i)+'</label>';
-  if(on&&can)h+='<label class="tpka"><input type="checkbox" data-t="pickapp" data-id="'+esc(i.id)+'"'+(ap?' checked':'')+'> 참여 신청도 할래요</label>'});
+  if(on){if(can)h+='<label class="tpka"><input type="checkbox" data-t="pickapp" data-id="'+esc(i.id)+'"'+(ap?' checked':'')+'> 참여 신청도 할래요</label>';else h+='<div class="tpka muted" style="font-weight:500">'+(applicationRepo.get(i.id)?'이미 참여 신청한 사고예요':'유출 항목이 확인되면 참여 신청할 수 있어요')+'</div>'}});
  h+='</div><button class="btn" data-t="pickgo"'+(n?'':' disabled')+'>'+(n?'선택한 '+n+'개 관심 등록':'서비스를 골라 주세요')+'</button><button class="btn sec" data-t="pickskip">나중에 할게요</button></div></div>';
  return h}
 function pickFinish(skip){LSset(PICK_KEY,{at:Date.now()});T.pickShown=true;var sb=HD.sb&&HD.sb();if(real()&&sb){sb.rpc('onboard_done').then(function(){if(T.nick)T.nick.onboard_at=new Date().toISOString()},function(){})}
