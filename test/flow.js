@@ -78,6 +78,8 @@ var muteRepo={ /* 관심 없어요: 홈·목록·추천에서 숨기고 알림�
  list:function(){return LS(KEY.mute,[])},has:function(id){return this.list().indexOf(id)>=0},
  set:function(id,on){var l=this.list().filter(function(x){return x!==id});if(on)l.unshift(id);LSset(KEY.mute,l);pushMirror();var sb=sbc();if(real()&&sb)sb.rpc('mute_set',{p_incident:id,p_on:!!on}).then(function(){},function(){})},
  sync:function(){var sb=sbc();if(!real()||!sb||this._synced===HD.S.user)return;this._synced=HD.S.user;var self=this;sb.rpc('mute_list').then(function(r){if(r&&!r.error&&Array.isArray(r.data)){var loc=self.list(),merged=r.data.slice();loc.forEach(function(id){if(merged.indexOf(id)<0){merged.push(id);sb.rpc('mute_set',{p_incident:id,p_on:true}).then(function(){},function(){})}});LSset(KEY.mute,merged);pushMirror();HD.render()}},function(){})}};
+/* 이미 참여 신청한 사고는 홈·사고 목록·추천에서 빼고 '내 참여'에서만 보여 준다 */
+function notApplied(l){var m={};applicationRepo.list().forEach(function(a){m[a.incidentId]=1});return l.filter(function(i){return !m[i.id]})}
 function notMuted(l){var m=muteRepo.list();if(!m.length)return l;return l.filter(function(i){return m.indexOf(i.id)<0})}
 function pending(i){return leakedItems(i).length===0} /* 유출 항목 미확인 */
 var applicationRepo={ /* 로그인 상태: 서버(T.mine + T.pub). 비로그인 테스트 모드: localStorage */
@@ -232,19 +234,26 @@ function vMain(){ /* T1 */
   return '<a class="tcard" href="'+ROUTES.inc+esc(i.id)+'" data-t="gate" data-id="'+esc(i.id)+'"><div class="org">'+esc(m.org)+ddayChip(i)+'</div>'+firstLine(i)+'<div class="aff">'+esc(m.affectedLabel||HD.vic(i))+'</div><div class="lk"><b>유출</b> '+esc(m.leakedSummary?leakedShort({leaked:m.leakedSummary}):leakedShort(i))+'</div><div class="foot">'+compChip(es)+'<span class="tsub">'+esc(HD.dmd(m.date))+'</span></div></a>'}).join('');
  h+='<div style="margin-top:auto;display:grid;gap:8px"><button class="btn tcta" data-t="gate" data-id="">로그인 후 피해사실 확인하기</button><div class="tdis">예상 보상액은 과거 분쟁조정·소송 보상 사례를 바탕으로 AI가 추정한 값이며 실제 금액과 다를 수 있어요</div></div></div>';
  return h}
-function vFeed(){ /* T2 */
+function vFeed(){ /* T2 홈: 최신 사고 5건 + 참여 중 사건 + 추천·조정 사례·공지 */
  var apps=applicationRepo.list(),sum=sumComp(),all=HD.sorted();
- var rec=all.slice(0,10);
- var mb=T.mb||[],tot=mb.reduce(function(a,x){return a+(x.affected||0)},0);
  var h='<div class="top">'+bigBar()+heroYear()+(apps.length?'<a class="tag" href="'+ROUTES.applied+'" style="display:inline-block;margin-top:8px;background:rgba(255,255,255,.18);color:#fff;text-decoration:none">참여 중 '+apps.length+'건 · 예상 보상 '+(sum?'최대 '+esc(E.manwon(sum)):'산정 중')+' ›</a>':'')+'</div><div class="pg tpad">';
  if(!HD.S.loaded||!T.loaded)h+=loading();
- var SL={new:'최초 피해일이 늦은 순',vic:'피해 규모가 큰 순',comp:'예상 보상액이 높은 순',app:'참여 신청이 많은 순',dday:'마감이 가까운 순'};
- var hn=T.homeN||5,hs=sortList(notMuted(all)),mn=muteRepo.list().length;
- h+='<div class="sec">피해 사건</div>'+sortBar()+hs.slice(0,hn).map(function(i){return card(i)}).join('')
-  +(hs.length>hn?'<button type="button" class="btn sec" data-t="homemore">10건 더 보기 <span class="muted">(남은 '+(hs.length-hn)+'건)</span></button>':'<div class="muted" style="text-align:center;margin-top:8px">전체 '+hs.length+'건을 다 봤어요</div>')
-  +(mn?'<div style="text-align:center;margin-top:8px"><a class="tlink" href="'+ROUTES.muted+'">관심 없음으로 숨긴 사고 '+mn+'건</a></div>':'');
+ var hs=notApplied(notMuted(all)).slice().sort(function(a,b){return HD.ts(b)-HD.ts(a)}),mn=muteRepo.list().length;
+ h+='<div class="sec" style="display:flex;justify-content:space-between;align-items:baseline"><span>최근 알려진 사고</span><a class="tlink" href="'+ROUTES.list+'" style="font-size:12.5px;font-weight:400">전체 '+hs.length+'건</a></div>'+hs.slice(0,5).map(function(i){return card(i)}).join('')
+  +'<a class="btn sec" href="'+ROUTES.list+'" style="display:block;text-align:center">사고 더 자세히 확인하기 ›</a>';
+ if(apps.length){h+='<div class="sec" style="display:flex;justify-content:space-between;align-items:baseline"><span>내가 참여 중인 사건</span><a class="tlink" href="'+ROUTES.applied+'" style="font-size:12.5px;font-weight:400">내 참여 ›</a></div><div class="card tmgc">'
+  +apps.slice(0,3).map(function(a){var i=HD.byId(a.incidentId);if(!i)return '';return '<a class="tmi" href="'+ROUTES.appliedOne+esc(i.id)+'"><span class="tmix"><b>'+esc(short(i.name))+'</b><small>'+esc(HD.dfull(a.appliedAt))+' 신청</small></span>'+stTag(a)+'<span class="tmiv" aria-hidden="true">›</span></a>'}).join('')+(apps.length>3?'<a class="tmi" href="'+ROUTES.applied+'"><span class="tmix"><small>외 '+(apps.length-3)+'건 더 보기</small></span><span class="tmiv" aria-hidden="true">›</span></a>':'')+'</div>'}
+ h+='<a href="#" class="card" data-t="pickopen" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;margin-top:14px"><span class="mico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+MI.pick+'</svg></span><span style="flex:1"><b>추천 사고 보기</b><div class="muted" style="font-size:12.5px">다른 사람들이 관심 많은 사고를 골라 관심·참여 신청해요</div></span><span class="tmiv" aria-hidden="true">›</span></a>';
+ h+=pastCasesBox();
+ h+=homeNotices();
+ if(mn)h+='<div style="text-align:center;margin-top:8px"><a class="tlink" href="'+ROUTES.muted+'">관심 없음으로 숨긴 사고 '+mn+'건</a></div>';
  h+='</div>'+tnav('feed');return h}
-function vListT(){var tot=HD.sorted().length,all=sortList(filterList(notMuted(HD.sorted()))),n=T.more||10,show=all.slice(0,n),mn=muteRepo.list().length;
+/* 분쟁조정 사례집에 실린 결정 — 금액은 조정안(1인당)이며 사업자가 수락하지 않은 건은 그렇게 표시. 숫자는 data/test/past_cases.json(사례집 출처)만 쓴다 */
+function pastCasesBox(){var pc=(T.pc||[]).filter(function(c){return c.compensationPerPerson>0}).slice(0,3);if(!pc.length)return '';
+ return '<div class="sec">분쟁조정위는 이렇게 결정했어요</div><div class="card" style="padding-top:4px;padding-bottom:4px">'+pc.map(function(c){var acc=/불수락|불성립/.test(c.outcome||'');return '<div class="tcase"><div><b>'+esc(String(c.org||'').replace(/\(사례집 익명\)/,'').trim())+'</b> <span class="tag">'+esc(String(c.year||''))+'</span></div><div class="muted">유출 '+esc((c.leakedItems||[]).slice(0,3).join('·'))+((c.leakedItems||[]).length>3?' 외 '+((c.leakedItems||[]).length-3)+'건':'')+'</div><div><b style="color:var(--ac)">조정안 1인당 '+esc(E.manwon(c.compensationPerPerson))+'</b>'+(acc?' <span class="muted">· 사업자 불수락</span>':'')+'</div></div>'}).join('')+'<div class="tdis" style="margin:6px 0 4px">개인정보 분쟁조정 사례집 기준 · 실제 보상은 사건마다 달라요</div></div>'}
+function homeNotices(){noticesLoad();var l=(T.nts||[]).slice(0,2);if(!l.length)return '';
+ return '<div class="sec" style="display:flex;justify-content:space-between;align-items:baseline"><span>공지사항</span><a class="tlink" href="'+ROUTES.notices+'" style="font-size:12.5px;font-weight:400">전체 보기 ›</a></div><div class="card tmgc">'+l.map(function(n){return '<a class="tmi" href="'+ROUTES.noticeOne+n.id+'"><span class="tmix"><b>'+(n.pinned?'<span class="tag" style="margin-right:6px">고정</span>':'')+esc(n.title)+'</b><small>'+esc(HD.dfull(n.published_at))+'</small></span><span class="tmiv" aria-hidden="true">›</span></a>'}).join('')+'</div>'}
+function vListT(){var tot=HD.sorted().length,all=sortList(filterList(notApplied(notMuted(HD.sorted())))),n=T.more||10,show=all.slice(0,n),mn=muteRepo.list().length;
  return bar('피해 사건',ROUTES.feed)+'<div class="pg tpad">'+searchBox()+catBar()+sortBar()+(all.length!==tot?'<div class="tlistnote">'+all.length+'건</div>':'')+(HD.S.loaded?(show.length?show.map(function(i){return card(i)}).join(''):'<div class="card muted">조건에 맞는 사고가 없어요.</div>')+(all.length>n?'<button type="button" class="btn sec" data-t="more">10건 더 보기 <span class="muted">(남은 '+(all.length-n)+'건)</span></button>':'')+(mn?'<div style="text-align:center;margin-top:8px"><a class="tlink" href="'+ROUTES.muted+'">관심 없음으로 숨긴 사고 '+mn+'건</a></div>':''):loading())+'</div>'+tnav('list')}
 function vMutedT(){var l=muteRepo.list().map(function(id){return HD.byId(id)}).filter(Boolean);
  return bar('관심 없는 사건',ROUTES.menu)+'<div class="pg tpad">'+(l.length?'<div class="muted" style="margin-bottom:8px">홈·목록·추천에서 숨기고 알림도 보내지 않아요. 되돌리면 다시 보여요.</div>'+l.map(function(i){return '<div class="card" style="display:flex;align-items:center;gap:10px"><div style="flex:1;min-width:0"><b>'+esc(short(i.name))+'</b><div class="muted" style="font-size:12.5px">'+esc(HD.dfull(i.date))+' 알려짐 · '+esc(vicApprox(i)||'규모 확인 중')+'</div></div><button class="btn sm sec" data-t="unmute" data-id="'+esc(i.id)+'">되돌리기</button></div>'}).join(''):'<div class="card muted">숨긴 사고가 없어요.</div>')+'</div>'+tnav('list')}
@@ -438,7 +447,7 @@ function vSwitch(){ /* T0 운영자 패널 */
 /* ---------- 첫 방문: 내가 쓰는 서비스 고르기 (A방식: 체크=관심, 토글=참여 신청까지) ---------- */
 var PICK_KEY='hd_pick_done';
 function pickDone(){return !!LS(PICK_KEY,null)}
-function pickAll(){var now=Date.now(),all=notMuted(HD.sorted()),seen={},out=[];
+function pickAll(){var now=Date.now(),all=notApplied(notMuted(HD.sorted())),seen={},out=[];
  function score(i){var v=Number(i.victims)||0,ap=applicantCounts(i.id).count||0;return (i.pinned?1e12:0)+(/공식/.test(String(i.status||''))?1e9:0)+Math.log10(1+v)*1e6+ap*1e4+(pending(i)?0:1e3)}
  var recent=all.filter(function(i){return HD.ts(i)>now-90*86400000}),mid=all.filter(function(i){var t=HD.ts(i);return t<=now-90*86400000&&t>now-365*86400000}),old=all.filter(function(i){return HD.ts(i)<=now-365*86400000});
  [recent,mid,old].forEach(function(g){g.sort(function(a,b){return score(b)-score(a)});g.forEach(function(i){if(seen[i.name])return;seen[i.name]=1;out.push(i)})});
@@ -498,7 +507,7 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
  if(a==='nmore'){T.nshow=(T.nshow||5)+5;HD.render();return}
  if(a==='cat'){T.cat=t.getAttribute('data-k');LSset('hd_test_cat',T.cat);T.more=10;HD.render();return}
  if(a==='qclear'){T.q='';T.more=10;HD.render();return}
- if(a==='sort'){var sk=t.getAttribute('data-k');if(T.sort===sk)T.sortAsc=!T.sortAsc;else{T.sort=sk;T.sortAsc=false}LSset('hd_test_sort',T.sort);T.more=10;T.homeN=5;HD.render();return}
+ if(a==='sort'){var sk=t.getAttribute('data-k');if(T.sort===sk)T.sortAsc=!T.sortAsc;else{T.sort=sk;T.sortAsc=false}LSset('hd_test_sort',T.sort);T.more=10;HD.render();return}
  if(a==='picksel'){T.pick=T.pick||{sel:{},app:{}};var pid=t.getAttribute('data-id');T.pick.sel[pid]=t.checked;if(!t.checked)T.pick.app[pid]=false;var box=document.querySelector('.tpick>div'),sc=box?box.scrollTop:0;HD.render();var box2=document.querySelector('.tpick>div');if(box2)box2.scrollTop=sc;return}
  if(a==='pickapp'){T.pick=T.pick||{sel:{},app:{}};T.pick.app[t.getAttribute('data-id')]=t.checked;return}
  if(a==='pickyes'){T.pickStep=1;T.pickPage=0;HD.render();return}
@@ -509,7 +518,6 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
  if(a==='pickopen'){e.preventDefault();T.pickOpen=true;T.pickStep=1;T.pickPage=0;T.pickShown=false;T.pick=null;HD.render();return}
  if(a==='mute'){e.preventDefault();e.stopPropagation();var mid=t.getAttribute('data-id'),mi=HD.byId(mid);muteRepo.set(mid,true);HD.toast((mi?short(mi.name):'이 사고')+'을(를) 숨겼어요. 마이페이지 → 관심 없는 사고에서 되돌릴 수 있어요.');HD.render();return}
  if(a==='unmute'){muteRepo.set(t.getAttribute('data-id'),false);HD.toast('다시 보여요.');HD.render();return}
- if(a==='homemore'){T.homeN=(T.homeN||5)+10;HD.render();setTimeout(function(){var el=document.querySelectorAll('.tcard');var k=el[(T.homeN-10)];if(k)k.scrollIntoView({behavior:'smooth',block:'start'})},30);return}
  if(a==='more'){T.more=(T.more||10)+10;HD.render();setTimeout(function(){var el=document.querySelectorAll('.tcard');var k=el[(T.more-10)];if(k)k.scrollIntoView({behavior:'smooth',block:'start'})},30);return}
  if(a==='watch'){watchRepo.on(id);pushMirror();HD.toast('알림을 설정했어요. 피해 사실이 확인되면 알려 드려요.');HD.render();return}
  if(a==='unwatch'){watchRepo.off(id);pushMirror();HD.render();return}
