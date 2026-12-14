@@ -370,8 +370,8 @@ function vMenuT(){ /* T6 마이페이지 */
  var h=bar('마이페이지',ROUTES.feed)+'<div class="pg tpad">';
  h+='<div class="tmp"><div class="tmpav" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+MI.user+'</svg></div>'
   +'<div class="tmpn">'+(real?'<a href="#" data-t="nickgo" class="tmpnick"><span class="kico" title="카카오 로그인" aria-label="카카오 로그인"><svg width="13" height="13" viewBox="0 0 24 24" fill="#3C1E1E" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.2 4.6 6.6L5.5 21l4.6-3c.6.1 1.2.1 1.9.1 5.5 0 10-3.6 10-8.1S17.5 3 12 3z"/></svg></span>'+esc(nick)+'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="닉네임 바꾸기">'+MI.pen+'</svg></a>':'<b>'+esc(nick)+'</b>')+'</div>'
-  +(real?'':'<div class="muted" style="font-size:13px">'+(on?'테스트 기간 · 로그인 없이 이용 중':'로그인하면 참여 신청과 알림을 쓸 수 있어요')+'</div>')
-  +(real?'<div class="tmps"><span>참여 중 <b>'+apps.length+'</b>건</span><span>받은 추천 <b>'+(st2.likes||0)+'</b></span><span>내 댓글 <b>'+(st2.comments||0)+'</b></span></div>':'<div style="margin-top:12px"><button class="btn sm" data-t="login">로그인</button></div>')
+  +(real||on?'':'<div class="muted" style="font-size:13px">로그인하면 참여 신청과 알림을 쓸 수 있어요</div>')
+  +(real?'<div class="tmps"><span>참여 중 <b>'+apps.length+'</b>건</span><span>받은 추천 <b>'+(st2.likes||0)+'</b></span><span>내 댓글 <b>'+(st2.comments||0)+'</b></span></div>':'<div style="margin-top:12px"><button class="btn" data-t="login" style="width:100%;max-width:360px;margin:0 auto;box-sizing:border-box">로그인</button></div>')
   +'</div>';
  h+=mgroup('내 활동',[
   mitem(ROUTES.applied,'flag','참여 중인 사건','신청한 사고의 진행 단계를 봐요',apps.length?'<span class="tag ok">'+apps.length+'건</span>':''),
