@@ -440,7 +440,8 @@ function pickList(){var now=Date.now(),all=notMuted(HD.sorted()),seen={},out=[];
  cand.forEach(function(i){if(out.length>=12)return;if(seen[i.name])return;seen[i.name]=1;out.push(i)});
  return out}
 function pickShouldShow(){if(T.pickShown||pickDone()||!HD.S.loaded||!T.loaded)return false;if(real()){if(!T.nick)return false;return !T.nick.onboard_at}return openTest()}
-function pickSheet(){var l=pickList();if(!l.length)return '';var pk=T.pick||(T.pick={sel:{},app:{}}),n=Object.keys(pk.sel).filter(function(k){return pk.sel[k]}).length;
+function pickIntro(){return '<div class="sheet tpick tpintro" data-t="pickbg"><div role="dialog" aria-modal="true" aria-label="안내" data-t="noop" style="text-align:center"><h2 style="margin:4px 0 6px;font-size:19px">최근 다른 사람들이 관심 많은<br>사고를 먼저 둘러볼까요?</h2><div class="muted" style="font-size:13.5px;margin-bottom:14px">내가 쓰는 서비스를 고르면 새 소식을 알려 드려요.</div><button class="btn" data-t="pickyes">확인하기</button><button class="btn sec" data-t="pickskip">괜찮아요</button></div></div>'}
+function pickSheet(){if(!T.pickStep)return pickIntro();var l=pickList();if(!l.length)return '';var pk=T.pick||(T.pick={sel:{},app:{}}),n=Object.keys(pk.sel).filter(function(k){return pk.sel[k]}).length;
  var h='<div class="sheet tpick" data-t="pickbg"><div role="dialog" aria-modal="true" aria-label="내가 쓰는 서비스 고르기" data-t="noop"><h2 style="margin:0 0 4px;font-size:20px">내가 쓰는 서비스를 골라 주세요</h2><div class="muted" style="font-size:13.5px">고른 사고는 관심 사건으로 등록되고 새 소식이 오면 알려 드려요.</div><div class="tpickl">';
  l.forEach(function(i){var on=!!pk.sel[i.id],ap=!!pk.app[i.id],can=!pending(i)&&!applicationRepo.get(i.id);
   h+='<label class="tpk'+(on?' on':'')+'"><input type="checkbox" data-t="picksel" data-id="'+esc(i.id)+'"'+(on?' checked':'')+'><span class="tpkb"><b>'+esc(short(i.name))+'</b><small>'+esc((i.date||'').slice(5).replace('-','.'))+' 알려짐 · '+esc(vicApprox(i)||'규모 확인 중')+'</small>'+(leakedShare(i)?'<small class="lk">'+esc(leakedShare(i))+'</small>':'<small class="lk">유출 항목 확인 중</small>')+'</span>'+vicChip(i)+'</label>';
@@ -492,10 +493,11 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
  if(a==='sort'){var sk=t.getAttribute('data-k');if(T.sort===sk)T.sortAsc=!T.sortAsc;else{T.sort=sk;T.sortAsc=false}LSset('hd_test_sort',T.sort);T.more=30;T.homeN=5;HD.render();return}
  if(a==='picksel'){T.pick=T.pick||{sel:{},app:{}};var pid=t.getAttribute('data-id');T.pick.sel[pid]=t.checked;if(!t.checked)T.pick.app[pid]=false;var box=document.querySelector('.tpick>div'),sc=box?box.scrollTop:0;HD.render();var box2=document.querySelector('.tpick>div');if(box2)box2.scrollTop=sc;return}
  if(a==='pickapp'){T.pick=T.pick||{sel:{},app:{}};T.pick.app[t.getAttribute('data-id')]=t.checked;return}
- if(a==='pickgo'){T.pickOpen=false;pickFinish(false);return}
- if(a==='pickskip'){T.pickOpen=false;pickFinish(true);return}
- if(a==='pickbg'){if(e.target!==t)return;T.pickOpen=false;pickFinish(true);return}
- if(a==='pickopen'){e.preventDefault();T.pickOpen=true;T.pickShown=false;T.pick=null;location.hash=ROUTES.feed;HD.render();return}
+ if(a==='pickyes'){T.pickStep=1;HD.render();return}
+ if(a==='pickgo'){T.pickOpen=false;T.pickStep=0;pickFinish(false);return}
+ if(a==='pickskip'){T.pickOpen=false;T.pickStep=0;pickFinish(true);return}
+ if(a==='pickbg'){if(e.target!==t)return;T.pickOpen=false;T.pickStep=0;pickFinish(true);return}
+ if(a==='pickopen'){e.preventDefault();T.pickOpen=true;T.pickStep=1;T.pickShown=false;T.pick=null;location.hash=ROUTES.feed;HD.render();return}
  if(a==='mute'){e.preventDefault();e.stopPropagation();var mid=t.getAttribute('data-id'),mi=HD.byId(mid);muteRepo.set(mid,true);HD.toast((mi?short(mi.name):'이 사고')+'을(를) 숨겼어요. 마이페이지 → 관심 없는 사고에서 되돌릴 수 있어요.');HD.render();return}
  if(a==='unmute'){muteRepo.set(t.getAttribute('data-id'),false);HD.toast('다시 보여요.');HD.render();return}
  if(a==='homemore'){T.homeN=(T.homeN||5)+10;HD.render();setTimeout(function(){var el=document.querySelectorAll('.tcard');var k=el[(T.homeN-10)];if(k)k.scrollIntoView({behavior:'smooth',block:'start'})},30);return}
