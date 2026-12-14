@@ -1,7 +1,7 @@
 {
  "ui_default": "test",
  "versions": {
-  "test": "flow-v0.1",
+  "test": "v1.0",
   "legacy": "v3.16"
  },
  "legacy_backup": {
@@ -12,5 +12,7 @@
   "note": "태그·브랜치 원격 푸시 실패(권한) → 파일 백업이 기준"
  },
  "rollback": "index.html의 UI_DEFAULT를 'legacy'로 바꾸면 전체가 기존 화면으로 돌아감. 코드까지 되돌리려면 git checkout legacy-v3.16 -- index.html",
- "updated": "2026-12-08"
+ "updated": "2026-12-08",
+ "released": "2026-12-14",
+ "note": "2026-12-14 정식 공개 전환: 라우트 #/test/… → #/…, openTest=false, TEST 배지 제거. 옛 화면은 ?ui=legacy"
 }

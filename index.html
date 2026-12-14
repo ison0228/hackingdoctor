@@ -115,7 +115,7 @@ textarea{min-height:90px!important}
 .mimg{width:92px;height:auto;display:block;margin:0 auto}
 .pqw{position:relative}.pql{display:none;max-height:300px;overflow:auto;border:1px solid var(--ln,#d5dde0);border-radius:12px;background:#fff;margin-top:6px}.pqw:focus-within .pql{display:block}.pqrow{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;border:0;border-bottom:1px solid #eef2f3;background:none;text-align:left;font:inherit;cursor:pointer}.pqrow:last-child{border-bottom:0}.rd{width:22px;height:22px;border-radius:50%;border:2px solid #9fb0b5;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-size:13px;flex:none}.rd.on{background:var(--ac);border-color:var(--ac)}
 </style>
-<link rel="stylesheet" href="/test/flow.css?v=202612141113"><!-- 테스트 플로우(#/test) 전용 -->
+<link rel="stylesheet" href="/test/flow.css?v=202612141422"><!-- 앱 화면(flow.js) 스타일 -->
 </head>
 <body>
 <a class="skip" href="#app">본문 바로가기</a>
@@ -204,7 +204,7 @@ function kakaoSdk(cb){if(window.Kakao&&window.Kakao.Auth){try{if(!window.Kakao.i
 function kakaoReturn(){ /* 카카오에서 ?code=&state= 로 돌아온 경우 */
  var q=new URLSearchParams(location.search),code=q.get('code'),st=q.get('state'),err=q.get('error');if(!code&&!err)return false;
  var ret='#/';try{ret=decodeURIComponent(st||'')||'#/'}catch(e){}
- history.replaceState(null,'',location.pathname+(ret.indexOf('#/test')===0?'?ui=test':'')+ret);
+ history.replaceState(null,'',location.pathname+ret);
  if(err){S.msg='카카오 로그인이 취소됐어요.';S.login=true;render();return true}
  S.msg='카카오 계정을 확인하는 중이에요…';S.login=true;render();
  var go=function(){if(!sb){setTimeout(go,300);return}
@@ -560,9 +560,12 @@ function vPage(k){
 function pwCheck(pw){if(!pw)return;S.pwr='확인 중…';render();crypto.subtle.digest('SHA-1',new TextEncoder().encode(pw)).then(function(b){var h=[].map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2)}).join('').toUpperCase(),p=h.slice(0,5),sf=h.slice(5);return fetch('https://api.pwnedpasswords.com/range/'+p,{headers:{'Add-Padding':'true'}}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){var n=0;t.split('\n').forEach(function(l){var a=l.trim().split(':');if(a[0]===sf)n=Math.max(n,+a[1]||0)});S.pwr=n>0?'이 비밀번호는 유출 목록에서 '+n.toLocaleString('ko-KR')+'번 발견됐어요. 쓰고 있다면 바로 바꾸세요.':'유출 목록에서 발견되지 않았어요. (안전 보증은 아니에요)';render()})}).catch(function(){S.pwr='지금은 확인하지 못했어요. 잠시 뒤 다시 시도해 주세요.';render()})}
 /* ===== 라우터 ===== */
 var LEG={comp:1,me:1,rooms:1,report:1,datainfo:1,login:1,kakao:1,google:1},PM={today:'today',relief:'relief',safe:'phish',hub:'hub',about:'about',support:'support','delete':'delete',deleted:'deleted',check:'pw'};
+function appOn(){return LS('hd_ui_variant',UI_DEFAULT)==='test'} /* 기본 화면(새 앱). ?ui=legacy 로 바꾼 기기만 옛 화면 */
 function rt(){
  var h=(location.hash||'').replace(/^#\/?/,''),p=h.split('/'),r=p[0];
  if(r==='ops'){location.replace('/admin/#ops');return null}
+ if(r==='test'){ /* 옛 주소 #/test/… → #/… (푸시·공유·즐겨찾기 호환) */ var rest=p.slice(1).join('/');if(appOn()){location.replace('#/'+rest);return null}return {r:'test',id:p[1],p:p}}
+ if(appOn())return {r:'app',id:p[1],p:p};
  if(LEG[r]||/^room-/.test(r)){location.replace('/classic/#'+h);return null}
  if(PM[r]){RP=1;location.replace('#/page/'+PM[r]);return null}
  var map={data:'list',gm:'join',biz:'b',resp:'brespond',corp:'b'};if(map[r])r=map[r];
@@ -571,8 +574,7 @@ function rt(){
 var BR={b:1,bresult:1,bconsult:1,bhome:1,brespond:1,broute:1,bmenu:1,bdata:1};
 function render(){
  var x=rt();if(!x)return;var r=x.r;
- if(r===''&&LS('hd_ui_variant',UI_DEFAULT)==='test'){location.replace('#/test');return}
- if(BR[r])LSset('hd3-mode','b');else if(r===''||r==='menu'||r==='home'||r==='list'||r==='pick'||r==='result'||r==='join'||r==='test')LSset('hd3-mode','p');
+ if(r==='app')LSset('hd3-mode','p');else if(BR[r])LSset('hd3-mode','b');else if(r===''||r==='menu'||r==='home'||r==='list'||r==='pick'||r==='result'||r==='join'||r==='test')LSset('hd3-mode','p');
  S.mode=(BR[r]||((r==='alerts'||r==='partner'||r==='inc'||r==='notice')&&LS('hd3-mode','p')==='b'))?'b':'p';
  document.body.className=S.mode==='b'?'b':'';
  $('app').className='';
@@ -580,6 +582,7 @@ function render(){
  var h;
  if(r==='')h=vStart();else if(r==='pick')h=vPick();else if(r==='result')h=vResult();else if(r==='join')h=vJoin();else if(r==='home')h=vHome();else if(r==='list')h=vList();else if(r==='menu')h=vMenu();else if(r==='partner')h=vPartner();else if(r==='alerts')h=vAlerts();else if(r==='inc')h=vInc(x.id);else if(r==='page')h=vPage(x.id);
  else if(r==='notice')h=vNotice();else if(r==='b')h=vBStart();else if(r==='bresult')h=vBResult();else if(r==='bconsult')h=vBConsult();else if(r==='bhome')h=vBHome();else if(r==='brespond')h=vBRespond();else if(r==='broute')h=vBRoute();else if(r==='bmenu')h=vBMenu();else if(r==='bdata')h=vBData();
+ else if(r==='app')h=window.HDT?HDT.view(x.p):'<div class="pg"><div class="card muted">불러오는 중이에요…</div></div>';
  else if(r==='test')h=window.HDT?HDT.view(x.p.slice(1)):'<div class="pg"><div class="card muted">불러오는 중이에요…</div></div>';
  else h=vStart();
  var PI={pick:'lg-check',join:'gm-hero',home:'m-cheer',inc:'m-think',alerts:'m-wow',partner:'ic-must'},PP={today:'ic-today',report:'ic-118',relief:'lg-comp',phish:'lg-phish',hub:'card-personal',about:'ic-rooms',support:'m-yay',pw:'lg-key',delete:'ic-id'},pim=r==='page'?PP[x.id]:PI[r];if(r==='result')pim=(S.loaded&&matches(S.svc).length)?'m-worry':'m-ok';
@@ -671,16 +674,16 @@ document.addEventListener('submit',function(e){
  sb.from('reports').insert({incident:g('org').slice(0,80),category:cat,body:body.slice(0,1500)}).then(function(r){if(r&&r.error){bad();return}S.busy=false;S.sent=kind;S.fail='';document.activeElement&&document.activeElement.blur&&document.activeElement.blur();render()},bad);
 });
 /* ===== 화면 버전 ===== 기본 화면: 'test'(보상 기대 중심 플로우) / 'legacy'(기존 v3.16). 되돌리려면 이 값만 'legacy'로. 기기별로는 ?ui=legacy 또는 #/test/_switch */
-var UI_DEFAULT='test',UI_VERSION={test:'flow-v0.1',legacy:'v3.16'};
+var UI_DEFAULT='test',UI_VERSION={test:'v1.0',legacy:'v3.16'};
 /* ===== 시작 ===== */
-(function(){var m=/[?&]ui=(test|legacy)\b/.exec(location.search);if(m)LSset('hd_ui_variant',m[1])})();
+(function(){var m=/[?&]ui=(test|app|legacy)\b/.exec(location.search);if(m)LSset('hd_ui_variant',m[1]==='legacy'?'legacy':'test')})();
 if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});setTimeout(pushInit,1500)})}
 render();load();sbInit();try{kakaoReturn()}catch(e){}
 window.__hd3=S;
-/* 테스트 플로우(#/test/…) 브리지 — 기존 화면 로직은 그대로, 테스트 모듈이 읽기·그리기만 공유 */
-window.HD={sb:function(){return sb},render:function(){render()},PUSH:PUSH,pushOK:pushOK,pushInit:pushInit,pushAct:pushAct,pSet:pSet,UI_DEFAULT:UI_DEFAULT,UI_VERSION:UI_VERSION,S:S,esc:esc,LS:LS,LSset:LSset,byId:byId,sorted:sorted,vic:vic,dmd:dmd,dfull:dfull,procs:procs,inMed:inMed,tagHtml:tagHtml,srcLink:srcLink,need:need,render:render,toast:toast,ts:ts};
+/* 앱 화면(#/…) 브리지 — 기존 화면 로직은 그대로, 테스트 모듈이 읽기·그리기만 공유 */
+window.HD={sb:function(){return sb},render:function(){render()},PUSH:PUSH,pushOK:pushOK,pushInit:pushInit,pushAct:pushAct,pSet:pSet,UI_DEFAULT:UI_DEFAULT,UI_VERSION:UI_VERSION,appOn:appOn,S:S,esc:esc,LS:LS,LSset:LSset,byId:byId,sorted:sorted,vic:vic,dmd:dmd,dfull:dfull,procs:procs,inMed:inMed,tagHtml:tagHtml,srcLink:srcLink,need:need,render:render,toast:toast,ts:ts};
 })();
 </script>
-<script src="/test/estimate.js?v=202612141113" defer></script><script src="/test/social.js?v=202612141113" defer></script><script src="/test/flow.js?v=202612141113" defer></script>
+<script src="/test/estimate.js?v=202612141422" defer></script><script src="/test/social.js?v=202612141422" defer></script><script src="/test/flow.js?v=202612141422" defer></script>
 </body>
 </html>
