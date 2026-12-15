@@ -208,7 +208,7 @@ function amtText(cs){var v=cs.map(function(c){return Number(c.compensationPerPer
 function casesChip(i,es,inPage){var cs=es.basis||[],n=cs.length;if(es.pending)return '<span class="tcomp na">유출 항목 확인 중</span>';if(!n)return '<span class="tcomp na">유사 조정 사례 없음</span>';
  var open=inPage&&T.casesOpen===i.id,lab='과거 유사 조정 사례 <b>'+n+'건</b>'+(open?' 접기 ▴':' 보기 ›'),amt=amtText(cs);
  var inner='<span class="tcl">'+lab+'</span>'+(amt?'<span class="amt">조정안 '+esc(amt)+'</span>':'');
- return inPage?'<button type="button" class="tcomp tcomp2" data-t="casestoggle" data-id="'+esc(i.id)+'" aria-expanded="'+(open?'true':'false')+'">'+inner+'</button>':'<a class="tcomp tcomp2" href="'+ROUTES.inc+encodeURIComponent(i.id)+'" data-t="casesgo" data-id="'+esc(i.id)+'">'+inner+'</a>'}
+ return inPage?'<button type="button" class="tcomp tcomp2" data-t="casestoggle" data-id="'+esc(i.id)+'" aria-expanded="'+(open?'true':'false')+'">'+inner+'</button>':'<button type="button" class="tcomp tcomp2" data-t="casesgo" data-id="'+esc(i.id)+'">'+inner+'</button>'}
 function casesBox(i,es){var cs=es.basis||[];if(!cs.length)return '';
  return '<div class="card tcases"><h3 style="margin:0 0 4px">과거 유사 조정 사례 '+cs.length+'건</h3><div class="muted" style="font-size:12.5px;margin-bottom:8px">'+esc(short(i.name))+' 사고와 유출 항목이 비슷한 개인정보 분쟁조정 사례예요(사례집 기준).</div>'
  +cs.map(function(c){var li=(c.leakedItems||[]);return '<div class="tcase"><div><b>'+esc(String(c.org||'').replace(/\(사례집 익명\)/,'').trim())+'</b> <span class="tag">'+esc(String(c.year||''))+'</span>'+(c.affected?' <span class="muted" style="font-size:12px">'+esc(String(c.affected))+'명</span>':'')+'</div><div class="muted">유출 '+esc(li.join('·'))+'</div><div class="money">조정안 1인당 '+esc(E.manwon(Number(c.compensationPerPerson)))+(c.outcome?' <span class="muted" style="font-size:12px;font-weight:400">· '+esc(c.outcome)+'</span>':'')+'</div></div>'}).join('')
@@ -532,7 +532,7 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
  if(a==='pickskip'){T.pickOpen=false;T.pickStep=0;pickFinish(true);return}
  if(a==='pickbg'){if(e.target!==t)return;T.pickOpen=false;T.pickStep=0;pickFinish(true);return}
  if(a==='pickopen'){e.preventDefault();T.pickOpen=true;T.pickStep=1;T.pickPage=0;T.pickShown=false;T.pick=null;HD.render();return}
- if(a==='casesgo'){e.stopPropagation();T.casesOpen=t.getAttribute('data-id');return} /* 링크 이동은 그대로, 사고 페이지에서 펼친 상태로 */
+ if(a==='casesgo'){e.preventDefault();e.stopPropagation();var cid=t.getAttribute('data-id');T.casesOpen=cid;location.hash=ROUTES.inc+encodeURIComponent(cid);return} /* 링크 이동은 그대로, 사고 페이지에서 펼친 상태로 */
  if(a==='casestoggle'){e.preventDefault();var cid=t.getAttribute('data-id');T.casesOpen=T.casesOpen===cid?null:cid;HD.render();setTimeout(function(){var el=document.querySelector('.tcases');if(el&&T.casesOpen)el.scrollIntoView({behavior:'smooth',block:'start'})},30);return}
  if(a==='mute'){e.preventDefault();e.stopPropagation();var mid=t.getAttribute('data-id'),mi=HD.byId(mid);muteRepo.set(mid,true);HD.toast((mi?short(mi.name):'이 사고')+'을(를) 숨겼어요. 마이페이지 → 관심 없는 사고에서 되돌릴 수 있어요.');HD.render();return}
  if(a==='unmute'){muteRepo.set(t.getAttribute('data-id'),false);HD.toast('다시 보여요.');HD.render();return}
