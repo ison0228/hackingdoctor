@@ -242,7 +242,7 @@ function vMain(){ /* T1 */
  return h}
 function vFeed(){ /* T2 홈: 최신 사고 5건 + 참여 중 사건 + 추천·조정 사례·공지 */
  var apps=applicationRepo.list(),all=HD.sorted();
- var h='<div class="top">'+bigBar()+heroYear()+(apps.length?'<a class="tag" href="'+ROUTES.applied+'" style="display:inline-block;margin-top:8px;background:rgba(255,255,255,.18);color:#fff;text-decoration:none">참여 중인 모임 '+apps.length+'건 ›</a>':'')+'</div><div class="pg tpad">'+LEGAL_A;
+ var h='<div class="top">'+bigBar()+heroYear()+(apps.length?'<a class="tag" href="'+ROUTES.applied+'" style="display:inline-block;margin-top:8px;background:rgba(255,255,255,.18);color:#fff;text-decoration:none">참여 중인 모임 '+apps.length+'건 ›</a>':'')+'</div><div class="pg tpad">';
  if(!HD.S.loaded||!T.loaded)h+=loading();
  var hs=notApplied(notMuted(all)).slice().sort(function(a,b){return HD.ts(b)-HD.ts(a)}),mn=muteRepo.list().length;
  h+='<div class="sec" style="display:flex;justify-content:space-between;align-items:baseline"><span>최근 알려진 사고</span><a class="tlink" href="'+ROUTES.list+'" style="font-size:12.5px;font-weight:400">전체 '+hs.length+'건</a></div>'+hs.slice(0,5).map(function(i){return card(i)}).join('')
@@ -253,7 +253,7 @@ function vFeed(){ /* T2 홈: 최신 사고 5건 + 참여 중 사건 + 추천·�
  h+=pastCasesBox();
  h+=homeNotices();
  if(mn)h+='<div style="text-align:center;margin-top:8px"><a class="tlink" href="'+ROUTES.muted+'">관심 없음으로 숨긴 사고 '+mn+'건</a></div>';
- h+=LEGAL_E+'</div>'+tnav('feed');return h}
+ h+='<div style="margin-top:14px">'+LEGAL_A+'</div>'+LEGAL_E+'</div>'+tnav('feed');return h} /* 홈은 고지문을 맨 아래(대표 지시 12-15) */
 /* 분쟁조정 사례집에 실린 결정 — 금액은 조정안(1인당)이며 사업자가 수락하지 않은 건은 그렇게 표시. 숫자는 data/test/past_cases.json(사례집 출처)만 쓴다 */
 function pastCasesBox(){var pc=(T.pc||[]).filter(function(c){return c.compensationPerPerson>0}).slice(0,3);if(!pc.length)return '';
  return '<div class="sec">분쟁조정위는 이렇게 결정했어요</div><div class="card" style="padding-top:4px;padding-bottom:4px">'+pc.map(function(c){return '<div class="tcase"><div><b>'+esc(String(c.org||'').replace(/\(사례집 익명\)/,'').trim())+'</b> <span class="tag">'+esc(String(c.year||''))+'</span></div><div class="muted">유출 '+esc((c.leakedItems||[]).join('·'))+'</div><div><b style="color:var(--ac)">조정안 1인당 '+esc(E.manwon(c.compensationPerPerson))+'</b></div></div>'}).join('')+'<div class="tdis" style="margin:6px 0 4px">'+DIS+'</div></div>'}
