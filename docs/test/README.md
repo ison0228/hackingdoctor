@@ -212,3 +212,7 @@
 - tools/sql/member_verify.sql 요약 참고. 관리자 회원 상세 '본인확인 정보' 카드(마스킹·전체 보기는 super+사유·삭제+사유), 운영 설정 '본인확인 필수' 스위치(app_cfg.verify_required, PASS 연동 후 켬), '본인확인 보관 현황·운영자 행위 기록' 카드.
 - 결정(12-15): 본인확인 전 참여 불가, 본인확인(성인)한 회원만 50명 집계. 명단 내보내기 이메일 열 제거, '본인확인' 열 추가.
 - 참여 등록이 RLS(42501)로 거부되면 사용자 화면에 "본인확인을 먼저 해야…" 안내.
+
+## 2026-12-16 새 배포 자동 반영
+- GitHub Pages가 index.html을 최대 10분 캐시해 PC에서 옛 화면이 남던 문제. `build.json`을 캐시 없이 읽어 index.html의 `BUILD`와 다르면 세션당 한 번만 `location.reload()`. scripts_bump.sh가 BUILD·build.json을 함께 갱신하므로 **배포 전 반드시 ./scripts_bump.sh**.
+- PC·모바일은 같은 코드. 둘이 다르게 보이면 캐시 차이이며, 이 장치로 자동 해소.
