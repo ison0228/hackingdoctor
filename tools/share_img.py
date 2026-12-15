@@ -16,8 +16,11 @@ def font_path(weight):
     cands = [f'/usr/share/fonts/opentype/noto/NotoSansCJK-{weight}.ttc',
              f'/usr/share/fonts/truetype/noto/NotoSansCJK-{weight}.ttc']
     cands += glob.glob(f'/usr/share/fonts/**/NotoSansCJK-{weight}.ttc', recursive=True)
+    # 우분투 버전에 따라 파일 이름·확장자가 달라요(ttc/otf, KR 단일 파일, 가변 폰트).
+    for pat in (f'NotoSansCJK*{weight}*', f'NotoSansKR*{weight}*', f'NotoSansCJK*', f'NotoSansKR*', 'NotoSans*CJK*'):
+        cands += sorted(glob.glob(f'/usr/share/fonts/**/{pat}', recursive=True))
     for c in cands:
-        if os.path.exists(c):
+        if os.path.exists(c) and os.path.isfile(c):
             return c
     raise SystemExit('Noto Sans CJK 폰트가 없어요. fonts-noto-cjk를 설치해 주세요.')
 

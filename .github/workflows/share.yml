@@ -12,10 +12,11 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # 26.04 이미지에서 fonts-noto-cjk 파일 경로가 달라 실패한 적 있음(2026-12-15)
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk python3-pil >/dev/null
+      - run: fc-list | grep -i 'noto.*cjk' | head -5 || true
       - run: python3 tools/share_img.py
       - name: commit if changed
         run: |
