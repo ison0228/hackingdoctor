@@ -44,7 +44,7 @@ var ROUTES={main:'#/',feed:'#/feed',list:'#/list',inc:'#/inc/',applied:'#/applie
 var STAGES=['접수','모임 성립','조정 신청','조정 진행','조정 결과'];
 var DIS='개인정보 분쟁조정 사례집에 실린 과거 사례예요. 이 사고의 결과나 보상액을 뜻하지 않고, 법률 판단이 아니에요.';
 /* 적법 구조 개편(2026-12-15): 상시 고지(A)·하단 면책(E). 문구는 법무 확정 전 임시 */
-var LEGAL_A='<div class="tlegal"><b>ⓘ 안내</b> 해킹닥터는 공개된 해킹·개인정보 유출 사고 정보와 피해자 자율 모임 통계만 제공한다. 법률상담·집단분쟁조정·소송 대리는 하지 않으며, 법적 절차는 이용자가 직접 고른 법무법인이 독립적으로 진행한다. 회원의 휴대폰번호·개인정보는 법무법인 등 외부에 제공하지 않는다.</div>';
+var LEGAL_A='<div class="tlegal"><b>ⓘ 안내</b> 해킹닥터는 공개된 해킹·개인정보 유출 사고 정보와 피해자 자율 모임 통계만 제공한다. 법률상담·집단분쟁조정·소송 대리는 하지 않으며, 법적 절차는 이용자가 직접 고른 법무법인이 독립적으로 진행한다. 회원의 개인정보는 법무법인 등 외부에 제공하지 않는다.</div>';
 var LEGAL_E=''; /* 2026-12-15 LEGAL_A에 합침 */
 var T={mb:[],pc:[],ext:{},st:null,cfg:{groupMin:50,deadlineDays:14,openTest:false},loaded:false,sheet:null,agree:true,msg:'',sort:LS('hd_test_sort','new'),cat:LS('hd_test_cat','all'),q:'',
  pub:{},pubOk:false,mine:null,mineUser:undefined,busy:false}; /* pub: incident_public() 결과(사고별 n·n24·stage·stage_at·reached_at·deadline_at), mine: 내 신청 {incident: created_at} */
