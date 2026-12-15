@@ -91,7 +91,7 @@ var applicationRepo={ /* 로그인 상태: 서버(T.mine + T.pub). 비로그인 
   if(!real()){var l=LS(KEY.apps,[]);if(!l.some(function(a){return a.incidentId===id})){l.push({incidentId:id,appliedAt:new Date().toISOString(),status:STAGES[0],applicant:T.applicant==='guardian'?'guardian':'self'});LSset(KEY.apps,l);emit('APPLICATION_CREATED',{incidentId:id})}return Promise.resolve(true)}
   var sb=sbc();if(!sb)return Promise.resolve(false);
   return sb.from('group_interest').insert({incident:id,contact:'(미수집)',applicant:T.applicant==='guardian'?'guardian':'self'}).then(function(r){
-   var dup=!!(r&&r.error&&String(r.error.code)==='23505');if(r&&r.error&&!dup)return false;
+   var dup=!!(r&&r.error&&String(r.error.code)==='23505');T.lastErr=r&&r.error?String(r.error.code||''):'';if(r&&r.error&&!dup)return false;
    if(!T.mine)T.mine={};if(!T.mine[id])T.mine[id]=new Date().toISOString();
    try{HD.S.mine[id]=1}catch(x){} /* 기존 화면(레거시)의 참여 상태와 맞춤 */
    var p=T.pub[id]||(T.pub[id]={incident:id,n:0,n24:0,stage:STAGES[0]});if(!dup){p.n=(Number(p.n)||0)+1;p.n24=(Number(p.n24)||0)+1}
@@ -546,7 +546,7 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
  if(a==='read'){notificationRepo.markRead(t.getAttribute('data-n'));return}
  if(a==='sheetclose'){if(t.classList.contains('tsheet')&&e.target!==t)return;T.sheet=null;HD.render();return}
  if(a==='applyok'){var c=document.getElementById('tagree');T.agree=!!(c&&c.checked);var ra=document.querySelector('input[name="tapp"]:checked');T.applicant=ra&&ra.value==='guardian'?'guardian':'self';if(!T.agree){T.msg='알림 수신에 동의해야 진행 상황을 알려 드릴 수 있어요.';HD.render();return}if(T.busy)return;T.busy=true;T.msg='';HD.render();
-  applicationRepo.add(id).then(function(ok){T.busy=false;if(!ok){T.msg='신청을 저장하지 못했어요. 로그인이 풀렸다면 다시 로그인한 뒤 눌러 주세요.';HD.render();return}T.sheet=null;T.msg='';location.hash=ROUTES.appliedOne+id;HD.render()});return}
+  applicationRepo.add(id).then(function(ok){T.busy=false;if(!ok){T.msg=T.lastErr==='42501'?'본인확인을 먼저 해야 모임에 참여할 수 있어요. 마이페이지에서 본인확인을 진행해 주세요.':'신청을 저장하지 못했어요. 로그인이 풀렸다면 다시 로그인한 뒤 눌러 주세요.';HD.render();return}T.sheet=null;T.msg='';location.hash=ROUTES.appliedOne+id;HD.render()});return}
  if(a==='cancel'){if(T.busy||!confirm('모임 참여를 취소할까요? 참여자 수에서 빠져요.'))return;T.busy=true;applicationRepo.remove(id).then(function(ok){T.busy=false;HD.toast(ok?'참여 신청을 취소했어요.':'취소하지 못했어요. 잠시 뒤 다시 시도해 주세요.');if(ok)location.hash=ROUTES.applied;HD.render()});return}
  if(a==='kch'){if(!KAKAO_CHANNEL){e.preventDefault();HD.toast('카카오톡 채널을 개설한 뒤 연결돼요.');return}return} /* 새 창에서 채널 추가 → 돌아와서 '채널 추가했어요'(자기 신고). 실제 확인은 동의항목 승인 뒤 */
  if(a==='kchdone'){LSset(KEY.kch,true);HD.toast('카톡으로 진행 상황을 알려 드릴게요.');HD.render();return}

@@ -1,0 +1,8 @@
+-- 2026-12-15 본인확인(PASS) 정보 안전 보관 — Supabase에 적용됨(마이그레이션 member_verify_secure, verify_required_gate). 기록용 요약.
+-- 표 member_verify: phone_enc(pgp 암호화, 키는 Vault 'hd_verify_key'), phone_last4, phone_hash(소금 해시), di_hash(소금 해시, unique), birth_year, adult, gender, provider, verified_at
+--   이름·생년월일 전체·CI·DI 원문 저장 안 함. RLS + 권한 회수: 표 직접 접근 불가, RPC만.
+-- RPC: member_verify_set(서비스 키 전용, 성인 판정 후 생년월일 버림) / my_verify, my_verify_delete(회원 본인, 마스킹)
+--      admin_verify_view(마스킹, 기록) / admin_verify_reveal(super+사유, 전체 번호, 기록) / admin_verify_delete(사유, 기록)
+--      admin_access_logs, admin_verify_stats, admin_verify_status
+-- 표 admin_access_log: 운영자 행위 기록(verify_view/verify_reveal/verify_delete/export)
+-- app_cfg.verify_required: true면 verify_ok(성인 본인확인) 회원만 group_interest 등록 가능, incident_public3·50명 집계에서 미확인 제외. PASS 연동 후 켬.
