@@ -34,7 +34,6 @@ function doShareKakao(i){var url=shareUrl(i),lk={mobileWebUrl:url,webUrl:url};
   var soc=(window.HDSocial&&HDSocial.counts)?HDSocial.counts(i.id):null,es=estOf(i),fd=firstDate(i),lks=leakedShare(i),social={};
   if(soc){if(soc.ups>0)social.likeCount=soc.ups;if(soc.comments>0)social.commentCount=soc.comments;if(soc.views>0)social.viewCount=soc.views}
   var items=[{item:'피해 발생',itemOp:fd||'확인 중'},{item:'유출 항목',itemOp:lks||'확인 중'}];
-  if(es.max)items.push({item:'예상 보상액',itemOp:'최대 '+E.manwon(es.max)});
   var pay={objectType:'feed',content:{title:short(i.name)+' 쓰셨나요? 내 정보도 털렸는지 확인해 보세요',description:shareDesc(i),imageUrl:shareImg(i),imageWidth:1200,imageHeight:630,link:lk},
    itemContent:{profileText:'해킹닥터',profileImageUrl:location.origin+'/icon-512.png',items:items},
    buttons:[{title:'내 피해 확인하고 같이 참여하기',link:lk}]};
@@ -43,7 +42,10 @@ function doShareKakao(i){var url=shareUrl(i),lk={mobileWebUrl:url,webUrl:url};
 var CHEV='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 var ROUTES={main:'#/',feed:'#/feed',list:'#/list',inc:'#/inc/',applied:'#/applied',appliedOne:'#/applied/',notice:'#/notice',sw:'#/_switch',menu:'#/menu',me:'#/me',doc:'#/doc/',notices:'#/notices',noticeOne:'#/notices/',muted:'#/muted',nset:'#/notice/settings'};
 var STAGES=['접수','모임 성립','조정 신청','조정 진행','조정 결과'];
-var DIS='과거 사례 기반 AI 추정치이며 실제 결과와 다를 수 있어요. 법률 판단이 아니에요.';
+var DIS='개인정보 분쟁조정 사례집에 실린 과거 사례예요. 이 사고의 결과나 보상액을 뜻하지 않고, 법률 판단이 아니에요.';
+/* 적법 구조 개편(2026-12-15): 상시 고지(A)·하단 면책(E). 문구는 법무 확정 전 임시 */
+var LEGAL_A='<div class="tlegal"><b>ⓘ 안내</b> 해킹닥터는 공개된 해킹·개인정보 유출 사고 정보와 피해자 자율 모임 통계만 제공해요. 법률상담·집단분쟁조정·소송 대리는 하지 않으며, 법적 절차는 이용자가 직접 고른 법무법인이 독립적으로 진행해요.</div>';
+var LEGAL_E='<div class="tdis" style="margin-top:14px">해킹닥터는 회원의 휴대폰번호·개인정보를 법무법인 등 외부에 제공하지 않아요.</div>';
 var T={mb:[],pc:[],ext:{},st:null,cfg:{groupMin:50,deadlineDays:14,openTest:false},loaded:false,sheet:null,agree:true,msg:'',sort:LS('hd_test_sort','new'),cat:LS('hd_test_cat','all'),q:'',
  pub:{},pubOk:false,mine:null,mineUser:undefined,busy:false}; /* pub: incident_public() 결과(사고별 n·n24·stage·stage_at·reached_at·deadline_at), mine: 내 신청 {incident: created_at} */
 var SORTS=[['new','최신순'],['vic','피해순'],['comp','예상보상액'],['app','참여자 수'],['dday','마감순']];var SORT_LABEL={new:['최신순','오래된순'],vic:['피해 큰순','피해 작은순'],comp:['보상액 높은순','보상액 낮은순'],app:['참여자 많은순','참여자 적은순'],dday:['마감 가까운순','마감 먼순']};
@@ -109,11 +111,11 @@ var notificationRepo={
  push:function(ev){ /* 이벤트 → 인앱 알림 + 알림톡 스텁 */
   if(ev.incidentId&&muteRepo.has(ev.incidentId)&&ev.type!=='STAGE_CHANGED')return;
   var i=HD.byId(ev.incidentId),nm=i?short(i.name):ev.incidentId,st=settings();
-  if(ev.type==='NEW_INCIDENT_PUBLISHED'&&st.newInc){var es=estOf(i);this.add({type:'new_incident',incidentId:ev.incidentId,title:nm+'에서 '+(i&&Number(i.victims)>0?HD.vic(i)+' 정보 유출':'정보 유출(규모 확인 중)'),body:es.max?'최대 '+E.manwon(es.max)+' 보상 가능':'보상액 산정 중',expectedCompensationMax:es.max||null})}
-  if(ev.type==='INCIDENT_CONFIRMED'&&st.applyReady){var es2=estOf(i);this.add({type:'apply_ready',incidentId:ev.incidentId,title:nm+' 사고 내용이 확정됐어요 · '+(es2.max?'최대 '+E.manwon(es2.max)+' 보상 가능':'보상액 산정 중'),body:'지금 참여 신청하면 집단분쟁조정 모임에 함께해요',expectedCompensationMax:es2.max||null})}
+  if(ev.type==='NEW_INCIDENT_PUBLISHED'&&st.newInc){var es=estOf(i);this.add({type:'new_incident',incidentId:ev.incidentId,title:nm+'에서 '+(i&&Number(i.victims)>0?HD.vic(i)+' 정보 유출':'정보 유출(규모 확인 중)'),body:(leakedShort(i)!=='유출 항목 확인 중'?'유출 '+leakedShort(i):'유출 항목 확인 중')})}
+  if(ev.type==='INCIDENT_CONFIRMED'&&st.applyReady){var es2=estOf(i);this.add({type:'apply_ready',incidentId:ev.incidentId,title:nm+' 사고 내용이 확정됐어요 · 모임에 참여할 수 있어요',body:'피해자 모임에 참여하면 50명이 모일 때 알려 드려요'})}
   if(ev.type==='APPLICATION_STATUS_CHANGED'&&st.status)this.add({type:'status_update',incidentId:ev.incidentId,title:nm+' 사건이 \''+ev.status+'\' 단계로 넘어갔어요',body:'진행 상황을 확인해 보세요'});
   sendAlimtalk(ev)}};
-var NTYPES=[['new_incident','사고 발생','newInc','사고가 처음 보도되면 바로 알려요'],['apply_ready','신청 가능','applyReady','사고 내용이 확정되고 예상 보상액이 나오면 신청을 안내해요'],['status_update','참여 중인 사건','status','내가 참여 신청한 사건의 단계가 바뀌면 알려요']];
+var NTYPES=[['new_incident','사고 발생','newInc','사고가 처음 보도되면 바로 알려요'],['apply_ready','모임 참여 가능','applyReady','사고 내용이 확정되면 모임 참여를 안내해요'],['status_update','모임 현황','status','내가 참여한 모임이 50명을 넘거나 새 공식 소식이 오면 알려요']];
 function settings(){var d={newInc:true,applyReady:true,status:true},v=LS(KEY.set,d);NTYPES.forEach(function(t){if(typeof v[t[2]]!=='boolean')v[t[2]]=d[t[2]]});return v}
 /* 푸시용 미러: 알림 설정·내 신청·관심 설정을 기기 안 IndexedDB(hd-push)에 복사 → sw.js가 받은 푸시를 걸러 보여 준다. 서버로는 가지 않는다. */
 function pushMirror(){try{if(!HD.pSet)return;HD.pSet('tset',settings());HD.pSet('tapps',applicationRepo.list().map(function(a){return a.incidentId}));HD.pSet('twatch',watchRepo.list());HD.pSet('tmute',muteRepo.list())}catch(e){}}
@@ -199,7 +201,12 @@ function sortBar(){var asc=T.sortAsc;return '<div class="tsort" role="tablist" a
 function estOf(i){if(!i)return {max:null,basis:[],confidence:'low'};if(pending(i))return {max:null,min:null,basis:[],confidence:'low',tier:'unknown',pending:true};var x=extOf(i);
  if(Number(x.expectedCompensationMax)>0)return {max:Number(x.expectedCompensationMax),basis:(x.expectedCompensationBasis||[]).map(function(id){return T.pc.filter(function(c){return c.id===id})[0]}).filter(Boolean),confidence:'manual'};
  return E.estimate({victims:i.victims,leaked:x.leakedShort?x.leakedShort+' '+(i.leaked||''):i.leaked},T.pc)}
-function compChip(es,big){return es.max?'<span class="tcomp">최대 <b>'+E.manwon(es.max)+'</b> 보상 가능</span>':'<span class="tcomp na">보상액 산정 중</span>'}
+/* R4(공격적): 우리가 계산한 금액 대신 '과거 유사 조정 사례 N건'만 보여 주고, 누르면 사례집 내용을 그대로 나열 */
+function casesChip(i,es){var n=(es.basis||[]).length;if(es.pending)return '<span class="tcomp na">유출 항목 확인 중</span>';return n?'<button type="button" class="tcomp" data-t="cases" data-id="'+esc(i.id)+'">과거 유사 조정 사례 <b>'+n+'건</b> 보기 ›</button>':'<span class="tcomp na">유사 조정 사례 없음</span>'}
+function casesSheet(){var i=HD.byId(T.cases);if(!i)return '';var es=estOf(i),cs=es.basis||[];
+ return '<div class="tsheet" data-t="casesclose"><div role="dialog" aria-modal="true" aria-label="과거 유사 조정 사례"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;font-size:19px">과거 유사 조정 사례</h2><button type="button" class="tlink" data-t="casesclose">닫기</button></div><div class="muted" style="font-size:13px;margin:4px 0 10px">'+esc(short(i.name))+' 사고와 유출 항목이 비슷한 개인정보 분쟁조정 사례예요(사례집 기준).</div>'
+ +(cs.length?cs.map(function(c){var li=(c.leakedItems||[]);return '<div class="tcase"><div><b>'+esc(String(c.org||'').replace(/\(사례집 익명\)/,'').trim())+'</b> <span class="tag">'+esc(String(c.year||''))+'</span>'+(c.affected?' <span class="muted" style="font-size:12px">'+esc(String(c.affected))+'명</span>':'')+'</div><div class="muted">유출 '+esc(li.join('·'))+'</div><div><b style="color:var(--ac)">조정안 1인당 '+esc(E.manwon(Number(c.compensationPerPerson)))+'</b>'+(c.outcome?' <span class="muted">· '+esc(c.outcome)+'</span>':'')+'</div></div>'}).join(''):'<div class="card muted">비슷한 사례가 없어요.</div>')
+ +'<div class="tdis" style="margin-top:10px">'+DIS+' 출처: 개인정보 분쟁조정위원회 분쟁조정 사례집(2022~2025).</div></div></div>'}
 function stageIdx(a){var p=T.pub&&T.pub[a.incidentId];return Math.max(0,STAGES.indexOf((p&&p.stage)||a.status))}
 function bar(title,back){var n=notificationRepo.unread();
  return '<div class="top sm"><a class="ib" href="'+(back||ROUTES.feed)+'" data-a="back" aria-label="뒤로">‹</a><b style="font-size:17px;flex:1">'+title+'</b><a class="hbell" href="'+ROUTES.notice+'" aria-label="알림">'+BELL+(n?'<em>'+(n>9?'9+':n)+'</em>':'')+'</a><a class="ib" href="'+ROUTES.menu+'" aria-label="마이페이지">☰</a></div>'}
@@ -208,13 +215,12 @@ function bigBar(){var n=notificationRepo.unread();
  return '<div class="bar"><a href="'+ROUTES.main+'" style="color:inherit"><b><img src="/icon.svg?v=2" alt="" width="26" height="26" style="vertical-align:-6px;margin-right:6px;border-radius:6px" onerror="this.remove()">해킹닥터</b></a><span style="display:flex;align-items:center"><a class="hbell" href="'+ROUTES.notice+'" aria-label="알림">'+BELL+(n?'<em>'+(n>9?'9+':n)+'</em>':'')+'</a><a class="ib" href="'+ROUTES.menu+'" aria-label="마이페이지">☰</a></span></div>'}
 function tnav(on){var n=notificationRepo.unread();return '<nav class="tnav" aria-label="하단 메뉴"><div>'+[['feed','홈',ROUTES.feed],['list','사고',ROUTES.list],['applied','내 참여',ROUTES.applied],['menu','마이페이지',ROUTES.menu]].map(function(x){return '<a href="'+x[2]+'"'+(on===x[0]?' class="on" aria-current="page"':'')+'>'+x[1]+'</a>'}).join('')+'</div></nav>'}
 /* 단계 표시 색: 모집 중(노랑) → 모임 성립(파랑) → 조정 중(보라). '참여 가능'은 진한 초록(채움)으로 구분 */
-function stTag(a){var st=(T.pub&&T.pub[a.incidentId]&&T.pub[a.incidentId].stage)||a.status||'접수',k=STAGES.indexOf(st);
- if(k<=0)return '<span class="tag mine">신청 완료 · 모집 중</span>';if(k===1)return '<span class="tag blue">모임 성립</span>';return '<span class="tag purple">'+esc(st)+'</span>'}
+function reached(id){var p=T.pub&&T.pub[id];if(!p)return false;var k=STAGES.indexOf(p.stage||'접수');return k>=1||!!p.reached_at||(applicantCounts(id).count>=(T.cfg.groupMin||50))}
+function stTag(a){var gm=T.cfg.groupMin||50;if(reached(a.incidentId))return '<span class="tag blue">50명 충족</span>';return '<span class="tag mine">모임 참여 중 · '+applicantCounts(a.incidentId).count+'/'+gm+'</span>'}
 function card(i,opt){opt=opt||{};var es=estOf(i),ap=applicationRepo.get(i.id),ac=applicantCounts(i.id),joinable=!HD.inMed(i);
  return '<a class="tcard'+(ap?' done':'')+'" href="'+ROUTES.inc+esc(i.id)+'"><div class="org"><span>'+esc(short(i.name))+knownChip(i)+ddayChip(i)+'</span>'+vicChip(i)+'</div>'+firstLine(i)+lkLine(i)
- +'<div class="foot">'+compChip(es)+'<span class="tsub">'+(ac.count?'<span>'+ac.count.toLocaleString('ko-KR')+'명 신청 중</span>':'')+(ap?stTag(ap):(pending(i)?'<span class="tag'+(watchRepo.has(i.id)?' ok':'')+'" style="'+(watchRepo.has(i.id)?'':'background:#EEF3F5;color:var(--soft)')+'">'+(watchRepo.has(i.id)?'🔔 알림 설정됨':'유출 확인 중')+'</span>':'<span class="tag'+(joinable?' join':'')+'">'+(joinable?'참여 가능':'모임 중')+'</span>'))+reliefChip(i)+'</span></div>'+(opt.nomute?'':'<div class="tmuter"><button type="button" class="tmute" data-t="mute" data-id="'+esc(i.id)+'" title="이 사고는 더 추천하지 않고 알림도 보내지 않아요">관심 없어요 ×</button></div>')+'</a>'}
+ +'<div class="foot">'+casesChip(i,es)+'<span class="tsub">'+(ac.count?'<span>'+ac.count.toLocaleString('ko-KR')+'명 참여 중</span>':'')+(ap?stTag(ap):(pending(i)?'<span class="tag'+(watchRepo.has(i.id)?' ok':'')+'" style="'+(watchRepo.has(i.id)?'':'background:#EEF3F5;color:var(--soft)')+'">'+(watchRepo.has(i.id)?'🔔 알림 설정됨':'유출 확인 중')+'</span>':'<span class="tag'+(joinable?' join':'')+'">'+(joinable?'모임 참여 가능':'모임 중')+'</span>'))+reliefChip(i)+'</span></div>'+(opt.nomute?'':'<div class="tmuter"><button type="button" class="tmute" data-t="mute" data-id="'+esc(i.id)+'" title="이 사고는 더 추천하지 않고 알림도 보내지 않아요">관심 없어요 ×</button></div>')+'</a>'}
 function loading(){return '<div class="card muted">불러오는 중이에요…</div>'}
-function sumComp(){var s=0;applicationRepo.list().forEach(function(a){var i=HD.byId(a.incidentId);var m=estOf(i).max;if(m)s+=m});return s}
 
 /* 올해(1월 1일~) 알려진 국내 사고의 유출 건수 합계. '곳'(기관 수) 단위와 규모 미확인은 제외 */
 function yearStat(){var y=new Date(Date.now()+9*3600000).getUTCFullYear(),from=y+'-01-01',l=(HD.sorted&&HD.sorted())||[],names={},tot=0,n=0;
@@ -232,29 +238,29 @@ function vMain(){ /* T1 */
  if(!T.loaded||!HD.S.loaded)h+=loading();
  h+=items.slice(0,6).map(function(m){var i=HD.byId(m.incidentId||m.id)||{id:m.id,name:m.org,victims:m.affected,leaked:m.leakedSummary,date:m.date};var es=Number(m.expectedCompensationMax)>0?{max:m.expectedCompensationMax}:estOf(i);
   return '<a class="tcard" href="'+ROUTES.inc+esc(i.id)+'" data-t="gate" data-id="'+esc(i.id)+'"><div class="org">'+esc(m.org)+ddayChip(i)+'</div>'+firstLine(i)+'<div class="aff">'+esc(m.affectedLabel||HD.vic(i))+'</div><div class="lk"><b>유출</b> '+esc(m.leakedSummary?leakedShort({leaked:m.leakedSummary}):leakedShort(i))+'</div><div class="foot">'+compChip(es)+'<span class="tsub">'+esc(HD.dmd(m.date))+'</span></div></a>'}).join('');
- h+='<div style="margin-top:auto;display:grid;gap:8px"><button class="btn tcta" data-t="gate" data-id="">로그인 후 피해사실 확인하기</button><div class="tdis">예상 보상액은 과거 분쟁조정·소송 보상 사례를 바탕으로 AI가 추정한 값이며 실제 금액과 다를 수 있어요</div></div></div>';
+ h+='<div style="margin-top:auto;display:grid;gap:8px"><button class="btn tcta" data-t="gate" data-id="">로그인 후 피해사실 확인하기</button><div class="tdis">'+DIS+'</div></div></div>';
  return h}
 function vFeed(){ /* T2 홈: 최신 사고 5건 + 참여 중 사건 + 추천·조정 사례·공지 */
- var apps=applicationRepo.list(),sum=sumComp(),all=HD.sorted();
- var h='<div class="top">'+bigBar()+heroYear()+(apps.length?'<a class="tag" href="'+ROUTES.applied+'" style="display:inline-block;margin-top:8px;background:rgba(255,255,255,.18);color:#fff;text-decoration:none">참여 중 '+apps.length+'건 · 예상 보상 '+(sum?'최대 '+esc(E.manwon(sum)):'산정 중')+' ›</a>':'')+'</div><div class="pg tpad">';
+ var apps=applicationRepo.list(),all=HD.sorted();
+ var h='<div class="top">'+bigBar()+heroYear()+(apps.length?'<a class="tag" href="'+ROUTES.applied+'" style="display:inline-block;margin-top:8px;background:rgba(255,255,255,.18);color:#fff;text-decoration:none">참여 중인 모임 '+apps.length+'건 ›</a>':'')+'</div><div class="pg tpad">'+LEGAL_A;
  if(!HD.S.loaded||!T.loaded)h+=loading();
  var hs=notApplied(notMuted(all)).slice().sort(function(a,b){return HD.ts(b)-HD.ts(a)}),mn=muteRepo.list().length;
  h+='<div class="sec" style="display:flex;justify-content:space-between;align-items:baseline"><span>최근 알려진 사고</span><a class="tlink" href="'+ROUTES.list+'" style="font-size:12.5px;font-weight:400">전체 '+hs.length+'건</a></div>'+hs.slice(0,5).map(function(i){return card(i)}).join('')
   +'<a class="btn sec" href="'+ROUTES.list+'" style="width:auto;box-sizing:border-box">자세히 확인하기 ›</a>';
  if(apps.length){h+='<div class="sec" style="display:flex;justify-content:space-between;align-items:baseline"><span>내가 참여 중인 사건</span><a class="tlink" href="'+ROUTES.applied+'" style="font-size:12.5px;font-weight:400">내 참여 ›</a></div><div class="card tmgc">'
   +apps.slice(0,3).map(function(a){var i=HD.byId(a.incidentId);if(!i)return '';return '<a class="tmi" href="'+ROUTES.appliedOne+esc(i.id)+'"><span class="tmix"><b>'+esc(short(i.name))+'</b><small>'+esc(HD.dfull(a.appliedAt))+' 신청</small></span>'+stTag(a)+'<span class="tmiv" aria-hidden="true">›</span></a>'}).join('')+(apps.length>3?'<a class="tmi" href="'+ROUTES.applied+'"><span class="tmix"><small>외 '+(apps.length-3)+'건 더 보기</small></span><span class="tmiv" aria-hidden="true">›</span></a>':'')+'</div>'}
- h+='<a href="#" class="card" data-t="pickopen" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;margin-top:14px"><span class="mico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+MI.pick+'</svg></span><span style="flex:1"><b>추천 사고 보기</b><div class="muted" style="font-size:12.5px">다른 사람들이 관심 많은 사고를 골라 관심·참여 신청해요</div></span><span class="tmiv" aria-hidden="true">›</span></a>';
+ h+='<a href="#" class="card" data-t="pickopen" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;margin-top:14px"><span class="mico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+MI.pick+'</svg></span><span style="flex:1"><b>추천 사고 보기</b><div class="muted" style="font-size:12.5px">다른 사람들이 관심 많은 사고를 골라 관심·모임 참여해요</div></span><span class="tmiv" aria-hidden="true">›</span></a>';
  h+=pastCasesBox();
  h+=homeNotices();
  if(mn)h+='<div style="text-align:center;margin-top:8px"><a class="tlink" href="'+ROUTES.muted+'">관심 없음으로 숨긴 사고 '+mn+'건</a></div>';
- h+='</div>'+tnav('feed');return h}
+ h+=LEGAL_E+'</div>'+tnav('feed');return h}
 /* 분쟁조정 사례집에 실린 결정 — 금액은 조정안(1인당)이며 사업자가 수락하지 않은 건은 그렇게 표시. 숫자는 data/test/past_cases.json(사례집 출처)만 쓴다 */
 function pastCasesBox(){var pc=(T.pc||[]).filter(function(c){return c.compensationPerPerson>0}).slice(0,3);if(!pc.length)return '';
- return '<div class="sec">분쟁조정위는 이렇게 결정했어요</div><div class="card" style="padding-top:4px;padding-bottom:4px">'+pc.map(function(c){return '<div class="tcase"><div><b>'+esc(String(c.org||'').replace(/\(사례집 익명\)/,'').trim())+'</b> <span class="tag">'+esc(String(c.year||''))+'</span></div><div class="muted">유출 '+esc((c.leakedItems||[]).join('·'))+'</div><div><b style="color:var(--ac)">조정안 1인당 '+esc(E.manwon(c.compensationPerPerson))+'</b></div></div>'}).join('')+'<div class="tdis" style="margin:6px 0 4px">개인정보 분쟁조정 사례집 기준 · 실제 보상은 사건마다 달라요</div></div>'}
+ return '<div class="sec">분쟁조정위는 이렇게 결정했어요</div><div class="card" style="padding-top:4px;padding-bottom:4px">'+pc.map(function(c){return '<div class="tcase"><div><b>'+esc(String(c.org||'').replace(/\(사례집 익명\)/,'').trim())+'</b> <span class="tag">'+esc(String(c.year||''))+'</span></div><div class="muted">유출 '+esc((c.leakedItems||[]).join('·'))+'</div><div><b style="color:var(--ac)">조정안 1인당 '+esc(E.manwon(c.compensationPerPerson))+'</b></div></div>'}).join('')+'<div class="tdis" style="margin:6px 0 4px">'+DIS+'</div></div>'}
 function homeNotices(){noticesLoad();var l=(T.nts||[]).slice(0,2);if(!l.length)return '';
  return '<div class="sec" style="display:flex;justify-content:space-between;align-items:baseline"><span>공지사항</span><a class="tlink" href="'+ROUTES.notices+'" style="font-size:12.5px;font-weight:400">전체 보기 ›</a></div><div class="card tmgc">'+l.map(function(n){return '<a class="tmi" href="'+ROUTES.noticeOne+n.id+'"><span class="tmix"><b>'+(n.pinned?'<span class="tag" style="margin-right:6px">고정</span>':'')+esc(n.title)+'</b><small>'+esc(HD.dfull(n.published_at))+'</small></span><span class="tmiv" aria-hidden="true">›</span></a>'}).join('')+'</div>'}
 function vListT(){var tot=HD.sorted().length,all=sortList(filterList(notApplied(notMuted(HD.sorted())))),n=T.more||10,show=all.slice(0,n),mn=muteRepo.list().length;
- return bar('피해 사건',ROUTES.feed)+'<div class="pg tpad">'+searchBox()+catBar()+sortBar()+(all.length!==tot?'<div class="tlistnote">'+all.length+'건</div>':'')+(HD.S.loaded?(show.length?show.map(function(i){return card(i)}).join(''):'<div class="card muted">조건에 맞는 사고가 없어요.</div>')+(all.length>n?'<button type="button" class="btn sec" data-t="more">10건 더 보기 <span class="muted">(남은 '+(all.length-n)+'건)</span></button>':'')+(mn?'<div style="text-align:center;margin-top:8px"><a class="tlink" href="'+ROUTES.muted+'">관심 없음으로 숨긴 사고 '+mn+'건</a></div>':''):loading())+'</div>'+tnav('list')}
+ return bar('피해 사건',ROUTES.feed)+'<div class="pg tpad">'+LEGAL_A+searchBox()+catBar()+sortBar()+(all.length!==tot?'<div class="tlistnote">'+all.length+'건</div>':'')+(HD.S.loaded?(show.length?show.map(function(i){return card(i)}).join(''):'<div class="card muted">조건에 맞는 사고가 없어요.</div>')+(all.length>n?'<button type="button" class="btn sec" data-t="more">10건 더 보기 <span class="muted">(남은 '+(all.length-n)+'건)</span></button>':'')+(mn?'<div style="text-align:center;margin-top:8px"><a class="tlink" href="'+ROUTES.muted+'">관심 없음으로 숨긴 사고 '+mn+'건</a></div>':''):loading())+'</div>'+tnav('list')}
 function vMutedT(){var l=muteRepo.list().map(function(id){return HD.byId(id)}).filter(Boolean);
  return bar('관심 없는 사건',ROUTES.menu)+'<div class="pg tpad">'+(l.length?'<div class="muted" style="margin-bottom:8px">홈·목록·추천에서 숨기고 알림도 보내지 않아요. 되돌리면 다시 보여요.</div>'+l.map(function(i){return '<div class="card" style="display:flex;align-items:center;gap:10px"><div style="flex:1;min-width:0"><b>'+esc(short(i.name))+'</b><div class="muted" style="font-size:12.5px">'+esc(HD.dfull(i.date))+' 알려짐 · '+esc(vicApprox(i)||'규모 확인 중')+'</div></div><button class="btn sm sec" data-t="unmute" data-id="'+esc(i.id)+'">되돌리기</button></div>'}).join(''):'<div class="card muted">숨긴 사고가 없어요.</div>')+'</div>'+tnav('list')}
 function vIncT(id){ /* T3 */
@@ -264,12 +270,12 @@ function vIncT(id){ /* T3 */
  var row=function(k,v){return v?'<div style="display:grid;grid-template-columns:78px 1fr;gap:8px;padding:6px 0;border-top:1px solid var(--line)"><span class="muted">'+k+'</span><span style="font-size:14px">'+esc(v)+'</span></div>':''};
  var tl=(i.timeline||[]).slice().sort(function(a,b){return String(b.d).localeCompare(String(a.d))});
  var h=bar(esc(short(i.name))+ddayChip(i),ROUTES.feed)+'<div class="pg tpad">';
- h+='<div class="tbig"><div class="muted">예상 보상액'+(es.tier==='T3'?' · 고유식별정보 포함':'')+'</div><div class="n'+(es.max?'':' na')+'">'+(es.max?'최대 '+E.manwon(es.max):'산정 중')+'</div>'+(es.max&&es.min&&es.min!==es.max?'<div class="muted">비슷한 사례의 1인당 조정안 '+esc(E.manwon(es.min))+'~'+esc(E.manwon(es.max))+'</div>':'')+lkFull(i)
+ h+='<div class="tbig"><div style="margin:0 0 6px">'+casesChip(i,es)+'</div><div class="muted" style="font-size:12px">'+DIS+'</div>'+lkFull(i)
   +(es.basis.length?'<details class="tbasis" data-k="b:'+esc(i.id)+'"'+(T.fold&&T.fold['b:'+i.id]?' open':'')+'><summary><span>비슷한 사례 '+es.basis.length+'건 기준</span><span class="chev">'+CHEV+'</span></summary><ul style="margin:4px 0 0;padding-left:18px">'+es.basis.map(function(c){return '<li>'+esc(String(c.org||'').replace(/\s*[\(（]사례집 익명[\)）]/g,''))+' '+esc(c.year)+'년 · 1인당 '+esc(E.manwon(c.compensationPerPerson))+' · '+esc(c.channel)+'<br><span class="muted">유출 '+markSame(c.leakedItems||[],leakedItems(i))+(c.factors&&c.factors.length?' · '+esc(c.factors.join(', ')):'')+'</span></li>'}).join('')+'</ul></details>':'<div class="tdis" style="margin-top:6px">비교할 과거 사례가 아직 없어 숫자를 내지 않았어요.</div>')
   +'<div class="tdis" style="margin-top:8px">'+DIS+'</div></div>';
  var wc=''; if(!ap&&pending(i)){var w=watchRepo.has(i.id);
-  wc='<div class="card" style="border:2px solid #F59E0B;background:#FFFBEB"><h3 style="margin-bottom:6px">아직 어떤 개인정보가 유출됐는지 확인되지 않았어요</h3><div style="font-size:14px">유출 항목과 피해 사실이 확인되면 참여 신청이 열려요. 알림을 설정하면 그때 바로 알려 드려요.</div>'
-   +(w?'<div class="tag ok" style="margin-top:10px;font-size:13px;padding:6px 10px">🔔 알림 설정됨 · 확인되면 신청 가능 알림을 보내요</div><button class="btn sm sec" style="margin-top:8px" data-t="unwatch" data-id="'+esc(i.id)+'">알림 해제</button>':'<button class="btn" style="margin-top:10px" data-t="watch" data-id="'+esc(i.id)+'">피해 사실 확인되면 알림 받기</button>')+'</div>'}
+  wc='<div class="card" style="border:2px solid #F59E0B;background:#FFFBEB"><h3 style="margin-bottom:6px">아직 어떤 개인정보가 유출됐는지 확인되지 않았어요</h3><div style="font-size:14px">유출 항목과 피해 사실이 확인되면 모임 참여가 열려요. 알림을 설정하면 그때 바로 알려 드려요.</div>'
+   +(w?'<div class="tag ok" style="margin-top:10px;font-size:13px;padding:6px 10px">🔔 알림 설정됨 · 확인되면 모임 참여 가능 알림을 보내요</div><button class="btn sm sec" style="margin-top:8px" data-t="unwatch" data-id="'+esc(i.id)+'">알림 해제</button>':'<button class="btn" style="margin-top:10px" data-t="watch" data-id="'+esc(i.id)+'">피해 사실 확인되면 알림 받기</button>')+'</div>'}
  h+=wc;
  h+='<div class="card"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap"><h3 style="margin:0;font-size:18px">'+esc(short(i.name))+' 개인정보 유출 사고</h3><span>'+(pending(i)?'<span class="tag" style="background:#EEF3F5;color:var(--soft)">유출 확인 중</span>':'')+(i.status&&i.status!=='확인 중'?'<span class="tag">'+esc(i.status)+'</span>':'')+'</span></div><p style="margin:8px 0">'+esc(i.summary||'')+'</p>'
   +row('피해 발생',firstDate(i)+(i.occurred?' · '+i.occurred:' (알려진 날 기준)'))+row('알려진 날',HD.dfull(i.date)+(i.dateKind?' · '+i.dateKind+' 기준':''))+row('피해 규모',vicApprox(i))+(i.leaked?'<div style="display:grid;grid-template-columns:78px 1fr;gap:8px;padding:6px 0;border-top:1px solid var(--line)"><span class="muted">유출 항목</span><span class="lk" style="font-size:14px;white-space:normal">'+esc(i.leaked)+'</span></div>':'')+row('원인',i.cause)+row('처분·결과',i.outcome)+reliefRow(i)+'</div>';
@@ -278,14 +284,14 @@ function vIncT(id){ /* T3 */
  if(tl.length)h+=fold('경과',tl.length+'건',tl.map(function(t){return '<div style="padding:6px 0;border-top:1px solid var(--line);font-size:14px"><span class="muted">'+HD.dfull(t.d)+'</span> '+esc(t.t||'')+' '+HD.srcLink(t.s)+'</div>'}).join(''));
  h+=fold('출처',(i.sources||[]).length+'곳','<div style="font-size:14px;display:grid;gap:4px;padding-top:6px">'+(i.sources||[]).slice(0,12).map(function(s){return '<div>'+HD.srcLink(s)+' <span class="muted">'+esc(s.k||'')+'</span></div>'}).join('')+'</div>');
  /* 행동 버튼: 출처 바로 아래 */
- h+='<div class="tgrid" style="margin:10px 0">'+(ap?'<a class="btn" href="'+ROUTES.appliedOne+esc(i.id)+'">진행 단계 확인하기</a>':(!pending(i)?'<button class="btn" data-t="apply" data-id="'+esc(i.id)+'">참여 신청하기</button>':''))+shareBtn(i,'')+'</div>';
+ h+='<div class="tgrid" style="margin:10px 0">'+(ap?'<a class="btn" href="'+ROUTES.appliedOne+esc(i.id)+'">모임 현황 보기</a>':(!pending(i)?'<button class="btn" data-t="apply" data-id="'+esc(i.id)+'">피해자 모임 참여하기</button>':''))+shareBtn(i,'')+'</div>'+(ap||pending(i)?'':'<div class="muted" style="font-size:12px;margin:-4px 0 8px">인원 집계와 사고 소식 알림에만 써요. 법무법인 위임 계약이 아니에요.</div>')+meetBox(i)+lawAdsBox(i);
  if(window.HDSocial)h+=window.HDSocial.section(i); /* 관심·댓글·긍정/부정·조회 (test/social.js) */
- h+='</div>'+tnav('list')+(T.sheet===i.id?sheet(i,es):'');return h}
-function sheet(i,es){return '<div class="tsheet" data-t="sheetclose"><div role="dialog" aria-modal="true" aria-label="참여 신청 확인"><h2 style="margin:0;font-size:20px">참여 신청을 확인해 주세요</h2><div class="card" style="margin:0"><b>'+esc(short(i.name))+'</b><div style="margin-top:4px">예상 보상액 '+(es.max?'<b style="color:var(--ac)">최대 '+E.manwon(es.max)+'</b>':'<b>산정 중</b>')+'</div><div class="tdis">'+DIS+'</div></div>'
+ h+=LEGAL_E+'</div>'+tnav('list')+(T.sheet===i.id?sheet(i,es):'');return h}
+function sheet(i,es){return '<div class="tsheet" data-t="sheetclose"><div role="dialog" aria-modal="true" aria-label="모임 참여 확인"><h2 style="margin:0;font-size:20px">'+esc(short(i.name))+' 피해자 모임에 참여할까요?</h2><div class="muted" style="font-size:13px;margin-top:6px">참여하면 이 사고의 <b>모임 인원 집계</b>에 포함되고, 50명이 모이거나 사고 내용이 바뀌면 <b>앱 알림</b>으로 알려 드려요.</div><div class="card" style="margin:10px 0 0;font-size:12.5px;line-height:1.55"><div><b>저장되는 것</b> 회원 번호 · 사고 ID · 참여 시각</div><div><b>받지 않는 것</b> 이름 · 이메일 · 주소 · 증빙 자료</div><div><b>법무법인 전달</b> 없음 — 위임은 50명 충족 뒤 직접 고른 법무법인의 독립 페이지에서 따로 진행해요</div></div><div class="muted" style="font-size:12px;margin-top:8px">이 버튼은 모임 인원 집계용이에요. 법무법인 위임 계약이나 조정·소송 신청이 아니에요.</div>'
  +(extOf(i).companyRelief?'<div class="twarn">이 회사는 자체 지원금·보상안을 발표했어요. 그 지원을 받으면서 \'합의\'로 처리되면 집단분쟁조정 대상에서 빠질 수 있어요. 수령 조건을 먼저 확인하세요.</div>':'')
  +(real()?'':'<div class="twarn" style="background:#EEF3F5;color:var(--soft)">로그인하지 않아 신청이 <b>이 기기에만</b> 저장돼요. 로그인하면 서버에 기록되고 참여자 수에 반영돼요. <button type="button" class="tlink" data-t="login">로그인</button></div>')
- +'<div style="font-size:14px">신청 뒤 카카오톡 채널을 추가하면 진행 상황을 카톡으로 알려 드려요.</div><label class="ck"><input type="checkbox" id="tagree"'+(T.agree?' checked':'')+'><span>진행 상황 알림(카카오톡 채널·앱 알림) 수신에 동의해요 (필수)</span></label>'+(T.msg?'<div class="err" role="alert">'+esc(T.msg)+'</div>':'')
- +'<button class="btn" data-t="applyok" data-id="'+esc(i.id)+'"'+(T.busy?' disabled':'')+'>'+(T.busy?'저장 중…':'신청하기')+'</button><button class="btn sec" data-t="sheetclose">닫기</button></div></div>'}
+ +'<label class="ck"><input type="checkbox" id="tagree"'+(T.agree?' checked':'')+'><span>모임 소식 알림(앱 알림·카카오톡 채널) 수신에 동의해요 (필수)</span></label>'+(T.msg?'<div class="err" role="alert">'+esc(T.msg)+'</div>':'')
+ +'<button class="btn" data-t="applyok" data-id="'+esc(i.id)+'"'+(T.busy?' disabled':'')+'>'+(T.busy?'저장 중…':'모임에 참여할게요')+'</button><button class="btn sec" data-t="sheetclose">다음에 할게요</button></div></div>'}
 function stageInfo(k){var st=(T.st&&T.st.stages)||[];return st.filter(function(x){return x.key===k})[0]||null}
 function ymd(ms){var d=new Date(ms+9*3600000);return d.getUTCFullYear()+'.'+('0'+(d.getUTCMonth()+1)).slice(-2)+'.'+('0'+d.getUTCDate()).slice(-2)}
 function ym(ms){return ymd(ms).slice(0,7)}
@@ -293,51 +299,50 @@ function daysSince(iso){return Math.max(0,Math.floor((Date.now()-Date.parse(iso)
 function stageAt(a){ /* 단계 시작 시각: 사고 단위(모든 신청자 공통). 서버 incident_stage.stage_at(접수 단계면 첫 신청 시각) → 없으면 신청자 기록 */
  var p=T.pub[a.incidentId]||{};if(p.stage_at)return p.stage_at;return a.stageAt||a.appliedAt}
 function dplus(fromIso,toIso){if(!fromIso||!toIso)return null;return Math.max(0,Math.floor((Date.parse(toIso)-Date.parse(fromIso))/86400000))}
-function timeline(a){var cur=stageIdx(a),p=T.pub[a.incidentId]||{},hist=p.hist||{},base=hist['모임 성립']||p.reached_at||null,gm=T.cfg.groupMin||50,cnt=applicantCounts(a.incidentId).count;
- if(base&&!hist['모임 성립'])hist['모임 성립']=base;
- /* 완료 날짜 = 다음 단계가 시작된 날(단계는 시작일만 기록). 다음 단계 날짜가 없으면 그 뒤 단계 중 가장 가까운 날짜, 그것도 없으면 '완료'만 */
- var doneAt=function(k){for(var j=k+1;j<STAGES.length;j++){var t=hist[STAGES[j]]||(j===cur?stageAt(a):null);if(t)return t}return null};
- var doneTag=function(k){var t=doneAt(k);return '<b class="tmed done">'+(t?HD.dfull(t)+' ':'')+'완료</b>'};
- return '<div class="ttl">'+STAGES.map(function(s,k){var si=stageInfo(s),md=si&&si.median_days,sub='',right='',at=k===0?null:(hist[s]||(k===cur?stageAt(a):null));
-  if(k===0){if(cur===0){sub='<em>모집 중 · '+cnt+'명 / '+gm+'명</em>';if(si&&md>0)right='<b class="tmed on">중앙값 '+md+'일</b>'}else right=doneTag(0)}
-  else if(k<cur){var dn=dplus(base,at);sub='<em>'+(at?HD.dfull(at)+' 시작':'')+(dn!=null&&k>1?' · <span class="dp">D+'+dn+'</span>':'')+'</em>';right=doneTag(k)}
-  else if(k===cur){var d0=dplus(base,at),ds=at?daysSince(at):0;sub='<em>'+(at?HD.dfull(at):'')+(d0!=null&&k>1?' · <span class="dp">D+'+d0+'</span>':'')+(at?' · '+ds+'일째 진행 중':'')+'</em>';if(si&&md>0)right='<b class="tmed on">중앙값 '+md+'일</b>'}
-  else if(si&&md>0)right='<b class="tmed">중앙값 '+md+'일</b>';
-  return '<div class="'+(k<=cur?'d':'')+(k===cur?' cur':'')+'"><i>'+(k<cur?'✓':k+1)+'</i><span><b>'+s+'</b>'+sub+'</span>'+right+'</div>'}).join('')+'</div>'}
-function schedule(a){var st=(T.st&&T.st.stages)||[];if(!st.length)return '';var cur=stageIdx(a),t=Math.max(Date.parse(stageAt(a)),Date.now()),rows='',tot=0;
- st.forEach(function(x,k){var md=x.median_days||0;if(!md&&!x.legal_days)return;if(k>=cur){tot+=md;t+=md*86400000}
-  rows+='<tr'+(k<cur?' class="done"':(k===cur?' class="cur"':''))+'><td>'+esc(x.label)+' → '+esc(x.next||'종료(수락 여부 통지)')+'</td><td class="r"><b>'+(k<cur?'완료':ym(t))+'</b></td><td class="r muted">'+(x.legal_days?x.legal_days+'일':'–')+'</td></tr>'});
- var S=T.st,pz=S.pause||{},tt=S.totals||{},cs=S.cases||[];
- var ct=cs.map(function(c){var g=c.segments||{},nm=c.name.split(' ('),bd=(c.body||'').indexOf('소비자')>=0?'소비자원':'개인정보위';return '<div class="tcase"><div><b>'+esc(nm[0])+'</b> <span class="tag">'+bd+' '+esc((c.decided||c.opened||c.filed||'').slice(0,4))+'</span></div><div class="muted">신청 '+esc(c.filed||'')+' → 개시 '+esc(c.opened||'–')+' → 결정 '+esc(c.decided||'–')+(g.file_to_decide!=null?' <b>('+g.file_to_decide+'일)</b>':'')+'</div><div style="color:#7F1D1D">'+esc(c.resultNote||'')+(c.award?' · '+esc(c.award):'')+'</div></div>'}).join('');
- return '<div class="card"><h3>예상 완료 일정</h3><table class="tsched"><thead><tr><th>단계 전이</th><th class="r">예상 완료</th><th class="r">법정 기한</th></tr></thead><tbody>'+rows+'</tbody></table>'
- +'<div style="font-size:14px;margin-top:8px"><b>남은 단계 합계 약 '+Math.round(tot/30)+'개월 · 예상 결과 '+ym(t)+'</b></div>'
- +'<div class="twarn" style="background:#EEF3F5;color:var(--soft)">⏸ 개인정보위가 이 사고를 조사 중이면 처분이 나올 때까지 조정이 멈출 수 있어요.</div>'
-
- +'<div class="tdis" style="margin-top:8px">예상 일정은 공개된 집단분쟁조정 사례의 단계별 소요 기간(중앙값) 기준이라 사례가 쌓이면 바뀔 수 있어요. 법정 기한은 연장될 수 있어요. 법률 판단이 아니에요.</div></div>'}
+function timeline(a){ /* 모임 현황 2단계: ① 모임 참여 접수 → ② 법정 요건 50명 충족. 조정 단계는 법무법인 영역(2026-12-15 개편) */
+ var p=T.pub[a.incidentId]||{},hist=p.hist||{},base=hist['모임 성립']||p.reached_at||null,gm=T.cfg.groupMin||50,cnt=applicantCounts(a.incidentId).count,ok=reached(a.incidentId),st=hist['접수']||p.opened_at||null;
+ var r1=ok?'<b class="tmed done">'+(base?HD.dfull(base)+' ':'')+'완료</b>':'<b class="tmed on">'+cnt+'명 / '+gm+'명</b>';
+ var s1=ok?'<em>'+(st?HD.dfull(st)+' 시작 · ':'')+cnt+'명 참여</em>':'<em>모집 중'+(st?' · '+HD.dfull(st)+'부터':'')+'</em>';
+ var r2=ok?'<b class="tmed done">달성</b>':'';
+ var s2=ok?'<em>'+(base?HD.dfull(base):'')+' · 이후 절차는 각자 고른 법무법인이 진행해요</em>':'<em>'+gm+'명이 모이면 알려 드려요</em>';
+ return '<div class="ttl"><div class="d'+(ok?'':' cur')+'"><i>'+(ok?'✓':'1')+'</i><span><b>모임 참여 접수</b>'+s1+'</span>'+r1+'</div><div class="'+(ok?'d cur':'')+'"><i>2</i><span><b>법정 요건 '+gm+'명 충족</b>'+s2+'</span>'+r2+'</div></div>'}
+/* R10(공격적): 사고의 공식 진행 — 기업 공지·보도·개인정보위·분쟁조정위 공고를 출처·날짜와 함께. 로펌 정보 0, 예측 없음. 공개 자료가 없는 단계는 '공개 자료 없음' */
+function officialBox(i){var tl=(i.timeline||[]).slice().sort(function(a,b){return String(a.d||'').localeCompare(String(b.d||''))});
+ var has=function(re){return tl.some(function(t){return re.test((t.t||'')+' '+((t.s&&t.s.n)||''))})};
+ var row=function(d,t,src,u,done){return '<div class="'+(done?'d':'')+'"><i>'+(done?'•':'')+'</i><span><em style="display:block;margin:0 0 2px">'+esc(d)+'</em><b style="font-weight:500">'+esc(t)+'</b>'+(src?' <a class="tsrc" '+(u?'href="'+esc(u)+'" target="_blank" rel="noopener noreferrer"':'')+'>'+esc(src)+(u?' ↗':'')+'</a>':'')+'</span></div>'};
+ var h=tl.map(function(t){return row(t.d||'',t.t||'',(t.s&&(t.s.k?t.s.k+' · '+(t.s.n||''):t.s.n))||'',t.s&&t.s.u,true)}).join('');
+ if(!has(/개인정보위|개인정보보호위원회/))h+=row('날짜 미정','개인정보위 조사·처분 — 공개된 자료 없음','개인정보위','',false);
+ if(!has(/분쟁조정/))h+=row('날짜 미정','분쟁조정위 집단분쟁조정 절차 개시 공고 — 공개된 자료 없음','분쟁조정위','',false);
+ return '<div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3 style="margin:0">이 사고의 공식 진행</h3><span class="muted" style="font-size:11.5px">공식 자료·보도 기준</span></div><div class="ttl tofc">'+h+'</div><div class="muted" style="font-size:12px">기관·기업이 공개한 내용만 날짜순으로 모아요. 어느 법무법인의 사건 진행인지는 다루지 않고, 예상 일정도 적지 않아요.</div></div>'}
+/* 사고 상세의 모임 현황 요약(참여 전) */
+function meetBox(i){var gm=T.cfg.groupMin||50,c=applicantCounts(i.id).count,ok=reached(i.id);
+ return '<div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3 style="margin:0">피해자 자율 모임 현황</h3><span class="muted" style="font-size:11.5px">해킹닥터 운영</span></div><div style="display:flex;align-items:baseline;gap:6px;margin:8px 0 6px"><b style="font-size:26px;color:var(--ac)">'+c+'명</b><span class="muted">/ 법정 기준 '+gm+'명'+(ok?' · 충족':'')+'</span></div><div class="tbar"><div style="width:'+Math.min(100,Math.round(c/gm*100))+'%"></div></div><div class="muted" style="font-size:12px;margin-top:6px">① 모임 참여 접수 → ② 법정 요건 '+gm+'명 충족. 단순 인원 집계·알림용이에요.</div></div>'}
+/* 3차: 법무법인 안내(광고) — law_ads 연동 전에는 빈 자리만 */
+function lawAdsBox(i){if(!window.HDLaw)return '';return window.HDLaw.box(i)}
 function vApplied(id){ /* T4 */
  var apps=applicationRepo.list();
  if(!id){var mine={};apps.forEach(function(a){mine[a.incidentId]=1});
   var rec=sortList(HD.sorted().filter(function(i){return !mine[i.id]&&!HD.inMed(i)&&!pending(i)&&applicantCounts(i.id).count>0}),'app').slice(0,3);
-  return bar('내 참여',ROUTES.feed)+'<div class="pg tpad">'+(apps.length?'<h3 style="margin:4px 0 8px">내가 참여 중인 사건</h3>':'')+(apps.length?apps.map(function(a){var i=HD.byId(a.incidentId);if(!i)return '';var es=estOf(i);return '<div class="tcard tmine"><a href="'+ROUTES.appliedOne+esc(i.id)+'"><div class="org">'+esc(short(i.name))+'</div>'+firstLine(i)+'<div class="aff">현재 단계 · '+esc(a.status)+' · 신청 '+HD.dfull(a.appliedAt)+'</div></a><div class="foot" style="display:flex;justify-content:space-between;align-items:center;gap:8px">'+stTag(a)+shareBtn(i,'sm')+'</div></div>'}).join(''):'<div class="card muted">아직 신청한 사고가 없어요.</div>')
-  +(function(){var ws=watchRepo.list().map(HD.byId).filter(Boolean);return ws.length?'<h3 style="margin:18px 0 6px">알림 설정한 사고</h3><div class="muted" style="font-size:12.5px;margin-bottom:8px">유출 항목이 확인되면 신청 가능 알림을 보내요</div>'+ws.map(function(i){return card(i)}).join(''):''})()
+  return bar('내 참여',ROUTES.feed)+'<div class="pg tpad">'+LEGAL_A+(apps.length?'<h3 style="margin:4px 0 8px">내가 참여 중인 모임</h3>':'')+(apps.length?apps.map(function(a){var i=HD.byId(a.incidentId);if(!i)return '';var es=estOf(i);return '<div class="tcard tmine"><a href="'+ROUTES.appliedOne+esc(i.id)+'"><div class="org">'+esc(short(i.name))+'</div>'+firstLine(i)+'<div class="aff">현재 단계 · '+esc(a.status)+' · 신청 '+HD.dfull(a.appliedAt)+'</div></a><div class="foot" style="display:flex;justify-content:space-between;align-items:center;gap:8px">'+stTag(a)+shareBtn(i,'sm')+'</div></div>'}).join(''):'<div class="card muted">아직 신청한 사고가 없어요.</div>')
+  +(function(){var ws=watchRepo.list().map(HD.byId).filter(Boolean);return ws.length?'<h3 style="margin:18px 0 6px">알림 설정한 사고</h3><div class="muted" style="font-size:12.5px;margin-bottom:8px">유출 항목이 확인되면 모임 참여 가능 알림을 보내요</div>'+ws.map(function(i){return card(i)}).join(''):''})()
   +(rec.length?'<h3 style="margin:18px 0 8px">지금 참여자가 많은 사고</h3>'+rec.map(function(i){return card(i)}).join(''):'')
   +'<a class="btn sec" href="'+ROUTES.feed+'">다른 사고도 확인하기</a><div class="tdis">'+DIS+'</div></div>'+tnav('applied')}
  var a=apps.filter(function(x){return x.incidentId===id})[0],i=HD.byId(id);
- if(!a||!i)return bar('참여 신청',ROUTES.feed)+'<div class="pg"><div class="card">신청 기록이 없어요. <a href="'+ROUTES.inc+esc(id)+'">사고 보기 ›</a></div></div>';
+ if(!a||!i)return bar('모임 현황',ROUTES.feed)+'<div class="pg"><div class="card">참여 기록이 없어요. <a href="'+ROUTES.inc+esc(id)+'">사고 보기 ›</a></div></div>';
  var es=estOf(i),kf=kakaoFriendCheck();
  var acn=applicantCounts(i.id).count;
- return bar('진행 단계',ROUTES.applied)+'<div class="pg tpad"><div class="tbig" style="text-align:center"><h2 style="margin:0;font-size:21px">참여 신청이 접수됐어요</h2><div style="margin-top:6px;font-size:14px"><b>'+esc(HD.dfull(a.appliedAt))+' 신청</b>'+(acn?' · 참여자 <b>'+acn.toLocaleString('ko-KR')+'명</b>':'')+'</div><div class="muted" style="margin-top:2px">'+esc(short(i.name))+' · '+(es.max?'예상 보상액 최대 '+E.manwon(es.max):'보상액 산정 중')+'</div></div>'
-  +'<div class="card"><h3>진행 현황</h3>'+timeline(a)+'<div style="font-size:14px;margin-top:4px"><b>각 단계가 바뀔 때마다 앱 알림으로 알려 드려요</b> <span class="muted" style="font-weight:400">마이페이지 → 알림 설정에서 켤 수 있어요</span></div></div>'+schedule(a)
-  +(kf?'':'<div class="card" style="border:2px solid #FEE500;background:#FFFDF0"><h3 style="margin-bottom:8px">친구 추가하고 진행 상황 카톡으로 알림받기</h3><a class="btn kk" href="'+esc(kakaoChannelUrl()||'#')+'"'+(KAKAO_CHANNEL?' target="_blank" rel="noopener noreferrer"':'')+' data-t="kch">카카오톡 채널 추가하기</a><div class="muted" style="font-size:12px;margin-top:6px">채널 추가 화면이 열려요. 추가하셨으면 돌아와서 아래를 눌러 주세요.</div><button class="btn sm sec" style="margin-top:6px" data-t="kchdone">채널 추가했어요</button></div>')
-  +'<div class="card" style="border:2px solid var(--ac)"><h3>함께 신청할수록 힘이 커져요</h3><div class="muted" style="margin-bottom:8px">카톡·SNS로 이 사고 참여 링크를 보내 주세요.</div>'+shareBtn(i,'')+'</div>'
-  +'<a class="btn" href="'+ROUTES.inc+esc(i.id)+'">사고 내용 보기</a><div style="text-align:center;margin-top:10px"><button type="button" class="tlink" data-t="cancel" data-id="'+esc(i.id)+'">참여 신청 취소</button></div><div class="tdis">'+DIS+'</div></div>'+tnav('applied')}
+ return bar('모임 현황',ROUTES.applied)+'<div class="pg tpad">'+LEGAL_A+'<div class="tbig" style="text-align:center"><h2 style="margin:0;font-size:21px">모임 참여가 등록됐어요</h2><div style="margin-top:6px;font-size:14px"><b>'+esc(HD.dfull(a.appliedAt))+' 참여</b>'+(acn?' · 참여자 <b>'+acn.toLocaleString('ko-KR')+'명</b>':'')+'</div><div class="muted" style="margin-top:2px">'+esc(short(i.name))+'</div></div>'
+  +'<div class="card"><h3>모임 현황</h3>'+timeline(a)+'<div style="font-size:14px;margin-top:4px"><b>50명이 모이면 앱 알림으로 알려 드려요</b> <span class="muted" style="font-weight:400">마이페이지 → 알림 설정에서 켤 수 있어요</span></div></div>'+officialBox(i)+lawAdsBox(i)
+  +(kf?'':'<div class="card" style="border:2px solid #FEE500;background:#FFFDF0"><h3 style="margin-bottom:8px">친구 추가하고 사고 소식 카톡으로 받기</h3><a class="btn kk" href="'+esc(kakaoChannelUrl()||'#')+'"'+(KAKAO_CHANNEL?' target="_blank" rel="noopener noreferrer"':'')+' data-t="kch">카카오톡 채널 추가하기</a><div class="muted" style="font-size:12px;margin-top:6px">채널 추가 화면이 열려요. 추가하셨으면 돌아와서 아래를 눌러 주세요.</div><button class="btn sm sec" style="margin-top:6px" data-t="kchdone">채널 추가했어요</button></div>')
+  +'<div class="card" style="border:2px solid var(--ac)"><h3>함께 모일수록 힘이 커져요</h3><div class="muted" style="margin-bottom:8px">카톡·SNS로 이 사고 모임 링크를 보내 주세요.</div>'+shareBtn(i,'')+'</div>'
+  +'<a class="btn" href="'+ROUTES.inc+esc(i.id)+'">사고 내용 보기</a><div style="text-align:center;margin-top:10px"><button type="button" class="tlink" data-t="cancel" data-id="'+esc(i.id)+'">모임 참여 취소</button></div>'+LEGAL_E+'</div>'+tnav('applied')}
 function noticeFeed(){ /* 저장된 알림 + 최근 사고·내 참여 상태로 만든 알림 내역 (3종) */
  var saved=notificationRepo.list(),seen={},out=[];
  saved.forEach(function(n){seen[n.type+':'+n.incidentId]=1;out.push(n)});
  var na=0;HD.sorted().slice(0,80).forEach(function(i,k){var es=estOf(i),conf=i.status&&i.status!=='확인 중';
   if(k<20&&!seen['new_incident:'+i.id])out.push({id:'auto_n_'+i.id,type:'new_incident',incidentId:i.id,read:true,auto:true,createdAt:new Date(HD.ts(i)).toISOString(),title:short(i.name)+(Number(i.victims)>0?((i.unit&&i.unit!=='명')?' '+HD.vic(i)+' 피해':'에서 '+HD.vic(i)+' 정보 유출'):' 정보 유출 보도'),body:'최초 보도 · '+(leakedShort(i)==='유출 항목 확인 중'?'유출 항목 확인 중':'유출 '+leakedShort(i))});
-  if(conf&&es.max&&!pending(i)&&na<10&&!seen['apply_ready:'+i.id]){na++;out.push({id:'auto_a_'+i.id,type:'apply_ready',incidentId:i.id,read:true,auto:true,createdAt:new Date(HD.ts(i)+3600000).toISOString(),title:short(i.name)+' 사고 내용 확정 · 최대 '+E.manwon(es.max)+' 보상 가능',body:'비슷한 과거 사례 기준 추정 · 지금 참여 신청할 수 있어요'})}});
- applicationRepo.list().forEach(function(a){if(seen['status_update:'+a.incidentId])return;var i=HD.byId(a.incidentId);if(!i)return;out.push({id:'auto_s_'+a.incidentId,type:'status_update',incidentId:a.incidentId,read:true,auto:true,createdAt:a.stageAt||a.appliedAt,title:short(i.name)+' 참여 신청 · 현재 \''+a.status+'\' 단계',body:'진행 상황과 예상 일정을 확인해 보세요'})});
+  if(conf&&es.max&&!pending(i)&&na<10&&!seen['apply_ready:'+i.id]){na++;out.push({id:'auto_a_'+i.id,type:'apply_ready',incidentId:i.id,read:true,auto:true,createdAt:new Date(HD.ts(i)+3600000).toISOString(),title:short(i.name)+' 사고 내용 확정 · 모임에 참여할 수 있어요',body:'유출 항목이 확인됐어요 · 피해자 모임에 참여해 보세요'})}});
+ applicationRepo.list().forEach(function(a){if(seen['status_update:'+a.incidentId])return;var i=HD.byId(a.incidentId);if(!i)return;out.push({id:'auto_s_'+a.incidentId,type:'status_update',incidentId:a.incidentId,read:true,auto:true,createdAt:a.stageAt||a.appliedAt,title:short(i.name)+' 모임 참여 중 · '+(reached(a.incidentId)?'50명 충족':applicantCounts(a.incidentId).count+'/'+(T.cfg.groupMin||50)+'명'),body:'모임 현황과 공식 진행을 확인해 보세요'})});
  return out.filter(function(n){return ntOn(n.type)}).sort(function(x,y){return Date.parse(y.createdAt)-Date.parse(x.createdAt)})}
 function vNoticeT(){ /* T5 */
  var st=settings(),all=noticeFeed(),f=T.nfilter||'all',lall=(f==='all'?all:all.filter(function(n){return n.type===f})),nshow=T.nshow||5,l=lall.slice(0,nshow);
@@ -345,10 +350,10 @@ function vNoticeT(){ /* T5 */
  var wl=watchRepo.all();
  h+='<div class="tsort tcat" role="tablist" aria-label="알림 종류"><button class="'+(f==='all'?'on':'')+'" data-t="nf" data-k="all">전체</button><button class="'+(f==='watch'?'on':'')+'" data-t="nf" data-k="watch">관심 사건'+(wl.length?' '+wl.length:'')+'</button>'+NTYPES.map(function(t){return '<button class="'+(f===t[0]?'on':'')+'" data-t="nf" data-k="'+t[0]+'">'+t[1]+(st[t[2]]?'':' (끔)')+'</button>'}).join('')+'</div>';
  if(f==='watch'){
-  h+=wl.length?wl.map(function(w){var wi=HD.byId(w.id);if(!wi)return '';return '<div class="tnoti"><div class="t" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><a href="'+ROUTES.inc+esc(w.id)+'" style="color:inherit;text-decoration:none"><b>'+esc(short(wi.name))+'</b></a><label class="tsw" style="margin:0;padding:0;border:0"><span class="muted" style="font-size:12.5px">알림 '+(w.on?'켬':'끔')+'</span><input type="checkbox" data-t="wtoggle" data-id="'+esc(w.id)+'"'+(w.on?' checked':'')+'></label></div><div class="b">'+(pending(wi)?'유출 항목 확인 중':'유출 항목 확인됨 · 참여 신청 가능')+' · '+(firstDate(wi)?'피해 발생 '+esc(firstDate(wi)):'')+'</div><div class="r"><a class="btn sm sec" href="'+ROUTES.inc+esc(w.id)+'">자세히 보기 ›</a><button type="button" class="tlink" data-t="wforget" data-id="'+esc(w.id)+'">목록에서 빼기</button></div></div>'}).join(''):'<div class="card muted">아직 관심 사건이 없어요. 유출 항목이 확인되지 않은 사고 화면에서 "피해 사실 확인되면 알림 받기"를 누르면 여기에 모여요.</div>';
+  h+=wl.length?wl.map(function(w){var wi=HD.byId(w.id);if(!wi)return '';return '<div class="tnoti"><div class="t" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><a href="'+ROUTES.inc+esc(w.id)+'" style="color:inherit;text-decoration:none"><b>'+esc(short(wi.name))+'</b></a><label class="tsw" style="margin:0;padding:0;border:0"><span class="muted" style="font-size:12.5px">알림 '+(w.on?'켬':'끔')+'</span><input type="checkbox" data-t="wtoggle" data-id="'+esc(w.id)+'"'+(w.on?' checked':'')+'></label></div><div class="b">'+(pending(wi)?'유출 항목 확인 중':'유출 항목 확인됨 · 모임 참여 가능')+' · '+(firstDate(wi)?'피해 발생 '+esc(firstDate(wi)):'')+'</div><div class="r"><a class="btn sm sec" href="'+ROUTES.inc+esc(w.id)+'">자세히 보기 ›</a><button type="button" class="tlink" data-t="wforget" data-id="'+esc(w.id)+'">목록에서 빼기</button></div></div>'}).join(''):'<div class="card muted">아직 관심 사건이 없어요. 유출 항목이 확인되지 않은 사고 화면에서 "피해 사실 확인되면 알림 받기"를 누르면 여기에 모여요.</div>';
   return h+'</div>'+tnav('')}
  h+=l.length?l.map(function(n){var i=HD.byId(n.incidentId),ap=i&&applicationRepo.get(n.incidentId),cls=' style="margin-right:6px;'+(n.type==='apply_ready'?'background:#FFF4D6;color:#7A4B00':(n.type==='status_update'?'background:#E6F4EA;color:#1B6B3A':''))+'"';
-  var cta=n.type==='status_update'?'<a class="btn sm sec" href="'+ROUTES.appliedOne+esc(n.incidentId)+'">진행 상황 보기 ›</a>':(ap?'<a class="btn sm sec" href="'+ROUTES.appliedOne+esc(n.incidentId)+'">신청 완료 ›</a>':'<a class="btn sm'+(n.type==='apply_ready'?'':' sec')+'" href="'+ROUTES.inc+esc(n.incidentId)+'" data-t="read" data-n="'+esc(n.id)+'">자세히 보기 ›</a>');
+  var cta=n.type==='status_update'?'<a class="btn sm sec" href="'+ROUTES.appliedOne+esc(n.incidentId)+'">모임 현황 보기 ›</a>':(ap?'<a class="btn sm sec" href="'+ROUTES.appliedOne+esc(n.incidentId)+'">참여 중 ›</a>':'<a class="btn sm'+(n.type==='apply_ready'?'':' sec')+'" href="'+ROUTES.inc+esc(n.incidentId)+'" data-t="read" data-n="'+esc(n.id)+'">자세히 보기 ›</a>');
   var op=!!(T.nopen&&T.nopen[n.id]);
   return '<div class="tnoti'+(n.read?'':' new')+(op?' open':'')+'"><button type="button" class="thd" data-t="nopen" data-n="'+esc(n.id)+'" aria-expanded="'+(op?'true':'false')+'"><span class="th"><span class="tag"'+cls+'>'+ntLabel(n.type)+'</span>'+(n.read?'':'<span class="tag hot">NEW</span>')+'<time>'+esc(HD.dfull(n.createdAt))+'</time></span><span class="t">'+esc(n.title)+'</span><span class="chev" aria-hidden="true">'+CHEV+'</span></button>'+(op?'<div class="b">'+esc(n.body)+'</div><div class="r">'+cta+'</div>':'')+'</div>'}).join(''):'<div class="card muted">아직 알림이 없어요.</div>';
  if(lall.length>l.length)h+='<button type="button" class="btn sec tmore" data-t="nmore">더보기 <span class="muted">(남은 '+(lall.length-l.length)+'건)</span></button>';
@@ -374,15 +379,15 @@ function vMenuT(){ /* T6 마이페이지 */
  var h=bar('마이페이지',ROUTES.feed)+'<div class="pg tpad">';
  h+='<div class="tmp"><div class="tmpav" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+MI.user+'</svg></div>'
   +'<div class="tmpn">'+(real?'<a href="#" data-t="nickgo" class="tmpnick"><span class="kico" title="카카오 로그인" aria-label="카카오 로그인"><svg width="13" height="13" viewBox="0 0 24 24" fill="#3C1E1E" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.2 4.6 6.6L5.5 21l4.6-3c.6.1 1.2.1 1.9.1 5.5 0 10-3.6 10-8.1S17.5 3 12 3z"/></svg></span>'+esc(nick)+'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="닉네임 바꾸기">'+MI.pen+'</svg></a>':'<b>'+esc(nick)+'</b>')+'</div>'
-  +(real||on?'':'<div class="muted" style="font-size:13px">로그인하면 참여 신청과 알림을 쓸 수 있어요</div>')
+  +(real||on?'':'<div class="muted" style="font-size:13px">로그인하면 모임 참여와 알림을 쓸 수 있어요</div>')
   +(real?'<div class="tmps"><span>참여 중 <b>'+apps.length+'</b>건</span><span>받은 추천 <b>'+(st2.likes||0)+'</b></span><span>내 댓글 <b>'+(st2.comments||0)+'</b></span></div>':'<div style="margin-top:12px"><button class="btn" data-t="login" style="width:100%;max-width:360px;margin:0 auto;box-sizing:border-box">로그인</button></div>')
   +'</div>';
  h+=mgroup('내 활동',[
   mitem(ROUTES.applied,'flag','참여 중인 사건','신청한 사고의 진행 단계를 봐요',apps.length?'<span class="tag ok">'+apps.length+'건</span>':''),
-  mitem('#','pick','추천 사고 보기','최근 관심 많은 사고를 골라 관심·참여 신청해요','','pickopen'),
+  mitem('#','pick','추천 사고 보기','최근 관심 많은 사고를 골라 관심·모임 참여해요','','pickopen'),
   mitem(ROUTES.notice,'heart','관심 사건','알림을 켜 둔 사고 모아 보기'),
   mitem(ROUTES.muted,'mute','관심 없는 사건','숨긴 사고 보기 · 되돌리기',muteRepo.list().length?'<span class="tag">'+muteRepo.list().length+'건</span>':''),
-  mitem(ROUTES.notice,'bell','알림함','사고 발생 · 참여 신청 가능 · 진행 상황',n?'<span class="tag hot">'+n+'</span>':'')]);
+  mitem(ROUTES.notice,'bell','알림함','사고 발생 · 모임 참여 가능 · 모임 현황',n?'<span class="tag hot">'+n+'</span>':'')]);
  h+=mgroup('알림·소식',[
   mitem(ROUTES.nset,'bell','알림 설정','앱 푸시 · 받을 알림 종류'),
   mitem(KAKAO_CHANNEL?kakaoChannelUrl():'','chat','카카오톡 채널',kf?'추가됨 · 새 소식을 카톡으로 받아요':'채널을 추가하면 새 소식을 카톡으로 받아요',kf?'<span class="tag ok">추가됨</span>':'',KAKAO_CHANNEL?'kch':'')]);
@@ -432,7 +437,7 @@ function vMeT(){ /* T7 계정 삭제 */
  var u=HD.S.userObj,on=logged();
  var h=bar('계정 삭제',ROUTES.menu)+'<div class="pg tpad">';
  if(!on||!u)return h+'<div class="card">로그인한 계정만 삭제할 수 있어요.<button class="btn" style="margin-top:10px" data-t="login">로그인</button></div>'+(on?'<div style="text-align:center;margin-top:14px"><button type="button" class="tlink" data-t="reset">이 기기의 테스트 데이터 지우기</button></div>':'')+'</div>'+tnav('menu');
- h+='<div class="card" style="border:2px solid #B42318"><h3 style="color:#B42318">계정·데이터 삭제</h3><div style="font-size:14px">삭제하면 <b>로그인 계정과 서버의 닉네임·참여 신청·댓글·반응 기록이 즉시 삭제</b>되고 되돌릴 수 없어요. 이 기기에 저장된 참여·알림 목록도 함께 지워요.</div>'+(u?'<label class="f" style="display:block;margin-top:10px">확인을 위해 “삭제”를 입력하세요<input id="delc" autocomplete="off" style="display:block;width:100%;margin-top:4px;min-height:42px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit"></label><button class="btn" style="margin-top:10px;background:#B42318;border-color:#B42318" data-t="acctdel2">계정과 데이터를 삭제할게요</button>':'')+(HD.S.msg?'<div class="err" role="alert" style="margin-top:8px">'+esc(HD.S.msg)+'</div>':'')+'</div>';
+ h+='<div class="card" style="border:2px solid #B42318"><h3 style="color:#B42318">계정·데이터 삭제</h3><div style="font-size:14px">삭제하면 <b>로그인 계정과 서버의 닉네임·모임 참여·댓글·반응 기록이 즉시 삭제</b>되고 되돌릴 수 없어요. 이 기기에 저장된 참여·알림 목록도 함께 지워요.</div>'+(u?'<label class="f" style="display:block;margin-top:10px">확인을 위해 “삭제”를 입력하세요<input id="delc" autocomplete="off" style="display:block;width:100%;margin-top:4px;min-height:42px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit"></label><button class="btn" style="margin-top:10px;background:#B42318;border-color:#B42318" data-t="acctdel2">계정과 데이터를 삭제할게요</button>':'')+(HD.S.msg?'<div class="err" role="alert" style="margin-top:8px">'+esc(HD.S.msg)+'</div>':'')+'</div>';
  return h+'</div>'+tnav('menu')}
 function nickSheet(){var n=T.nick;if(!n){nickLoad();return ''}
  var nx=n.next_change_at?HD.dfull(n.next_change_at):'';
@@ -464,7 +469,7 @@ function pickSheet(){if(!T.pickStep)return pickIntro();var l=pickList();if(!l.le
  var h='<div class="sheet tpick" data-t="pickbg"><div role="dialog" aria-modal="true" aria-label="추천 사고 보기" data-t="noop"><h2 style="margin:0 0 4px;font-size:20px">추천 사고 보기</h2><div class="muted" style="font-size:13.5px">내가 쓰는 서비스를 고르면 관심 사건으로 등록되고 새 소식이 오면 알려 드려요.</div><div class="tpickl">';
  l.forEach(function(i){var on=!!pk.sel[i.id],ap=!!pk.app[i.id],can=!pending(i)&&!applicationRepo.get(i.id);
   h+='<label class="tpk'+(on?' on':'')+'"><input type="checkbox" data-t="picksel" data-id="'+esc(i.id)+'"'+(on?' checked':'')+'><span class="tpkb"><b>'+esc(short(i.name))+'</b><small>'+esc((i.date||'').slice(5).replace('-','.'))+' 알려짐 · '+esc(vicApprox(i)||'규모 확인 중')+'</small>'+(leakedShare(i)?'<small class="lk">'+esc(leakedShare(i))+'</small>':'<small class="lk">유출 항목 확인 중</small>')+'</span>'+vicChip(i)+'</label>';
-  if(on){if(can)h+='<label class="tpka"><input type="checkbox" data-t="pickapp" data-id="'+esc(i.id)+'"'+(ap?' checked':'')+'> 참여 신청도 할래요</label>';else h+='<div class="tpka muted" style="font-weight:500">'+(applicationRepo.get(i.id)?'이미 참여 신청한 사고예요':'유출 항목이 확인되면 참여 신청할 수 있어요')+'</div>'}});
+  if(on){if(can)h+='<label class="tpka"><input type="checkbox" data-t="pickapp" data-id="'+esc(i.id)+'"'+(ap?' checked':'')+'> 모임 참여도 할래요</label>';else h+='<div class="tpka muted" style="font-weight:500">'+(applicationRepo.get(i.id)?'이미 참여 신청한 사고예요':'유출 항목이 확인되면 참여 신청할 수 있어요')+'</div>'}});
  h+='</div>'+(T.pickPages>1?'<button type="button" class="btn sec" data-t="pickmore">↻ 다른 사고 보기 <span class="muted">('+(T.pickPage+1)+'/'+T.pickPages+')</span></button>':'')+'<button class="btn" data-t="pickgo"'+(n?'':' disabled')+'>'+(n?'선택한 '+n+'개 관심 등록':'서비스를 골라 주세요')+'</button><button class="btn sec" data-t="pickskip">나중에 할게요</button></div></div>';
  return h}
 var PICK_PENDING='hd_pick_pending';
@@ -476,7 +481,7 @@ function pickFinish(skip){LSset(PICK_KEY,{at:Date.now()});T.pickShown=true;var s
  var pk=T.pick||{sel:{},app:{}},ids=Object.keys(pk.sel).filter(function(k){return pk.sel[k]}),na=0,nw=ids.length;
  ids.forEach(function(id){var i=HD.byId(id);if(!i)return;if(pending(i))watchRepo.on(id);if(real()&&sb)sb.rpc('react_set',{p_incident:id,p_kind:'heart',p_on:true}).then(function(){},function(){});
   if(pk.app[id]&&!applicationRepo.get(id)){na++;applicationRepo.add(id)}});
- T.pick=null;HD.toast('관심 '+nw+'건'+(na?' · 참여 신청 '+na+'건':'')+' 등록했어요.');HD.render()}
+ T.pick=null;HD.toast('관심 '+nw+'건'+(na?' · 모임 참여 '+na+'건':'')+' 등록했어요.');HD.render()}
 function pickResume(){if(!real()||!HD.S.loaded||T.pickResuming)return;var pend=LS(PICK_PENDING,null);if(!pend)return;if(!T.nick){nickLoad();return}T.pickResuming=true;LSset(PICK_PENDING,null);T.pick=pend;T.pickShown=true;setTimeout(function(){pickFinish(false);T.pickResuming=false},0)}
 function view(p){srv.sync();try{muteRepo.sync()}catch(x){}try{pickResume()}catch(x){}if(HD.S.loaded&&T.loaded&&!T.swept){T.swept=true;try{watchRepo.sweep()}catch(x){}}var r=p[0]||'',id=p[1]||'';if(!r||r==='main'||r==='feed')setTimeout(countUp,0);
  if(r===''){location.replace(ROUTES.feed);return ''} /* 로그인 전에도 홈(피드)으로. 옛 랜딩(T1)은 #/intro */
@@ -487,8 +492,8 @@ function view(p){srv.sync();try{muteRepo.sync()}catch(x){}try{pickResume()}catch
  if(r==='notices')return id?vNoticeOneT(id):vNoticesT();
  if(r==='muted')return vMutedT();
  if(r==='me')return vMeT();
- if(r==='applied'&&!logged()){HD.need(location.hash);return vFeed()} /* 내 참여만 로그인 필요. 홈·목록·상세·알림은 로그인 없이 열람 */
- var pk=function(h){return h+(pickShouldShow()||T.pickOpen?pickSheet():'')}; /* 첫 로그인 뒤 어느 화면에 있든 추천 사고 창을 먼저 */
+ if(r==='applied'&&!logged()){if(!HD.S.login)HD.need(location.hash);return vFeed()} /* need()가 render()를 다시 부르므로 로그인 창이 이미 떠 있으면 재호출하지 않는다(무한 재귀 방지) */ /* 내 참여만 로그인 필요. 홈·목록·상세·알림은 로그인 없이 열람 */
+ var pk=function(h){return h+(T.cases?casesSheet():'')+(pickShouldShow()||T.pickOpen?pickSheet():'')}; /* 첫 로그인 뒤 어느 화면에 있든 추천 사고 창을 먼저 */
  if(r==='feed')return pk(vFeed());if(r==='list')return pk(vListT());if(r==='inc')return pk(vIncT(id));if(r==='applied')return pk(vApplied(id));if(r==='notice')return pk(id==='settings'?vNotiSetT():vNoticeT());
  return pk(vFeed())}
 
@@ -522,6 +527,8 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
  if(a==='pickskip'){T.pickOpen=false;T.pickStep=0;pickFinish(true);return}
  if(a==='pickbg'){if(e.target!==t)return;T.pickOpen=false;T.pickStep=0;pickFinish(true);return}
  if(a==='pickopen'){e.preventDefault();T.pickOpen=true;T.pickStep=1;T.pickPage=0;T.pickShown=false;T.pick=null;HD.render();return}
+ if(a==='cases'){e.preventDefault();e.stopPropagation();T.cases=t.getAttribute('data-id');HD.render();return}
+ if(a==='casesclose'){if(t.classList.contains('tsheet')&&e.target!==t)return;e.preventDefault();T.cases=null;HD.render();return}
  if(a==='mute'){e.preventDefault();e.stopPropagation();var mid=t.getAttribute('data-id'),mi=HD.byId(mid);muteRepo.set(mid,true);HD.toast((mi?short(mi.name):'이 사고')+'을(를) 숨겼어요. 마이페이지 → 관심 없는 사고에서 되돌릴 수 있어요.');HD.render();return}
  if(a==='unmute'){muteRepo.set(t.getAttribute('data-id'),false);HD.toast('다시 보여요.');HD.render();return}
  if(a==='more'){T.more=(T.more||10)+10;HD.render();setTimeout(function(){var el=document.querySelectorAll('.tcard');var k=el[(T.more-10)];if(k)k.scrollIntoView({behavior:'smooth',block:'start'})},30);return}
@@ -534,7 +541,7 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
  if(a==='sheetclose'){if(t.classList.contains('tsheet')&&e.target!==t)return;T.sheet=null;HD.render();return}
  if(a==='applyok'){var c=document.getElementById('tagree');T.agree=!!(c&&c.checked);if(!T.agree){T.msg='알림 수신에 동의해야 진행 상황을 알려 드릴 수 있어요.';HD.render();return}if(T.busy)return;T.busy=true;T.msg='';HD.render();
   applicationRepo.add(id).then(function(ok){T.busy=false;if(!ok){T.msg='신청을 저장하지 못했어요. 로그인이 풀렸다면 다시 로그인한 뒤 눌러 주세요.';HD.render();return}T.sheet=null;T.msg='';location.hash=ROUTES.appliedOne+id;HD.render()});return}
- if(a==='cancel'){if(T.busy||!confirm('참여 신청을 취소할까요? 참여자 수에서 빠져요.'))return;T.busy=true;applicationRepo.remove(id).then(function(ok){T.busy=false;HD.toast(ok?'참여 신청을 취소했어요.':'취소하지 못했어요. 잠시 뒤 다시 시도해 주세요.');if(ok)location.hash=ROUTES.applied;HD.render()});return}
+ if(a==='cancel'){if(T.busy||!confirm('모임 참여를 취소할까요? 참여자 수에서 빠져요.'))return;T.busy=true;applicationRepo.remove(id).then(function(ok){T.busy=false;HD.toast(ok?'참여 신청을 취소했어요.':'취소하지 못했어요. 잠시 뒤 다시 시도해 주세요.');if(ok)location.hash=ROUTES.applied;HD.render()});return}
  if(a==='kch'){if(!KAKAO_CHANNEL){e.preventDefault();HD.toast('카카오톡 채널을 개설한 뒤 연결돼요.');return}return} /* 새 창에서 채널 추가 → 돌아와서 '채널 추가했어요'(자기 신고). 실제 확인은 동의항목 승인 뒤 */
  if(a==='kchdone'){LSset(KEY.kch,true);HD.toast('카톡으로 진행 상황을 알려 드릴게요.');HD.render();return}
  if(a==='ui'){LSset(KEY.ui,t.getAttribute('data-v'));HD.render();return}

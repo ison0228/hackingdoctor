@@ -143,3 +143,10 @@
 .tpintro>div{max-width:360px;margin:auto}.tpintro .btn{margin-top:8px}
 
 .tag.join{background:var(--ac);color:#fff}.tag.purple{background:#F0EAFB;color:#5B2E9E}
+
+/* 적법 구조 개편 2026-12-15 */
+.tlegal{background:#EEF3F5;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:11.5px;line-height:1.45;color:#3A4F5A;margin:0 0 12px}.tlegal b{color:var(--navy)}
+button.tcomp{font:inherit;border:0;cursor:pointer;text-align:left}
+.tbar{height:8px;background:#EEF3F5;border-radius:999px;overflow:hidden}.tbar>div{height:100%;background:var(--ac)}
+.ttl.tofc>div>i{background:#fff;border:2px solid #B8C6CC;color:#B8C6CC;font-size:12px}.ttl.tofc>div.d>i{background:var(--ac);border-color:var(--ac);color:#fff}
+.tsrc{font-size:11px;background:#F3F7F8;border-radius:999px;padding:1px 7px;text-decoration:none;color:var(--soft);white-space:nowrap}

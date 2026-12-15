@@ -1,5 +1,5 @@
 /* 해킹닥터 서비스워커: 화면 틀만 캐시하고 데이터는 항상 최신으로 받습니다. */
-var V='hd-shell-v7',SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','offline.html'];
+var V='hd-shell-v8',SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','offline.html'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(V).then(function(c){return c.addAll(SHELL)}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==V}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener('fetch',function(e){
@@ -26,13 +26,13 @@ self.addEventListener('push',function(e){
     if(p.k==='ready'||p.k==='stage'||p.k==='new'){
       return Promise.all([kvGet('tset'),kvGet('tapps'),kvGet('twatch'),kvGet('tmute')]).then(function(t){var ts=t[0]||null,apps=t[1]||[],watch=t[2]||[],mute=t[3]||[],items=(p.items||[]).filter(function(i){return mute.indexOf(i.id)<0}); /* 관심 없어요로 숨긴 사고는 알리지 않음 */
         if(p.k==='ready'){ if(!ts||ts.applyReady===false)return pquiet(); var w=items.filter(function(i){return watch.indexOf(i.id)>=0}),use=w.length?w:items; if(!use.length)return pquiet(); var o=use[0];
-          return pshow(o.n+' 사고 내용이 확정됐어요 · 최대 '+(o.m||'')+' 보상 가능'+(use.length>1?' 외 '+(use.length-1)+'건':''),'비슷한 과거 사례 기준 추정 · 지금 참여 신청할 수 있어요','#/inc/'+encodeURIComponent(o.id),'hd-ready')}
+          return pshow(o.n+' 사고 내용이 확정됐어요 · 모임에 참여할 수 있어요'+(use.length>1?' 외 '+(use.length-1)+'건':''),'유출 항목이 확인됐어요 · 피해자 모임에 참여해 보세요','#/inc/'+encodeURIComponent(o.id),'hd-ready')}
         if(p.k==='stage'){ if(ts&&ts.status===false)return pquiet(); var mine=items.filter(function(i){return apps.indexOf(i.id)>=0}); if(!mine.length)return pquiet(); var m=mine[0],
-            body=m.kind==='reached'?('참여자가 모여 모임이 성립됐어요.'+(m.dl?' 신청은 '+m.dl+'에 마감돼요.':'')+' 진행 상황을 확인해 보세요'):(m.kind==='deadline'?'신청 마감일이 바뀌었어요. 진행 상황을 확인해 보세요':'진행 상황과 예상 일정을 확인해 보세요');
-          return pshow(m.kind==='reached'?m.n+' 모임이 성립됐어요':m.n+' 사건이 \''+(m.st||'다음')+'\' 단계로 넘어갔어요'+(mine.length>1?' 외 '+(mine.length-1)+'건':''),body,'#/applied/'+encodeURIComponent(m.id),'hd-stage')}
+            body=m.kind==='reached'?('법정 요건 50명이 모였어요.'+(m.dl?' 모임 집계는 '+m.dl+'에 마감돼요.':'')+' 모임 현황을 확인해 보세요'):(m.kind==='deadline'?'신청 마감일이 바뀌었어요. 진행 상황을 확인해 보세요':'진행 상황과 예상 일정을 확인해 보세요');
+          return pshow(m.kind==='reached'?m.n+' 모임에 50명이 모였어요':m.n+' 모임 소식이 있어요'+(mine.length>1?' 외 '+(mine.length-1)+'건':''),body,'#/applied/'+encodeURIComponent(m.id),'hd-stage')}
         if(ts&&ts.newInc===false)return pquiet(); /* 새 화면에서 '사고 발생' 알림을 끈 기기 */
         { /* 새 화면만 쓰므로 모든 새 사고를 알린다(구 화면 거래처 필터는 쓰지 않음) */ var one2=items.length===1; if(!items.length)return pquiet();
-          return pshow(one2?'새 해킹 사고: '+items[0].n:'새 해킹 사고 '+items.length+'건',(one2?'':items.slice(0,3).map(function(i){return i.n}).join(', ')+' · ')+'눌러서 유출 항목과 예상 보상액을 확인하세요',one2?'#/inc/'+encodeURIComponent(items[0].id):'#/feed')}
+          return pshow(one2?'새 해킹 사고: '+items[0].n:'새 해킹 사고 '+items.length+'건',(one2?'':items.slice(0,3).map(function(i){return i.n}).join(', ')+' · ')+'눌러서 유출 항목과 과거 유사 조정 사례를 확인하세요',one2?'#/inc/'+encodeURIComponent(items[0].id):'#/feed')}
         return legacyNew(r,items)})}
     return legacyNew(r,p.items||[]);
     function legacyNew(r,items){
