@@ -318,7 +318,7 @@ function officialBox(i){var tl=(i.timeline||[]).slice().sort(function(a,b){retur
 function meetBox(i){var gm=T.cfg.groupMin||50,c=applicantCounts(i.id).count,ok=reached(i.id);
  return '<div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3 style="margin:0">피해자 자율 모임 현황</h3><span class="muted" style="font-size:11.5px">해킹닥터 운영</span></div><div style="display:flex;align-items:baseline;gap:6px;margin:8px 0 6px"><b style="font-size:26px;color:var(--ac)">'+c+'명</b><span class="muted">/ 법정 기준 '+gm+'명'+(ok?' · 충족':'')+'</span></div><div class="tbar"><div style="width:'+Math.min(100,Math.round(c/gm*100))+'%"></div></div><div class="muted" style="font-size:12px;margin-top:6px">① 모임 참여 접수 → ② 법정 요건 '+gm+'명 충족. 단순 인원 집계·알림용이에요.</div></div>'}
 /* 3차: 법무법인 안내(광고) — law_ads 연동 전에는 빈 자리만 */
-function lawAdsBox(i){if(!window.HDLaw)return '';return window.HDLaw.box(i)}
+function lawAdsBox(i){if(!window.HDLaw)return '';return window.HDLaw.box(i,reached(i.id))}
 function vApplied(id){ /* T4 */
  var apps=applicationRepo.list();
  if(!id){var mine={};apps.forEach(function(a){mine[a.incidentId]=1});

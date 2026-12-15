@@ -37,7 +37,7 @@ document.addEventListener('submit',function(e){var f=e.target;if(!f||f.id!=='adm
  sb.auth.signInWithPassword({email:em,password:pw}).then(function(r){if(r.error){var m=String(r.error.message||'');S.admErr=/invalid/i.test(m)?'이메일 또는 비밀번호가 맞지 않아요.':/rate|too many/i.test(m)?'너무 여러 번 시도했어요. 잠시 뒤 다시 해 주세요.':'로그인하지 못했어요. ('+m.slice(0,60)+')';render()}})});
 
 /* ---- 메뉴·라우팅 ---- */
-var MENU=[['현황',[['dash','대시보드']]],['회원',[['mem','회원'],['crep','댓글 관리']]],['사고',[['inc','사고·참여 관리'],['collect','수집']]],['시스템',[['notice','공지사항'],['sys','운영 설정'],['legacy','구 관리자 화면']]]];
+var MENU=[['현황',[['dash','대시보드']]],['회원',[['mem','회원'],['crep','댓글 관리']]],['사고',[['inc','사고·참여 관리'],['law','법무법인 광고'],['collect','수집']]],['시스템',[['notice','공지사항'],['sys','운영 설정'],['legacy','구 관리자 화면']]]];
 function tabFromHash(){var h=(location.hash||'').replace(/^#/,'');var ok=MENU.some(function(g){return g[1].some(function(t){return t[0]===h})});return ok?h:'dash'}
 window.addEventListener('hashchange',function(){S.otab=tabFromHash();render()});S.otab=tabFromHash();
 function side(){var nCr=(S.cmRep||[]).length+(S.cmRev||[]).length;
@@ -48,7 +48,7 @@ function topbar(){return '<header class="tb"><a href="/" class="brand" target="_
 function render(){var app=document.getElementById('app');if(!app)return;
  if(!S.uid||!S.sbAdmin){app.innerHTML=admLoginForm();return}
  var pane='';
- switch(S.otab){case 'dash':pane=admDashPane();break;case 'inc':case 'stage':pane=admStagePane();break;case 'collect':pane=admCollectPane();break;case 'crep':pane=admCrepPane();break;case 'mem':pane=admMemPane();break;case 'sys':pane=admSysPane();break;case 'notice':pane=admNoticePane();break;case 'legacy':pane=admLegacyPane();break;default:pane=admDashPane()}
+ switch(S.otab){case 'dash':pane=admDashPane();break;case 'inc':case 'stage':pane=admStagePane();break;case 'law':pane=admLawPane();break;case 'collect':pane=admCollectPane();break;case 'crep':pane=admCrepPane();break;case 'mem':pane=admMemPane();break;case 'sys':pane=admSysPane();break;case 'notice':pane=admNoticePane();break;case 'legacy':pane=admLegacyPane();break;default:pane=admDashPane()}
  app.innerHTML=topbar()+'<div class="wrap">'+side()+'<main class="main">'+(S.msg?'<div class="note" style="margin-bottom:10px">'+esc(S.msg)+' <button class="tlink" data-act="msgx">닫기</button></div>':'')+pane+'</main></div>'+memModal()+incModal()+stgDateModal()}
 window.render=render;
 
@@ -103,6 +103,27 @@ function admAccountsCard(){var l=S.admList;
  +(S.sbSuper?'<div class="row" style="margin-top:10px"><input id="adm_em" type="email" placeholder="운영자 이메일" style="flex:1;min-width:200px"><select id="adm_role"><option value="admin">관리자</option><option value="super">최고관리자</option></select><button class="btn sm" data-act="admgrant">지정</button></div>':'')}
 /* ---------- 공지사항 ---------- */
 function noticeLoad(){if(!sb)return;S.ntBusy=true;sb.rpc('admin_notices').then(function(r){S.ntBusy=false;S.nts=r.error?[]:(r.data||[]);S.ntErr=r.error?String(r.error.message||''):'';render()})}
+
+/* ===== 법무법인 광고 (2026-12-15 적법 구조 개편 3차) — 균등정액 광고 지면. 금액·보수 조건은 받지 않는다(화면에 표시하지 않으므로). 게재(active)는 광고 심의 확인서가 있어야 가능(R6). 위임 페이지는 해킹닥터 도메인 불가(R3) ===== */
+function lawLoad(){if(!sb)return;S.lawBusy=true;sb.rpc('admin_law_ads').then(function(r){S.lawBusy=false;S.law=r.error?[]:(r.data||[]);S.lawErr=r.error?String(r.error.message||''):'';render()})}
+function admLawPane(){if(S.law===undefined){S.law=null;lawLoad()}var l=S.law||[],ed=S.lawEd,act=l.filter(function(a){return a.active}).length,soon=l.filter(function(a){return a.active&&a.end_on&&(Date.parse(a.end_on)-Date.now())<30*86400000}).length,v30=0,c30=0;l.forEach(function(a){v30+=Number(a.views30||0);c30+=Number(a.clicks30||0)});
+ var h='<h2>법무법인 광고</h2><div class="muted" style="margin-bottom:10px;line-height:1.7">사고 상세·모임 현황의 "집단분쟁 대응 법무법인 안내(광고)" 자리에 나가요. <b>법정 요건 50명을 충족한 사고에만</b> 열리고(모든 사고·광고주 동일 규칙), 여러 곳이면 접속마다 무작위 순서예요. 금액·보수 조건은 여기 입력하지 않아요. 게재하려면 광고 심의 확인서(링크나 메모)가 있어야 하고, 위임 페이지 주소는 해킹닥터 도메인에 둘 수 없어요. 노출·클릭은 회원번호 없이 숫자만 세요.</div>';
+ h+='<div class="kpis" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px">'+[['활성 광고',act+'곳'],['계약 만료 30일 내',soon+'곳'],['최근 30일 노출',v30.toLocaleString('ko-KR')+'회'],['최근 30일 클릭',c30.toLocaleString('ko-KR')+'회']].map(function(x){return '<div class="card" style="margin:0"><div class="muted" style="font-size:12px">'+x[0]+'</div><b style="font-size:20px">'+x[1]+'</b></div>'}).join('')+'</div>';
+ if(ed){var n=ed.id?l.filter(function(x){return x.id===ed.id})[0]||{}:{};var g=function(k){return ed[k]!=null?ed[k]:(n[k]||'')};
+  h+='<div class="card"><h3 style="margin-top:0">'+(ed.id?'법무법인 수정':'법무법인 등록')+'</h3><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">'
+   +'<label class="f">법무법인명 *<input id="lwname" maxlength="60" value="'+esc(g('name'))+'"></label><label class="f">소속 지방변호사회<input id="lwbar" maxlength="40" value="'+esc(g('bar_assoc'))+'" placeholder="서울지방변호사회"></label>'
+   +'<label class="f">사무소 주소<input id="lwaddr" maxlength="120" value="'+esc(g('address'))+'"></label><label class="f">광고책임변호사<input id="lwlaw" maxlength="40" value="'+esc(g('lawyer'))+'"></label>'
+   +'<label class="f" style="grid-column:1/-1">위임 신청 전용 페이지 URL * <span class="muted">(https:// · 해킹닥터 도메인 불가)</span><input id="lwurl" maxlength="300" value="'+esc(g('url'))+'" placeholder="https://"></label>'
+   +'<label class="f">노출 대상<select id="lwtg"><option value="all"'+((g('target')||'all')==='all'?' selected':'')+'>전체 사고(50명 충족분)</option><option value="list"'+(g('target')==='list'?' selected':'')+'>지정 사고만</option></select></label><label class="f">지정 사고 ID(쉼표 구분)<input id="lwinc" value="'+esc(Array.isArray(g('incidents'))?g('incidents').join(', '):(g('incidents')||''))+'" placeholder="coway, lotteon"></label>'
+   +'<label class="f">계약 시작<input type="date" id="lws" value="'+esc(g('start_on'))+'"></label><label class="f">계약 종료<input type="date" id="lwe" value="'+esc(g('end_on'))+'"></label>'
+   +'<label class="f" style="grid-column:1/-1">광고 심의 확인서 <span class="muted">(링크 또는 "YYYY-MM-DD 수령" 메모 · 게재 조건)</span><input id="lwdoc" maxlength="300" value="'+esc(g('review_doc'))+'"></label>'
+   +'<label class="f" style="grid-column:1/-1">메모(내부)<input id="lwnote" maxlength="300" value="'+esc(g('note'))+'"></label></div>'
+   +'<div class="row" style="margin-top:10px;gap:8px"><label><input type="checkbox" id="lwact"'+((ed.active!=null?ed.active:n.active)?' checked':'')+'> 게재(활성)</label><button class="btn sm" data-act="lwsave"'+(S.lawBusy?' disabled':'')+'>저장</button><button class="btn sm sec" data-act="lwcancel">취소</button>'+(S.lawMsg?'<span class="'+(S.lawMsgErr?'err':'muted')+'">'+esc(S.lawMsg)+'</span>':'')+'</div></div>'}
+ else h+='<div class="row" style="margin-bottom:10px"><button class="btn sm" data-act="lwnew">+ 법무법인 등록</button>'+(S.lawErr?'<span class="err">'+esc(S.lawErr)+'</span>':'')+(S.lawMsg?'<span class="muted">'+esc(S.lawMsg)+'</span>':'')+'</div>';
+ h+='<div class="card" style="padding:0"><div class="scroll"><table class="inct"><thead><tr><th>법무법인</th><th>소속</th><th>사무소</th><th>책임변호사</th><th>위임 페이지</th><th>노출 대상</th><th>계약 기간</th><th>상태</th><th>노출/클릭(30일)</th><th></th></tr></thead><tbody>'
+  +(l.length?l.map(function(a){var ok=a.review_doc&&String(a.review_doc).trim();return '<tr><td><b>'+esc(a.name)+'</b></td><td>'+esc(a.bar_assoc||'')+'</td><td>'+esc(a.address||'')+'</td><td>'+esc(a.lawyer||'')+'</td><td><a href="'+esc(a.url)+'" target="_blank" rel="noopener noreferrer">'+esc(String(a.url).replace(/^https?:\/\//,'').slice(0,40))+' ↗</a>'+(ok?'':'<div class="err" style="font-size:11px">광고 심의 확인서 미첨부</div>')+'</td><td>'+(a.target==='list'?'지정 '+(a.incidents||[]).length+'건':'전체')+'</td><td>'+esc(a.start_on||'—')+' ~ '+esc(a.end_on||'—')+'</td><td>'+(a.active?'<span class="tag ok">활성</span>':'<span class="tag">'+(ok?'중지':'게재 대기')+'</span>')+'</td><td>'+Number(a.views30||0)+' / '+Number(a.clicks30||0)+'<div class="muted" style="font-size:11px">누적 '+Number(a.views||0)+' / '+Number(a.clicks||0)+'</div></td><td class="act"><button class="btn sm sec" data-act="lwedit" data-id="'+a.id+'">수정</button> <button class="btn sm sec" data-act="lwtoggle" data-id="'+a.id+'" data-on="'+(a.active?'0':'1')+'">'+(a.active?'일시중지':'게재')+'</button></td></tr>'}).join(''):'<tr><td colspan="10" class="muted">등록된 법무법인이 없어요. 회원 화면에는 "개방형 광고 지면" 안내만 보여요.</td></tr>')+'</tbody></table></div></div>';
+ h+='<div class="card" style="margin-top:12px;font-size:12.5px;line-height:1.6"><b>운영 규칙</b><br>· 계약 기간 밖이면 자동으로 숨겨져요. · 카드 문구는 사실 항목(명칭·소속·사무소·책임변호사·링크)만 들어가요 — 자유 문구·순위·평가 없음. · 노출 조건은 모든 광고주에게 같은 규칙(50명 충족)이고 광고주별 예외는 없어요. · 등록·수정·중지는 누가 언제 했는지 남아요.</div>';
+ return h}
 function admNoticePane(){if(S.nts===undefined){S.nts=null;noticeLoad()}var l=S.nts||[],ed=S.ntEd;
  var h='<h2>공지사항</h2><div class="muted" style="margin-bottom:10px">마이페이지 → 도움 → 공지사항에 보여요. 공개로 저장한 것만 회원에게 보이고, 고정은 목록 맨 위에 올라가요. 본문은 줄바꿈 그대로 표시되고 링크(https://…)는 자동으로 눌러져요.</div>';
  if(ed){var n=ed.id?l.filter(function(x){return x.id===ed.id})[0]||{}:{};
@@ -123,6 +144,13 @@ document.addEventListener('change',function(e){var t=e.target;if(!t||!t.getAttri
 document.addEventListener('focusout',function(e){var t=e.target;if(!t||!t.classList||!t.classList.contains('stgnote')||!sb)return;var id=t.getAttribute('data-id'),row=(S.stg&&S.stg.rows||[]).filter(function(x){return x.incident===id})[0]||{stage:t.getAttribute('data-stage')||'접수',note:''};if((row.note||'')===t.value.trim())return;row.note=t.value.trim();sb.rpc('stage_set',{p_incident:id,p_stage:row.stage||'접수',p_note:row.note||null}).then(function(r){if(r.error){S.stgMsg='메모를 저장하지 못했어요: '+String(r.error.message||'');S.stgErr=true}else{S.stgMsg='메모 저장';S.stgErr=false}render()})});
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-act]');if(!t)return;var a=t.getAttribute('data-act');
  if(a==='logout'){e.stopImmediatePropagation();sb&&sb.auth.signOut();return}
+ if(a==='lwnew'){S.lawEd={id:null};S.lawMsg='';render();return}
+ if(a==='lwedit'){S.lawEd={id:Number(t.getAttribute('data-id'))};S.lawMsg='';render();return}
+ if(a==='lwcancel'){S.lawEd=null;S.lawMsg='';render();return}
+ if(a==='lwsave'){e.stopImmediatePropagation();if(!sb||!S.lawEd||S.lawBusy)return;var gv=function(id){var el=document.getElementById(id);return el?el.value.trim():''};
+  var pay={id:S.lawEd.id||null,name:gv('lwname'),bar_assoc:gv('lwbar'),address:gv('lwaddr'),lawyer:gv('lwlaw'),url:gv('lwurl'),target:gv('lwtg')||'all',incidents:gv('lwinc').split(',').map(function(x){return x.trim()}).filter(Boolean),start_on:gv('lws')||null,end_on:gv('lwe')||null,review_doc:gv('lwdoc'),note:gv('lwnote'),active:!!(document.getElementById('lwact')||{}).checked};
+  S.lawBusy=true;S.lawMsg='';render();sb.rpc('law_ad_save',{p:pay}).then(function(r){S.lawBusy=false;if(r.error){S.lawMsg='저장하지 못했어요: '+String(r.error.message||'');S.lawMsgErr=true;render();return}S.lawEd=null;S.lawMsg='저장했어요';S.lawMsgErr=false;lawLoad()});return}
+ if(a==='lwtoggle'){e.stopImmediatePropagation();if(!sb)return;var lid=Number(t.getAttribute('data-id')),on=t.getAttribute('data-on')==='1';if(!confirm(on?'이 법무법인 광고를 게재할까요?':'이 광고를 일시중지할까요?'))return;sb.rpc('law_ad_active',{p_id:lid,p_on:on}).then(function(r){if(r.error){S.lawMsg=String(r.error.message||'');S.lawMsgErr=true;render();return}S.lawMsg=on?'게재했어요':'중지했어요';S.lawMsgErr=false;lawLoad()});return}
  if(a==='ntnew'){S.ntEd={id:null};S.ntMsg='';render();return}
  if(a==='ntedit'){S.ntEd={id:+t.getAttribute('data-id')};S.ntMsg='';render();return}
  if(a==='ntcancel'){S.ntEd=null;S.ntMsg='';render();return}
