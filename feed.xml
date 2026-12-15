@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Tue, 15 Dec 2026 20:35:19 +0900</lastBuildDate><item><title>[새 사고] 제주도시가스</title><link>https://hackingdoctor365.co.kr/#room-jejugas</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-jejugas</guid><pubDate>Tue, 15 Dec 2026 11:55:00 +0900</pubDate><category>에너지·서비스</category><category>확인 중</category><description>제주도시가스 고객정보 시스템이 랜섬웨어로 보이는 외부 침입을 받아 개인정보 유출 가능성이 있다고 12월 11일 공지됐어요. 실제 유출 여부와 피해 범위는 조사 중이에요.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Tue, 15 Dec 2026 22:27:06 +0900</lastBuildDate><item><title>[새 사고] 인천국제공항보안</title><link>https://hackingdoctor365.co.kr/#room-incheon_airport_security</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-incheon_airport_security</guid><pubDate>Tue, 15 Dec 2026 21:36:00 +0900</pubDate><category>공항 보안·검색</category><category>확인 중</category><description>인천공항 보안·검색을 맡는 인천국제공항보안의 ERP 서버가 12월 10일 밤 10시께 랜섬웨어에 감염돼, 전·현직 임직원 개인정보가 유출됐을 가능성이 있다고 12월 15일 알려졌어요. 회사는 12일 임직원에게 안내하고 홈페이지에 공지했으며 KISA 등에 서면으로 신고했다고 밝혔어요.
+
+해야 할 일: 비밀번호를 바꾸고, 같은 비밀번호를 쓰는 다른 계정도 함께 바꾸세요 / 금융기관을 사칭한 문자·이메일의 링크는 누르지 마세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-incheon_airport_security</description></item><item><title>[새 사고] 제주도시가스</title><link>https://hackingdoctor365.co.kr/#room-jejugas</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-jejugas</guid><pubDate>Tue, 15 Dec 2026 11:55:00 +0900</pubDate><category>에너지·서비스</category><category>확인 중</category><description>제주도시가스 고객정보 시스템이 랜섬웨어로 보이는 외부 침입을 받아 개인정보 유출 가능성이 있다고 12월 11일 공지됐어요. 실제 유출 여부와 피해 범위는 조사 중이에요.
 
 해야 할 일: 제주도시가스를 사칭한 문자·링크는 누르지 마세요 / 같은 비밀번호를 쓰는 다른 사이트의 비밀번호도 함께 바꾸세요
 
@@ -179,8 +183,4 @@
 
 해야 할 일: 미트박스를 사칭한 문자·전화의 링크를 누르지 마세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-meatbox_global</description></item><item><title>[새 사고] SOOP</title><link>https://hackingdoctor365.co.kr/#room-soop</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-soop</guid><pubDate>Wed, 09 Dec 2026 12:22:24 +0900</pubDate><category>플랫폼·스트리밍</category><category>확인 중</category><description>라이브 스트리밍 플랫폼 SOOP이 외부 해커의 공격으로 이용자 668명의 아이디·포인트 내역·숲토어 주문 정보와 인증 토큰이 유출됐다고 12월 9일 공지했어요. 숲토어 제휴사 관리 기능의 SQL 인젝션 취약점이 원인이며 경위는 조사 중이에요.
-
-해야 할 일: SOOP을 사칭한 문자·메시지의 링크를 누르지 마세요 / 로그인 상태가 의심되면 로그아웃 후 다시 로그인하고 비밀번호를 바꾸세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-soop</description></item></channel></rss>
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-meatbox_global</description></item></channel></rss>
