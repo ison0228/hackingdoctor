@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Tue, 15 Dec 2026 22:27:06 +0900</lastBuildDate><item><title>[새 사고] 인천국제공항보안</title><link>https://hackingdoctor365.co.kr/#room-incheon_airport_security</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-incheon_airport_security</guid><pubDate>Tue, 15 Dec 2026 21:36:00 +0900</pubDate><category>공항 보안·검색</category><category>확인 중</category><description>인천공항 보안·검색을 맡는 인천국제공항보안의 ERP 서버가 12월 10일 밤 10시께 랜섬웨어에 감염돼, 전·현직 임직원 개인정보가 유출됐을 가능성이 있다고 12월 15일 알려졌어요. 회사는 12일 임직원에게 안내하고 홈페이지에 공지했으며 KISA 등에 서면으로 신고했다고 밝혔어요.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Wed, 16 Dec 2026 06:32:12 +0900</lastBuildDate><item><title>[새 사고] 광안이앤씨</title><link>https://hackingdoctor365.co.kr/#room-gwangan_enc</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-gwangan_enc</guid><pubDate>Wed, 16 Dec 2026 01:15:00 +0900</pubDate><category>전기·정보통신 공사</category><category>확인 중</category><description>전기·정보통신 전문 기업 광안이앤씨의 홈페이지와 업무 시스템에서 외부 불법 접근 정황이 12월 8일 확인됐어요. 회사는 실제 개인정보 유출 여부와 피해 범위를 조사 중이며, 주민등록번호와 계좌번호 등이 유출됐을 가능성을 안내했다고 12월 16일 보도됐어요.
+
+해야 할 일: 다른 서비스에서 같은 비밀번호를 쓰고 있다면 함께 바꾸세요 / 회사나 금융기관을 사칭한 전화·문자·이메일을 조심하세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-gwangan_enc</description></item><item><title>[새 사고] 인천국제공항보안</title><link>https://hackingdoctor365.co.kr/#room-incheon_airport_security</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-incheon_airport_security</guid><pubDate>Tue, 15 Dec 2026 21:36:00 +0900</pubDate><category>공항 보안·검색</category><category>확인 중</category><description>인천공항 보안·검색을 맡는 인천국제공항보안의 ERP 서버가 12월 10일 밤 10시께 랜섬웨어에 감염돼, 전·현직 임직원 개인정보가 유출됐을 가능성이 있다고 12월 15일 알려졌어요. 회사는 12일 임직원에게 안내하고 홈페이지에 공지했으며 KISA 등에 서면으로 신고했다고 밝혔어요.
 
 해야 할 일: 비밀번호를 바꾸고, 같은 비밀번호를 쓰는 다른 계정도 함께 바꾸세요 / 금융기관을 사칭한 문자·이메일의 링크는 누르지 마세요
 
@@ -179,8 +183,4 @@
 
 해야 할 일: 웅진프리드라이프를 사칭한 문자·전화의 링크와 요구에 응하지 마세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-woongjin_freedlife</description></item><item><title>[새 사고] 미트박스글로벌</title><link>https://hackingdoctor365.co.kr/#room-meatbox_global</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-meatbox_global</guid><pubDate>Wed, 09 Dec 2026 12:52:00 +0900</pubDate><category>유통·식품</category><category>확인 중</category><description>코스닥 상장사 미트박스글로벌이 외부 해킹으로 고객 이름·주소·휴대전화번호·이메일·회원 아이디가 유출됐다고 12월 8일 홈페이지에 알렸고, 12월 9일 데일리시큐가 단독 보도했어요. 최초 접근은 12월 4일로 확인됐으며 피해 인원은 공개되지 않았어요.
-
-해야 할 일: 미트박스를 사칭한 문자·전화의 링크를 누르지 마세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-meatbox_global</description></item></channel></rss>
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-woongjin_freedlife</description></item></channel></rss>
