@@ -227,7 +227,7 @@ function reached(id){var p=T.pub&&T.pub[id];if(!p)return false;var k=STAGES.inde
 function stTag(a){var gm=T.cfg.groupMin||50;if(reached(a.incidentId))return '<span class="tag blue">50명 충족</span>';return '<span class="tag mine">모임 참여 중 · '+applicantCounts(a.incidentId).count+'/'+gm+'</span>'}
 function card(i,opt){opt=opt||{};var es=estOf(i),ap=applicationRepo.get(i.id),ac=applicantCounts(i.id),joinable=!HD.inMed(i);
  return '<a class="tcard'+(ap?' done':'')+'" href="'+ROUTES.inc+esc(i.id)+'"><div class="org"><span>'+esc(short(i.name))+knownChip(i)+ddayChip(i)+'</span>'+vicChip(i)+'</div>'+firstLine(i)+lkLine(i)
- +'<div class="foot">'+casesChip(i,es)+'<span class="tsub">'+(ap?stTag(ap):(pending(i)?'<span class="tag'+(watchRepo.has(i.id)?' ok':'')+'" style="'+(watchRepo.has(i.id)?'':'background:#EEF3F5;color:var(--soft)')+'">'+(watchRepo.has(i.id)?'🔔 알림 설정됨':'유출 확인 중')+'</span>':'<span class="tag'+(joinable?' join':'')+'">'+(joinable?'모임 참여 가능':'모임 중')+'</span>'))+reliefChip(i)+'</span></div>'+(opt.nomute?'':'<div class="tmuter"><button type="button" class="tmute" data-t="mute" data-id="'+esc(i.id)+'" title="이 사고는 더 추천하지 않고 알림도 보내지 않아요">관심 없어요 ×</button></div>')+'</a>'}
+ +'<div class="foot">'+casesChip(i,es)+'<span class="tsub">'+(ap?stTag(ap):(pending(i)?'<span class="tag'+(watchRepo.has(i.id)?' ok':'')+'" style="'+(watchRepo.has(i.id)?'':'background:#EEF3F5;color:var(--soft)')+'">'+(watchRepo.has(i.id)?'🔔 알림 설정됨':'유출 확인 중')+'</span>':'<span class="tag'+(joinable?' join':'')+'">'+(joinable?'모임 참여 가능':'모임 중')+'</span>'))+reliefChip(i)+'</span></div>'+(opt.nomute||!logged()?'':'<div class="tmuter"><button type="button" class="tmute" data-t="mute" data-id="'+esc(i.id)+'" title="이 사고는 더 추천하지 않고 알림도 보내지 않아요">관심 없어요 ×</button></div>')+'</a>'}
 function loading(){return '<div class="card muted">불러오는 중이에요…</div>'}
 
 /* 올해(1월 1일~) 알려진 국내 사고의 유출 건수 합계. '곳'(기관 수) 단위와 규모 미확인은 제외 */
@@ -536,7 +536,7 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
  if(a==='pickopen'){e.preventDefault();T.pickOpen=true;T.pickStep=1;T.pickPage=0;T.pickShown=false;T.pick=null;HD.render();return}
   /* 링크 이동은 그대로, 사고 페이지에서 펼친 상태로 */
  if(a==='casestoggle'){e.preventDefault();var cid=t.getAttribute('data-id');T.casesOpened=T.casesOpened||{};T.casesOpened[cid]=!T.casesOpened[cid];HD.render();if(T.casesOpened[cid])setTimeout(function(){var el=document.querySelector('.tcases');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},30);return}
- if(a==='mute'){e.preventDefault();e.stopPropagation();var mid=t.getAttribute('data-id'),mi=HD.byId(mid);muteRepo.set(mid,true);HD.toast((mi?short(mi.name):'이 사고')+'을(를) 숨겼어요. 마이페이지 → 관심 없는 사고에서 되돌릴 수 있어요.');HD.render();return}
+ if(a==='mute'){e.preventDefault();e.stopPropagation();var mid=t.getAttribute('data-id'),mi=HD.byId(mid);if(!logged()){HD.need(location.hash||ROUTES.feed);return}muteRepo.set(mid,true);HD.toast((mi?short(mi.name):'이 사고')+'을(를) 숨겼어요. 마이페이지 → 관심 없는 사고에서 되돌릴 수 있어요.');HD.render();return}
  if(a==='unmute'){muteRepo.set(t.getAttribute('data-id'),false);HD.toast('다시 보여요.');HD.render();return}
  if(a==='more'){T.more=(T.more||10)+10;HD.render();setTimeout(function(){var el=document.querySelectorAll('.tcard');var k=el[(T.more-10)];if(k)k.scrollIntoView({behavior:'smooth',block:'start'})},30);return}
  if(a==='watch'){watchRepo.on(id);pushMirror();HD.toast('알림을 설정했어요. 피해 사실이 확인되면 알려 드려요.');HD.render();return}
