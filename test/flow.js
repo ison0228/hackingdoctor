@@ -210,7 +210,7 @@ function casesChip(i,es,inPage){var cs=es.basis||[],n=cs.length;if(es.pending)re
  if(!inPage)return '<span class="tcomp3">'+txt+'</span>';
  var open=casesOpen(i.id);
  return '<span class="tcomp3 big">'+txt+' <span class="muted" style="font-weight:600">· '+n+'건</span></span><button type="button" class="tlink" data-t="casestoggle" data-id="'+esc(i.id)+'" aria-expanded="'+(open?'true':'false')+'">'+(open?'접기 ▴':'사례 보기 ▾')+'</button>'}
-function casesOpen(id){return !(T.casesClosed&&T.casesClosed[id])}
+function casesOpen(id){return !!(T.casesOpened&&T.casesOpened[id])} /* 평시 접힘, 누르면 펼침 */
 function casesBox(i,es){var cs=es.basis||[];if(!cs.length)return '';
  return '<div class="card tcases"><h3 style="margin:0 0 4px">과거 유사 조정 사례 '+cs.length+'건</h3><div class="muted" style="font-size:12.5px;margin-bottom:8px">'+esc(short(i.name))+' 사고와 유출 항목이 비슷한 개인정보 분쟁조정 사례예요(사례집 기준).</div>'
  +cs.map(function(c){var li=(c.leakedItems||[]);return '<div class="tcase"><div><b>'+esc(String(c.org||'').replace(/\(사례집 익명\)/,'').trim())+'</b> <span class="tag">'+esc(String(c.year||''))+'</span>'+(c.affected?' <span class="muted" style="font-size:12px">'+esc(String(c.affected))+'명</span>':'')+'</div><div class="muted">유출 '+esc(li.join('·'))+'</div><div class="money">조정안 1인당 '+esc(E.manwon(Number(c.compensationPerPerson)))+(c.outcome?' <span class="muted" style="font-size:12px;font-weight:400">· '+esc(c.outcome)+'</span>':'')+'</div></div>'}).join('')
@@ -535,7 +535,7 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
  if(a==='pickbg'){if(e.target!==t)return;T.pickOpen=false;T.pickStep=0;pickFinish(true);return}
  if(a==='pickopen'){e.preventDefault();T.pickOpen=true;T.pickStep=1;T.pickPage=0;T.pickShown=false;T.pick=null;HD.render();return}
   /* 링크 이동은 그대로, 사고 페이지에서 펼친 상태로 */
- if(a==='casestoggle'){e.preventDefault();var cid=t.getAttribute('data-id');T.casesClosed=T.casesClosed||{};T.casesClosed[cid]=!T.casesClosed[cid];HD.render();return}
+ if(a==='casestoggle'){e.preventDefault();var cid=t.getAttribute('data-id');T.casesOpened=T.casesOpened||{};T.casesOpened[cid]=!T.casesOpened[cid];HD.render();if(T.casesOpened[cid])setTimeout(function(){var el=document.querySelector('.tcases');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},30);return}
  if(a==='mute'){e.preventDefault();e.stopPropagation();var mid=t.getAttribute('data-id'),mi=HD.byId(mid);muteRepo.set(mid,true);HD.toast((mi?short(mi.name):'이 사고')+'을(를) 숨겼어요. 마이페이지 → 관심 없는 사고에서 되돌릴 수 있어요.');HD.render();return}
  if(a==='unmute'){muteRepo.set(t.getAttribute('data-id'),false);HD.toast('다시 보여요.');HD.render();return}
  if(a==='more'){T.more=(T.more||10)+10;HD.render();setTimeout(function(){var el=document.querySelectorAll('.tcard');var k=el[(T.more-10)];if(k)k.scrollIntoView({behavior:'smooth',block:'start'})},30);return}
