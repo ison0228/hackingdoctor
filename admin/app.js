@@ -325,7 +325,7 @@ function memXls(){var o=S.memOpen;if(!o||!o.rows||!o.rows.length){S.msg='내보�
   xlsxSave('해킹닥터_참여신청_'+String(o.n||'회원').replace(/[\\/:*?"<>|]/g,'')+'_'+new Date(Date.now()+9*3600000).toISOString().slice(0,10)+'.xlsx','참여 신청',rows)}
 function stgXls(id){var o=(S.stgOpenMap||{})[id];if(!o||!o.rows||!o.rows.length){S.msg='내보낼 목록이 없어요.';render();return}
   var f=o.f||'all',src=o.rows.filter(function(r){return f==='all'||(f==='in'&&r.listed)||(f==='late'&&r.late)||(f==='ex'&&!r.listed)});
-  var rows=src.map(function(r,k){return {'순번':k+1,'닉네임':r.nick||'','이메일':r.email||'','참여 신청일':admKstT(r.created_at),'구분':r.late?'마감 후':'정상','명단 포함':r.listed?'포함':'제외','운영자 조정':r.override==='include'?'포함':r.override==='exclude'?'제외':'','구 화면 입력 연락처':(r.contact&&r.contact!==r.email?r.contact:''),'총 신청 수':r.applied_total||0,'회원 ID':r.user_id}});
+  var rows=src.map(function(r,k){return {'순번':k+1,'닉네임':r.nick||'','이메일':r.email||'','참여 신청일':admKstT(r.created_at),'신청자':r.applicant==='guardian'?'법정대리인(19세 미만)':'본인(19세 이상)','구분':r.late?'마감 후':'정상','명단 포함':r.listed?'포함':'제외','운영자 조정':r.override==='include'?'포함':r.override==='exclude'?'제외':'','구 화면 입력 연락처':(r.contact&&r.contact!==r.email?r.contact:''),'총 신청 수':r.applied_total||0,'회원 ID':r.user_id}});
   xlsxSave('해킹닥터_신청자_'+String(admIncName(id)).replace(/[\\/:*?"<>|]/g,'')+'_'+new Date(Date.now()+9*3600000).toISOString().slice(0,10)+'.xlsx','신청자',rows)}
 function pager(act,pg,pages){if(pages<=1)return '';var h='<div class="pager"><button class="btn sm sec" data-act="'+act+'" data-v="'+(pg-1)+'"'+(pg<=0?' disabled':'')+'>‹</button>';
  var lo=Math.max(0,pg-3),hi=Math.min(pages-1,pg+3);if(lo>0){h+='<button class="pg" data-act="'+act+'" data-v="0">1</button>'+(lo>1?'<span class="muted">…</span>':'')}
