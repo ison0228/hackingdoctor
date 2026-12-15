@@ -151,6 +151,6 @@ button.tcomp{font:inherit;border:0;cursor:pointer;text-align:left}
 .ttl.tofc>div>i{background:#fff;border:2px solid #B8C6CC;color:#B8C6CC;font-size:12px}.ttl.tofc>div.d>i{background:var(--ac);border-color:var(--ac);color:#fff}
 .tsrc{font-size:11px;background:#F3F7F8;border-radius:999px;padding:1px 7px;text-decoration:none;color:var(--soft);white-space:nowrap}
 .tlawc{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:8px}.tlawc .btn{display:block;text-align:center;margin-top:4px}
-.tcomp.tcomp2{flex-direction:column;align-items:flex-start;gap:2px;border-radius:14px;padding:8px 14px;text-decoration:none;line-height:1.2}.tcomp.tcomp2 .tcl{font-size:12.5px;font-weight:700;opacity:.95}.tcomp.tcomp2 .tcl b{font-size:13.5px}.tcomp.tcomp2 .amt{font-size:19px;font-weight:900;color:#FFD166;letter-spacing:-.01em}
+.tcomp3{display:inline-flex;align-items:baseline;gap:5px;flex-wrap:wrap;font-size:13px;font-weight:700;color:var(--navy);line-height:1.3}.tcomp3 .amt{font-size:17px;font-weight:900;color:#B45309;letter-spacing:-.01em}.tcomp3.big{font-size:14px}.tcomp3.big .amt{font-size:20px}
 .tcase .money{font-size:19px;font-weight:900;color:var(--ac);margin-top:2px}
 .tvm .pp{display:inline-flex;align-items:center;gap:3px;color:var(--navy);font-weight:800;margin-left:6px}
