@@ -208,13 +208,11 @@ function amtText(cs){var v=cs.map(function(c){return Number(c.compensationPerPer
 function casesChip(i,es,inPage){var cs=es.basis||[],n=cs.length;if(es.pending)return '<span class="tcomp na">유출 항목 확인 중</span>';if(!n)return '<span class="tcomp na">유사 조정 사례 없음</span>';
  var amt=amtText(cs),txt='과거 유사 조정 사례 '+(amt?'<b class="amt">'+esc(amt)+'</b>':'<b>'+n+'건</b>');
  if(!inPage)return '<span class="tcomp3">'+txt+'</span>';
- var open=casesOpen(i.id);
- return '<span class="tcomp3 big">'+txt+' <span class="muted" style="font-weight:600">· '+n+'건</span></span><button type="button" class="tlink" data-t="casestoggle" data-id="'+esc(i.id)+'" aria-expanded="'+(open?'true':'false')+'">'+(open?'접기 ▴':'사례 보기 ▾')+'</button>'}
-function casesOpen(id){return !!(T.casesOpened&&T.casesOpened[id])} /* 평시 접힘, 누르면 펼침 */
-function casesBox(i,es){var cs=es.basis||[];if(!cs.length)return '';
- return '<div class="card tcases"><h3 style="margin:0 0 4px">과거 유사 조정 사례 '+cs.length+'건</h3><div class="muted" style="font-size:12.5px;margin-bottom:8px">'+esc(short(i.name))+' 사고와 유출 항목이 비슷한 개인정보 분쟁조정 사례예요(사례집 기준).</div>'
+ return '<span class="tcomp3 big">'+txt+' <span class="muted" style="font-weight:600">· '+n+'건</span></span>'}
+function casesBox(i,es){var cs=es.basis||[];if(!cs.length)return '';var k='b:'+i.id;
+ return '<details class="tbasis tcases" data-k="'+esc(k)+'"'+(T.fold&&T.fold[k]?' open':'')+'><summary><span>비슷한 사례 '+cs.length+'건 기준</span><span class="chev">'+CHEV+'</span></summary><div class="muted" style="font-size:12.5px;margin:6px 0 8px">'+esc(short(i.name))+' 사고와 유출 항목이 비슷한 개인정보 분쟁조정 사례예요(사례집 기준).</div>'
  +cs.map(function(c){var li=(c.leakedItems||[]);return '<div class="tcase"><div><b>'+esc(String(c.org||'').replace(/\(사례집 익명\)/,'').trim())+'</b> <span class="tag">'+esc(String(c.year||''))+'</span>'+(c.affected?' <span class="muted" style="font-size:12px">'+esc(String(c.affected))+'명</span>':'')+'</div><div class="muted">유출 '+esc(li.join('·'))+'</div><div class="money">조정안 1인당 '+esc(E.manwon(Number(c.compensationPerPerson)))+(c.outcome?' <span class="muted" style="font-size:12px;font-weight:400">· '+esc(c.outcome)+'</span>':'')+'</div></div>'}).join('')
- +'<div class="tdis" style="margin-top:10px">'+DIS+' 출처: 개인정보 분쟁조정위원회 분쟁조정 사례집(2022~2025).</div></div>'}
+ +'<div class="tdis" style="margin-top:10px">'+DIS+' 출처: 개인정보 분쟁조정위원회 분쟁조정 사례집(2022~2025).</div></details>'}
 function stageIdx(a){var p=T.pub&&T.pub[a.incidentId];return Math.max(0,STAGES.indexOf((p&&p.stage)||a.status))}
 function bar(title,back){var n=notificationRepo.unread();
  return '<div class="top sm"><a class="ib" href="'+(back||ROUTES.feed)+'" data-a="back" aria-label="뒤로">‹</a><b style="font-size:17px;flex:1">'+title+'</b><a class="hbell" href="'+ROUTES.notice+'" aria-label="알림">'+BELL+(n?'<em>'+(n>9?'9+':n)+'</em>':'')+'</a><a class="ib" href="'+ROUTES.menu+'" aria-label="마이페이지">☰</a></div>'}
@@ -278,8 +276,7 @@ function vIncT(id){ /* T3 */
  var row=function(k,v){return v?'<div style="display:grid;grid-template-columns:78px 1fr;gap:8px;padding:6px 0;border-top:1px solid var(--line)"><span class="muted">'+k+'</span><span style="font-size:14px">'+esc(v)+'</span></div>':''};
  var tl=(i.timeline||[]).slice().sort(function(a,b){return String(b.d).localeCompare(String(a.d))});
  var h=bar(esc(short(i.name))+ddayChip(i),ROUTES.feed)+'<div class="pg tpad">';
- h+='<div class="tbig"><div style="margin:0 0 6px">'+casesChip(i,es,true)+'</div>'+lkFull(i)+'</div>';
- h+=(casesOpen(i.id)?casesBox(i,es):'');
+ h+='<div class="tbig"><div style="margin:0 0 6px">'+casesChip(i,es,true)+'</div>'+lkFull(i)+casesBox(i,es)+'</div>';
  var wc=''; if(!ap&&pending(i)){var w=watchRepo.has(i.id);
   wc='<div class="card" style="border:2px solid #F59E0B;background:#FFFBEB"><h3 style="margin-bottom:6px">아직 어떤 개인정보가 유출됐는지 확인되지 않았어요</h3><div style="font-size:14px">유출 항목과 피해 사실이 확인되면 모임 참여가 열려요. 알림을 설정하면 그때 바로 알려 드려요.</div>'
    +(w?'<div class="tag ok" style="margin-top:10px;font-size:13px;padding:6px 10px">🔔 알림 설정됨 · 확인되면 모임 참여 가능 알림을 보내요</div><button class="btn sm sec" style="margin-top:8px" data-t="unwatch" data-id="'+esc(i.id)+'">알림 해제</button>':'<button class="btn" style="margin-top:10px" data-t="watch" data-id="'+esc(i.id)+'">피해 사실 확인되면 알림 받기</button>')+'</div>'}
@@ -534,8 +531,6 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
  if(a==='pickskip'){T.pickOpen=false;T.pickStep=0;pickFinish(true);return}
  if(a==='pickbg'){if(e.target!==t)return;T.pickOpen=false;T.pickStep=0;pickFinish(true);return}
  if(a==='pickopen'){e.preventDefault();T.pickOpen=true;T.pickStep=1;T.pickPage=0;T.pickShown=false;T.pick=null;HD.render();return}
-  /* 링크 이동은 그대로, 사고 페이지에서 펼친 상태로 */
- if(a==='casestoggle'){e.preventDefault();var cid=t.getAttribute('data-id');T.casesOpened=T.casesOpened||{};T.casesOpened[cid]=!T.casesOpened[cid];HD.render();if(T.casesOpened[cid])setTimeout(function(){var el=document.querySelector('.tcases');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},30);return}
  if(a==='mute'){e.preventDefault();e.stopPropagation();var mid=t.getAttribute('data-id'),mi=HD.byId(mid);if(!logged()){HD.need(location.hash||ROUTES.feed);return}muteRepo.set(mid,true);HD.toast((mi?short(mi.name):'이 사고')+'을(를) 숨겼어요. 마이페이지 → 관심 없는 사고에서 되돌릴 수 있어요.');HD.render();return}
  if(a==='unmute'){muteRepo.set(t.getAttribute('data-id'),false);HD.toast('다시 보여요.');HD.render();return}
  if(a==='more'){T.more=(T.more||10)+10;HD.render();setTimeout(function(){var el=document.querySelectorAll('.tcard');var k=el[(T.more-10)];if(k)k.scrollIntoView({behavior:'smooth',block:'start'})},30);return}
