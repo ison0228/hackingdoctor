@@ -1,481 +1,481 @@
 {
- "generatedAt": 1797192113035,
- "lastRunAt": 1797192113035,
- "runs": 5,
- "incidents": [
-  {
-   "id": "github-202612",
-   "date": "2026-12-11",
-   "at": "2026-12-11T07:01:44+09:00",
-   "ak": "pub",
-   "ap": "s",
-   "company": "GitHub (Microsoft)",
-   "sector": "Developer platform",
-   "country": "US",
-   "what": "GitHub completed its review of the May 2026 intrusion, in which a malicious Nx Console VS Code extension update on an employee laptop let an attacker copy about 4,300 internal repositories, and notified enterprise customers whose information was in those repositories.",
-   "data": "Customer account setup, support and configuration records; some names and business contact details; no customer-hosted repository data",
-   "scale": "Not disclosed (about 4,300 internal repositories copied)",
-   "status": "confirmed",
-   "sources": [
+  "generatedAt": 1797364613509,
+  "lastRunAt": 1797364613509,
+  "runs": 6,
+  "incidents": [
     {
-     "n": "GitHub",
-     "u": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/"
+      "id": "github-202612",
+      "date": "2026-12-11",
+      "at": "2026-12-11T07:01:44+09:00",
+      "ak": "pub",
+      "ap": "s",
+      "company": "GitHub (Microsoft)",
+      "sector": "Developer platform",
+      "country": "US",
+      "what": "GitHub completed its review of the May 2026 intrusion, in which a malicious Nx Console VS Code extension update on an employee laptop let an attacker copy about 4,300 internal repositories, and notified enterprise customers whose information was in those repositories.",
+      "data": "Customer account setup, support and configuration records; some names and business contact details; no customer-hosted repository data",
+      "scale": "Not disclosed (about 4,300 internal repositories copied)",
+      "status": "confirmed",
+      "sources": [
+        {
+          "n": "GitHub",
+          "u": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/"
+        },
+        {
+          "n": "SecurityWeek",
+          "u": "https://www.securityweek.com/github-confirms-customer-data-stolen-in-may-cyberattack/"
+        },
+        {
+          "n": "The Hacker News",
+          "u": "https://thehackernews.com/2026/12/github-confirms-enterprise-customer.html"
+        }
+      ]
     },
     {
-     "n": "SecurityWeek",
-     "u": "https://www.securityweek.com/github-confirms-customer-data-stolen-in-may-cyberattack/"
+      "id": "binance-202612",
+      "date": "2026-12-10",
+      "at": "2026-12-10T02:51:59+09:00",
+      "ak": "pub",
+      "ap": "s",
+      "company": "Binance",
+      "sector": "Crypto exchange",
+      "country": "N/A",
+      "what": "Researchers found that Binance's push notification system did not verify user identity, letting outsiders intercept other users' notifications; Binance said it fixed the issue immediately after the December 8 report and that no funds were affected.",
+      "data": "Order, trade, position, deposit and withdrawal notifications; account security alerts",
+      "scale": "Not disclosed (researchers accessed over 63,000 notifications in a test)",
+      "status": "reported",
+      "sources": [
+        {
+          "n": "The Block",
+          "u": "https://www.theblock.co/news/ecosystems/2026-12-09-binance-patches-security-flaw-let-outsiders-see-users-trades-positions-real-time-452665"
+        }
+      ]
     },
     {
-     "n": "The Hacker News",
-     "u": "https://thehackernews.com/2026/12/github-confirms-enterprise-customer.html"
-    }
-   ]
-  },
-  {
-   "id": "binance-202612",
-   "date": "2026-12-10",
-   "at": "2026-12-10T02:51:59+09:00",
-   "ak": "pub",
-   "ap": "s",
-   "company": "Binance",
-   "sector": "Crypto exchange",
-   "country": "N/A",
-   "what": "Researchers found that Binance's push notification system did not verify user identity, letting outsiders intercept other users' notifications; Binance said it fixed the issue immediately after the December 8 report and that no funds were affected.",
-   "data": "Order, trade, position, deposit and withdrawal notifications; account security alerts",
-   "scale": "Not disclosed (researchers accessed over 63,000 notifications in a test)",
-   "status": "reported",
-   "sources": [
-    {
-     "n": "The Block",
-     "u": "https://www.theblock.co/news/ecosystems/2026-12-09-binance-patches-security-flaw-let-outsiders-see-users-trades-positions-real-time-452665"
-    }
-   ]
-  },
-  {
-   "id": "1password-202611",
-   "date": "2026-11-26",
-   "company": "1Password",
-   "sector": "Password manager",
-   "country": "CA",
-   "what": "An attacker hijacked an employee's corporate GitHub account, pushed malicious code to 1Password back-end services and copied some customer account records; vaults and their keys were not affected.",
-   "data": "Names, emails, account IDs, public keys, invitation and recovery link tokens",
-   "scale": "Not disclosed; a small number of users notified",
-   "status": "confirmed",
-   "sources": [
-    {
-     "n": "BleepingComputer",
-     "u": "https://www.bleepingcomputer.com/news/security/1password-customer-data-stolen-after-employee-github-account-breach/"
+      "id": "1password-202611",
+      "date": "2026-11-26",
+      "company": "1Password",
+      "sector": "Password manager",
+      "country": "CA",
+      "what": "An attacker hijacked an employee's corporate GitHub account, pushed malicious code to 1Password back-end services and copied some customer account records; vaults and their keys were not affected.",
+      "data": "Names, emails, account IDs, public keys, invitation and recovery link tokens",
+      "scale": "Not disclosed; a small number of users notified",
+      "status": "confirmed",
+      "sources": [
+        {
+          "n": "BleepingComputer",
+          "u": "https://www.bleepingcomputer.com/news/security/1password-customer-data-stolen-after-employee-github-account-breach/"
+        },
+        {
+          "n": "SiliconANGLE",
+          "u": "https://siliconangle.com/2026/11/25/attacker-used-1password-employees-GitHub-account-to-copy-customer-records/"
+        }
+      ],
+      "at": "2026-11-26T06:33:00+09:00",
+      "ak": "pub",
+      "ap": "m"
     },
     {
-     "n": "SiliconANGLE",
-     "u": "https://siliconangle.com/2026/11/25/attacker-used-1password-employees-GitHub-account-to-copy-customer-records/"
-    }
-   ],
-   "at": "2026-11-26T06:33:00+09:00",
-   "ak": "pub",
-   "ap": "m"
-  },
-  {
-   "id": "mcdonaldsjapan-202611",
-   "date": "2026-11-24",
-   "company": "McDonald's Japan (official app)",
-   "sector": "Food & retail app",
-   "country": "JP",
-   "what": "An unauthorized party used valid authentication credentials to access the database behind McDonald's Japan's official app; the company reported it to Japanese regulators.",
-   "data": "Purchase history, IP addresses, device location data, internal customer IDs; no names, emails or cards",
-   "scale": "Not disclosed",
-   "status": "confirmed",
-   "sources": [
-    {
-     "n": "The Record",
-     "u": "https://therecord.media/japan-mcdonalds-cyberattack-breach"
+      "id": "mcdonaldsjapan-202611",
+      "date": "2026-11-24",
+      "company": "McDonald's Japan (official app)",
+      "sector": "Food & retail app",
+      "country": "JP",
+      "what": "An unauthorized party used valid authentication credentials to access the database behind McDonald's Japan's official app; the company reported it to Japanese regulators.",
+      "data": "Purchase history, IP addresses, device location data, internal customer IDs; no names, emails or cards",
+      "scale": "Not disclosed",
+      "status": "confirmed",
+      "sources": [
+        {
+          "n": "The Record",
+          "u": "https://therecord.media/japan-mcdonalds-cyberattack-breach"
+        },
+        {
+          "n": "BleepingComputer",
+          "u": "https://www.bleepingcomputer.com/news/security/mcdonalds-japan-data-breach-exposes-customer-location-information/"
+        }
+      ],
+      "at": "2026-11-24T23:09:00+09:00",
+      "ak": "pub",
+      "ap": "m"
     },
     {
-     "n": "BleepingComputer",
-     "u": "https://www.bleepingcomputer.com/news/security/mcdonalds-japan-data-breach-exposes-customer-location-information/"
-    }
-   ],
-   "at": "2026-11-24T23:09:00+09:00",
-   "ak": "pub",
-   "ap": "m"
-  },
-  {
-   "id": "microsoft-202611",
-   "date": "2026-11-22",
-   "company": "Microsoft (Entra Connect Health)",
-   "sector": "Cloud",
-   "country": "US",
-   "what": "Attackers exploited a flaw in Microsoft's Entra Connect Health service to view tenant configuration data and admin contacts; Microsoft deployed a fix on November 19 and emailed affected administrators.",
-   "data": "Tenant IDs, organization names, domains, license tiers, admin and technical contact emails; no passwords or tokens",
-   "scale": "Not disclosed",
-   "status": "confirmed",
-   "sources": [
-    {
-     "n": "BleepingComputer",
-     "u": "https://www.bleepingcomputer.com/news/security/microsoft-entra-connect-health-flaw-exploited-to-steal-tenant-data/"
+      "id": "microsoft-202611",
+      "date": "2026-11-22",
+      "company": "Microsoft (Entra Connect Health)",
+      "sector": "Cloud",
+      "country": "US",
+      "what": "Attackers exploited a flaw in Microsoft's Entra Connect Health service to view tenant configuration data and admin contacts; Microsoft deployed a fix on November 19 and emailed affected administrators.",
+      "data": "Tenant IDs, organization names, domains, license tiers, admin and technical contact emails; no passwords or tokens",
+      "scale": "Not disclosed",
+      "status": "confirmed",
+      "sources": [
+        {
+          "n": "BleepingComputer",
+          "u": "https://www.bleepingcomputer.com/news/security/microsoft-entra-connect-health-flaw-exploited-to-steal-tenant-data/"
+        },
+        {
+          "n": "Help Net Security",
+          "u": "https://helpnetsecurity.com/2026/11/23/microsoft-entra-connect-health-vulnerability-tenant-data"
+        }
+      ],
+      "at": "2026-11-22T03:01:00+09:00",
+      "ak": "pub",
+      "ap": "m"
     },
     {
-     "n": "Help Net Security",
-     "u": "https://helpnetsecurity.com/2026/11/23/microsoft-entra-connect-health-vulnerability-tenant-data"
-    }
-   ],
-   "at": "2026-11-22T03:01:00+09:00",
-   "ak": "pub",
-   "ap": "m"
-  },
-  {
-   "id": "uber-202611",
-   "date": "2026-11-17",
-   "company": "Uber",
-   "sector": "Ride-hailing",
-   "country": "US",
-   "what": "Attackers used a service provider's compromised credentials, reported to be AI vendor Fireworks, to access Uber driver data; Uber began mailing breach notices on November 10.",
-   "data": "Names, driver's license numbers, dates of birth, addresses",
-   "scale": "About 149,000 drivers",
-   "status": "confirmed",
-   "sources": [
-    {
-     "n": "TechCrunch",
-     "u": "https://techcrunch.com/2026/11/16/uber-confirms-hackers-stole-thousands-of-drivers-license-information-in-data-breach/"
+      "id": "uber-202611",
+      "date": "2026-11-17",
+      "company": "Uber",
+      "sector": "Ride-hailing",
+      "country": "US",
+      "what": "Attackers used a service provider's compromised credentials, reported to be AI vendor Fireworks, to access Uber driver data; Uber began mailing breach notices on November 10.",
+      "data": "Names, driver's license numbers, dates of birth, addresses",
+      "scale": "About 149,000 drivers",
+      "status": "confirmed",
+      "sources": [
+        {
+          "n": "TechCrunch",
+          "u": "https://techcrunch.com/2026/11/16/uber-confirms-hackers-stole-thousands-of-drivers-license-information-in-data-breach/"
+        },
+        {
+          "n": "BleepingComputer",
+          "u": "https://www.bleepingcomputer.com/news/security/uber-notifies-drivers-of-data-breach-affecting-nearly-150-000-people/"
+        }
+      ],
+      "at": "2026-11-17T04:53:00+09:00",
+      "ak": "pub",
+      "ap": "m"
     },
     {
-     "n": "BleepingComputer",
-     "u": "https://www.bleepingcomputer.com/news/security/uber-notifies-drivers-of-data-breach-affecting-nearly-150-000-people/"
-    }
-   ],
-   "at": "2026-11-17T04:53:00+09:00",
-   "ak": "pub",
-   "ap": "m"
-  },
-  {
-   "id": "notion-202611",
-   "date": "2026-11-12",
-   "company": "Notion",
-   "sector": "Productivity",
-   "country": "US",
-   "what": "A breach at AI provider Fireworks AI exposed some Notion AI chat transcripts used for its Insights feature; Notion cut ties with the vendor and told affected workspace owners to rotate any secrets shared in chats.",
-   "data": "Notion AI chat transcripts, mostly unattributed",
-   "scale": "Fewer than 1% of users",
-   "status": "confirmed",
-   "sources": [
-    {
-     "n": "Notion",
-     "u": "https://www.notion.com/en-gb/security/advisories/security-incident-involving-a-third-party-ai-vendor"
+      "id": "notion-202611",
+      "date": "2026-11-12",
+      "company": "Notion",
+      "sector": "Productivity",
+      "country": "US",
+      "what": "A breach at AI provider Fireworks AI exposed some Notion AI chat transcripts used for its Insights feature; Notion cut ties with the vendor and told affected workspace owners to rotate any secrets shared in chats.",
+      "data": "Notion AI chat transcripts, mostly unattributed",
+      "scale": "Fewer than 1% of users",
+      "status": "confirmed",
+      "sources": [
+        {
+          "n": "Notion",
+          "u": "https://www.notion.com/en-gb/security/advisories/security-incident-involving-a-third-party-ai-vendor"
+        },
+        {
+          "n": "BleepingComputer",
+          "u": "https://www.bleepingcomputer.com/news/security/notion-says-fireworks-breach-exposed-customer-ai-chat-transcripts/"
+        }
+      ],
+      "at": "2026-11-12T05:54:00+09:00",
+      "ak": "pub",
+      "ap": "m"
     },
     {
-     "n": "BleepingComputer",
-     "u": "https://www.bleepingcomputer.com/news/security/notion-says-fireworks-breach-exposed-customer-ai-chat-transcripts/"
-    }
-   ],
-   "at": "2026-11-12T05:54:00+09:00",
-   "ak": "pub",
-   "ap": "m"
-  },
-  {
-   "id": "sega-202611",
-   "date": "2026-11-10",
-   "company": "SEGA",
-   "sector": "Gaming",
-   "country": "JP",
-   "what": "A breach at SEGA's newsletter delivery vendor ARARA exposed subscriber email addresses; SEGA said passwords and payment details were not included.",
-   "data": "Email addresses and newsletter delivery data",
-   "scale": "About 2.2M email addresses",
-   "status": "confirmed",
-   "sources": [
-    {
-     "n": "BleepingComputer",
-     "u": "https://www.bleepingcomputer.com/news/security/sega-newsletter-data-breach-exposes-22-million-email-addresses/"
+      "id": "sega-202611",
+      "date": "2026-11-10",
+      "company": "SEGA",
+      "sector": "Gaming",
+      "country": "JP",
+      "what": "A breach at SEGA's newsletter delivery vendor ARARA exposed subscriber email addresses; SEGA said passwords and payment details were not included.",
+      "data": "Email addresses and newsletter delivery data",
+      "scale": "About 2.2M email addresses",
+      "status": "confirmed",
+      "sources": [
+        {
+          "n": "BleepingComputer",
+          "u": "https://www.bleepingcomputer.com/news/security/sega-newsletter-data-breach-exposes-22-million-email-addresses/"
+        },
+        {
+          "n": "Cybernews",
+          "u": "https://cybernews.com/security/sega-confirms-data-breach/"
+        }
+      ],
+      "at": "2026-11-10T07:09:00+09:00",
+      "ak": "pub",
+      "ap": "m"
     },
     {
-     "n": "Cybernews",
-     "u": "https://cybernews.com/security/sega-confirms-data-breach/"
-    }
-   ],
-   "at": "2026-11-10T07:09:00+09:00",
-   "ak": "pub",
-   "ap": "m"
-  },
-  {
-   "id": "binance-202610",
-   "date": "2026-10-30",
-   "at": "2026-10-30T11:10:00+09:00",
-   "ak": "pub",
-   "ap": "m",
-   "company": "Binance",
-   "sector": "Crypto exchange",
-   "country": "AE",
-   "what": "Attackers drained Binance hot wallets in what is likely the largest crypto theft on record; Binance said deposits were unaffected and it would cover losses, while blockchain analysts attributed the attack to North Korea's TraderTraitor.",
-   "data": "Exchange-held crypto assets; no customer data exposure reported",
-   "scale": "About $6.3B in assets stolen from company hot wallets",
-   "status": "confirmed",
-   "sources": [
-    {
-     "n": "PBS NewsHour",
-     "u": "https://www.pbs.org/newshour/world/what-to-know-about-the-6-3b-hack-on-binance-likely-the-biggest-ever-crypto-theft"
+      "id": "binance-202610",
+      "date": "2026-10-30",
+      "at": "2026-10-30T11:10:00+09:00",
+      "ak": "pub",
+      "ap": "m",
+      "company": "Binance",
+      "sector": "Crypto exchange",
+      "country": "AE",
+      "what": "Attackers drained Binance hot wallets in what is likely the largest crypto theft on record; Binance said deposits were unaffected and it would cover losses, while blockchain analysts attributed the attack to North Korea's TraderTraitor.",
+      "data": "Exchange-held crypto assets; no customer data exposure reported",
+      "scale": "About $6.3B in assets stolen from company hot wallets",
+      "status": "confirmed",
+      "sources": [
+        {
+          "n": "PBS NewsHour",
+          "u": "https://www.pbs.org/newshour/world/what-to-know-about-the-6-3b-hack-on-binance-likely-the-biggest-ever-crypto-theft"
+        },
+        {
+          "n": "TRM Labs",
+          "u": "https://www.trmlabs.com/resources/blog/north-korea-steals-usd-6-36-billion-from-binance-in-the-largest-hack-in-history"
+        }
+      ]
     },
     {
-     "n": "TRM Labs",
-     "u": "https://www.trmlabs.com/resources/blog/north-korea-steals-usd-6-36-billion-from-binance-in-the-largest-hack-in-history"
-    }
-   ]
-  },
-  {
-   "id": "coinbase-202610",
-   "date": "2026-10-28",
-   "at": "2026-10-28T12:11:00+09:00",
-   "ak": "pub",
-   "ap": "m",
-   "company": "Coinbase",
-   "sector": "Crypto exchange",
-   "country": "US",
-   "what": "A security incident at analytics vendor Amplitude exposed contact information for a small subset of Coinbase customers; Coinbase said its own systems and customer funds were not affected.",
-   "data": "Customer contact information",
-   "scale": "Not disclosed",
-   "status": "confirmed",
-   "sources": [
-    {
-     "n": "CoinDesk",
-     "u": "https://www.coindesk.com/tech/2026/10/28/coinbase-says-customer-funds-are-safe-after-third-party-vendor-exposes-customer-contact-info"
+      "id": "coinbase-202610",
+      "date": "2026-10-28",
+      "at": "2026-10-28T12:11:00+09:00",
+      "ak": "pub",
+      "ap": "m",
+      "company": "Coinbase",
+      "sector": "Crypto exchange",
+      "country": "US",
+      "what": "A security incident at analytics vendor Amplitude exposed contact information for a small subset of Coinbase customers; Coinbase said its own systems and customer funds were not affected.",
+      "data": "Customer contact information",
+      "scale": "Not disclosed",
+      "status": "confirmed",
+      "sources": [
+        {
+          "n": "CoinDesk",
+          "u": "https://www.coindesk.com/tech/2026/10/28/coinbase-says-customer-funds-are-safe-after-third-party-vendor-exposes-customer-contact-info"
+        },
+        {
+          "n": "Decrypt",
+          "u": "https://decrypt.co/382009/coinbase-customer-data-hit-in-analytics-vendor-breach-funds-not-impacted"
+        }
+      ]
     },
     {
-     "n": "Decrypt",
-     "u": "https://decrypt.co/382009/coinbase-customer-data-hit-in-analytics-vendor-breach-funds-not-impacted"
-    }
-   ]
-  },
-  {
-   "id": "capcom-202610",
-   "date": "2026-10-22",
-   "company": "Capcom (CAPCOM ID)",
-   "sector": "Gaming",
-   "country": "JP",
-   "what": "Attackers gained unauthorized access to CAPCOM ID, Capcom's shared account system for its web services and online games, and changed passwords on some accounts.",
-   "data": "Email addresses, login timestamps and IP addresses; birth dates and nicknames for a few accounts; no card data",
-   "scale": "About 11.7M CAPCOM ID accounts",
-   "status": "confirmed",
-   "sources": [
-    {
-     "n": "Capcom",
-     "u": "https://www.capcom.co.jp/ir/news/html/261022.html"
+      "id": "capcom-202610",
+      "date": "2026-10-22",
+      "company": "Capcom (CAPCOM ID)",
+      "sector": "Gaming",
+      "country": "JP",
+      "what": "Attackers gained unauthorized access to CAPCOM ID, Capcom's shared account system for its web services and online games, and changed passwords on some accounts.",
+      "data": "Email addresses, login timestamps and IP addresses; birth dates and nicknames for a few accounts; no card data",
+      "scale": "About 11.7M CAPCOM ID accounts",
+      "status": "confirmed",
+      "sources": [
+        {
+          "n": "Capcom",
+          "u": "https://www.capcom.co.jp/ir/news/html/261022.html"
+        },
+        {
+          "n": "BleepingComputer",
+          "u": "https://www.bleepingcomputer.com/news/security/capcom-confirms-data-breach-affecting-117-million-accounts/"
+        }
+      ]
     },
     {
-     "n": "BleepingComputer",
-     "u": "https://www.bleepingcomputer.com/news/security/capcom-confirms-data-breach-affecting-117-million-accounts/"
-    }
-   ]
-  },
-  {
-   "id": "lastpass-202606",
-   "date": "2026-06-23",
-   "company": "LastPass",
-   "sector": "Password manager",
-   "country": "US",
-   "what": "Attackers who breached vendor Klue used its OAuth tokens to access support cases and CRM data in LastPass's Salesforce environment; LastPass said vaults and products were not affected.",
-   "data": "Names, phone numbers, emails, physical addresses, support case details",
-   "scale": "Not disclosed",
-   "status": "confirmed",
-   "sources": [
-    {
-     "n": "LastPass",
-     "u": "https://blog.lastpass.com/posts/klue-supply-chain-incident-and-lastpass-response"
+      "id": "lastpass-202606",
+      "date": "2026-06-23",
+      "company": "LastPass",
+      "sector": "Password manager",
+      "country": "US",
+      "what": "Attackers who breached vendor Klue used its OAuth tokens to access support cases and CRM data in LastPass's Salesforce environment; LastPass said vaults and products were not affected.",
+      "data": "Names, phone numbers, emails, physical addresses, support case details",
+      "scale": "Not disclosed",
+      "status": "confirmed",
+      "sources": [
+        {
+          "n": "LastPass",
+          "u": "https://blog.lastpass.com/posts/klue-supply-chain-incident-and-lastpass-response"
+        },
+        {
+          "n": "BleepingComputer",
+          "u": "https://www.bleepingcomputer.com/news/security/lastpass-confirms-data-breach-in-klue-supply-chain-attack/"
+        },
+        {
+          "n": "TechCrunch",
+          "u": "https://techcrunch.com/2026/06/23/password-manager-maker-lastpass-says-hackers-stole-customer-support-case-data-during-klue-breach/"
+        }
+      ]
     },
     {
-     "n": "BleepingComputer",
-     "u": "https://www.bleepingcomputer.com/news/security/lastpass-confirms-data-breach-in-klue-supply-chain-attack/"
+      "id": "instagram-202606",
+      "date": "2026-06-04",
+      "at": "2026-06-04T01:12:00+09:00",
+      "ak": "pub",
+      "ap": "m",
+      "company": "Instagram (Meta)",
+      "sector": "Social media",
+      "country": "US",
+      "what": "Hackers tricked Meta's AI support chatbot into linking Instagram accounts to attacker-controlled emails and then reset passwords to hijack them; Meta said the issue was fixed and began alerting targeted users.",
+      "data": "Account control (email linkage and passwords)",
+      "scale": "Not disclosed",
+      "status": "confirmed",
+      "sources": [
+        {
+          "n": "TechCrunch",
+          "u": "https://techcrunch.com/2026/06/03/instagram-is-alerting-users-who-were-targeted-by-hackers-during-ai-chatbot-attacks/"
+        },
+        {
+          "n": "TechCrunch",
+          "u": "https://techcrunch.com/2026/06/01/hackers-hijacked-instagram-accounts-by-tricking-meta-ai-support-chatbot-into-granting-access/"
+        }
+      ]
     },
     {
-     "n": "TechCrunch",
-     "u": "https://techcrunch.com/2026/06/23/password-manager-maker-lastpass-says-hackers-stole-customer-support-case-data-during-klue-breach/"
-    }
-   ]
-  },
-  {
-   "id": "instagram-202606",
-   "date": "2026-06-04",
-   "at": "2026-06-04T01:12:00+09:00",
-   "ak": "pub",
-   "ap": "m",
-   "company": "Instagram (Meta)",
-   "sector": "Social media",
-   "country": "US",
-   "what": "Hackers tricked Meta's AI support chatbot into linking Instagram accounts to attacker-controlled emails and then reset passwords to hijack them; Meta said the issue was fixed and began alerting targeted users.",
-   "data": "Account control (email linkage and passwords)",
-   "scale": "Not disclosed",
-   "status": "confirmed",
-   "sources": [
-    {
-     "n": "TechCrunch",
-     "u": "https://techcrunch.com/2026/06/03/instagram-is-alerting-users-who-were-targeted-by-hackers-during-ai-chatbot-attacks/"
+      "id": "openai-202605",
+      "date": "2026-05-15",
+      "at": "2026-05-15T19:37:00+09:00",
+      "ak": "pub",
+      "ap": "m",
+      "company": "OpenAI (ChatGPT)",
+      "sector": "AI",
+      "country": "US",
+      "what": "Two OpenAI employee devices were infected via the TanStack npm supply chain attack, letting attackers take limited credential material from internal code repositories; OpenAI rotated credentials and re-signed its apps.",
+      "data": "Internal credentials and secrets; no customer data affected per OpenAI",
+      "scale": "Not disclosed",
+      "status": "confirmed",
+      "sources": [
+        {
+          "n": "OpenAI",
+          "u": "https://openai.com/index/our-response-to-the-tanstack-npm-supply-chain-attack/"
+        },
+        {
+          "n": "SecurityWeek",
+          "u": "https://www.securityweek.com/openai-hit-by-tanstack-supply-chain-attack/"
+        }
+      ]
     },
     {
-     "n": "TechCrunch",
-     "u": "https://techcrunch.com/2026/06/01/hackers-hijacked-instagram-accounts-by-tricking-meta-ai-support-chatbot-into-granting-access/"
-    }
-   ]
-  },
-  {
-   "id": "openai-202605",
-   "date": "2026-05-15",
-   "at": "2026-05-15T19:37:00+09:00",
-   "ak": "pub",
-   "ap": "m",
-   "company": "OpenAI (ChatGPT)",
-   "sector": "AI",
-   "country": "US",
-   "what": "Two OpenAI employee devices were infected via the TanStack npm supply chain attack, letting attackers take limited credential material from internal code repositories; OpenAI rotated credentials and re-signed its apps.",
-   "data": "Internal credentials and secrets; no customer data affected per OpenAI",
-   "scale": "Not disclosed",
-   "status": "confirmed",
-   "sources": [
-    {
-     "n": "OpenAI",
-     "u": "https://openai.com/index/our-response-to-the-tanstack-npm-supply-chain-attack/"
+      "id": "booking-202604",
+      "date": "2026-04-14",
+      "at": "2026-04-14T04:01:59+09:00",
+      "ak": "pub",
+      "ap": "s",
+      "company": "Booking.com",
+      "sector": "Travel",
+      "country": "NL",
+      "what": "Booking.com emailed customers that unauthorized parties may have accessed information tied to some reservations after it noticed suspicious activity; it said the issue was contained and reset the PINs of affected bookings.",
+      "data": "Names, emails, addresses, phone numbers, booking details and messages shared with properties; no financial data per reports",
+      "scale": "Not disclosed",
+      "status": "confirmed",
+      "sources": [
+        {
+          "n": "Skift",
+          "u": "https://skift.com/2026/04/13/booking-com-hacked-data-breach-reservations/"
+        },
+        {
+          "n": "Help Net Security",
+          "u": "https://www.helpnetsecurity.com/2026/04/14/booking-com-data-breach-customer-reservation-data-exposed/"
+        }
+      ]
     },
     {
-     "n": "SecurityWeek",
-     "u": "https://www.securityweek.com/openai-hit-by-tanstack-supply-chain-attack/"
-    }
-   ]
-  },
-  {
-   "id": "booking-202604",
-   "date": "2026-04-14",
-   "at": "2026-04-14T04:01:59+09:00",
-   "ak": "pub",
-   "ap": "s",
-   "company": "Booking.com",
-   "sector": "Travel",
-   "country": "NL",
-   "what": "Booking.com emailed customers that unauthorized parties may have accessed information tied to some reservations after it noticed suspicious activity; it said the issue was contained and reset the PINs of affected bookings.",
-   "data": "Names, emails, addresses, phone numbers, booking details and messages shared with properties; no financial data per reports",
-   "scale": "Not disclosed",
-   "status": "confirmed",
-   "sources": [
-    {
-     "n": "Skift",
-     "u": "https://skift.com/2026/04/13/booking-com-hacked-data-breach-reservations/"
+      "id": "kraken-202604",
+      "date": "2026-04-14",
+      "company": "Kraken",
+      "sector": "Crypto exchange",
+      "country": "US",
+      "what": "Kraken's security chief said criminals were trying to extort the exchange with client data leaked by staff who accessed internal systems; affected clients were notified and Kraken refused to pay.",
+      "data": "Client account information, KYC-related data (reported)",
+      "scale": "About 2,000 clients",
+      "status": "confirmed",
+      "sources": [
+        {
+          "n": "Protos",
+          "u": "https://protos.com/kraken-confirms-extortion-attempt-after-2000-clients-data-stolen/"
+        }
+      ],
+      "at": "2026-04-14T03:34:11+09:00",
+      "ak": "pub",
+      "ap": "s"
     },
     {
-     "n": "Help Net Security",
-     "u": "https://www.helpnetsecurity.com/2026/04/14/booking-com-data-breach-customer-reservation-data-exposed/"
-    }
-   ]
-  },
-  {
-   "id": "kraken-202604",
-   "date": "2026-04-14",
-   "company": "Kraken",
-   "sector": "Crypto exchange",
-   "country": "US",
-   "what": "Kraken's security chief said criminals were trying to extort the exchange with client data leaked by staff who accessed internal systems; affected clients were notified and Kraken refused to pay.",
-   "data": "Client account information, KYC-related data (reported)",
-   "scale": "About 2,000 clients",
-   "status": "confirmed",
-   "sources": [
-    {
-     "n": "Protos",
-     "u": "https://protos.com/kraken-confirms-extortion-attempt-after-2000-clients-data-stolen/"
-    }
-   ],
-   "at": "2026-04-14T03:34:11+09:00",
-   "ak": "pub",
-   "ap": "s"
-  },
-  {
-   "id": "paypal-202602",
-   "date": "2026-02-20",
-   "company": "PayPal",
-   "sector": "Payments",
-   "country": "US",
-   "what": "A code error in PayPal Working Capital, its small-business loan app, exposed customers' personal information to unauthorized people from July to December 2025; PayPal reset passwords and offered credit monitoring.",
-   "data": "Names, emails, phone numbers, business addresses, Social Security numbers, dates of birth",
-   "scale": "About 100 customers",
-   "status": "confirmed",
-   "sources": [
-    {
-     "n": "Massachusetts breach notice filing",
-     "u": "https://www.mass.gov/doc/2026-240-paypal-inc/download"
+      "id": "paypal-202602",
+      "date": "2026-02-20",
+      "company": "PayPal",
+      "sector": "Payments",
+      "country": "US",
+      "what": "A code error in PayPal Working Capital, its small-business loan app, exposed customers' personal information to unauthorized people from July to December 2025; PayPal reset passwords and offered credit monitoring.",
+      "data": "Names, emails, phone numbers, business addresses, Social Security numbers, dates of birth",
+      "scale": "About 100 customers",
+      "status": "confirmed",
+      "sources": [
+        {
+          "n": "Massachusetts breach notice filing",
+          "u": "https://www.mass.gov/doc/2026-240-paypal-inc/download"
+        },
+        {
+          "n": "BleepingComputer",
+          "u": "https://www.bleepingcomputer.com/news/security/paypal-discloses-data-breach-exposing-users-personal-information/"
+        }
+      ],
+      "at": "2026-02-20T22:12:00+09:00",
+      "ak": "pub",
+      "ap": "m"
     },
     {
-     "n": "BleepingComputer",
-     "u": "https://www.bleepingcomputer.com/news/security/paypal-discloses-data-breach-exposing-users-personal-information/"
-    }
-   ],
-   "at": "2026-02-20T22:12:00+09:00",
-   "ak": "pub",
-   "ap": "m"
-  },
-  {
-   "id": "coinbase-202602",
-   "date": "2026-02-04",
-   "company": "Coinbase",
-   "sector": "Crypto exchange",
-   "country": "US",
-   "what": "Coinbase confirmed that a contractor improperly accessed customer information in its support tools, after screenshots of the tool leaked online.",
-   "data": "Customer account and support data",
-   "scale": "About 30 customers",
-   "status": "confirmed",
-   "sources": [
-    {
-     "n": "SC Media",
-     "u": "https://www.scworld.com/brief/coinbase-confirms-insider-breach-affecting-30-customers"
+      "id": "coinbase-202602",
+      "date": "2026-02-04",
+      "company": "Coinbase",
+      "sector": "Crypto exchange",
+      "country": "US",
+      "what": "Coinbase confirmed that a contractor improperly accessed customer information in its support tools, after screenshots of the tool leaked online.",
+      "data": "Customer account and support data",
+      "scale": "About 30 customers",
+      "status": "confirmed",
+      "sources": [
+        {
+          "n": "SC Media",
+          "u": "https://www.scworld.com/brief/coinbase-confirms-insider-breach-affecting-30-customers"
+        },
+        {
+          "n": "TechRadar",
+          "u": "https://www.techradar.com/pro/security/coinbase-reveals-insider-breach-did-take-place-customer-info-compromised"
+        }
+      ],
+      "at": "2026-02-04T23:10:00+09:00",
+      "ak": "pub",
+      "ap": "m"
     },
     {
-     "n": "TechRadar",
-     "u": "https://www.techradar.com/pro/security/coinbase-reveals-insider-breach-did-take-place-customer-info-compromised"
-    }
-   ],
-   "at": "2026-02-04T23:10:00+09:00",
-   "ak": "pub",
-   "ap": "m"
-  },
-  {
-   "id": "instagram-202601",
-   "date": "2026-01-12",
-   "at": "2026-01-12T08:26:32+09:00",
-   "ak": "pub",
-   "ap": "s",
-   "company": "Instagram (Meta)",
-   "sector": "Social media",
-   "country": "US",
-   "what": "A dataset said to cover 17.5M Instagram accounts circulated on a hacking forum during a wave of unsolicited password reset emails; Meta fixed the reset-email issue but denied any breach of its systems.",
-   "data": "Usernames, names, email addresses, phone numbers (as claimed)",
-   "scale": "About 17.5M accounts claimed; unverified",
-   "status": "reported",
-   "sources": [
-    {
-     "n": "SecurityWeek",
-     "u": "https://www.securityweek.com/instagram-fixes-password-reset-vulnerability-amid-user-data-leak/amp/"
+      "id": "instagram-202601",
+      "date": "2026-01-12",
+      "at": "2026-01-12T08:26:32+09:00",
+      "ak": "pub",
+      "ap": "s",
+      "company": "Instagram (Meta)",
+      "sector": "Social media",
+      "country": "US",
+      "what": "A dataset said to cover 17.5M Instagram accounts circulated on a hacking forum during a wave of unsolicited password reset emails; Meta fixed the reset-email issue but denied any breach of its systems.",
+      "data": "Usernames, names, email addresses, phone numbers (as claimed)",
+      "scale": "About 17.5M accounts claimed; unverified",
+      "status": "reported",
+      "sources": [
+        {
+          "n": "SecurityWeek",
+          "u": "https://www.securityweek.com/instagram-fixes-password-reset-vulnerability-amid-user-data-leak/amp/"
+        },
+        {
+          "n": "SiliconANGLE",
+          "u": "https://siliconangle.com/2026/01/11/instagram-denies-data-breach-password-reset-emails-spark-leak-claims/"
+        }
+      ]
     },
     {
-     "n": "SiliconANGLE",
-     "u": "https://siliconangle.com/2026/01/11/instagram-denies-data-breach-password-reset-emails-spark-leak-claims/"
+      "id": "ubisoft-202512",
+      "date": "2025-12-29",
+      "company": "Ubisoft (Rainbow Six Siege)",
+      "sector": "Gaming",
+      "country": "FR",
+      "what": "Attackers abused Rainbow Six Siege back-end systems to hand out billions of R6 Credits, rare items and random bans, forcing Ubisoft to take the game offline and roll back transactions.",
+      "data": "In-game currency, items and ban status manipulated; no player personal data theft confirmed",
+      "scale": "Not disclosed",
+      "status": "confirmed",
+      "sources": [
+        {
+          "n": "SiliconANGLE",
+          "u": "https://siliconangle.com/2025/12/28/ubisoft-takes-rainbow-six-siege-offline-breach-floods-player-accounts-billions-credits/"
+        },
+        {
+          "n": "Tom's Hardware",
+          "u": "https://www.tomshardware.com/video-games/pc-gaming/rainbow-six-siege-x-servers-are-back-online-after-a-hack-completely-shut-down-the-game-ubisoft-rolling-back-free-ultra-rare-skins-and-billions-of-credits"
+        }
+      ],
+      "at": "2025-12-29T08:00:36+09:00",
+      "ak": "pub",
+      "ap": "s"
     }
-   ]
-  },
-  {
-   "id": "ubisoft-202512",
-   "date": "2025-12-29",
-   "company": "Ubisoft (Rainbow Six Siege)",
-   "sector": "Gaming",
-   "country": "FR",
-   "what": "Attackers abused Rainbow Six Siege back-end systems to hand out billions of R6 Credits, rare items and random bans, forcing Ubisoft to take the game offline and roll back transactions.",
-   "data": "In-game currency, items and ban status manipulated; no player personal data theft confirmed",
-   "scale": "Not disclosed",
-   "status": "confirmed",
-   "sources": [
-    {
-     "n": "SiliconANGLE",
-     "u": "https://siliconangle.com/2025/12/28/ubisoft-takes-rainbow-six-siege-offline-breach-floods-player-accounts-billions-credits/"
-    },
-    {
-     "n": "Tom's Hardware",
-     "u": "https://www.tomshardware.com/video-games/pc-gaming/rainbow-six-siege-x-servers-are-back-online-after-a-hack-completely-shut-down-the-game-ubisoft-rolling-back-free-ultra-rare-skins-and-billions-of-credits"
-    }
-   ],
-   "at": "2025-12-29T08:00:36+09:00",
-   "ak": "pub",
-   "ap": "s"
-  }
- ]
+  ]
 }
