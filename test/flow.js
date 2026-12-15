@@ -343,7 +343,19 @@ function vApplied(id){ /* T4 */
   +'<div class="card"><h3>모임 현황</h3>'+timeline(a)+'<div style="font-size:14px;margin-top:4px"><b>50명이 모이면 앱 알림으로 알려 드려요</b> <span class="muted" style="font-weight:400">마이페이지 → 알림 설정에서 켤 수 있어요</span></div></div>'+officialBox(i)+lawAdsBox(i)
   +(kf?'':'<div class="card" style="border:2px solid #FEE500;background:#FFFDF0"><h3 style="margin-bottom:8px">친구 추가하고 사고 소식 카톡으로 받기</h3><a class="btn kk" href="'+esc(kakaoChannelUrl()||'#')+'"'+(KAKAO_CHANNEL?' target="_blank" rel="noopener noreferrer"':'')+' data-t="kch">카카오톡 채널 추가하기</a><div class="muted" style="font-size:12px;margin-top:6px">채널 추가 화면이 열려요. 추가하셨으면 돌아와서 아래를 눌러 주세요.</div><button class="btn sm sec" style="margin-top:6px" data-t="kchdone">채널 추가했어요</button></div>')
   +'<div class="card" style="border:2px solid var(--ac)"><h3>함께 모일수록 힘이 커져요</h3><div class="muted" style="margin-bottom:8px">카톡·SNS로 이 사고 모임 링크를 보내 주세요.</div>'+shareBtn(i,'')+'</div>'
-  +'<a class="btn" href="'+ROUTES.inc+esc(i.id)+'">사고 내용 보기</a><div style="text-align:center;margin-top:10px"><button type="button" class="tlink" data-t="cancel" data-id="'+esc(i.id)+'">모임 참여 취소</button></div><div style="margin-top:14px">'+LEGAL_A+'</div>'+LEGAL_E+'</div>'+tnav('applied')}
+  +'<a class="btn" href="'+ROUTES.inc+esc(i.id)+'">사고 내용 보기</a><div style="text-align:center;margin-top:10px"><button type="button" class="tlink" data-t="cancelask" data-id="'+esc(i.id)+'">모임 참여 취소</button></div><div style="margin-top:14px">'+LEGAL_A+'</div>'+LEGAL_E+'</div>'+tnav('applied')+(T.cancelSheet===i.id?cancelSheet(i):'')}
+/* 모임 참여 취소 확인 시트 (2026-12-16). 근거: 개인정보 보호법 시행령 §52·§54·§55, 개인정보 분쟁조정위원회 운영세칙 §38④·§40②·§41(2026.6) — 법률 판단 아님 */
+function cancelSheet(i){var ac=applicantCounts(i.id),n=ac.count||0,gm=T.cfg.groupMin||50,rc=reached(i.id),below=rc&&(n-1)<gm;
+ var h='<div class="tsheet" data-t="cancelclose"><div role="dialog" aria-modal="true" aria-label="모임 참여 취소 확인"><h2 style="margin:0;font-size:20px">모임 참여를 취소할까요?</h2>'
+ +'<div class="muted" style="font-size:13px">'+esc(short(i.name))+' 피해자 모임 · 현재 '+n.toLocaleString('ko-KR')+'명 참여 중</div>'
+ +'<div class="card" style="margin:0;background:#F3FAF7;border-color:#CFE8DD;font-size:13.5px;line-height:1.55"><b>취소하면 바로 이렇게 돼요</b><ul style="margin:6px 0 0;padding-left:18px"><li>참여자 수에서 빠지고, 이 사고의 모임 소식 알림이 멈춰요.</li>'
+ +(rc?'<li>이 모임은 이미 <b>법정 요건 50명</b>을 채웠어요. '+(below?'<b>지금 취소하면 '+(n-1)+'명이 되어 50명 아래로 내려가요.</b> 집단분쟁조정은 피해자 50명 이상이어야 신청할 수 있어서, 모임 전체에 영향을 줄 수 있어요.':'취소해도 50명은 유지되지만, 인원이 줄면 모임의 힘이 약해져요.')+'</li>':'<li>모집 중이라 마음이 바뀌면 마감 전까지 다시 참여할 수 있어요.</li>')
+ +'</ul></div>'
+ +'<div class="card" style="margin:0;background:#FFF7E0;border-color:#F3DFA0;font-size:13.5px;line-height:1.55"><b>⚠️ 법무법인에 위임했거나 분쟁조정위원회에 신청서가 들어간 뒤라면</b><ul style="margin:6px 0 0;padding-left:18px"><li>여기서 취소해도 <b>공식 절차는 취소되지 않아요.</b> 위임한 법무법인이나 위원회에 직접 알려야 해요.</li><li>공식 절차에서 한 번 빠지면 <b>다시 들어가기 어려워요.</b> 추가 참가 신청은 위원회가 공고한 참가 신청 기간(14일 이상) 안에만 할 수 있고, 이미 심의·결정됐거나 조정 전 합의로 끝난 사건은 다시 신청할 수 없어요.</li><li>회사와 따로 피해보상에 합의하거나 소송을 내면 집단분쟁조정 당사자에서 제외돼요.</li></ul><div class="muted" style="font-size:11.5px;margin-top:6px">근거: 개인정보 보호법 시행령 제52·54·55조, 개인정보 분쟁조정위원회 운영세칙 제38·40·41조(2026.6). 법률 판단이 아니에요. <a class="tlink" href="https://www.law.go.kr" target="_blank" rel="noopener">국가법령정보센터 ↗</a> · <a class="tlink" href="https://kopico.go.kr" target="_blank" rel="noopener">분쟁조정위원회 ↗</a></div></div>'
+ +'<label class="ck"><input type="checkbox" id="tcancelck"><span>위 내용을 확인했고, 그래도 취소할게요</span></label>'
+ +(T.msg?'<div class="err">'+esc(T.msg)+'</div>':'')
+ +'<div class="tgrid"><button type="button" class="btn sec" data-t="cancelclose">계속 참여할게요</button><button type="button" class="btn" style="background:#B42318" data-t="cancel" data-id="'+esc(i.id)+'">참여 취소하기</button></div></div></div>';
+ return h}
 function noticeFeed(){ /* 저장된 알림 + 최근 사고·내 참여 상태로 만든 알림 내역 (3종) */
  var saved=notificationRepo.list(),seen={},out=[];
  saved.forEach(function(n){seen[n.type+':'+n.incidentId]=1;out.push(n)});
@@ -547,7 +559,9 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
  if(a==='sheetclose'){if(t.classList.contains('tsheet')&&e.target!==t)return;T.sheet=null;HD.render();return}
  if(a==='applyok'){var c=document.getElementById('tagree');T.agree=!!(c&&c.checked);var ra=document.querySelector('input[name="tapp"]:checked');T.applicant=ra&&ra.value==='guardian'?'guardian':'self';if(!T.agree){T.msg='알림 수신에 동의해야 진행 상황을 알려 드릴 수 있어요.';HD.render();return}if(T.busy)return;T.busy=true;T.msg='';HD.render();
   applicationRepo.add(id).then(function(ok){T.busy=false;if(!ok){T.msg=T.lastErr==='42501'?'본인확인을 먼저 해야 모임에 참여할 수 있어요. 마이페이지에서 본인확인을 진행해 주세요.':'신청을 저장하지 못했어요. 로그인이 풀렸다면 다시 로그인한 뒤 눌러 주세요.';HD.render();return}T.sheet=null;T.msg='';location.hash=ROUTES.appliedOne+id;HD.render()});return}
- if(a==='cancel'){if(T.busy||!confirm('모임 참여를 취소할까요? 참여자 수에서 빠져요.'))return;T.busy=true;applicationRepo.remove(id).then(function(ok){T.busy=false;HD.toast(ok?'참여 신청을 취소했어요.':'취소하지 못했어요. 잠시 뒤 다시 시도해 주세요.');if(ok)location.hash=ROUTES.applied;HD.render()});return}
+ if(a==='cancelask'){T.cancelSheet=t.getAttribute('data-id');T.msg='';HD.render();return}
+  if(a==='cancelclose'){if(t.classList.contains('tsheet')&&e.target!==t)return;T.cancelSheet=null;T.msg='';HD.render();return}
+  if(a==='cancel'){if(T.busy)return;var ck=document.getElementById('tcancelck');if(!(ck&&ck.checked)){T.msg='확인 체크를 눌러 주세요.';HD.render();return}T.cancelSheet=null;T.msg='';T.busy=true;applicationRepo.remove(id).then(function(ok){T.busy=false;HD.toast(ok?'참여 신청을 취소했어요.':'취소하지 못했어요. 잠시 뒤 다시 시도해 주세요.');if(ok)location.hash=ROUTES.applied;HD.render()});return}
  if(a==='kch'){if(!KAKAO_CHANNEL){e.preventDefault();HD.toast('카카오톡 채널을 개설한 뒤 연결돼요.');return}return} /* 새 창에서 채널 추가 → 돌아와서 '채널 추가했어요'(자기 신고). 실제 확인은 동의항목 승인 뒤 */
  if(a==='kchdone'){LSset(KEY.kch,true);HD.toast('카톡으로 진행 상황을 알려 드릴게요.');HD.render();return}
  if(a==='ui'){LSset(KEY.ui,t.getAttribute('data-v'));HD.render();return}
