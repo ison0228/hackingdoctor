@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Wed, 16 Dec 2026 10:26:34 +0900</lastBuildDate><item><title>[새 사고] 루닛</title><link>https://hackingdoctor365.co.kr/#room-lunit_douzone</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-lunit_douzone</guid><pubDate>Wed, 16 Dec 2026 07:00:00 +0900</pubDate><category>의료 AI</category><category>확인 중</category><description>의료 AI 기업 루닛이 과거 쓰던 ERP 서비스의 백업 데이터가 더존비즈온 해킹으로 유출 의심 범위에 들어갔다는 통보를 받았다고 12월 16일 보도됐어요. 회사는 환자 등 의료정보 유출 가능성은 없다고 밝혔어요.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Wed, 16 Dec 2026 11:26:29 +0900</lastBuildDate><item><title>[새 사고] 온통대전</title><link>https://hackingdoctor365.co.kr/#room-ontong_daejeon</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-ontong_daejeon</guid><pubDate>Wed, 16 Dec 2026 10:16:00 +0900</pubDate><category>지역화폐·결제</category><category>확인 중</category><description>대전시 지역화폐 온통대전의 운영대행사 나이스정보통신 시스템에 비정상 접근이 있었고, 카드정보가 외부로 나갔을 가능성이 제기됐어요. 외부 전송 흔적과 금융 피해는 아직 확인되지 않았다고 16일 대전시와 운영 3개사가 밝혔어요.
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-ontong_daejeon</description></item><item><title>[새 사고] 루닛</title><link>https://hackingdoctor365.co.kr/#room-lunit_douzone</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-lunit_douzone</guid><pubDate>Wed, 16 Dec 2026 07:00:00 +0900</pubDate><category>의료 AI</category><category>확인 중</category><description>의료 AI 기업 루닛이 과거 쓰던 ERP 서비스의 백업 데이터가 더존비즈온 해킹으로 유출 의심 범위에 들어갔다는 통보를 받았다고 12월 16일 보도됐어요. 회사는 환자 등 의료정보 유출 가능성은 없다고 밝혔어요.
 
 모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-lunit_douzone</description></item><item><title>[새 사고] 광안이앤씨</title><link>https://hackingdoctor365.co.kr/#room-gwangan_enc</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-gwangan_enc</guid><pubDate>Wed, 16 Dec 2026 01:15:00 +0900</pubDate><category>전기·정보통신 공사</category><category>확인 중</category><description>전기·정보통신 전문 기업 광안이앤씨의 홈페이지와 업무 시스템에서 외부 불법 접근 정황이 12월 8일 확인됐어요. 회사는 실제 개인정보 유출 여부와 피해 범위를 조사 중이며, 주민등록번호와 계좌번호 등이 유출됐을 가능성을 안내했다고 12월 16일 보도됐어요.
 
@@ -173,8 +175,4 @@
 
 해야 할 일: 계단뿌셔클럽을 사칭한 문자·메일의 링크를 누르지 마세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-stairs_club</description></item><item><title>[새 사고] 순천제일대학교</title><link>https://hackingdoctor365.co.kr/#room-suncheon_jeil</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-suncheon_jeil</guid><pubDate>Wed, 09 Dec 2026 15:29:00 +0900</pubDate><category>교육</category><category>확인 중</category><description>순천제일대학교 회계시스템 이용 교직원 정보가 유출돼 텔레그램에 유통됐다고 교육부가 통보했고, 대학은 11월 15일 이를 인지해 시스템을 중단했다고 12월 9일 보도됐어요. 초기 파악 인원은 430명이며 교육부 집계는 456개 계정이에요.
-
-해야 할 일: 대학을 사칭한 문자·메일의 링크를 누르지 마세요 / 주민등록번호가 포함됐으므로 명의도용 방지서비스(엠세이퍼) 가입을 검토하세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-suncheon_jeil</description></item></channel></rss>
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-stairs_club</description></item></channel></rss>
