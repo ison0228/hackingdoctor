@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Wed, 16 Dec 2026 14:26:40 +0900</lastBuildDate><item><title>[새 사고] 김제사랑상품권</title><link>https://hackingdoctor365.co.kr/#room-gimje_sarang</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-gimje_sarang</guid><pubDate>Wed, 16 Dec 2026 11:49:00 +0900</pubDate><category>지역화폐·결제</category><category>확인 중</category><description>전북 김제시가 김제사랑상품권 운영대행사 나이스정보통신 시스템에서 카드정보 유출 의심 사고가 발생했다고 12월 16일 밝혔어요. 시는 의심 카드 18건의 사용을 정지했고 현재까지 피해 사례는 없다고 했어요.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Wed, 16 Dec 2026 15:26:50 +0900</lastBuildDate><item><title>[새 사고] 스마일게이트</title><link>https://hackingdoctor365.co.kr/#room-smilegate</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-smilegate</guid><pubDate>Wed, 16 Dec 2026 14:16:00 +0900</pubDate><category>게임·IT</category><category>확인 중</category><description>스마일게이트가 12월 13일 외부인이 내부 시스템에 접근해 일부 이용자 개인정보를 조회한 사실을 확인했다고 16일 밝혔어요. 유출 정보는 입점사·회원계정·고객센터 이용자의 이메일 주소와 일부 회원번호예요. 결제정보와 주민등록번호는 포함되지 않았다고 해요.
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-smilegate</description></item><item><title>[새 사고] 김제사랑상품권</title><link>https://hackingdoctor365.co.kr/#room-gimje_sarang</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-gimje_sarang</guid><pubDate>Wed, 16 Dec 2026 11:49:00 +0900</pubDate><category>지역화폐·결제</category><category>확인 중</category><description>전북 김제시가 김제사랑상품권 운영대행사 나이스정보통신 시스템에서 카드정보 유출 의심 사고가 발생했다고 12월 16일 밝혔어요. 시는 의심 카드 18건의 사용을 정지했고 현재까지 피해 사례는 없다고 했어요.
 
 모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-gimje_sarang</description></item><item><title>[새 사고] 온통대전</title><link>https://hackingdoctor365.co.kr/#room-ontong_daejeon</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-ontong_daejeon</guid><pubDate>Wed, 16 Dec 2026 10:16:00 +0900</pubDate><category>지역화폐·결제</category><category>확인 중</category><description>대전시 지역화폐 온통대전의 운영대행사 나이스정보통신 시스템에 비정상 접근이 있었고, 카드정보가 외부로 나갔을 가능성이 제기됐어요. 외부 전송 흔적과 금융 피해는 아직 확인되지 않았다고 16일 대전시와 운영 3개사가 밝혔어요.
 
@@ -163,8 +165,4 @@
 
 해야 할 일: 점포라인을 사칭한 문자·이메일의 링크를 누르지 마세요 / 같은 비밀번호를 쓰는 다른 서비스 비밀번호를 바꾸세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-jeompolain</description></item><item><title>[새 사고] 서울시 통합건강증진사업지원단</title><link>https://hackingdoctor365.co.kr/#room-seoul_health_center</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-seoul_health_center</guid><pubDate>Thu, 10 Dec 2026 07:15:33 +0900</pubDate><category>공공·보건</category><category>확인 중</category><description>건국대 글로컬산학협력단이 서울시로부터 위탁 운영하는 서울시 통합건강증진사업지원단 홈페이지가 해킹돼 탈퇴 회원 포함 2,832명의 회원 정보가 유출됐다고 12월 10일 보도됐어요.
-
-해야 할 일: 지원단·서울시를 사칭한 문자·메일의 링크를 누르지 마세요 / 같은 비밀번호를 쓰는 다른 사이트 비밀번호를 바꾸세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-seoul_health_center</description></item></channel></rss>
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-jeompolain</description></item></channel></rss>
