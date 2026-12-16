@@ -582,6 +582,8 @@ Promise.all([j('/data/test/major_breaches.json').catch(function(){return {items:
 srv.pub();setInterval(function(){if(document.visibilityState==='visible'&&HD.appOn())srv.pub()},300000);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&HD.appOn())srv.pub()});
 setTimeout(function(){try{shareIdx()}catch(e){}},1500);
-window.HDT={view:view,ROUTES:ROUTES,applicationRepo:applicationRepo,notificationRepo:notificationRepo,applicantCounts:applicantCounts,srv:srv,state:T};
+/* 렌더 뒤 보정(2026-12-16): 유출 항목이 한 줄에 다 들어가면 펼침(∨) 버튼 숨김 */
+function afterRender(){document.querySelectorAll('.lkwrap').forEach(function(w){var lk=w.querySelector('.lk'),b=w.querySelector('.lkbtn');if(!lk||!b)return;if(lk.classList.contains('open'))return;b.style.visibility=(lk.scrollHeight>lk.clientHeight+1)?'':'hidden'})}
+window.HDT={view:view,afterRender:afterRender,ROUTES:ROUTES,applicationRepo:applicationRepo,notificationRepo:notificationRepo,applicantCounts:applicantCounts,srv:srv,state:T};
 if(HD.appOn())HD.render();
 })();
