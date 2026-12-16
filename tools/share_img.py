@@ -135,8 +135,9 @@ def card_incident(i, ext):
     y = 168 + f1.size + 22
     vt = vic_text(i)
     if vt:
-        f2 = F('Bold', 58)
-        d.text((60, y), vt + ' 피해', font=f2, fill=(255, 224, 92))
+        vt = re.sub(r'\s*\([^)]*\)\s*', ' ', vt).strip()  # 괄호 설명(보도별 차이 등)은 이미지에서 생략
+        f2 = fit(d, vt + ' 피해', 'Bold', 1080, 58, 40)
+        d.text((60, y), ellipsize(d, vt + ' 피해', f2, 1080), font=f2, fill=(255, 224, 92))
         y += 80
     items = leaked_items(i, ext)
     if items:
@@ -162,7 +163,7 @@ def card_default():
     return im
 
 def content_hash(i, ext):
-    key = json.dumps({'v': 2, 'n': i.get('name'), 'v': i.get('victims'), 'u': i.get('unit'), 'vx': i.get('victimsExact'), 'vt': i.get('victimsText'),
+    key = json.dumps({'ver': 3, 'n': i.get('name'), 'v': i.get('victims'), 'u': i.get('unit'), 'vx': i.get('victimsExact'), 'vt': i.get('victimsText'),
                       'l': (ext or {}).get('leakedShort') or i.get('leaked'), 'o': i.get('occurred'), 'd': i.get('date')}, ensure_ascii=False, sort_keys=True)
     return hashlib.sha1(key.encode('utf-8')).hexdigest()[:12]
 

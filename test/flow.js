@@ -29,12 +29,15 @@ function shareDesc(i){var vt=vicApprox(i),cnt=applicantCounts(i.id).count,parts=
  var lk=leakedShare(i);if(lk)parts.push(lk+' 유출');
  if(cnt>0)parts.push('지금 '+cnt+'명이 함께 참여 중');
  return parts.join(' · ')}
+/* 공유 본문(2026-12-16 대표 지시): 설명 → 과거 유사 조정 사례 금액 → 참여 권유 한 줄. 금액은 사례집 값, 결과(불성립)는 쓰지 않음 */
+function shareCases(i){var es=estOf(i),cs=es&&es.basis||[];if(!cs.length)return '';var a=amtText(cs);return a?'과거 유사 조정 사례 '+a+'('+cs.length+'건, 사례집 기준)':''}
+function shareBody(i){var d=shareDesc(i),c=shareCases(i);return [d,c,'피해자 모임에 참여해 집단분쟁조정으로 내 정보 피해 보상을 요구해 보세요.'].filter(Boolean).join('\n')}
 function doShareKakao(i){var url=shareUrl(i),lk={mobileWebUrl:url,webUrl:url};
  kakaoReady().then(function(K){if(!K||!K.Share){doShare(i);return}
   var soc=(window.HDSocial&&HDSocial.counts)?HDSocial.counts(i.id):null,es=estOf(i),fd=firstDate(i),lks=leakedShare(i),social={};
   if(soc){if(soc.ups>0)social.likeCount=soc.ups;if(soc.comments>0)social.commentCount=soc.comments;if(soc.views>0)social.viewCount=soc.views}
   var items=[{item:'피해 발생',itemOp:fd||'확인 중'},{item:'유출 항목',itemOp:lks||'확인 중'}];
-  var pay={objectType:'feed',content:{title:dname(i)+' 쓰셨나요? 내 정보도 털렸는지 확인해 보세요',description:shareDesc(i),imageUrl:shareImg(i),imageWidth:1200,imageHeight:630,link:lk},
+  var pay={objectType:'feed',content:{title:dname(i)+' 쓰셨나요? 내 정보도 털렸는지 확인해 보세요',description:shareBody(i),imageUrl:shareImg(i),imageWidth:1200,imageHeight:630,link:lk},
    itemContent:{profileText:'해킹닥터',profileImageUrl:location.origin+'/icon-512.png',items:items},
    buttons:[{title:'내 피해 확인하고 같이 참여하기',link:lk}]};
   if(Object.keys(social).length)pay.social=social;
@@ -160,7 +163,7 @@ function voteMini(i){var c=window.HDSocial&&window.HDSocial.counts(i.id);var u=c
 function knownChip(i){var ko=(HD.knownOf?HD.knownOf(i):null),d=ko&&ko.date||(i.date||'').slice(0,10),kind=ko?ko.kind:i.dateKind;if(!d)return '';var y=new Date(Date.now()+9*3600000).getUTCFullYear();return '<span class="tknown" title="처음 알려진 날'+(kind?' · '+esc(kind):'')+'">'+esc((d.slice(0,4)===String(y)?d.slice(5):d).replace(/-/g,'.'))+' 알려짐</span>'}
 function firstLine(i){var d=firstDate(i);if(!d)return '';return '<span class="tfirst"><span>피해 발생 '+esc(d)+(/^\d{4}-\d{2}$/.test(d)?' (일자 미공개)':'')+(i.occurred?'':' (알려진 날 기준)')+'</span>'+voteMini(i)+'</span>'}
 function shareUrl(i){return location.origin+'/#/inc/'+encodeURIComponent(i.id)}
-function shareText(i){var d=shareDesc(i);return dname(i)+' 쓰셨나요? 내 정보도 털렸는지 확인해 보세요'+(d?' — '+d:'')+' #해킹닥터'}
+function shareText(i){var d=shareBody(i);return dname(i)+' 쓰셨나요? 내 정보도 털렸는지 확인해 보세요'+(d?'\n'+d:'')+' #해킹닥터'}
 function shareBtn(i,cls){ /* 공유 버튼은 카카오톡 스타일 하나로 통일(12-10 대표 지시). 카카오 SDK가 안 열리면 OS 공유/복사로 자동 대체 */
  return '<button class="btn kk tshare '+(cls||'')+'" data-t="kshare" data-id="'+esc(i.id)+'">'+KK_ICO+' 공유하기</button>'}
 var KK_ICO='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.5 2 10.8c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.4.3.7.6.5l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.5 10-7.8S17.5 3 12 3z" fill="#191919"/></svg>';
@@ -343,7 +346,7 @@ function vApplied(id){ /* T4 */
  var acn=applicantCounts(i.id).count;
  return bar('모임 현황',ROUTES.applied)+'<div class="pg tpad"><div class="tbig" style="text-align:center"><h2 style="margin:0;font-size:21px">모임 참여가 등록됐어요</h2><div style="margin-top:6px;font-size:14px"><b>'+esc(HD.dfull(a.appliedAt))+' 참여</b>'+(acn?' · 참여자 <b>'+acn.toLocaleString('ko-KR')+'명</b>':'')+'</div><div class="muted" style="margin-top:2px">'+esc(dname(i))+'</div></div>'
   +'<div class="card"><h3>모임 현황</h3>'+timeline(a)+'<div style="font-size:14px;margin-top:4px"><b>50명이 모이면 앱 알림으로 알려 드려요</b> <span class="muted" style="font-weight:400">마이페이지 → 알림 설정에서 켤 수 있어요</span></div></div>'+officialBox(i)+lawAdsBox(i)
-  +(kf?'':'<div class="card" style="border:2px solid #FEE500;background:#FFFDF0"><h3 style="margin-bottom:8px">친구 추가하고 사고 소식 카톡으로 받기</h3><a class="btn kk" href="'+esc(kakaoChannelUrl()||'#')+'"'+(KAKAO_CHANNEL?' target="_blank" rel="noopener noreferrer"':'')+' data-t="kch">카카오톡 채널 추가하기</a><div class="muted" style="font-size:12px;margin-top:6px">채널 추가 화면이 열려요. 추가하셨으면 돌아와서 아래를 눌러 주세요.</div><button class="btn sm sec" style="margin-top:6px" data-t="kchdone">채널 추가했어요</button></div>')
+  /* 카카오톡 채널 추가 박스 제거(2026-12-16 대표 결정): 알림은 앱 푸시, 알림톡 미사용. 채널 링크는 마이페이지 문의 줄로 */
   +'<div class="card" style="border:2px solid var(--ac)"><h3>함께 모일수록 힘이 커져요</h3><div class="muted" style="margin-bottom:8px">카톡·SNS로 이 사고 모임 링크를 보내 주세요.</div>'+shareBtn(i,'')+'</div>'
   +'<a class="btn" href="'+ROUTES.inc+esc(i.id)+'">사고 내용 보기</a><div style="text-align:center;margin-top:10px"><button type="button" class="tlink" data-t="cancelask" data-id="'+esc(i.id)+'">모임 참여 취소</button></div><div style="margin-top:14px">'+LEGAL_A+'</div>'+LEGAL_E+'</div>'+tnav('applied')+(T.cancelSheet===i.id?cancelSheet(i):'')}
 /* 모임 참여 취소 확인 시트 (2026-12-16). 모임(집계) 취소만 설명. 법무법인 위임 취소·분쟁조정 절차 안내는 하지 않음(법무법인 배너에서) */
@@ -412,7 +415,7 @@ function vMenuT(){ /* T6 마이페이지 */
   mitem(ROUTES.notice,'bell','알림함','사고 발생 · 모임 참여 가능 · 모임 현황',n?'<span class="tag hot">'+n+'</span>':'')]);
  h+=mgroup('알림·소식',[
   mitem(ROUTES.nset,'bell','알림 설정','앱 푸시 · 받을 알림 종류'),
-  mitem(KAKAO_CHANNEL?kakaoChannelUrl():'','chat','카카오톡 채널',kf?'추가됨 · 새 소식을 카톡으로 받아요':'채널을 추가하면 새 소식을 카톡으로 받아요',kf?'<span class="tag ok">추가됨</span>':'',KAKAO_CHANNEL?'kch':'')]);
+  mitem(KAKAO_CHANNEL?KAKAO_CHANNEL:'','chat','카카오톡 채널 (문의)','궁금한 점은 카카오톡 채널로 물어보세요. 사고 소식 알림은 앱 알림으로 보내요','',KAKAO_CHANNEL?'kch':'')]);
  h+=mgroup('도움',[
   mitem(ROUTES.notices,'notice','공지사항','서비스 소식 · 점검 안내'),
   /* mitem('#/b','biz','기업·기관 서비스','거래처 사고 조회 · 사고 대응 안내'),  기관 페이지 손본 뒤 다시 켬 (12-11 대표) */
