@@ -64,5 +64,5 @@
  function manwon(n){if(!(n>0))return null;return Math.ceil(n/10000)+'만원'}
  /* 하위 호환 */
  function sensitivityOf(text){var t=tierOf(text).tier;return t==='T3'?'high':t==='T2'?'mid':t==='T1'?'low':'unknown'}
- return {negStrip:negStrip,estimateCompensation:estimateCompensation,estimateCompensationLLM:estimateCompensationLLM,estimate:estimate,tierOf:tierOf,tierLabel:tierLabel,sensitivityOf:sensitivityOf,bucket:bucket,manwon:manwon,USE_LLM:USE_LLM};
+ return {GEN:GEN,T2:T2,negStrip:negStrip,estimateCompensation:estimateCompensation,estimateCompensationLLM:estimateCompensationLLM,estimate:estimate,tierOf:tierOf,tierLabel:tierLabel,sensitivityOf:sensitivityOf,bucket:bucket,manwon:manwon,USE_LLM:USE_LLM};
 });
