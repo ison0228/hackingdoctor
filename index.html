@@ -115,7 +115,7 @@ textarea{min-height:90px!important}
 .mimg{width:92px;height:auto;display:block;margin:0 auto}
 .pqw{position:relative}.pql{display:none;max-height:300px;overflow:auto;border:1px solid var(--ln,#d5dde0);border-radius:12px;background:#fff;margin-top:6px}.pqw:focus-within .pql{display:block}.pqrow{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;border:0;border-bottom:1px solid #eef2f3;background:none;text-align:left;font:inherit;cursor:pointer}.pqrow:last-child{border-bottom:0}.rd{width:22px;height:22px;border-radius:50%;border:2px solid #9fb0b5;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-size:13px;flex:none}.rd.on{background:var(--ac);border-color:var(--ac)}
 </style>
-<link rel="stylesheet" href="/test/flow.css?v=202612161619"><!-- 앱 화면(flow.js) 스타일 -->
+<link rel="stylesheet" href="/test/flow.css?v=202612161651"><!-- 앱 화면(flow.js) 스타일 -->
 </head>
 <body>
 <a class="skip" href="#app">본문 바로가기</a>
@@ -210,6 +210,22 @@ function doLogin(prov){
 }
 var KAKAO_JS_KEY_MAIN='157d3b4061706918c0f98818695a15d7';
 function kakaoSdk(cb){if(window.Kakao&&window.Kakao.Auth){try{if(!window.Kakao.isInitialized())window.Kakao.init(KAKAO_JS_KEY_MAIN)}catch(e){}return cb(window.Kakao)}var sc=document.createElement('script');sc.src='https://t1.kakaocdn.net/kakao_js_sdk/2.8.4/kakao.min.js';sc.crossOrigin='anonymous';sc.onload=function(){try{if(window.Kakao&&!window.Kakao.isInitialized())window.Kakao.init(KAKAO_JS_KEY_MAIN);cb(window.Kakao||null)}catch(e){cb(null)}};sc.onerror=function(){cb(null)};document.head.appendChild(sc)}
+/* 비밀번호 재설정(2026-12-16): 메일 링크로 돌아오면 새 비밀번호 입력 시트. 대시보드 발송(#access_token&type=recovery)과 사이트 발송(?code= PKCE) 둘 다 처리 */
+function pwReturn(){
+ var h=location.hash||'',hp=new URLSearchParams(h.replace(/^#\/?/,'')),q=new URLSearchParams(location.search);
+ if(hp.get('error_code')||hp.get('error')){history.replaceState(null,'',location.pathname+'#/');S.pw={msg:(hp.get('error_code')==='otp_expired'?'재설정 링크가 만료됐거나 이미 사용됐어요.':'링크를 확인하지 못했어요.')+' 운영자 로그인 화면에서 "비밀번호 재설정 메일"을 다시 보내고, 메일이 오면 바로 눌러 주세요(링크는 1회만 쓸 수 있어요).',dead:true};render();return true}
+ var at=hp.get('access_token'),rt=hp.get('refresh_token');
+ if(at&&hp.get('type')==='recovery'){history.replaceState(null,'',location.pathname+'#/');S.pw={msg:'확인 중이에요…'};render();
+  var go=function(){if(!sb){setTimeout(go,300);return}sb.auth.setSession({access_token:at,refresh_token:rt||''}).then(function(r){S.pw=r.error?{msg:'링크를 확인하지 못했어요: '+String(r.error.message||''),dead:true}:{ready:true};render()})};go();return true}
+ var code=q.get('code');var flag=0;try{flag=Number(localStorage.getItem('hd-pw-reset')||0)}catch(e){}
+ if(code&&!q.get('state')&&flag&&Date.now()-flag<3600000){history.replaceState(null,'',location.pathname+'#/');S.pw={msg:'확인 중이에요…'};render();
+  var go2=function(){if(!sb){setTimeout(go2,300);return}sb.auth.exchangeCodeForSession(code).then(function(r){try{localStorage.removeItem('hd-pw-reset')}catch(e){}S.pw=r.error?{msg:'링크를 확인하지 못했어요. 재설정 메일을 요청한 그 브라우저에서 열어야 해요.',dead:true}:{ready:true};render()})};go2();return true}
+ return false}
+function pwSheet(){var p=S.pw||{};
+ return '<div class="sheet" data-a="noop"><div role="dialog" aria-modal="true" aria-label="비밀번호 재설정"><h2 style="margin:0 0 6px;font-size:20px">비밀번호 재설정</h2>'
+ +(p.ready?'<div class="muted" style="font-size:13px">운영자 계정의 새 비밀번호를 정해 주세요(8자 이상).</div><input id="pw1" type="password" autocomplete="new-password" placeholder="새 비밀번호" style="margin-top:8px"><input id="pw2" type="password" autocomplete="new-password" placeholder="새 비밀번호 다시 입력" style="margin-top:6px">'+(p.err?'<div class="err" role="alert">'+esc(p.err)+'</div>':'')+'<button class="btn" data-a="pwsave"'+(p.busy?' disabled':'')+' style="margin-top:10px">'+(p.busy?'저장 중…':'비밀번호 바꾸기')+'</button>'
+  :'<div class="'+(p.dead?'err':'muted')+'" style="font-size:13.5px;line-height:1.6">'+esc(p.msg||'')+'</div>')
+ +'<button class="btn sec" data-a="pwclose" style="margin-top:8px">'+(p.done?'닫기':'취소')+'</button></div></div>'}
 function kakaoReturn(){ /* 카카오에서 ?code=&state= 로 돌아온 경우 */
  var q=new URLSearchParams(location.search),code=q.get('code'),st=q.get('state'),err=q.get('error');if(!code&&!err)return false;
  var ret='#/';try{ret=decodeURIComponent(st||'')||'#/'}catch(e){}
@@ -599,7 +615,7 @@ function render(){
  var ae=document.activeElement,keep=ae&&(ae.id==='pq'||ae.id==='lq'||ae.id==='own')?{id:ae.id,s:ae.selectionStart}:null;
  var editing=!!document.querySelector('#cf:focus-within,#pf:focus-within,#bnames:focus,#paste:focus,#own:focus,#delc:focus,#tplx:focus');
  if(IMEon&&S._r===location.hash){S._pend=1;editing=true}
- if(!editing){$('app').innerHTML=h+(S.login?loginSheet():S.user&&S.consent==='need'?consentSheet():'')+(S.toast?'<div class="toast" role="status">'+esc(S.toast)+'</div>':'')}
+ if(!editing){$('app').innerHTML=h+(S.pw?pwSheet():S.login?loginSheet():S.user&&S.consent==='need'?consentSheet():'')+(S.toast?'<div class="toast" role="status">'+esc(S.toast)+'</div>':'')}
  if(window.HDT&&HDT.afterRender){try{HDT.afterRender()}catch(e){}}
  if(keep){var e=$(keep.id);if(e){e.focus();try{e.setSelectionRange(keep.s,keep.s)}catch(z){}}}
  if(S._r!==location.hash){S._r=location.hash;window.scrollTo(0,0);S.msg='';S.pmsg=''}
@@ -622,6 +638,9 @@ document.addEventListener('click',function(e){
  if(a==='pushmode'){pushAct(a,t.value);return}
  if(/^push/.test(a)){e.preventDefault();pushAct(a);return}
  if(a==='closelogin'){if(t.classList.contains('sheet')&&e.target!==t)return;S.login=false;render();return}
+ if(a==='pwclose'){S.pw=null;render();return}
+ if(a==='pwsave'){var p1=($('pw1')||{}).value||'',p2=($('pw2')||{}).value||'';if(p1.length<8){S.pw.err='8자 이상으로 정해 주세요.';render();return}if(p1!==p2){S.pw.err='두 번 입력한 비밀번호가 달라요.';render();return}S.pw.err='';S.pw.busy=true;render();
+  sb.auth.updateUser({password:p1}).then(function(r){if(r.error){S.pw.busy=false;S.pw.err='바꾸지 못했어요: '+String(r.error.message||'');render();return}S.pw={msg:'비밀번호를 바꿨어요. 이제 새 비밀번호로 로그인할 수 있어요.',done:true};render()});return}
  if(a==='openlogin'){e.preventDefault();S.login=true;S.after='#/';render();return}
  if(a==='login'){e.preventDefault();doLogin(t.getAttribute('data-p'));return}
  if(a==='consentok'){e.preventDefault();var c2=$('agr2');if(!c2||!c2.checked){S.cmsg='이용약관·개인정보처리방침에 동의해 주세요.';render();return}if(!sb||S.cbusy2)return;S.cbusy2=true;S.cmsg='';render();
@@ -685,7 +704,7 @@ document.addEventListener('submit',function(e){
 });
 /* ===== 화면 버전 ===== 기본 화면: 'test'(보상 기대 중심 플로우) / 'legacy'(기존 v3.16). 되돌리려면 이 값만 'legacy'로. 기기별로는 ?ui=legacy 또는 #/test/_switch */
 var UI_DEFAULT='test',UI_VERSION={test:'v1.0',legacy:'v3.16'};
-var BUILD='202612161619';
+var BUILD='202612161651';
 /* 새 배포 감지(2026-12-16): GitHub Pages가 index.html을 최대 10분 캐시하므로 PC에서 옛 화면이 남는 문제 → build.json을 캐시 없이 읽어 다르면 한 번만 새로고침 */
 (function(){var once='hd_reloaded_'+BUILD;function chk(){try{if(sessionStorage.getItem(once))return}catch(e){}
  fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.build&&j.build!==BUILD){try{sessionStorage.setItem(once,'1')}catch(e){}location.reload()}}).catch(function(){})}
@@ -693,12 +712,12 @@ var BUILD='202612161619';
 /* ===== 시작 ===== */
 (function(){var m=/[?&]ui=(test|app|legacy)\b/.exec(location.search);if(m)LSset('hd_ui_variant',m[1]==='legacy'?'legacy':'test')})();
 if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});setTimeout(pushInit,1500)})}
-render();load();sbInit();try{kakaoReturn()}catch(e){}
+render();load();sbInit();try{if(!pwReturn())kakaoReturn()}catch(e){}
 window.__hd3=S;
 /* 앱 화면(#/…) 브리지 — 기존 화면 로직은 그대로, 테스트 모듈이 읽기·그리기만 공유 */
 window.HD={sb:function(){return sb},knownOf:knownOf,render:function(){render()},PUSH:PUSH,pushOK:pushOK,pushInit:pushInit,pushAct:pushAct,pSet:pSet,UI_DEFAULT:UI_DEFAULT,UI_VERSION:UI_VERSION,appOn:appOn,S:S,esc:esc,LS:LS,LSset:LSset,byId:byId,sorted:sorted,vic:vic,dmd:dmd,dfull:dfull,procs:procs,inMed:inMed,tagHtml:tagHtml,srcLink:srcLink,need:need,render:render,toast:toast,ts:ts};
 })();
 </script>
-<script src="/test/estimate.js?v=202612161619" defer></script><script src="/test/social.js?v=202612161619" defer></script><script src="/test/law.js?v=202612161619" defer></script><script src="/test/flow.js?v=202612161619" defer></script>
+<script src="/test/estimate.js?v=202612161651" defer></script><script src="/test/social.js?v=202612161651" defer></script><script src="/test/law.js?v=202612161651" defer></script><script src="/test/flow.js?v=202612161651" defer></script>
 </body>
 </html>
