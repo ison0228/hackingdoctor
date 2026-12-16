@@ -216,3 +216,7 @@
 ## 2026-12-16 새 배포 자동 반영
 - GitHub Pages가 index.html을 최대 10분 캐시해 PC에서 옛 화면이 남던 문제. `build.json`을 캐시 없이 읽어 index.html의 `BUILD`와 다르면 세션당 한 번만 `location.reload()`. scripts_bump.sh가 BUILD·build.json을 함께 갱신하므로 **배포 전 반드시 ./scripts_bump.sh**.
 - PC·모바일은 같은 코드. 둘이 다르게 보이면 캐시 차이이며, 이 장치로 자동 해소.
+
+## 2026-12-16 알려진 날 = 가장 빠른 공개 시점
+- `HD.knownOf(i)`: date(최초 공개일)·firstAt·sources[].at 중 가장 이른 시점을 '알려진 날'로 쓰고 종류(기업 공지/기관 공지/언론 보도(매체)/공식 자료)를 표시. 최신순 정렬(HD.ts)도 같은 값 사용 → 카드의 '알려짐' 날짜와 정렬 순서가 항상 일치.
+- 피해 발생(occurred·timeline 첫 날짜)은 사건 발생일이라 '알려진 날'과 다름. 사고 상세 '알려진 날' 줄에 공지일이 더 늦으면 괄호로 병기.
