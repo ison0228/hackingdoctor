@@ -115,7 +115,7 @@ textarea{min-height:90px!important}
 .mimg{width:92px;height:auto;display:block;margin:0 auto}
 .pqw{position:relative}.pql{display:none;max-height:300px;overflow:auto;border:1px solid var(--ln,#d5dde0);border-radius:12px;background:#fff;margin-top:6px}.pqw:focus-within .pql{display:block}.pqrow{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;border:0;border-bottom:1px solid #eef2f3;background:none;text-align:left;font:inherit;cursor:pointer}.pqrow:last-child{border-bottom:0}.rd{width:22px;height:22px;border-radius:50%;border:2px solid #9fb0b5;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-size:13px;flex:none}.rd.on{background:var(--ac);border-color:var(--ac)}
 </style>
-<link rel="stylesheet" href="/test/flow.css?v=202612161608"><!-- 앱 화면(flow.js) 스타일 -->
+<link rel="stylesheet" href="/test/flow.css?v=202612161614"><!-- 앱 화면(flow.js) 스타일 -->
 </head>
 <body>
 <a class="skip" href="#app">본문 바로가기</a>
@@ -685,7 +685,7 @@ document.addEventListener('submit',function(e){
 });
 /* ===== 화면 버전 ===== 기본 화면: 'test'(보상 기대 중심 플로우) / 'legacy'(기존 v3.16). 되돌리려면 이 값만 'legacy'로. 기기별로는 ?ui=legacy 또는 #/test/_switch */
 var UI_DEFAULT='test',UI_VERSION={test:'v1.0',legacy:'v3.16'};
-var BUILD='202612161608';
+var BUILD='202612161614';
 /* 새 배포 감지(2026-12-16): GitHub Pages가 index.html을 최대 10분 캐시하므로 PC에서 옛 화면이 남는 문제 → build.json을 캐시 없이 읽어 다르면 한 번만 새로고침 */
 (function(){var once='hd_reloaded_'+BUILD;function chk(){try{if(sessionStorage.getItem(once))return}catch(e){}
  fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.build&&j.build!==BUILD){try{sessionStorage.setItem(once,'1')}catch(e){}location.reload()}}).catch(function(){})}
@@ -699,6 +699,6 @@ window.__hd3=S;
 window.HD={sb:function(){return sb},knownOf:knownOf,render:function(){render()},PUSH:PUSH,pushOK:pushOK,pushInit:pushInit,pushAct:pushAct,pSet:pSet,UI_DEFAULT:UI_DEFAULT,UI_VERSION:UI_VERSION,appOn:appOn,S:S,esc:esc,LS:LS,LSset:LSset,byId:byId,sorted:sorted,vic:vic,dmd:dmd,dfull:dfull,procs:procs,inMed:inMed,tagHtml:tagHtml,srcLink:srcLink,need:need,render:render,toast:toast,ts:ts};
 })();
 </script>
-<script src="/test/estimate.js?v=202612161608" defer></script><script src="/test/social.js?v=202612161608" defer></script><script src="/test/law.js?v=202612161608" defer></script><script src="/test/flow.js?v=202612161608" defer></script>
+<script src="/test/estimate.js?v=202612161614" defer></script><script src="/test/social.js?v=202612161614" defer></script><script src="/test/law.js?v=202612161614" defer></script><script src="/test/flow.js?v=202612161614" defer></script>
 </body>
 </html>

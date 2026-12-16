@@ -331,7 +331,7 @@ function officialBox(i){var tl=(i.timeline||[]).slice().sort(function(a,b){retur
 function meetBox(i){var gm=T.cfg.groupMin||50,c=applicantCounts(i.id).count,ok=reached(i.id);
  return '<div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3 style="margin:0">피해자 자율 모임 현황</h3><span class="muted" style="font-size:11.5px">해킹닥터 운영</span></div><div style="display:flex;align-items:baseline;gap:6px;margin:8px 0 6px"><b style="font-size:26px;color:var(--ac)">'+c+'명</b><span class="muted">/ 법정 기준 '+gm+'명'+(ok?' · 충족':'')+'</span></div><div class="tbar"><div style="width:'+Math.min(100,Math.round(c/gm*100))+'%"></div></div><div class="muted" style="font-size:12px;margin-top:6px">① 모임 참여 접수 → ② 법정 요건 '+gm+'명 충족. 단순 인원 집계·알림용이에요.</div></div>'}
 /* 3차: 법무법인 안내(광고) — law_ads 연동 전에는 빈 자리만 */
-function lawAdsBox(i){if(!window.HDLaw)return '';return window.HDLaw.box(i,reached(i.id))}
+function lawAdsBox(i){if(!window.HDLaw)return '';var h=window.HDLaw.box(i,reached(i.id)||!!T.demo50);return (T.demo50&&!reached(i.id)?'<div class="tdis" style="margin:6px 0 -4px;color:#B45309"><b>미리보기</b> · 50명 충족 상태를 가정한 화면이에요(실제 인원 아님)</div>':'')+h}
 function vApplied(id){ /* T4 */
  var apps=applicationRepo.list();
  if(!id){var mine={};apps.forEach(function(a){mine[a.incidentId]=1});
@@ -508,7 +508,10 @@ function pickFinish(skip){LSset(PICK_KEY,{at:Date.now()});T.pickShown=true;var s
   if(pk.app[id]&&!applicationRepo.get(id)){na++;applicationRepo.add(id)}});
  T.pick=null;HD.toast('관심 '+nw+'건'+(na?' · 모임 참여 '+na+'건':'')+' 등록했어요.');HD.render()}
 function pickResume(){if(!real()||!HD.S.loaded||T.pickResuming)return;var pend=LS(PICK_PENDING,null);if(!pend)return;if(!T.nick){nickLoad();return}T.pickResuming=true;LSset(PICK_PENDING,null);T.pick=pend;T.pickShown=true;setTimeout(function(){pickFinish(false);T.pickResuming=false},0)}
-function view(p){srv.sync();try{muteRepo.sync()}catch(x){}try{pickResume()}catch(x){}if(HD.S.loaded&&T.loaded&&!T.swept){T.swept=true;try{watchRepo.sweep()}catch(x){}}var r=p[0]||'',id=p[1]||'';if(!r||r==='main'||r==='feed')setTimeout(countUp,0);
+function view(p){srv.sync();try{muteRepo.sync()}catch(x){}try{pickResume()}catch(x){}if(HD.S.loaded&&T.loaded&&!T.swept){T.swept=true;try{watchRepo.sweep()}catch(x){}}var r=p[0]||'',id=p[1]||'';
+ /* 미리보기(2026-12-16): #/inc/<id>?demo=50 → 50명 충족 상태로 법무법인 광고 카드만 열어 봄(실제 집계·단계는 바꾸지 않음) */
+ T.demo50=/[?&]demo=50\b/.test(location.hash);if(id&&id.indexOf('?')>=0)id=id.slice(0,id.indexOf('?'));
+ if(!r||r==='main'||r==='feed')setTimeout(countUp,0);
  if(r===''){location.replace(ROUTES.feed);return ''} /* 로그인 전에도 홈(피드)으로. 옛 랜딩(T1)은 #/intro */
  if(r==='intro')return vMain();
  if(r==='_switch')return vSwitch();
