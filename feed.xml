@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Wed, 16 Dec 2026 16:26:40 +0900</lastBuildDate><item><title>[새 사고] 메뉴잇</title><link>https://hackingdoctor365.co.kr/#room-menuit</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-menuit</guid><pubDate>Wed, 16 Dec 2026 14:57:00 +0900</pubDate><category>테이블오더 서비스</category><category>공식 확인</category><description>결제 업무를 맡긴 효성에프엠에스의 침해사고로 메뉴잇 이용 요금을 자동이체·카드 정기결제하는 고객의 개인정보가 유출됐어요. 메뉴잇은 7일 홈페이지에 이를 알렸다고 보도됐어요.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Wed, 16 Dec 2026 22:26:53 +0900</lastBuildDate><item><title>[새 사고] 골프존클라우드</title><link>https://hackingdoctor365.co.kr/#room-golfzoncloud</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-golfzoncloud</guid><pubDate>Wed, 16 Dec 2026 18:38:00 +0900</pubDate><category>IT·골프 서비스</category><category>확인 중</category><description>골프존클라우드가 12월 14일 외부의 비정상 접근을 알아채고 바로 차단했다고 12월 16일 공지했어요. 일부 골프장 이용 고객의 개인정보가 유출됐을 가능성이 있다고 밝혔고, 개인정보위·KISA에 신고한 뒤 정밀 조사 중이에요.
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-golfzoncloud</description></item><item><title>[새 사고] 메뉴잇</title><link>https://hackingdoctor365.co.kr/#room-menuit</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-menuit</guid><pubDate>Wed, 16 Dec 2026 14:57:00 +0900</pubDate><category>테이블오더 서비스</category><category>공식 확인</category><description>결제 업무를 맡긴 효성에프엠에스의 침해사고로 메뉴잇 이용 요금을 자동이체·카드 정기결제하는 고객의 개인정보가 유출됐어요. 메뉴잇은 7일 홈페이지에 이를 알렸다고 보도됐어요.
 
 모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-menuit</description></item><item><title>[새 사고] 스마일게이트</title><link>https://hackingdoctor365.co.kr/#room-smilegate</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-smilegate</guid><pubDate>Wed, 16 Dec 2026 14:16:00 +0900</pubDate><category>게임·IT</category><category>확인 중</category><description>스마일게이트가 12월 13일 외부인이 내부 시스템에 접근해 일부 이용자 개인정보를 조회한 사실을 확인했다고 16일 밝혔어요. 유출 정보는 입점사·회원계정·고객센터 이용자의 이메일 주소와 일부 회원번호예요. 결제정보와 주민등록번호는 포함되지 않았다고 해요.
 
@@ -157,8 +159,4 @@
 
 해야 할 일: 아이스크림미디어를 사칭한 문자·메일의 링크를 누르지 마세요 / 같은 비밀번호를 쓰는 다른 서비스 비밀번호를 바꾸세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-icecreammedia</description></item><item><title>[새 사고] 인크로스</title><link>https://hackingdoctor365.co.kr/#room-inkross</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-inkross</guid><pubDate>Thu, 10 Dec 2026 09:50:00 +0900</pubDate><category>광고·플랫폼</category><category>확인 중</category><description>인크로스가 NHN클라우드 사고 이후 자체 점검에서 12월 4~5일 비인가 명령 실행과 데이터 외부 반출 기록을 확인했고, T딜 가입자 일부 정보가 유출됐다고 12월 10일 보도됐어요.
-
-해야 할 일: 인크로스·T딜을 사칭한 포인트 환급 안내 문자·이메일의 링크와 첨부파일을 열지 마세요 / 본인이 이용하지 않은 포인트 적립·사용 내역이 있으면 신고하세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-inkross</description></item></channel></rss>
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-icecreammedia</description></item></channel></rss>
