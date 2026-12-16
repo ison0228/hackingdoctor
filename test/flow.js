@@ -209,7 +209,7 @@ function filterList(l){var c=T.cat||'all',q=(T.q||'').trim().toLowerCase();retur
 function sortBar(){var asc=T.sortAsc;return '<div class="tsort" role="tablist" aria-label="정렬">'+SORTS.map(function(x){var on=T.sort===x[0];return '<button class="'+(on?'on':'')+'" data-t="sort" data-k="'+x[0]+'" aria-pressed="'+(on?'true':'false')+'" title="한 번 더 누르면 반대 순서">'+x[1]+(on?(asc?' ▲':' ▼'):'')+'</button>'}).join('')+'</div>'}
 function estOf(i){if(!i)return {max:null,basis:[],confidence:'low'};if(pending(i))return {max:null,min:null,basis:[],confidence:'low',tier:'unknown',pending:true};var x=extOf(i);
  if(Number(x.expectedCompensationMax)>0)return {max:Number(x.expectedCompensationMax),basis:(x.expectedCompensationBasis||[]).map(function(id){return T.pc.filter(function(c){return c.id===id})[0]}).filter(Boolean),confidence:'manual'};
- return E.estimate({victims:i.victims,leaked:x.leakedShort?x.leakedShort+' '+(i.leaked||''):i.leaked},T.pc)}
+ return E.estimate({victims:i.victims,leaked:x.leakedShort?x.leakedShort+' '+(i.leaked||''):i.leaked},pcEst())}
 /* R4(공격적): 우리가 계산한 금액 대신 '과거 유사 조정 사례 N건'과 그 사례들의 조정안 금액(사례집 값 그대로, 최소~최대)을 보여 준다.
    카드에서 누르면 사고 페이지로 들어가 사례 목록이 펼쳐지고(팝업 없음), 사고 페이지에서는 펼치기/접기 */
 function amtText(cs){var v=cs.map(function(c){return Number(c.compensationPerPerson)||0}).filter(function(x){return x>0});if(!v.length)return '';var mn=Math.min.apply(null,v),mx=Math.max.apply(null,v);return mn===mx?'1인당 '+E.manwon(mx):'1인당 '+E.manwon(mn).replace('만원','만')+'~'+E.manwon(mx)}
@@ -273,7 +273,8 @@ function vFeed(){ /* T2 홈: 최신 사고 5건 + 참여 중 사건 + 추천·�
  if(mn)h+='<div style="text-align:center;margin-top:8px"><a class="tlink" href="'+ROUTES.muted+'">관심 없음으로 숨긴 사고 '+mn+'건</a></div>';
  h+='<div style="margin-top:14px">'+LEGAL_A+'</div>'+LEGAL_E+'</div>'+tnav('feed');return h} /* 홈은 고지문을 맨 아래(대표 지시 12-15) */
 /* 분쟁조정 사례집에 실린 결정 — 금액은 조정안(1인당)이며 사업자가 수락하지 않은 건은 그렇게 표시. 숫자는 data/test/past_cases.json(사례집 출처)만 쓴다 */
-function pastCasesBox(){var pc=(T.pc||[]).filter(function(c){return c.compensationPerPerson>0}).slice(0,3);if(!pc.length)return '';
+function pcEst(){return (T.pc||[]).filter(function(c){return !c.type||c.type==='해킹'||c.type==='노출'})} /* 금액 산정·유사 사례·홈 카드에 쓰는 사례: 해킹·노출만. '취급자 누설'(오발송 등 1인 과실)은 비교 대상이 아니라 제외 */
+function pastCasesBox(){var pc=pcEst().filter(function(c){return c.compensationPerPerson>0}).slice(0,3);if(!pc.length)return '';
  return '<div class="sec">분쟁조정위는 이렇게 결정했어요</div><div class="card" style="padding-top:4px;padding-bottom:4px">'+pc.map(function(c){return '<div class="tcase"><div><b>'+esc(String(c.org||'').replace(/\(사례집 익명\)/,'').trim())+'</b> <span class="tag">'+esc(String(c.year||''))+'</span></div><div class="muted">유출 '+esc((c.leakedItems||[]).join('·'))+'</div><div><b style="color:var(--ac)">조정안 1인당 '+esc(E.manwon(c.compensationPerPerson))+'</b></div></div>'}).join('')+'<div class="tdis" style="margin:6px 0 4px">'+DIS+'</div></div>'}
 function homeNotices(){noticesLoad();var l=(T.nts||[]).slice(0,2);if(!l.length)return '';
  return '<div class="sec" style="display:flex;justify-content:space-between;align-items:baseline"><span>공지사항</span><a class="tlink" href="'+ROUTES.notices+'" style="font-size:12.5px;font-weight:400">전체 보기 ›</a></div><div class="card tmgc">'+l.map(function(n){return '<a class="tmi" href="'+ROUTES.noticeOne+n.id+'"><span class="tmix"><b>'+(n.pinned?'<span class="tag" style="margin-right:6px">고정</span>':'')+esc(n.title)+'</b><small>'+esc(HD.dfull(n.published_at))+'</small></span><span class="tmiv" aria-hidden="true">›</span></a>'}).join('')+'</div>'}
@@ -333,7 +334,7 @@ function officialBox(i){var tl=(i.timeline||[]).slice().sort(function(a,b){retur
  var h=tl.map(function(t){return row(t.d||'',t.t||'',(t.s&&(t.s.k?t.s.k+' · '+(t.s.n||''):t.s.n))||'',t.s&&t.s.u,true)}).join('');
  if(!has(/개인정보위|개인정보보호위원회/))h+=row('날짜 미정','개인정보위 조사·처분 — 공개된 자료 없음','개인정보위','',false);
  if(!has(/분쟁조정/))h+=row('날짜 미정','분쟁조정위 집단분쟁조정 절차 개시 공고 — 공개된 자료 없음','분쟁조정위','',false);
- return '<div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3 style="margin:0">이 사고의 공식 진행</h3><span class="muted" style="font-size:11.5px">공식 자료·보도 기준</span></div><div class="ttl tofc">'+h+'</div><div class="muted" style="font-size:12px">기관·기업이 공개한 내용만 날짜순으로 모아요. 어느 법무법인의 사건 진행인지는 다루지 않고, 예상 일정도 적지 않아요.</div></div>'}
+ return '<div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3 style="margin:0">이 사고의 공식 진행</h3><span class="muted" style="font-size:11.5px">공식 자료·보도 기준</span></div><div class="ttl tofc">'+h+'</div></div>'}
 /* 사고 상세의 모임 현황 요약(참여 전) */
 function meetBox(i){var gm=T.cfg.groupMin||50,c=applicantCounts(i.id).count,ok=reached(i.id);
  return '<div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3 style="margin:0">피해자 자율 모임 현황</h3><span class="muted" style="font-size:11.5px">해킹닥터 운영</span></div><div style="display:flex;align-items:baseline;gap:6px;margin:8px 0 6px"><b style="font-size:26px;color:var(--ac)">'+c+'명</b><span class="muted">/ 법정 기준 '+gm+'명'+(ok?' · 충족':'')+'</span></div><div class="tbar"><div style="width:'+Math.min(100,Math.round(c/gm*100))+'%"></div></div></div>'}
