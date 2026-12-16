@@ -58,6 +58,7 @@ function sbc(){return (HD.sb&&HD.sb())||null}
 function real(){return !!HD.S.user} /* 실제 로그인(서버 계정) 여부. 테스트 모드(openTest)는 로그인 없이도 화면을 쓰지만 서버에는 저장하지 않음 */
 var srv={
  pub:function(){var sb=sbc();if(!sb){if((T.pubWait=(T.pubWait||0)+1)<40)setTimeout(srv.pub,500);return Promise.resolve()} /* supabase-js가 아직 로드 전이면 잠시 뒤 다시 */
+  sb.rpc('cfg_public').then(function(r){if(r&&!r.error&&r.data&&typeof r.data==='object'){T.cfg=Object.assign({},T.cfg,r.data);if(HD.appOn())HD.render()}},function(){}); /* 운영 설정(정원·마감·본인확인 필수·참여 문구)을 서버 값으로 */
   return sb.rpc('incident_public2').then(function(r){if(r&&!r.error&&r.data){var m={};r.data.forEach(function(x){m[x.incident]=x});T.pub=m;T.pubOk=true;stageSweep();if(HD.appOn())HD.render()}},function(){})},
  /* 2026-12-16: 불러오기 실패 때 T.mineUser 를 비워 다음 렌더에서 다시 시도(전엔 한 번 실패하면 영영 비어 홈 '참여 중' 누락·참여 사고 미제외) */
  mine:function(){var sb=sbc(),u=HD.S.user||null;if(u&&!sb){setTimeout(srv.mine,500);return Promise.resolve()}T.mineUser=u;if(!u){T.mine=null;return Promise.resolve()}
@@ -304,10 +305,10 @@ function vIncT(id){ /* T3 */
 function sheet(i,es){return '<div class="tsheet" data-t="sheetclose"><div role="dialog" aria-modal="true" aria-label="모임 참여 확인"><h2 style="margin:0;font-size:20px">'+esc(dname(i))+' 피해자 모임에 참여할까요?</h2><div class="muted" style="font-size:13px;margin-top:6px">참여하면 이 사고의 <b>모임 인원 집계</b>에 포함되고, 50명이 모이거나 사고 내용이 바뀌면 <b>앱 알림</b>으로 알려 드려요.</div><div class="card" style="margin:10px 0 0;font-size:12.5px;line-height:1.55"><div><b>저장되는 것</b> 회원 번호 · 사고 ID · 참여 시각 · 본인/법정대리인 구분</div><div><b>받지 않는 것</b> 이름 · 이메일 · 주소 · 증빙 자료</div><div><b>법무법인 전달</b> 없음 — 위임은 50명 충족 뒤 직접 고른 법무법인의 독립 페이지에서 따로 진행해요</div></div><div class="muted" style="font-size:12px;margin-top:8px">이 버튼은 모임 인원 집계용이에요. 법무법인 위임 계약이나 조정·소송 신청이 아니에요.</div>'
  +(extOf(i).companyRelief?'<div class="twarn">이 회사는 자체 지원금·보상안을 발표했어요. 그 지원을 받으면서 \'합의\'로 처리되면 집단분쟁조정 대상에서 빠질 수 있어요. 수령 조건을 먼저 확인하세요.</div>':'')
  +(real()?'':'<div class="twarn" style="background:#EEF3F5;color:var(--soft)">로그인하지 않아 신청이 <b>이 기기에만</b> 저장돼요. 로그인하면 서버에 기록되고 참여자 수에 반영돼요. <button type="button" class="tlink" data-t="login">로그인</button></div>')
- +'<div class="card" style="margin:10px 0 0;font-size:13px;line-height:1.5"><b>누가 참여하나요?</b>'
+ +'<div class="card" style="margin:10px 0 0;font-size:13px;line-height:1.5"><b>'+esc(T.cfg.joinTitle||'누가 참여하나요?')+'</b>'
  +'<label class="ck" style="margin-top:6px"><input type="radio" name="tapp" value="self"'+(T.applicant!=='guardian'?' checked':'')+'><span><b>만 19세 이상 본인</b>이 직접 참여해요</span></label>'
  +'<label class="ck"><input type="radio" name="tapp" value="guardian"'+(T.applicant==='guardian'?' checked':'')+'><span><b>19세 미만 피해자의 법정대리인</b>(부모 등)으로 참여해요</span></label>'
- +'<div class="muted" style="font-size:12px;margin-top:4px">19세 미만은 분쟁조정을 단독으로 신청할 수 없고 법정대리인이 신청해야 해요(개인정보 분쟁조정위원회 신청 안내 기준). 법정대리인 확인 서류는 법무법인 위임 단계에서 따로 내요.</div></div>'
+ +'<div class="muted" style="font-size:12px;margin-top:4px">'+esc(T.cfg.joinNotice||'19세 미만은 분쟁조정을 단독으로 신청할 수 없고 법정대리인이 신청해야 해요(개인정보 분쟁조정위원회 신청 안내 기준). 법정대리인 확인 서류는 법무법인 위임 단계에서 따로 내요.')+'</div></div>'
  +'<label class="ck"><input type="checkbox" id="tagree"'+(T.agree?' checked':'')+'><span>모임 소식 알림(앱 알림·카카오톡 채널) 수신에 동의해요 (필수)</span></label>'+(T.msg?'<div class="err" role="alert">'+esc(T.msg)+'</div>':'')
  +'<button class="btn" data-t="applyok" data-id="'+esc(i.id)+'"'+(T.busy?' disabled':'')+'>'+(T.busy?'저장 중…':'모임에 참여할게요')+'</button><button class="btn sec" data-t="sheetclose">다음에 할게요</button></div></div>'}
 function stageInfo(k){var st=(T.st&&T.st.stages)||[];return st.filter(function(x){return x.key===k})[0]||null}
