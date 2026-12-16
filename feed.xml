@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Wed, 16 Dec 2026 11:26:29 +0900</lastBuildDate><item><title>[새 사고] 온통대전</title><link>https://hackingdoctor365.co.kr/#room-ontong_daejeon</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-ontong_daejeon</guid><pubDate>Wed, 16 Dec 2026 10:16:00 +0900</pubDate><category>지역화폐·결제</category><category>확인 중</category><description>대전시 지역화폐 온통대전의 운영대행사 나이스정보통신 시스템에 비정상 접근이 있었고, 카드정보가 외부로 나갔을 가능성이 제기됐어요. 외부 전송 흔적과 금융 피해는 아직 확인되지 않았다고 16일 대전시와 운영 3개사가 밝혔어요.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Wed, 16 Dec 2026 14:26:40 +0900</lastBuildDate><item><title>[새 사고] 김제사랑상품권</title><link>https://hackingdoctor365.co.kr/#room-gimje_sarang</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-gimje_sarang</guid><pubDate>Wed, 16 Dec 2026 11:49:00 +0900</pubDate><category>지역화폐·결제</category><category>확인 중</category><description>전북 김제시가 김제사랑상품권 운영대행사 나이스정보통신 시스템에서 카드정보 유출 의심 사고가 발생했다고 12월 16일 밝혔어요. 시는 의심 카드 18건의 사용을 정지했고 현재까지 피해 사례는 없다고 했어요.
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-gimje_sarang</description></item><item><title>[새 사고] 온통대전</title><link>https://hackingdoctor365.co.kr/#room-ontong_daejeon</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-ontong_daejeon</guid><pubDate>Wed, 16 Dec 2026 10:16:00 +0900</pubDate><category>지역화폐·결제</category><category>확인 중</category><description>대전시 지역화폐 온통대전의 운영대행사 나이스정보통신 시스템에 비정상 접근이 있었고, 카드정보가 외부로 나갔을 가능성이 제기됐어요. 외부 전송 흔적과 금융 피해는 아직 확인되지 않았다고 16일 대전시와 운영 3개사가 밝혔어요.
 
 모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-ontong_daejeon</description></item><item><title>[새 사고] 루닛</title><link>https://hackingdoctor365.co.kr/#room-lunit_douzone</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-lunit_douzone</guid><pubDate>Wed, 16 Dec 2026 07:00:00 +0900</pubDate><category>의료 AI</category><category>확인 중</category><description>의료 AI 기업 루닛이 과거 쓰던 ERP 서비스의 백업 데이터가 더존비즈온 해킹으로 유출 의심 범위에 들어갔다는 통보를 받았다고 12월 16일 보도됐어요. 회사는 환자 등 의료정보 유출 가능성은 없다고 밝혔어요.
 
@@ -53,7 +55,13 @@
 
 모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-daol_sec</description></item><item><title>[새 사고] 본그룹</title><link>https://hackingdoctor365.co.kr/#room-bonfg</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-bonfg</guid><pubDate>Mon, 14 Dec 2026 11:30:20 +0900</pubDate><category>외식·프랜차이즈</category><category>확인 중</category><description>본죽·본도시락을 운영하는 본그룹이 랜섬웨어 공격을 받아 일부 서버가 차단됐어요. 키오스크와 POS 이용에 차질이 생겼고, 12월 16일에는 고객·임직원 개인정보 유출 정황이 보도됐어요.
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-bonfg</description></item><item><title>[새 사고] 라라스윗</title><link>https://hackingdoctor365.co.kr/#room-lalasweet</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-lalasweet</guid><pubDate>Mon, 14 Dec 2026 09:35:00 +0900</pubDate><category>식품</category><category>확인 중</category><description>라라스윗이 12월 10일 오후 고객 정보가 담긴 파일 링크를 한 고객에게 잘못 이메일로 보낸 사실을 12월 11일 확인하고 홈페이지로 알렸어요. 기관은 KISA에 신고했고, 주문 정보와 배송지 등이 포함됐다고 12월 14일 보도됐어요.
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-bonfg</description></item><item><title>[새 사고] 대성건설</title><link>https://hackingdoctor365.co.kr/#room-daesung_const</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-daesung_const</guid><pubDate>Mon, 14 Dec 2026 11:23:00 +0900</pubDate><category>더존비즈온 고객사(ERP·백업)</category><category>확인 중</category><description>더존비즈온 APO 백업 서버 침해사고로 개인정보 유출 가능성이 확인됐고, 백업 데이터 접근 여부와 개인정보 포함 여부를 조사 중이라고 12월 14일 보도됐어요.
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-daesung_const</description></item><item><title>[새 사고] 대우에스티</title><link>https://hackingdoctor365.co.kr/#room-daewoo_st</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-daewoo_st</guid><pubDate>Mon, 14 Dec 2026 11:23:00 +0900</pubDate><category>더존비즈온 고객사(ERP·백업)</category><category>확인 중</category><description>더존비즈온으로부터 11월 19일 유출 의심 통보를 받았고 회사가 더존비즈온과 유출 여부를 확인 중이라고 12월 14일 보도됐어요.
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-daewoo_st</description></item><item><title>[새 사고] 한국나가세</title><link>https://hackingdoctor365.co.kr/#room-hankook_nagase</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-hankook_nagase</guid><pubDate>Mon, 14 Dec 2026 11:23:00 +0900</pubDate><category>더존비즈온 고객사(ERP·백업)</category><category>확인 중</category><description>더존비즈온 APO 백업 서버에 외부 불법 접근이 있었고 암호화된 일부 데이터가 외부로 반출된 정황이 있다는 통지를 11월 19일 받았다고 12월 14일 보도됐어요. 회사는 해외 IP 접근 차단 등 조치를 하고 관계기관 조사에 대응하고 있어요.
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-hankook_nagase</description></item><item><title>[새 사고] 라라스윗</title><link>https://hackingdoctor365.co.kr/#room-lalasweet</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-lalasweet</guid><pubDate>Mon, 14 Dec 2026 09:35:00 +0900</pubDate><category>식품</category><category>확인 중</category><description>라라스윗이 12월 10일 오후 고객 정보가 담긴 파일 링크를 한 고객에게 잘못 이메일로 보낸 사실을 12월 11일 확인하고 홈페이지로 알렸어요. 기관은 KISA에 신고했고, 주문 정보와 배송지 등이 포함됐다고 12월 14일 보도됐어요.
 
 해야 할 일: 라라스윗을 사칭한 문자·전화의 링크와 요구에 응하지 마세요 / 배송 메시지에 공동현관 비밀번호를 적었다면 바꾸는 것을 고려하세요
 
@@ -159,20 +167,4 @@
 
 해야 할 일: 지원단·서울시를 사칭한 문자·메일의 링크를 누르지 마세요 / 같은 비밀번호를 쓰는 다른 사이트 비밀번호를 바꾸세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-seoul_health_center</description></item><item><title>[새 사고] 머니박스레밋</title><link>https://hackingdoctor365.co.kr/#room-moneyboxremit</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-moneyboxremit</guid><pubDate>Thu, 10 Dec 2026 07:07:00 +0900</pubDate><category>핀테크·해외송금</category><category>확인 중</category><description>해외송금업체 머니박스레밋이 외부 해킹으로 고객 성명·은행명이 유출되고 회사 운영자금이 무단 이체됐다고 12월 10일 보도됐어요. 고객 자금이 아닌 회사 운영자금이라고 전해졌고, 회사는 KISA·개인정보위에 신고했어요.
-
-해야 할 일: 머니박스를 사칭해 비밀번호·인증번호·신분증을 요구하는 연락에 응하지 마세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-moneyboxremit</description></item><item><title>[새 사고] 극동대학교</title><link>https://hackingdoctor365.co.kr/#room-kdu_univ</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-kdu_univ</guid><pubDate>Thu, 10 Dec 2026 01:14:21 +0900</pubDate><category>교육</category><category>확인 중</category><description>극동대학교 학생역량강화시스템이 보안 취약점을 악용한 침입을 받아 개인정보 유출 정황이 확인됐다고 12월 10일 보도됐어요. 실제 외부 반출 여부는 확인되지 않았어요.
-
-해야 할 일: 학교를 사칭한 문자·메일의 링크를 누르지 마세요 / 같은 비밀번호를 쓰는 다른 서비스 비밀번호를 바꾸세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-kdu_univ</description></item><item><title>[새 사고] 법원행정처</title><link>https://hackingdoctor365.co.kr/#room-court_admin_202612</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-court_admin_202612</guid><pubDate>Thu, 10 Dec 2026 00:00:00 +0900</pubDate><category>공공·사법</category><category>공식 확인</category><description>법원행정처가 사법정보공개포털 종합법률정보 판례 검색 서비스에서 비공개 대상 판례 데이터가 정상적이지 않은 우회 경로로 열람된 사실을 12월 7일 확인했고, 12월 10일 공지했어요. 대법원 판례 21건에 담긴 29명의 성명과 1명의 형 선고 내역이 유출됐어요.
-
-해야 할 일: 이름 등을 이용한 명의도용·보이스피싱·스팸 메일에 주의하세요 / 출처가 불분명한 문자·이메일의 링크와 첨부파일은 열지 마세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-court_admin_202612</description></item><item><title>[새 사고] 계단뿌셔클럽</title><link>https://hackingdoctor365.co.kr/#room-stairs_club</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-stairs_club</guid><pubDate>Wed, 09 Dec 2026 18:43:17 +0900</pubDate><category>플랫폼</category><category>확인 중</category><description>이동약자 접근성 정보 플랫폼 계단뿌셔클럽 앱 서비스 DB에 외부 무단 접근이 있어 일부 회원 정보가 유출됐다고 12월 9일 보도됐어요. 회사는 12월 4일 홈페이지에 안내를 올렸어요.
-
-해야 할 일: 계단뿌셔클럽을 사칭한 문자·메일의 링크를 누르지 마세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-stairs_club</description></item></channel></rss>
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-seoul_health_center</description></item></channel></rss>
