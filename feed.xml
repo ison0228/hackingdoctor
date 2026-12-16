@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Wed, 16 Dec 2026 22:26:53 +0900</lastBuildDate><item><title>[새 사고] 골프존클라우드</title><link>https://hackingdoctor365.co.kr/#room-golfzoncloud</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-golfzoncloud</guid><pubDate>Wed, 16 Dec 2026 18:38:00 +0900</pubDate><category>IT·골프 서비스</category><category>확인 중</category><description>골프존클라우드가 12월 14일 외부의 비정상 접근을 알아채고 바로 차단했다고 12월 16일 공지했어요. 일부 골프장 이용 고객의 개인정보가 유출됐을 가능성이 있다고 밝혔고, 개인정보위·KISA에 신고한 뒤 정밀 조사 중이에요.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Thu, 17 Dec 2026 06:26:44 +0900</lastBuildDate><item><title>[새 사고] 원주시장애인종합복지관</title><link>https://hackingdoctor365.co.kr/#room-wonju_welfare</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-wonju_welfare</guid><pubDate>Thu, 17 Dec 2026 00:34:28 +0900</pubDate><category>사회복지시설</category><category>확인 중</category><description>원주시장애인종합복지관 서버가 12월 13일 랜섬웨어에 감염돼 전산시스템 운영에 장애가 생겼어요. 복지관은 시스템 복구와 피해 점검을 하고 있고, 개인정보 유출 가능성을 배제할 수 없다고 안내했어요. 실제 유출 여부와 피해 범위는 아직 확인되지 않았어요.
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-wonju_welfare</description></item><item><title>[새 사고] 골프존클라우드</title><link>https://hackingdoctor365.co.kr/#room-golfzoncloud</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-golfzoncloud</guid><pubDate>Wed, 16 Dec 2026 18:38:00 +0900</pubDate><category>IT·골프 서비스</category><category>확인 중</category><description>골프존클라우드가 12월 14일 외부의 비정상 접근을 알아채고 바로 차단했다고 12월 16일 공지했어요. 일부 골프장 이용 고객의 개인정보가 유출됐을 가능성이 있다고 밝혔고, 개인정보위·KISA에 신고한 뒤 정밀 조사 중이에요.
 
 모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-golfzoncloud</description></item><item><title>[새 사고] 메뉴잇</title><link>https://hackingdoctor365.co.kr/#room-menuit</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-menuit</guid><pubDate>Wed, 16 Dec 2026 14:57:00 +0900</pubDate><category>테이블오더 서비스</category><category>공식 확인</category><description>결제 업무를 맡긴 효성에프엠에스의 침해사고로 메뉴잇 이용 요금을 자동이체·카드 정기결제하는 고객의 개인정보가 유출됐어요. 메뉴잇은 7일 홈페이지에 이를 알렸다고 보도됐어요.
 
@@ -155,8 +157,4 @@
 
 해야 할 일: KG모바일을 사칭한 문자·전화의 링크와 요구에 응하지 마세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-kgmobile</description></item><item><title>[새 사고] 아이스크림미디어</title><link>https://hackingdoctor365.co.kr/#room-icecreammedia</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-icecreammedia</guid><pubDate>Thu, 10 Dec 2026 10:00:00 +0900</pubDate><category>교육</category><category>공식 확인</category><description>초등교사 대상 서비스 아이스크림미디어의 관리자 페이지가 외부 공격을 받아 처음 파악된 약 20만 건의 두 배 넘는 약 45만 건이 유출된 것으로 확인됐고, 개인정보위가 12월 9일 과징금 17억 2,200만 원을 의결했다고 12월 10일 보도됐어요.
-
-해야 할 일: 아이스크림미디어를 사칭한 문자·메일의 링크를 누르지 마세요 / 같은 비밀번호를 쓰는 다른 서비스 비밀번호를 바꾸세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-icecreammedia</description></item></channel></rss>
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-kgmobile</description></item></channel></rss>
