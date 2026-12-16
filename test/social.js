@@ -7,7 +7,7 @@ var esc=HD.esc;
 var S={data:{},cm:{},open:null,reply:null,report:null,busy:false,msg:'',kind:null,viewed:{}};
 function sbc(){return (HD.sb&&HD.sb())||null}
 function real(){return !!HD.S.user}
-function rerender(){if(/^#\/test/.test(location.hash))HD.render()}
+function rerender(){HD.render()} /* 12-14 주소 이전(#/test→#/) 뒤에도 옛 조건이 남아 좋아요·댓글 반영이 다음 렌더까지 지연되던 문제 수정(2026-12-16) */
 var REPORT_KINDS=[['spam','스팸·광고'],['inappropriate','부적절한 내용'],['hate','혐오 발언'],['false','허위 정보'],['other','기타']];
 var KIND_KO={};REPORT_KINDS.forEach(function(k){KIND_KO[k[0]]=k[1]});
 
