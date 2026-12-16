@@ -59,8 +59,9 @@ function real(){return !!HD.S.user} /* 실제 로그인(서버 계정) 여부. �
 var srv={
  pub:function(){var sb=sbc();if(!sb){if((T.pubWait=(T.pubWait||0)+1)<40)setTimeout(srv.pub,500);return Promise.resolve()} /* supabase-js가 아직 로드 전이면 잠시 뒤 다시 */
   return sb.rpc('incident_public2').then(function(r){if(r&&!r.error&&r.data){var m={};r.data.forEach(function(x){m[x.incident]=x});T.pub=m;T.pubOk=true;stageSweep();if(HD.appOn())HD.render()}},function(){})},
+ /* 2026-12-16: 불러오기 실패 때 T.mineUser 를 비워 다음 렌더에서 다시 시도(전엔 한 번 실패하면 영영 비어 홈 '참여 중' 누락·참여 사고 미제외) */
  mine:function(){var sb=sbc(),u=HD.S.user||null;if(u&&!sb){setTimeout(srv.mine,500);return Promise.resolve()}T.mineUser=u;if(!u){T.mine=null;return Promise.resolve()}
-  return sb.from('group_interest').select('incident,created_at').then(function(r){if(r&&!r.error&&HD.S.user===u){var m={};(r.data||[]).forEach(function(x){m[x.incident]=x.created_at});T.mine=m;stageSweep();pushMirror();if(HD.appOn())HD.render()}},function(){})},
+  return sb.from('group_interest').select('incident,created_at').then(function(r){if(HD.S.user!==u)return;if(r&&!r.error){var m={};(r.data||[]).forEach(function(x){m[x.incident]=x.created_at});T.mine=m;stageSweep();pushMirror();if(HD.appOn())HD.render()}else{T.mineUser=undefined;T.mineErr=r&&r.error&&String(r.error.message||'')}},function(e){T.mineUser=undefined;T.mineErr=String(e&&e.message||e)})},
  sync:function(){if(T.mineUser!==(HD.S.user||null))srv.mine()}};
 /* 내가 신청한 사고의 서버 단계가 마지막으로 본 값과 다르면 인앱 '진행 상황' 알림을 만든다(첫 확인 때는 기록만). 키는 로그인 사용자별 */
 function stageSweep(){if(!real()||!T.mine||!T.pubOk)return;var k='hd_test_stageseen:'+String(HD.S.user).slice(0,12),seen=LS(k,null),first=!seen,out={};seen=seen||{};
