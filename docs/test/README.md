@@ -220,3 +220,8 @@
 ## 2026-12-16 알려진 날 = 가장 빠른 공개 시점
 - `HD.knownOf(i)`: date(최초 공개일)·firstAt·sources[].at 중 가장 이른 시점을 '알려진 날'로 쓰고 종류(기업 공지/기관 공지/언론 보도(매체)/공식 자료)를 표시. 최신순 정렬(HD.ts)도 같은 값 사용 → 카드의 '알려짐' 날짜와 정렬 순서가 항상 일치.
 - 피해 발생(occurred·timeline 첫 날짜)은 사건 발생일이라 '알려진 날'과 다름. 사고 상세 '알려진 날' 줄에 공지일이 더 늦으면 괄호로 병기.
+
+## 2026-12-16 관리자 보완 1차
+- 사고 상세 **경과 편집**(incident_timeline_set/reset): 날짜·내용·출처(https) 필수, 불성립류 문구 저장 거부, 행위 기록. 회원 화면 경과·공식 진행이 이 값으로.
+- 운영 설정 **참여 시트 제목·자격 안내 문구**(app_cfg.join_title/join_notice) + `cfg_public()`로 회원 화면이 서버 설정(정원·마감·본인확인 필수·문구) 사용.
+- **조정 사례 관리**(past_cases 표, tools/sql/past_cases.sql): 관리자 메뉴 '조정 사례'. 회원 화면은 `past_cases_public()` 우선, data/test/past_cases.json 은 예비. outcome 필드 없음, 출처 필수.

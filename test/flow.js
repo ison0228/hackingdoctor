@@ -59,6 +59,7 @@ function real(){return !!HD.S.user} /* 실제 로그인(서버 계정) 여부. �
 var srv={
  pub:function(){var sb=sbc();if(!sb){if((T.pubWait=(T.pubWait||0)+1)<40)setTimeout(srv.pub,500);return Promise.resolve()} /* supabase-js가 아직 로드 전이면 잠시 뒤 다시 */
   sb.rpc('cfg_public').then(function(r){if(r&&!r.error&&r.data&&typeof r.data==='object'){T.cfg=Object.assign({},T.cfg,r.data);if(HD.appOn())HD.render()}},function(){}); /* 운영 설정(정원·마감·본인확인 필수·참여 문구)을 서버 값으로 */
+  if(!T.pcSrv){T.pcSrv=true;sb.rpc('past_cases_public').then(function(r){if(r&&!r.error&&Array.isArray(r.data)&&r.data.length){T.pc=r.data;if(HD.appOn())HD.render()}},function(){T.pcSrv=false})} /* 조정 사례는 DB(관리자 편집) 우선, 정적 JSON은 예비 */
   return sb.rpc('incident_public2').then(function(r){if(r&&!r.error&&r.data){var m={};r.data.forEach(function(x){m[x.incident]=x});T.pub=m;T.pubOk=true;stageSweep();if(HD.appOn())HD.render()}},function(){})},
  /* 2026-12-16: 불러오기 실패 때 T.mineUser 를 비워 다음 렌더에서 다시 시도(전엔 한 번 실패하면 영영 비어 홈 '참여 중' 누락·참여 사고 미제외) */
  mine:function(){var sb=sbc(),u=HD.S.user||null;if(u&&!sb){setTimeout(srv.mine,500);return Promise.resolve()}T.mineUser=u;if(!u){T.mine=null;return Promise.resolve()}

@@ -40,7 +40,7 @@ document.addEventListener('submit',function(e){var f=e.target;if(!f||f.id!=='adm
  sb.auth.signInWithPassword({email:em,password:pw}).then(function(r){if(r.error){var m=String(r.error.message||'');S.admErr=/invalid/i.test(m)?'이메일 또는 비밀번호가 맞지 않아요.':/rate|too many/i.test(m)?'너무 여러 번 시도했어요. 잠시 뒤 다시 해 주세요.':'로그인하지 못했어요. ('+m.slice(0,60)+')';render()}})});
 
 /* ---- 메뉴·라우팅 ---- */
-var MENU=[['현황',[['dash','대시보드']]],['회원',[['mem','회원'],['crep','댓글 관리']]],['사고',[['inc','사고·참여 관리'],['law','법무법인 광고'],['collect','수집']]],['시스템',[['notice','공지사항'],['sys','운영 설정'],['legacy','구 관리자 화면']]]];
+var MENU=[['현황',[['dash','대시보드']]],['회원',[['mem','회원'],['crep','댓글 관리']]],['사고',[['inc','사고·참여 관리'],['law','법무법인 광고'],['pc','조정 사례'],['collect','수집']]],['시스템',[['notice','공지사항'],['sys','운영 설정'],['legacy','구 관리자 화면']]]];
 function tabFromHash(){var h=(location.hash||'').replace(/^#/,'');var ok=MENU.some(function(g){return g[1].some(function(t){return t[0]===h})});return ok?h:'dash'}
 window.addEventListener('hashchange',function(){S.otab=tabFromHash();render()});S.otab=tabFromHash();
 function side(){var nCr=(S.cmRep||[]).length+(S.cmRev||[]).length;
@@ -51,7 +51,7 @@ function topbar(){return '<header class="tb"><a href="/" class="brand" target="_
 function render(){var app=document.getElementById('app');if(!app)return;
  if(!S.uid||!S.sbAdmin){app.innerHTML=admLoginForm();return}
  var pane='';
- switch(S.otab){case 'dash':pane=admDashPane();break;case 'inc':case 'stage':pane=admStagePane();break;case 'law':pane=admLawPane();break;case 'collect':pane=admCollectPane();break;case 'crep':pane=admCrepPane();break;case 'mem':pane=admMemPane();break;case 'sys':pane=admSysPane();break;case 'notice':pane=admNoticePane();break;case 'legacy':pane=admLegacyPane();break;default:pane=admDashPane()}
+ switch(S.otab){case 'dash':pane=admDashPane();break;case 'inc':case 'stage':pane=admStagePane();break;case 'law':pane=admLawPane();break;case 'pc':pane=admPcPane();break;case 'collect':pane=admCollectPane();break;case 'crep':pane=admCrepPane();break;case 'mem':pane=admMemPane();break;case 'sys':pane=admSysPane();break;case 'notice':pane=admNoticePane();break;case 'legacy':pane=admLegacyPane();break;default:pane=admDashPane()}
  app.innerHTML=topbar()+'<div class="wrap">'+side()+'<main class="main">'+(S.msg?'<div class="note" style="margin-bottom:10px">'+esc(S.msg)+' <button class="tlink" data-act="msgx">닫기</button></div>':'')+pane+'</main></div>'+memModal()+incModal()+stgDateModal()}
 window.render=render;
 
@@ -113,6 +113,25 @@ function noticeLoad(){if(!sb)return;S.ntBusy=true;sb.rpc('admin_notices').then(f
 
 /* ===== 법무법인 광고 (2026-12-15 적법 구조 개편 3차) — 균등정액 광고 지면. 금액·보수 조건은 받지 않는다(화면에 표시하지 않으므로). 게재(active)는 광고 심의 확인서가 있어야 가능(R6). 위임 페이지는 해킹닥터 도메인 불가(R3) ===== */
 function lawLoad(){if(!sb)return;S.lawBusy=true;sb.rpc('admin_law_ads').then(function(r){S.lawBusy=false;S.law=r.error?[]:(r.data||[]);S.lawErr=r.error?String(r.error.message||''):'';render()})}
+/* 조정 사례 관리(2026-12-16): past_cases 표. 결과(불성립 등) 필드 없음. 출처 필수. 회원 화면 '과거 유사 조정 사례'·홈 '분쟁조정위는 이렇게 결정했어요'·조정안 금액 산정에 그대로 쓰여요 */
+function pcLoad(){if(!sb)return;sb.rpc('admin_past_cases').then(function(r){S.pc=r.error?[]:(r.data||[]);S.pcErr=r.error?String(r.error.message||''):'';render()})}
+function admPcPane(){if(S.pc===undefined){S.pc=null;pcLoad()}var l=S.pc||[],ed=S.pcEd;
+ var h='<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3 style="margin:0">조정 사례 '+l.length+'건 <span class="muted" style="font-weight:400;font-size:12px">표시 '+l.filter(function(c){return c.active}).length+'건 · 금액 있는 사례 '+l.filter(function(c){return c.active&&c.compensationPerPerson>0}).length+'건</span></h3><button class="btn sm" data-act="pcnew">+ 사례 추가</button></div>'
+ +'<div class="muted" style="font-size:12px;margin:6px 0 10px;line-height:1.6">개인정보 분쟁조정 사례집에 실린 사례만 넣어요(출처 필수: 연도 사례집·사례 번호·쪽). 금액은 사례집의 조정안 1인당 금액 그대로. <b>조정 결과(불성립·불수락·기각)는 적지 않아요</b>(저장이 거부돼요). 저장하면 회원 화면의 과거 유사 사례·홈 사례 카드·조정안 금액 산정에 바로 쓰여요.</div>'
+ +(S.pcErr?'<div class="err">'+esc(S.pcErr)+'</div>':'')+(S.pcMsg?'<div class="muted" style="color:var(--ac)">'+esc(S.pcMsg)+'</div>':'');
+ if(ed)h+=pcForm(ed);
+ h+=(S.pc===null?'<div class="muted">불러오는 중…</div>':l.length?'<div class="scroll"><table class="inct"><thead><tr><th>연도</th><th>기관(사례집 표기)</th><th>유출 항목</th><th>조정안 1인당</th><th>출처</th><th>표시</th><th></th></tr></thead><tbody>'+l.map(function(c){return '<tr'+(c.active?'':' style="opacity:.55"')+'><td>'+esc(String(c.year))+'</td><td><b>'+esc(c.org)+'</b>'+(c.affectedNote?'<div class="muted" style="font-size:12px">'+esc(c.affectedNote)+'</div>':'')+'</td><td style="font-size:12.5px">'+esc((c.leakedItems||[]).join('·'))+'</td><td style="white-space:nowrap">'+(c.compensationPerPerson>0?'<b>'+admNum(c.compensationPerPerson)+'원</b>':'<span class="muted">금액 없음</span>')+'</td><td style="font-size:12px">'+esc(c.source||'')+'</td><td>'+(c.active?'<span class="tag ok">표시</span>':'<span class="tag">숨김</span>')+'</td><td class="act" style="white-space:nowrap"><button class="btn sm sec" data-act="pcedit" data-id="'+esc(c.id)+'">고치기</button> <button class="btn sm sec" data-act="pctoggle" data-id="'+esc(c.id)+'" data-on="'+(c.active?'0':'1')+'">'+(c.active?'숨기기':'표시')+'</button></td></tr>'}).join('')+'</tbody></table></div>':'<div class="muted">사례가 없어요.</div>');
+ return h+'</div>'}
+function pcForm(ed){var c=ed.c||{},f=function(k,label,ph,w){return '<label class="f" style="margin-top:8px'+(w?';width:'+w:'')+'">'+label+'<input class="inp" id="pc_'+k+'" value="'+esc(c[k]==null?'':String(c[k]))+'" placeholder="'+esc(ph||'')+'"></label>'};
+ return '<div class="card" style="background:#F7FAF9;margin-bottom:12px"><h3 style="margin:0 0 4px">'+(c.id?'사례 고치기 — '+esc(c.id):'새 사례')+'</h3>'
+ +'<div class="row" style="gap:8px;flex-wrap:wrap">'+f('year','연도','2025','100px')+f('org','기관(사례집 표기, 익명 그대로)','예: 온라인 쇼핑몰(사례집 익명)')+f('channel','구분','분쟁조정 / 조정 전 합의','140px')+'</div>'
+ +'<div class="row" style="gap:8px;flex-wrap:wrap">'+f('affected','피해 규모(숫자, 사례집에 있을 때만)','','200px')+f('affectedNote','규모 설명','예: 규모 미기재 / 회원 135만 명(사례집 기재)')+'</div>'
+ +'<label class="f" style="margin-top:8px">유출 항목(·로 구분)<input class="inp" id="pc_leakedItems" value="'+esc((c.leakedItems||[]).join('·'))+'" placeholder="성명·휴대전화번호·이메일"></label>'
+ +'<div class="row" style="gap:8px;flex-wrap:wrap">'+f('compensationPerPerson','조정안 1인당 금액(원, 없으면 비움)','150000','220px')+f('tier','등급(T1/T2/T3)','T1','110px')+f('generalCount','일반 항목 수','3','110px')+'</div>'
+ +'<label class="f" style="margin-top:8px">참작 요소(·로 구분, 선택)<input class="inp" id="pc_factors" value="'+esc((c.factors||[]).join('·'))+'" placeholder="유출 통지 지연·다크웹 공개"></label>'
+ +f('source','출처(필수) — 사례집 연도·사례 번호·쪽','2025년 개인정보 분쟁조정 사례집 Ⅵ-2 (p.169~)')
+ +f('note','운영 메모(선택, 회원 화면 비표시)','')
+ +'<div class="row" style="margin-top:10px;gap:8px"><button class="btn sm" data-act="pcsave"'+(ed.busy?' disabled':'')+'>저장</button><button class="btn sm sec" data-act="pccancel">취소</button>'+(ed.msg?'<span class="err" style="padding:4px 8px">'+esc(ed.msg)+'</span>':'')+'</div></div>'}
 function admLawPane(){if(S.law===undefined){S.law=null;lawLoad()}var l=S.law||[],ed=S.lawEd,act=l.filter(function(a){return a.active}).length,soon=l.filter(function(a){return a.active&&a.end_on&&(Date.parse(a.end_on)-Date.now())<30*86400000}).length,v30=0,c30=0;l.forEach(function(a){v30+=Number(a.views30||0);c30+=Number(a.clicks30||0)});
  var h='<h2>법무법인 광고</h2><div class="muted" style="margin-bottom:10px;line-height:1.7">사고 상세·모임 현황의 "집단분쟁 대응 법무법인 안내(광고)" 자리에 나가요. <b>법정 요건 50명을 충족한 사고에만</b> 열리고(모든 사고·광고주 동일 규칙), 여러 곳이면 접속마다 무작위 순서예요. 금액·보수 조건은 여기 입력하지 않아요. 게재하려면 광고 심의 확인서(링크나 메모)가 있어야 하고, 위임 페이지 주소는 해킹닥터 도메인에 둘 수 없어요. 노출·클릭은 회원번호 없이 숫자만 세요.</div>';
  h+='<div class="kpis" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px">'+[['활성 광고',act+'곳'],['계약 만료 30일 내',soon+'곳'],['최근 30일 노출',v30.toLocaleString('ko-KR')+'회'],['최근 30일 클릭',c30.toLocaleString('ko-KR')+'회']].map(function(x){return '<div class="card" style="margin:0"><div class="muted" style="font-size:12px">'+x[0]+'</div><b style="font-size:20px">'+x[1]+'</b></div>'}).join('')+'</div>';
@@ -177,6 +196,13 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
  if(a==='incmodal'){e.stopImmediatePropagation();S.incModal=t.getAttribute('data-id');S.incEdit=null;S.ovMsg='';ovLoad();if(sb){var mid=S.incModal;sb.rpc('incident_override_get',{p_incident:mid}).then(function(r){var d=r&&!r.error&&r.data&&r.data[0];S.ovNote=d?d.note||'':'';})}render();return}
  if(a==='incedit'){e.stopImmediatePropagation();S.incEdit={f:{},note:null};S.ovMsg='';render();return}
  if(a==='incovcancel'){e.stopImmediatePropagation();S.incEdit=null;S.ovMsg='';render();return}
+ if(a==='pcnew'){e.stopImmediatePropagation();S.pcEd={c:{channel:'분쟁조정',tier:'T1'}};S.pcMsg='';render();return}
+ if(a==='pcedit'){e.stopImmediatePropagation();var pcc=(S.pc||[]).filter(function(x){return x.id===t.getAttribute('data-id')})[0];if(!pcc)return;S.pcEd={c:JSON.parse(JSON.stringify(pcc))};S.pcMsg='';render();return}
+ if(a==='pccancel'){e.stopImmediatePropagation();S.pcEd=null;render();return}
+ if(a==='pctoggle'){e.stopImmediatePropagation();if(!sb)return;sb.rpc('past_case_active',{p_id:t.getAttribute('data-id'),p_on:t.getAttribute('data-on')==='1'}).then(function(r){if(r.error){S.pcErr=String(r.error.message||'');render();return}pcLoad()});return}
+ if(a==='pcsave'){e.stopImmediatePropagation();if(!sb||!S.pcEd||S.pcEd.busy)return;var g=function(k){var el=document.getElementById('pc_'+k);return el?el.value.trim():''},sp=function(v){return v.split(/[·,]/).map(function(x){return x.trim()}).filter(Boolean)};
+  var body={id:S.pcEd.c.id||'',year:g('year'),org:g('org'),channel:g('channel'),affected:g('affected'),affectedNote:g('affectedNote'),leakedItems:sp(g('leakedItems')),compensationPerPerson:g('compensationPerPerson'),tier:g('tier'),generalCount:g('generalCount'),factors:sp(g('factors')),source:g('source'),note:g('note'),active:S.pcEd.c.active!==false};
+  S.pcEd.busy=true;S.pcEd.msg='';render();sb.rpc('past_case_save',{p:body}).then(function(r){S.pcEd.busy=false;if(r.error){S.pcEd.msg=String(r.error.message||'저장하지 못했어요.');render();return}S.pcEd=null;S.pcMsg='저장했어요. 회원 화면에 바로 반영돼요.';pcLoad()});return}
  if(a==='tledit'){e.stopImmediatePropagation();var ti=(S.inc||[]).filter(function(x){return x.id===t.getAttribute('data-id')})[0];if(!ti)return;S.tlEdit={id:ti.id,rows:tlRows(ti).map(function(r){return {d:r.d||'',t:r.t||'',at:r.at||'',s:{n:r.s&&r.s.n||'',u:r.s&&r.s.u||'',k:r.s&&r.s.k||'언론'}}}).sort(function(a,b){return String(b.d).localeCompare(String(a.d))})};S.tlMsg='';render();return}
  if(a==='tladd'){e.stopImmediatePropagation();tlCollect();S.tlEdit.rows.unshift({d:'',t:'',s:{n:'',u:'',k:'언론'}});render();return}
  if(a==='tldel'){e.stopImmediatePropagation();tlCollect();S.tlEdit.rows.splice(+t.getAttribute('data-k'),1);render();return}
