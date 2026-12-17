@@ -229,4 +229,5 @@
 ## 2026-12-18
 - 서브페이지 헤더(`bar()`/`topSm()`)에 로고(`.hlogo`) 추가 — 클릭 시 홈(`#/`)으로 이동(새로고침).
 - 맨 위로 버튼(`#totop`, index.html): 420px 이상 스크롤 시 표시, 하단 메뉴 위 오른쪽. 일괄 참여 바가 있으면 더 위로(`body.hasbulk`).
+- 사고 목록 "10건 더 보기" 버튼 제거 → 바닥 근처에서 자동으로 20건씩 이어 붙임(`.tmoresent` + IntersectionObserver, afterRender).
 - 일괄 참여(사고 목록): `☑ 여러 건 한 번에 참여` → 카드가 체크 카드(`bulkCard`)로 바뀜. 선택 가능 = 유출 항목 확인됨·모임 중 아님·미참여(`bulkOk`). 하단 바 `bulkBar` → `bulkSheet`(선택 목록·본인/법정대리인 1회 선택·알림 동의) → `applicationRepo.add`를 순차 호출(서버는 건별 insert, RLS 42501이면 본인확인 안내). 완료 후 `#/applied`로 이동. 로그인(또는 openTest) 필요.

@@ -166,3 +166,4 @@ button.tcomp{font:inherit;border:0;cursor:pointer;text-align:left}
 .tbulkpad{padding-bottom:140px!important}
 .tbulkbar{position:fixed;left:0;right:0;bottom:calc(56px + env(safe-area-inset-bottom));z-index:6;display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:520px;margin:0 auto;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(11,31,42,.08);padding:10px 14px;font-size:14px}.tbulkbar .tlink{margin-left:8px;font-size:12.5px}
 .tbulkl{margin:10px 0 0;max-height:34vh;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:4px 10px}.tbulkl>div{display:flex;flex-direction:column;padding:7px 0;border-top:1px solid var(--line);font-size:14px}.tbulkl>div:first-child{border-top:0}.tbulkl small{font-size:12px;color:#b42318}
+.tmoresent{text-align:center;font-size:13px;padding:14px 0}
