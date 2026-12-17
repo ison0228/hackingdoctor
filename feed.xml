@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Thu, 17 Dec 2026 14:26:52 +0900</lastBuildDate><item><title>[새 사고] SC제일은행</title><link>https://hackingdoctor365.co.kr/#room-scfirst_bank</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-scfirst_bank</guid><pubDate>Thu, 17 Dec 2026 13:35:00 +0900</pubDate><category>금융(은행)</category><category>공식 확인</category><description>SC제일은행이 12월 13일 저녁 인터넷뱅킹 부가서비스에서 비정상적인 조회 시도가 있었다고 17일 공지했어요. 은행은 14일에 사고를 알았고, 고객 236명의 정보가 유출된 것을 확인했어요. 유출된 정보가 악용되거나 금융거래에 쓰인 정황은 확인되지 않았다고 해요.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Thu, 17 Dec 2026 15:26:59 +0900</lastBuildDate><item><title>[새 사고] 티머니모빌리티</title><link>https://hackingdoctor365.co.kr/#room-tmoney_mobility</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-tmoney_mobility</guid><pubDate>Thu, 17 Dec 2026 13:48:00 +0900</pubDate><category>결제대행(PG)·모빌리티</category><category>확인 중</category><description>티머니모빌리티가 홈페이지에 개인정보 유출 사실 안내와 사과문을 올렸다고 보도됐어요. 전자결제대행 서비스에서 비정상적인 시스템 호출을 통한 무단 로그인이 확인됐다고 해요. 회사는 12월 14일 저녁에 인지했다고 밝혔다고 전해졌어요.
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-tmoney_mobility</description></item><item><title>[새 사고] SC제일은행</title><link>https://hackingdoctor365.co.kr/#room-scfirst_bank</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-scfirst_bank</guid><pubDate>Thu, 17 Dec 2026 13:35:00 +0900</pubDate><category>금융(은행)</category><category>공식 확인</category><description>SC제일은행이 12월 13일 저녁 인터넷뱅킹 부가서비스에서 비정상적인 조회 시도가 있었다고 17일 공지했어요. 은행은 14일에 사고를 알았고, 고객 236명의 정보가 유출된 것을 확인했어요. 유출된 정보가 악용되거나 금융거래에 쓰인 정황은 확인되지 않았다고 해요.
 
 모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-scfirst_bank</description></item><item><title>[새 사고] 우리은행</title><link>https://hackingdoctor365.co.kr/#room-woori_bank</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-woori_bank</guid><pubDate>Thu, 17 Dec 2026 12:56:55 +0900</pubDate><category>금융(은행)</category><category>공식 확인</category><description>우리은행의 외부 제휴서비스 신청 시스템이 해킹돼 1만 4175건의 개인정보가 유출됐다고 17일 보도됐어요. 직원 정보가 1만 3437건, 제휴서비스 신청인 정보가 738건이에요. 은행은 해당 시스템을 폐쇄하고 외부 접속 시스템을 점검 중이에요.
 
@@ -143,8 +145,4 @@
 
 해야 할 일: LG전자를 사칭한 메일·문자의 링크와 첨부파일을 열지 마세요 / 이번 사고는 개인정보 유출이 확인되지 않은 침해 사고예요. 조사 결과에 따라 달라질 수 있어요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-lgelec_202612</description></item><item><title>[새 사고] 법원행정처 사법정보공개포털</title><link>https://hackingdoctor365.co.kr/#room-court_portal_2026</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-court_portal_2026</guid><pubDate>Thu, 10 Dec 2026 18:05:00 +0900</pubDate><category>공공·사법</category><category>확인 중</category><description>법원행정처가 사법정보공개포털 판례 검색 시스템에서 비공개 판례 21건이 비정상 우회 경로로 열람된 사실을 12월 10일 공지했어요. 해당 판결문에는 29명의 이름과 1명의 형 기록이 담겨 있었어요.
-
-해야 할 일: 명의도용·보이스피싱·스팸에 주의하고 모르는 URL·첨부파일은 열지 마세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-court_portal_2026</description></item></channel></rss>
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-lgelec_202612</description></item></channel></rss>
