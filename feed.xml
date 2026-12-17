@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Thu, 17 Dec 2026 08:26:29 +0900</lastBuildDate><item><title>[새 사고] 원주시장애인종합복지관</title><link>https://hackingdoctor365.co.kr/#room-wonju_welfare</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-wonju_welfare</guid><pubDate>Thu, 17 Dec 2026 00:34:28 +0900</pubDate><category>사회복지시설</category><category>확인 중</category><description>원주시장애인종합복지관 서버가 12월 13일 랜섬웨어에 감염돼 전산시스템 운영에 장애가 생겼어요. 복지관은 시스템 복구와 피해 점검을 하고 있고, 개인정보 유출 가능성을 배제할 수 없다고 안내했어요. 실제 유출 여부와 피해 범위는 아직 확인되지 않았어요.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Thu, 17 Dec 2026 11:26:49 +0900</lastBuildDate><item><title>[새 사고] 공주페이</title><link>https://hackingdoctor365.co.kr/#room-gongju_pay</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-gongju_pay</guid><pubDate>Thu, 17 Dec 2026 10:50:08 +0900</pubDate><category>지역화폐·결제</category><category>확인 중</category><description>충남 공주시는 지역화폐 공주페이를 운영하는 대행사 나이스정보통신의 시스템에서 개인정보 유출 의심 정황이 확인돼 긴급 대응에 나섰다고 17일 밝혔어요. 대행사는 12일 AI를 활용한 공격으로 추정되는 비정상 접근을 확인하고 접근 경로를 차단했다고 전해졌어요.
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-gongju_pay</description></item><item><title>[새 사고] 원주시장애인종합복지관</title><link>https://hackingdoctor365.co.kr/#room-wonju_welfare</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-wonju_welfare</guid><pubDate>Thu, 17 Dec 2026 00:34:28 +0900</pubDate><category>사회복지시설</category><category>확인 중</category><description>원주시장애인종합복지관 서버가 12월 13일 랜섬웨어에 감염돼 전산시스템 운영에 장애가 생겼어요. 복지관은 시스템 복구와 피해 점검을 하고 있고, 개인정보 유출 가능성을 배제할 수 없다고 안내했어요. 실제 유출 여부와 피해 범위는 아직 확인되지 않았어요.
 
 모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-wonju_welfare</description></item><item><title>[새 사고] 네슬레코리아</title><link>https://hackingdoctor365.co.kr/#room-nestle_korea</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-nestle_korea</guid><pubDate>Wed, 16 Dec 2026 23:54:00 +0900</pubDate><category>식품·제조</category><category>확인 중</category><description>네슬레코리아가 11월 19일경부터 28일경까지 시스템에 무단 접근이 있었다고 12월 16일 공지했어요. 12월 9일경 알게 됐고 입사지원자 정보 등이 유출됐을 가능성이 있다고 밝혔어요.
 
@@ -149,8 +151,4 @@
 
 해야 할 일: 롯데온을 사칭한 문자·메일의 링크를 누르지 마세요 / 같은 비밀번호를 쓰는 다른 서비스 비밀번호도 바꾸세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-lotteon</description></item><item><title>[새 사고] 코웨이</title><link>https://hackingdoctor365.co.kr/#room-coway</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-coway</guid><pubDate>Thu, 10 Dec 2026 14:44:00 +0900</pubDate><category>렌탈·생활가전</category><category>공식 확인</category><description>코웨이가 판매인이 쓰는 모바일 주문 시스템의 인증 취약점을 노린 외부 공격으로 고객 약 7만 8천 명의 개인정보가 유출됐다고 12월 10일 안내했어요. 회사는 공격 IP를 차단하고 KISA와 개인정보위에 신고했어요.
-
-해야 할 일: 코웨이를 사칭한 렌탈·점검·환불 안내 문자와 전화의 링크는 누르지 마세요 / 주문·렌탈 정보를 아는 척하는 연락에 개인정보를 알려주지 마세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-coway</description></item></channel></rss>
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-lotteon</description></item></channel></rss>
