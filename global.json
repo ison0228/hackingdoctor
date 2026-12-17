@@ -1,8 +1,36 @@
 {
-  "generatedAt": 1797364613509,
-  "lastRunAt": 1797364613509,
-  "runs": 6,
+  "generatedAt": 1797537763550,
+  "lastRunAt": 1797537763550,
+  "runs": 7,
   "incidents": [
+    {
+      "id": "booking-202612",
+      "date": "2026-12-18",
+      "at": "2026-12-18T02:11:00+09:00",
+      "ak": "pub",
+      "ap": "m",
+      "company": "Booking.com",
+      "sector": "Travel",
+      "country": "NL",
+      "what": "Booking.com notified travelers that an unauthorized party may have accessed data they submitted to an unnamed third-party identity verification provider; Booking.com said its own systems were not affected.",
+      "data": "Personal details from ID documents and passports, verification images, identity check results",
+      "scale": "Not disclosed",
+      "status": "confirmed",
+      "sources": [
+        {
+          "n": "NL Times",
+          "u": "https://nltimes.nl/2026/12/17/bookingcom-customers-passport-details-may-exposed-data-breach"
+        },
+        {
+          "n": "French Breaches",
+          "u": "https://frenchbreaches.com/en/alertes/booking-cyberattack-data-leak-id-documents-mxr7eptktwc49a9h3s"
+        },
+        {
+          "n": "Cyber Security News",
+          "u": "https://cybersecuritynews.com/booking-com-third-party-data-breach/"
+        }
+      ]
+    },
     {
       "id": "github-202612",
       "date": "2026-12-11",
@@ -240,6 +268,27 @@
         {
           "n": "Decrypt",
           "u": "https://decrypt.co/382009/coinbase-customer-data-hit-in-analytics-vendor-breach-funds-not-impacted"
+        }
+      ]
+    },
+    {
+      "id": "sonynetwork-202610",
+      "date": "2026-10-27",
+      "company": "Sony Network Communications (So-net)",
+      "sector": "Internet service provider",
+      "country": "JP",
+      "what": "An outside party gained unauthorized access to the So-net member database on October 19, 2026; Sony Network Communications confirmed the leak on October 24 and disclosed it on October 27, resetting about 54,400 email passwords.",
+      "data": "Names, phone numbers, email addresses, user IDs, dates of birth, gender, connection IDs; email passwords for about 54,400 addresses; 16 bank account records",
+      "scale": "About 2.59M customer records (2,141,986 So-net and 443,495 plala members)",
+      "status": "confirmed",
+      "sources": [
+        {
+          "n": "Sony Network Communications",
+          "u": "https://www.sonynetwork.co.jp/corporation/release/2026/v5e5u00000000zwj-att/20261027.pdf"
+        },
+        {
+          "n": "BleepingComputer",
+          "u": "https://bleepingcomputer.com/news/security/sony-isp-subsidiary-data-breach-exposes-25-million-customer-records"
         }
       ]
     },
