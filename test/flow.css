@@ -155,3 +155,5 @@ button.tcomp{font:inherit;border:0;cursor:pointer;text-align:left}
 .tcase .money{font-size:19px;font-weight:900;color:var(--ac);margin-top:2px}
 .tvm .pp{display:inline-flex;align-items:center;gap:3px;color:var(--navy);font-weight:800;margin-left:6px}
 .tcase .same{color:#B42318;font-weight:800}
+
+.top.sm .hlogo{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;margin-right:2px;border-radius:10px;color:inherit}.top.sm .hlogo img{width:26px;height:26px;border-radius:7px;display:block}.top.sm .hlogo:active{background:rgba(255,255,255,.15)}
