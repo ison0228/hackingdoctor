@@ -40,7 +40,7 @@ document.addEventListener('submit',function(e){var f=e.target;if(!f||f.id!=='adm
  sb.auth.signInWithPassword({email:em,password:pw}).then(function(r){if(r.error){var m=String(r.error.message||'');S.admErr=/invalid/i.test(m)?'이메일 또는 비밀번호가 맞지 않아요.':/rate|too many/i.test(m)?'너무 여러 번 시도했어요. 잠시 뒤 다시 해 주세요.':'로그인하지 못했어요. ('+m.slice(0,60)+')';render()}})});
 
 /* ---- 메뉴·라우팅 ---- */
-var MENU=[['현황',[['dash','대시보드']]],['회원',[['mem','회원'],['crep','댓글 관리']]],['사고',[['inc','사고·참여 관리'],['law','법무법인 광고'],['pc','조정 사례'],['collect','수집']]],['시스템',[['notice','공지사항'],['sys','운영 설정'],['legacy','구 관리자 화면']]]];
+var MENU=[['현황',[['dash','대시보드']]],['회원',[['mem','회원'],['crep','댓글 관리']]],['사고',[['inc','사고·참여 관리'],['law','법무법인 광고'],['calc','로펌 수익 계산기'],['pc','조정 사례'],['collect','수집']]],['시스템',[['notice','공지사항'],['sys','운영 설정'],['legacy','구 관리자 화면']]]];
 function tabFromHash(){var h=(location.hash||'').replace(/^#/,'');var ok=MENU.some(function(g){return g[1].some(function(t){return t[0]===h})});return ok?h:'dash'}
 window.addEventListener('hashchange',function(){S.otab=tabFromHash();render()});S.otab=tabFromHash();
 function side(){var nCr=(S.cmRep||[]).length+(S.cmRev||[]).length;
@@ -51,7 +51,7 @@ function topbar(){return '<header class="tb"><a href="/" class="brand" target="_
 function render(){var app=document.getElementById('app');if(!app)return;
  if(!S.uid||!S.sbAdmin){app.innerHTML=admLoginForm();return}
  var pane='';
- switch(S.otab){case 'dash':pane=admDashPane();break;case 'inc':case 'stage':pane=admStagePane();break;case 'law':pane=admLawPane();break;case 'pc':pane=admPcPane();break;case 'collect':pane=admCollectPane();break;case 'crep':pane=admCrepPane();break;case 'mem':pane=admMemPane();break;case 'sys':pane=admSysPane();break;case 'notice':pane=admNoticePane();break;case 'legacy':pane=admLegacyPane();break;default:pane=admDashPane()}
+ switch(S.otab){case 'dash':pane=admDashPane();break;case 'inc':case 'stage':pane=admStagePane();break;case 'law':pane=admLawPane();break;case 'calc':pane=admCalcPane();break;case 'pc':pane=admPcPane();break;case 'collect':pane=admCollectPane();break;case 'crep':pane=admCrepPane();break;case 'mem':pane=admMemPane();break;case 'sys':pane=admSysPane();break;case 'notice':pane=admNoticePane();break;case 'legacy':pane=admLegacyPane();break;default:pane=admDashPane()}
  app.innerHTML=topbar()+'<div class="wrap">'+side()+'<main class="main">'+(S.msg?'<div class="note" style="margin-bottom:10px">'+esc(S.msg)+' <button class="tlink" data-act="msgx">닫기</button></div>':'')+pane+'</main></div>'+memModal()+incModal()+stgDateModal()}
 window.render=render;
 
@@ -159,6 +159,12 @@ function admNoticePane(){if(S.nts===undefined){S.nts=null;noticeLoad()}var l=S.n
  else h+='<div class="row" style="margin-bottom:10px"><button class="btn sm" data-act="ntnew">새 공지 쓰기</button>'+(S.ntErr?'<span class="err">'+esc(S.ntErr)+'</span>':'')+(S.ntMsg?'<span class="muted">'+esc(S.ntMsg)+'</span>':'')+'</div>';
  h+='<div class="card" style="padding:0"><table><thead><tr><th>제목</th><th>상태</th><th>공개일</th><th>수정일</th><th></th></tr></thead><tbody>'+(S.nts===null?'<tr><td colspan="5" class="muted">불러오는 중…</td></tr>':(l.length?l.map(function(x){return '<tr><td>'+(x.pinned?'<span class="tag">고정</span> ':'')+esc(x.title)+'</td><td>'+(x.published?'<span class="tag ok">공개</span>':'<span class="tag">비공개</span>')+'</td><td>'+(x.published_at?admKst(x.published_at):'-')+'</td><td>'+admKst(x.updated_at)+'</td><td><button class="btn sm sec" data-act="ntedit" data-id="'+x.id+'">수정</button></td></tr>'}).join(''):'<tr><td colspan="5" class="muted">공지가 없어요.</td></tr>'))+'</tbody></table></div>';
  return h}
+function admCalcPane(){var u='https://hackingdoctor365.co.kr/lawfirm/calculator/',pw='1234',txt='해킹닥터365 로펌 피해구제 수익구조 계산기(집단분쟁조정·민사 공동소송 비교)\n'+u+'\n비밀번호: '+pw+'\n※ 내부 사업성 검토용 추정치이며 소송 결과·비용 회수를 보장하지 않습니다.';
+ return '<h2>로펌 수익 계산기</h2><div class="muted" style="margin-bottom:10px;line-height:1.7">법무법인 제안 때 보내는 외부 공유 페이지예요(v4.0 · 2026-12-15 기준). 로그인 없이 열리고 비밀번호만 걸려 있어요. 검색엔진 수집은 막아 두었어요. 계산 결과는 내부 사업성 검토용 추정치라 보낼 때 그 점을 함께 알려 주세요.</div>'
+ +'<div class="card"><div style="display:grid;gap:8px"><div><span class="muted" style="font-size:12px">공유 주소</span><br><b style="word-break:break-all">'+u+'</b></div><div><span class="muted" style="font-size:12px">비밀번호</span><br><b style="letter-spacing:.2em">'+pw+'</b></div></div>'
+ +'<div class="row" style="margin-top:14px;gap:8px;flex-wrap:wrap"><button class="btn" data-act="calccopy" data-v="url">링크 복사</button><button class="btn sec" data-act="calccopy" data-v="msg">링크+비밀번호 안내문 복사</button><a class="btn sec" href="'+u+'" target="_blank" rel="noopener">계산기 열기 ↗</a></div>'
+ +'<textarea id="calcmsg" readonly style="width:100%;margin-top:12px;min-height:110px;font:inherit;font-size:13px;padding:10px;border:1px solid #E6EDEF;border-radius:8px;background:#F7FAFB">'+esc(txt)+'</textarea>'
+ +'<div class="muted" style="margin-top:10px;font-size:12px;line-height:1.7">비밀번호를 바꾸려면 <b>/lawfirm/calculator/index.html</b>의 비밀번호 해시와 이 화면의 안내문을 함께 바꿔야 해요. 비밀번호는 페이지 열람만 막는 용도이고 자료 자체의 보안 수단은 아니에요.</div></div>'}
 function admLegacyPane(){return '<h2>구 관리자 화면</h2><div class="card"><div class="muted" style="line-height:1.8">2026-12-10까지 쓰던 관리자 화면을 <b>/admin-legacy/</b>에 그대로 보존했어요(기능 추가 없음, 참고용). 로그인은 같은 운영자 계정으로 돼요. 방패 점수·평가 기준·모임방·접수 큐·사이트 문서 같은 옛 기능은 거기서 볼 수 있어요.</div><div class="row" style="margin-top:12px"><a class="btn" href="/admin-legacy/" target="_blank" rel="noopener">구 관리자 화면 열기 ↗</a></div></div>'}
 
 /* ---- 공통 클릭 ---- */
@@ -229,6 +235,7 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
  if(a==='banpg'){e.stopImmediatePropagation();S.banPg=(S.banPg||0)+Number(t.getAttribute('data-v')||0);render();return}
  if(a==='collectgo'){e.stopImmediatePropagation();if(!sb||S.collectBusy)return;if(!confirm('지금 수집을 요청할까요? 늦어도 다음 37분에 시작돼요.'))return;S.collectBusy=true;render();sb.rpc('collect_request').then(function(r){S.collectBusy=false;if(r.error){S.msg='요청하지 못했어요: '+String(r.error.message||'')}else{var d=r.data||{};S.msg=d.dup?'이미 요청이 대기 중이에요.':'수집을 요청했어요. 15분 안에 시작돼요.'}collectLoad()});return}
  if(a==='collectref'){e.stopImmediatePropagation();fetch('/data.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){S.inc=(d&&d.incidents)||S.inc;S.gen=d&&d.generatedAt||S.gen;collectLoad()}).catch(function(){collectLoad()});return}
+ if(a==='calccopy'){e.stopImmediatePropagation();var v=t.getAttribute('data-v'),ta=document.getElementById('calcmsg'),u='https://hackingdoctor365.co.kr/lawfirm/calculator/',txt=v==='url'?u:(ta?ta.value:u);var done=function(){S.msg=v==='url'?'링크를 복사했어요.':'링크와 비밀번호 안내문을 복사했어요.';render()},fail=function(){if(ta){ta.focus();ta.select()}S.msg='자동 복사가 안 돼요. 아래 상자의 글을 직접 복사해 주세요.';render()};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,fail)}else{fail()}return}
  if(a==='msgx'){e.stopImmediatePropagation();S.msg='';render();return}
  if(a==='memone'){S.memOne={uid:t.getAttribute('data-uid'),row:null};S.memOpen=null;if(sb)sb.rpc('admin_member_one2',{p_uid:S.memOne.uid}).then(function(r){if(!S.memOne)return;S.memOne.row=r.error?null:((r.data||[])[0]||null);S.memOne.err=r.error?String(r.error.message||''):'';render()});return}
  if(a==='memoneX'){e.stopImmediatePropagation();S.memOne=null;render();return}
