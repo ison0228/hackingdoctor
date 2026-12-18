@@ -65,7 +65,7 @@ function collectCard(){if(S.collect===undefined){S.collect=null;collectLoad()}va
  return h}
 function admDashPane(){var d=S.dash||{},today=new Date(Date.now()+9*3600000).toISOString().slice(0,10),newToday=S.inc.filter(function(i){return String(i.date||'')===today}).length;
  var h='<h2>대시보드</h2><div class="kgrid">'+kpi('회원',d.members==null?'…':admNum(d.members)+'명','','mem')+kpi('참여 신청',(d.apps==null?'…':admNum(d.apps))+'명','사고 '+(d.incs==null?'…':d.incs)+'건','inc')+kpi('댓글 처리 대기',((S.cmRev||[]).length+(S.cmRep||[]).length)+'건','자동 보류 '+(S.cmRev||[]).length+' · 신고 '+(S.cmRep||[]).length,'crep')+kpi('오늘 알려진 사고',newToday+'건','전체 '+S.inc.length+'건 · 데이터 '+(S.gen?admKstT(S.gen):'-'),'inc')+kpi('운영 설정',S.cfg?'성립 '+S.cfg.group_min+'명':'…',S.cfg?'마감 '+S.cfg.deadline_days+'일 · 자동 숨김 '+S.cfg.report_hide_n+'명':'','sys')+'</div>';
- h+='<div class="row"><a class="btn sm" href="#collect">수집 현황·지금 수집하기 ›</a><a class="btn sm sec" href="/#/feed" target="_blank" rel="noopener">공개 화면 ↗</a><a class="btn sm sec" href="#legacy">구 관리자 화면</a></div>';
+ h+='<div class="row"><a class="btn sm" href="#collect">수집 현황·지금 수집하기 ›</a><a class="btn sm sec" href="/" target="_blank" rel="noopener">공개 화면 ↗</a><a class="btn sm sec" href="#legacy">구 관리자 화면</a></div>';
  return h}
 /* ---------- 수집 (자동 수집 설정·실행 기록·지금 수집하기) ---------- */
 var SCHED=[

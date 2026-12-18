@@ -32,7 +32,7 @@ self.addEventListener('push',function(e){
           return pshow(m.kind==='reached'?m.n+' 모임에 50명이 모였어요':m.n+' 모임 소식이 있어요'+(mine.length>1?' 외 '+(mine.length-1)+'건':''),body,'#/applied/'+encodeURIComponent(m.id),'hd-stage')}
         if(ts&&ts.newInc===false)return pquiet(); /* 새 화면에서 '사고 발생' 알림을 끈 기기 */
         { /* 새 화면만 쓰므로 모든 새 사고를 알린다(구 화면 거래처 필터는 쓰지 않음) */ var one2=items.length===1; if(!items.length)return pquiet();
-          return pshow(one2?'새 해킹 사고: '+items[0].n:'새 해킹 사고 '+items.length+'건',(one2?'':items.slice(0,3).map(function(i){return i.n}).join(', ')+' · ')+'눌러서 유출 항목과 과거 유사 조정 사례를 확인하세요',one2?'#/inc/'+encodeURIComponent(items[0].id):'#/feed')}
+          return pshow(one2?'새 해킹 사고: '+items[0].n:'새 해킹 사고 '+items.length+'건',(one2?'':items.slice(0,3).map(function(i){return i.n}).join(', ')+' · ')+'눌러서 유출 항목과 과거 유사 조정 사례를 확인하세요',one2?'#/inc/'+encodeURIComponent(items[0].id):'#/')}
         return legacyNew(r,items)})}
     return legacyNew(r,p.items||[]);
     function legacyNew(r,items){

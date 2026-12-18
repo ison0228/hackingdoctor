@@ -43,7 +43,7 @@ function doShareKakao(i){var url=shareUrl(i),lk={mobileWebUrl:url,webUrl:url};
   if(Object.keys(social).length)pay.social=social;
   try{K.Share.sendDefault(pay)}catch(e){doShare(i)}})}
 var CHEV='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
-var ROUTES={main:'#/',feed:'#/feed',list:'#/list',inc:'#/inc/',applied:'#/applied',appliedOne:'#/applied/',notice:'#/notice',sw:'#/_switch',menu:'#/menu',me:'#/me',doc:'#/doc/',notices:'#/notices',noticeOne:'#/notices/',muted:'#/muted',nset:'#/notice/settings'};
+var ROUTES={main:'#/',feed:'#/',list:'#/list',inc:'#/inc/',applied:'#/applied',appliedOne:'#/applied/',notice:'#/notice',sw:'#/_switch',menu:'#/menu',me:'#/me',doc:'#/doc/',notices:'#/notices',noticeOne:'#/notices/',muted:'#/muted',nset:'#/notice/settings'};
 var STAGES=['접수','모임 성립','조정 신청','조정 진행','조정 결과'];
 var DIS='개인정보 분쟁조정 사례집에 실린 과거 사례예요. 이 사고의 결과나 보상액을 뜻하지 않고, 법률 판단이 아니에요.';
 /* 적법 구조 개편(2026-12-15): 상시 고지(A)·하단 면책(E). 문구는 법무 확정 전 임시 */
@@ -537,7 +537,8 @@ function view(p){srv.sync();try{muteRepo.sync()}catch(x){}try{pickResume()}catch
  /* 미리보기(2026-12-16): #/inc/<id>?demo=50 → 50명 충족 상태로 법무법인 광고 카드만 열어 봄(실제 집계·단계는 바꾸지 않음) */
  T.demo50=/[?&]demo=50\b/.test(location.hash);if(id&&id.indexOf('?')>=0)id=id.slice(0,id.indexOf('?'));
  if(!r||r==='main'||r==='feed')setTimeout(countUp,0);
- if(r===''){location.replace(ROUTES.feed);return ''} /* 로그인 전에도 홈(피드)으로. 옛 랜딩(T1)은 #/intro */
+ /* 홈 = 주소 없는 루트(/). '#/'·'#/feed'(옛 주소·푸시·즐겨찾기)로 들어와도 피드를 그리고 주소창의 해시는 지운다(2026-12-18) */
+ if(r===''||r==='feed'){if(location.hash){try{history.replaceState(null,'',location.pathname+location.search)}catch(x){}}r='feed'}
  if(r==='intro')return vMain();
  if(r==='_switch')return vSwitch();
  if(r==='menu')return vMenuT()+(!T.pickOpen&&pickShouldShow()?pickSheet():'');
