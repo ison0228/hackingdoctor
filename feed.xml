@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Sat, 19 Dec 2026 09:27:03 +0900</lastBuildDate><item><title>[새 사고] 해줌·쿠루</title><link>https://hackingdoctor365.co.kr/#room-haezoom_kuru</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-haezoom_kuru</guid><pubDate>Sat, 19 Dec 2026 01:37:00 +0900</pubDate><category>에너지·전력중개</category><category>확인 중</category><description>재생에너지·전력중개 기업 해줌과 자회사 쿠루에서 해킹으로 일부 개인·사업자 고객 정보가 유출됐다고 12월 19일 보도됐어요. 회사는 12월 4일 사고를 인지해 비정상 접근을 차단하고 관계 기관에 신고했으며, 피해 범위를 조사 중이라고 밝혔어요.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Sat, 19 Dec 2026 12:27:03 +0900</lastBuildDate><item><title>[새 사고] 서울대 텝스관리위원회 (텝스)</title><link>https://hackingdoctor365.co.kr/#room-teps_snu</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-teps_snu</guid><pubDate>Sat, 19 Dec 2026 11:54:07 +0900</pubDate><category>교육·시험</category><category>확인 중</category><description>서울대 텝스관리위원회가 텝스(TEPS) 홈페이지 회원 개인정보가 외부의 비정상적 접근과 공격으로 유출됐다고 19일 블로그로 알렸어요. 위원회는 유출 시점을 14일 0시 17분부터 16일 오전 10시 30분까지로 밝혔고, 17일 오후 3시께 인지했다고 해요. 유출 규모는 공개되지 않았어요.
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-teps_snu</description></item><item><title>[새 사고] 한컴위드</title><link>https://hackingdoctor365.co.kr/#room-hancomwith</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-hancomwith</guid><pubDate>Sat, 19 Dec 2026 11:15:00 +0900</pubDate><category>정보보안</category><category>확인 중</category><description>한컴위드가 외부 해킹으로 미사용 이메일 백업 서버와 홈페이지 서버에 있던 개인정보가 유출됐다고 고객에게 안내했어요. 이메일 백업 서버는 처음 831건으로 파악했다가 추가 조사에서 2만 5,903건으로 늘었어요. 회사는 18일 오후 고객에게 개별 통지를 보냈다고 해요.
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-hancomwith</description></item><item><title>[새 사고] 해줌·쿠루</title><link>https://hackingdoctor365.co.kr/#room-haezoom_kuru</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-haezoom_kuru</guid><pubDate>Sat, 19 Dec 2026 01:37:00 +0900</pubDate><category>에너지·전력중개</category><category>확인 중</category><description>재생에너지·전력중개 기업 해줌과 자회사 쿠루에서 해킹으로 일부 개인·사업자 고객 정보가 유출됐다고 12월 19일 보도됐어요. 회사는 12월 4일 사고를 인지해 비정상 접근을 차단하고 관계 기관에 신고했으며, 피해 범위를 조사 중이라고 밝혔어요.
 
 해야 할 일: 해줌·쿠루나 거래처·공공기관을 사칭한 출처 불분명한 연락의 링크는 누르지 마세요 / 같은 비밀번호를 쓰는 다른 서비스 비밀번호도 바꾸세요
 
@@ -125,12 +129,4 @@
 
 해야 할 일: 법무부·출입국 당국을 사칭한 메일·문자의 링크와 첨부파일을 열지 마세요 / K-ETA 신청 정보로 다른 사이트 계정이 위험해질 수 있으니, 같은 비밀번호를 쓰는 곳은 바꾸세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-moj_keta</description></item><item><title>[새 사고] 엠로 (엠로클라우드)</title><link>https://hackingdoctor365.co.kr/#room-emro_cloud</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-emro_cloud</guid><pubDate>Mon, 14 Dec 2026 18:41:00 +0900</pubDate><category>IT·클라우드</category><category>확인 중</category><description>공급망 관리 서비스 엠로클라우드의 운영 포털에 12월 8일 외부에서 악의적으로 가입한 계정의 접근 이력이 확인돼 차단했어요. 회사는 12월 9일 유출 가능성을 안내하는 공지를 올렸다가 내렸고, 12월 10일 낮부터 14일 오전까지 서비스를 전면 중단했다고 12월 14일 보도됐어요. 실제 유출 범위는 조사 중이에요.
-
-해야 할 일: 사칭 메일·문자의 링크와 첨부파일을 열지 마세요 / 이번 사고는 유출 정황 단계예요. 조사 결과에 따라 달라질 수 있어요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-emro_cloud</description></item><item><title>[새 사고] 한미사이언스</title><link>https://hackingdoctor365.co.kr/#room-hanmi_science</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-hanmi_science</guid><pubDate>Mon, 14 Dec 2026 16:45:50 +0900</pubDate><category>제약·지주</category><category>확인 중</category><description>한미사이언스가 12월 10일 새벽 외부 비인가자가 시스템에 무단 접근해 개인정보가 담긴 문서가 유출됐다고 12월 14일 사고문으로 알렸다고 보도됐어요. 회사는 12월 11일 인지해 공격 IP와 불법 로그인을 차단하고 관계기관에 신고했어요. 규모와 개인별 항목은 확인 중이에요.
-
-해야 할 일: 한미사이언스를 사칭한 문자·전화·링크에 주의하세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-hanmi_science</description></item></channel></rss>
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-moj_keta</description></item></channel></rss>
