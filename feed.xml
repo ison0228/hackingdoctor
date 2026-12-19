@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Sat, 19 Dec 2026 13:26:41 +0900</lastBuildDate><item><title>[새 사고] 농협몰</title><link>https://hackingdoctor365.co.kr/#room-nhmall</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-nhmall</guid><pubDate>Sat, 19 Dec 2026 13:05:00 +0900</pubDate><category>유통(온라인 쇼핑)</category><category>확인 중</category><description>농협경제지주가 운영하는 온라인 쇼핑몰 농협몰(NH싱씽몰)에서 외부의 불법적인 시스템 접근으로 일부 고객의 개인정보가 유출된 사실이 확인됐다고 보도됐어요. 회사는 15일 홈페이지에 유출 사실과 사과문을 게시했고, KISA와 개인정보보호위원회에 신고했다고 밝혔어요. 유출 가능 항목에는 카드번호와 계좌번호 등이 포함돼 있어요.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Sat, 19 Dec 2026 22:27:24 +0900</lastBuildDate><item><title>[새 사고] 교보문고 학술논문 학회 홈페이지 서비스</title><link>https://hackingdoctor365.co.kr/#room-kyobo_academic</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-kyobo_academic</guid><pubDate>Sat, 19 Dec 2026 15:34:00 +0900</pubDate><category>학술·교육 서비스</category><category>확인 중</category><description>교보문고 학술논문 서비스가 운영하는 학회 홈페이지 시스템의 회원 DB에 비인가 접근이 있었다고 12월 19일 학회 홈페이지 공지로 알려졌어요. 보도에 따르면 12월 9일 탐지했고 16일 유출을 확인했어요. 학회 34곳 등 최소 42곳 기관의 회원이 영향을 받은 것으로 1차 확인됐어요.
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-kyobo_academic</description></item><item><title>[새 사고] 농협몰</title><link>https://hackingdoctor365.co.kr/#room-nhmall</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-nhmall</guid><pubDate>Sat, 19 Dec 2026 13:05:00 +0900</pubDate><category>유통(온라인 쇼핑)</category><category>확인 중</category><description>농협경제지주가 운영하는 온라인 쇼핑몰 농협몰(NH싱씽몰)에서 외부의 불법적인 시스템 접근으로 일부 고객의 개인정보가 유출된 사실이 확인됐다고 보도됐어요. 회사는 15일 홈페이지에 유출 사실과 사과문을 게시했고, KISA와 개인정보보호위원회에 신고했다고 밝혔어요. 유출 가능 항목에는 카드번호와 계좌번호 등이 포함돼 있어요.
 
 해야 할 일: 농협몰을 사칭한 문자·이메일의 링크를 누르지 말고, 같은 비밀번호를 쓰는 다른 사이트의 비밀번호도 바꾸세요
 
@@ -125,8 +127,4 @@
 
 해야 할 일: 한미약품을 사칭한 문자·전화·링크에 주의하세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-hanmi_pharm</description></item><item><title>[새 사고] 온라인팜</title><link>https://hackingdoctor365.co.kr/#room-onlinepharm</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-onlinepharm</guid><pubDate>Mon, 14 Dec 2026 20:10:00 +0900</pubDate><category>의약품·유통</category><category>확인 중</category><description>한미약품그룹 계열사 온라인팜이 운영하는 약국 전용 온라인몰 HMP몰에서 개인정보 유출 가능성이 있다고 12월 14일 공지했다고 보도됐어요. 한미약품·한미사이언스 사고와 같은 날 알려졌고, 실제 유출 여부와 범위는 확인 중이에요.
-
-해야 할 일: 온라인팜·한미약품을 사칭한 문자·메일의 링크와 요구에 응하지 마세요 / HMP몰과 같은 비밀번호를 쓰는 다른 서비스의 비밀번호를 바꾸세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-onlinepharm</description></item></channel></rss>
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-hanmi_pharm</description></item></channel></rss>
