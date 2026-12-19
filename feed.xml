@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Sat, 19 Dec 2026 08:27:08 +0900</lastBuildDate><item><title>[새 사고] 해줌·쿠루</title><link>https://hackingdoctor365.co.kr/#room-haezoom_kuru</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-haezoom_kuru</guid><pubDate>Sat, 19 Dec 2026 01:37:00 +0900</pubDate><category>에너지·전력중개</category><category>확인 중</category><description>재생에너지·전력중개 기업 해줌과 자회사 쿠루에서 해킹으로 일부 개인·사업자 고객 정보가 유출됐다고 12월 19일 보도됐어요. 회사는 12월 4일 사고를 인지해 비정상 접근을 차단하고 관계 기관에 신고했으며, 피해 범위를 조사 중이라고 밝혔어요.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Sat, 19 Dec 2026 09:27:03 +0900</lastBuildDate><item><title>[새 사고] 해줌·쿠루</title><link>https://hackingdoctor365.co.kr/#room-haezoom_kuru</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-haezoom_kuru</guid><pubDate>Sat, 19 Dec 2026 01:37:00 +0900</pubDate><category>에너지·전력중개</category><category>확인 중</category><description>재생에너지·전력중개 기업 해줌과 자회사 쿠루에서 해킹으로 일부 개인·사업자 고객 정보가 유출됐다고 12월 19일 보도됐어요. 회사는 12월 4일 사고를 인지해 비정상 접근을 차단하고 관계 기관에 신고했으며, 피해 범위를 조사 중이라고 밝혔어요.
 
 해야 할 일: 해줌·쿠루나 거래처·공공기관을 사칭한 출처 불분명한 연락의 링크는 누르지 마세요 / 같은 비밀번호를 쓰는 다른 서비스 비밀번호도 바꾸세요
 
@@ -9,7 +9,9 @@
 
 해야 할 일: 병원을 사칭한 문자·전화의 링크는 누르지 마세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-myongji_hospital</description></item><item><title>[새 사고] 웹젠 (뮤 모나크)</title><link>https://hackingdoctor365.co.kr/#room-webzen_mu_monarch</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-webzen_mu_monarch</guid><pubDate>Sat, 19 Dec 2026 00:00:00 +0900</pubDate><category>게임</category><category>확인 중</category><description>웹젠이 서비스하는 게임 뮤 모나크의 운영 관리 서버에서 외부 불법 접근이 의심되는 정황이 확인돼 일부 이용자에게 유출 가능성을 안내했다고 12월 19일 보도됐어요. 실제 유출 여부와 범위는 조사 중이라고 해요.
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-myongji_hospital</description></item><item><title>[새 사고] 한국수자원공사</title><link>https://hackingdoctor365.co.kr/#room-kwater</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-kwater</guid><pubDate>Sat, 19 Dec 2026 00:00:00 +0900</pubDate><category>공공기관</category><category>확인 중</category><description>한국수자원공사가 전자조달·지방상수도·인사 3개 전산시스템에서 고객과 직원 정보가 유출된 사실을 확인했다고 12월 19일 보도됐어요. 12월 16일부터 유출을 확인했고 외부 IP 접속 차단과 긴급 보안조치를 했다고 해요.
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-kwater</description></item><item><title>[새 사고] 웹젠 (뮤 모나크)</title><link>https://hackingdoctor365.co.kr/#room-webzen_mu_monarch</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-webzen_mu_monarch</guid><pubDate>Sat, 19 Dec 2026 00:00:00 +0900</pubDate><category>게임</category><category>확인 중</category><description>웹젠이 서비스하는 게임 뮤 모나크의 운영 관리 서버에서 외부 불법 접근이 의심되는 정황이 확인돼 일부 이용자에게 유출 가능성을 안내했다고 12월 19일 보도됐어요. 실제 유출 여부와 범위는 조사 중이라고 해요.
 
 모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-webzen_mu_monarch</description></item><item><title>[새 사고] 경희대학교</title><link>https://hackingdoctor365.co.kr/#room-khu_univ</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-khu_univ</guid><pubDate>Fri, 18 Dec 2026 20:05:00 +0900</pubDate><category>교육</category><category>확인 중</category><description>경희대학교가 12월 11일 외부 비인가자가 포털과 학사·행정 시스템에 비정상적으로 접근했고, 15일 오후 5시 개인정보 유출 정황을 확인했다고 18일 공지했어요. 재학생·졸업생·교직원·외국인 유학생이 대상에 포함됐다고 보도됐고, 정확한 인원과 범위는 조사 중이에요.
 
@@ -131,6 +133,4 @@
 
 해야 할 일: 한미사이언스를 사칭한 문자·전화·링크에 주의하세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-hanmi_science</description></item><item><title>[새 사고] 다올투자증권</title><link>https://hackingdoctor365.co.kr/#room-daol_sec</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-daol_sec</guid><pubDate>Mon, 14 Dec 2026 11:40:10 +0900</pubDate><category>금융·증권</category><category>확인 중</category><description>다올투자증권 홈페이지에서 해킹 시도가 감지돼 12월 13일부터 홈페이지 서비스가 중단됐어요. 회사는 고객정보 유출과 자산 피해는 없다고 밝혔어요.
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-daol_sec</description></item></channel></rss>
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-hanmi_science</description></item></channel></rss>
