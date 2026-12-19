@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Sat, 19 Dec 2026 12:27:03 +0900</lastBuildDate><item><title>[새 사고] 서울대 텝스관리위원회 (텝스)</title><link>https://hackingdoctor365.co.kr/#room-teps_snu</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-teps_snu</guid><pubDate>Sat, 19 Dec 2026 11:54:07 +0900</pubDate><category>교육·시험</category><category>확인 중</category><description>서울대 텝스관리위원회가 텝스(TEPS) 홈페이지 회원 개인정보가 외부의 비정상적 접근과 공격으로 유출됐다고 19일 블로그로 알렸어요. 위원회는 유출 시점을 14일 0시 17분부터 16일 오전 10시 30분까지로 밝혔고, 17일 오후 3시께 인지했다고 해요. 유출 규모는 공개되지 않았어요.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Sat, 19 Dec 2026 13:26:41 +0900</lastBuildDate><item><title>[새 사고] 농협몰</title><link>https://hackingdoctor365.co.kr/#room-nhmall</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-nhmall</guid><pubDate>Sat, 19 Dec 2026 13:05:00 +0900</pubDate><category>유통(온라인 쇼핑)</category><category>확인 중</category><description>농협경제지주가 운영하는 온라인 쇼핑몰 농협몰(NH싱씽몰)에서 외부의 불법적인 시스템 접근으로 일부 고객의 개인정보가 유출된 사실이 확인됐다고 보도됐어요. 회사는 15일 홈페이지에 유출 사실과 사과문을 게시했고, KISA와 개인정보보호위원회에 신고했다고 밝혔어요. 유출 가능 항목에는 카드번호와 계좌번호 등이 포함돼 있어요.
+
+해야 할 일: 농협몰을 사칭한 문자·이메일의 링크를 누르지 말고, 같은 비밀번호를 쓰는 다른 사이트의 비밀번호도 바꾸세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-nhmall</description></item><item><title>[새 사고] 서울대 텝스관리위원회 (텝스)</title><link>https://hackingdoctor365.co.kr/#room-teps_snu</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-teps_snu</guid><pubDate>Sat, 19 Dec 2026 11:54:07 +0900</pubDate><category>교육·시험</category><category>확인 중</category><description>서울대 텝스관리위원회가 텝스(TEPS) 홈페이지 회원 개인정보가 외부의 비정상적 접근과 공격으로 유출됐다고 19일 블로그로 알렸어요. 위원회는 유출 시점을 14일 0시 17분부터 16일 오전 10시 30분까지로 밝혔고, 17일 오후 3시께 인지했다고 해요. 유출 규모는 공개되지 않았어요.
 
 모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-teps_snu</description></item><item><title>[새 사고] 한컴위드</title><link>https://hackingdoctor365.co.kr/#room-hancomwith</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-hancomwith</guid><pubDate>Sat, 19 Dec 2026 11:15:00 +0900</pubDate><category>정보보안</category><category>확인 중</category><description>한컴위드가 외부 해킹으로 미사용 이메일 백업 서버와 홈페이지 서버에 있던 개인정보가 유출됐다고 고객에게 안내했어요. 이메일 백업 서버는 처음 831건으로 파악했다가 추가 조사에서 2만 5,903건으로 늘었어요. 회사는 18일 오후 고객에게 개별 통지를 보냈다고 해요.
 
@@ -125,8 +129,4 @@
 
 해야 할 일: 온라인팜·한미약품을 사칭한 문자·메일의 링크와 요구에 응하지 마세요 / HMP몰과 같은 비밀번호를 쓰는 다른 서비스의 비밀번호를 바꾸세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-onlinepharm</description></item><item><title>[새 사고] 법무부</title><link>https://hackingdoctor365.co.kr/#room-moj_keta</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-moj_keta</guid><pubDate>Mon, 14 Dec 2026 19:57:06 +0900</pubDate><category>공공·출입국</category><category>확인 중</category><description>법무부가 12월 13일 오후 3시 50분께 K-ETA(전자여행허가) 홈페이지의 보안 취약점을 악용한 공격을 확인했다고 14일 밝혔어요. 외국인 신청자 약 1만 2,000명의 신청 정보가 유출된 것으로 추정되며, 비자포털과 하이코리아에서도 같은 유형의 공격이 확인돼 유출 여부를 살펴보고 있어요.
-
-해야 할 일: 법무부·출입국 당국을 사칭한 메일·문자의 링크와 첨부파일을 열지 마세요 / K-ETA 신청 정보로 다른 사이트 계정이 위험해질 수 있으니, 같은 비밀번호를 쓰는 곳은 바꾸세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-moj_keta</description></item></channel></rss>
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-onlinepharm</description></item></channel></rss>
