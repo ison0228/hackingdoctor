@@ -1,8 +1,36 @@
 {
-  "generatedAt": 1797537763550,
-  "lastRunAt": 1797537763550,
-  "runs": 7,
+  "generatedAt": 1797796609186,
+  "lastRunAt": 1797796609186,
+  "runs": 8,
   "incidents": [
+    {
+      "id": "coinbase-202612",
+      "date": "2026-12-19",
+      "at": "2026-12-19T02:52:00+09:00",
+      "ak": "pub",
+      "ap": "m",
+      "company": "Coinbase",
+      "sector": "Crypto exchange",
+      "country": "US",
+      "what": "Coinbase said a security breach at its identity verification vendor AU10TIX exposed data of some Coinbase customers and ended the partnership; Coinbase said its own systems and customer funds were not affected and that affected users were notified directly.",
+      "data": "Identity verification (KYC) data; Coinbase said no SSNs, banking or payment data, or login credentials were accessed",
+      "scale": "Not disclosed",
+      "status": "confirmed",
+      "sources": [
+        {
+          "n": "Coinbase Support (X)",
+          "u": "https://x.com/CoinbaseSupport/status/2133959752283492512"
+        },
+        {
+          "n": "Decrypt via Yahoo Finance",
+          "u": "https://finance.yahoo.com/markets/crypto/articles/coinbase-drops-identity-verification-provider-175203087.html"
+        },
+        {
+          "n": "French Breaches",
+          "u": "https://frenchbreaches.com/en/blog/coinbase-au10tix-hack-kyc-data-breach"
+        }
+      ]
+    },
     {
       "id": "booking-202612",
       "date": "2026-12-18",
@@ -85,18 +113,22 @@
       "company": "1Password",
       "sector": "Password manager",
       "country": "CA",
-      "what": "An attacker hijacked an employee's corporate GitHub account, pushed malicious code to 1Password back-end services and copied some customer account records; vaults and their keys were not affected.",
-      "data": "Names, emails, account IDs, public keys, invitation and recovery link tokens",
-      "scale": "Not disclosed; a small number of users notified",
+      "what": "An attacker posing as a recruiter tricked a 1Password developer into running malicious code, stole a GitHub token and pushed a tainted release to a production back-end service, which copied account records from the US (1Password.com) environment; encrypted vaults were not taken.",
+      "data": "Names, emails, account and user IDs, SRP verifiers and public keys, invitation and recovery tokens, account metadata, private source code",
+      "scale": "Not disclosed; a subset of US-environment users notified",
       "status": "confirmed",
       "sources": [
         {
-          "n": "BleepingComputer",
-          "u": "https://www.bleepingcomputer.com/news/security/1password-customer-data-stolen-after-employee-github-account-breach/"
+          "n": "1Password (root cause report)",
+          "u": "https://1password.com/blog/security-incident-root-cause-remediation-nov-2026"
         },
         {
-          "n": "SiliconANGLE",
-          "u": "https://siliconangle.com/2026/11/25/attacker-used-1password-employees-GitHub-account-to-copy-customer-records/"
+          "n": "BleepingComputer",
+          "u": "https://www.bleepingcomputer.com/news/security/1password-links-november-security-breach-to-fake-job-interview/"
+        },
+        {
+          "n": "BleepingComputer (initial report)",
+          "u": "https://www.bleepingcomputer.com/news/security/1password-customer-data-stolen-after-employee-github-account-breach/"
         }
       ],
       "at": "2026-11-26T06:33:00+09:00",
