@@ -222,9 +222,9 @@ function itemCat(s){var G=(window.HDEstimate&&HDEstimate.GEN)||[];for(var g=0;g<
 function sameItem(i,x){var mine=leakedItems(i).map(function(k){return k.t}),s=String(x||'').trim(),cs=itemCat(s);
  for(var a=0;a<mine.length;a++){var m=String(mine[a]||'').trim();if(!m)continue;var cm=itemCat(m);if(cs>=0||cm>=0){if(cs===cm)return true}else if(m===s||m.indexOf(s)>=0||s.indexOf(m)>=0)return true}return false}
 function casesBox(i,es){var cs=es.basis||[];if(!cs.length)return '';var k='b:'+i.id;
- return '<details class="tbasis tcases" data-k="'+esc(k)+'"'+(T.fold&&T.fold[k]?' open':'')+'><summary><span>비슷한 사례 '+cs.length+'건 기준</span><span class="chev">'+CHEV+'</span></summary><div class="muted" style="font-size:12.5px;margin:6px 0 8px">'+esc(dname(i))+' 사고와 유출 항목이 비슷한 개인정보 분쟁조정 사례예요(사례집 기준).</div>'
+ return '<details class="tbasis tcases" data-k="'+esc(k)+'"'+(T.fold&&T.fold[k]?' open':'')+'><summary><span>비슷한 사례 '+cs.length+'건 기준</span><span class="chev">'+CHEV+'</span></summary>'
  +cs.map(function(c){var li=(c.leakedItems||[]);return '<div class="tcase"><div><b>'+esc(String(c.org||'').replace(/\(사례집 익명\)/,'').trim())+'</b> <span class="tag">'+esc(String(c.year||''))+'</span>'+(c.affected?' <span class="muted" style="font-size:12px">'+esc(String(c.affected))+'명</span>':'')+'</div><div class="muted">유출 '+li.map(function(x){return sameItem(i,x)?'<b class="same">'+esc(x)+'</b>':esc(x)}).join('·')+'</div><div class="money">조정안 1인당 '+esc(E.manwon(Number(c.compensationPerPerson)))+'</div></div>'}).join('')
- +'<div class="tdis" style="margin-top:10px">'+DIS+' 출처: 개인정보 분쟁조정위원회 분쟁조정 사례집(2022~2025).</div></details>'}
+ +'</details>'}
 function stageIdx(a){var p=T.pub&&T.pub[a.incidentId];return Math.max(0,STAGES.indexOf((p&&p.stage)||a.status))}
 function bar(title,back){var n=notificationRepo.unread();
  return '<div class="top sm"><a class="ib" href="'+(back||ROUTES.feed)+'" data-a="back" aria-label="뒤로">‹</a><a class="hlogo" href="'+ROUTES.main+'" data-a="logo" data-h="'+ROUTES.main+'" aria-label="해킹닥터 홈"><img src="/icon.svg?v=2" alt="" width="26" height="26" onerror="this.remove()"></a><b style="font-size:17px;flex:1">'+title+'</b><a class="hbell" href="'+ROUTES.notice+'" aria-label="알림">'+BELL+(n?'<em>'+(n>9?'9+':n)+'</em>':'')+'</a><a class="ib" href="'+ROUTES.menu+'" aria-label="마이페이지">☰</a></div>'}
