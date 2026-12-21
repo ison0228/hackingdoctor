@@ -232,3 +232,8 @@
 - 사고 목록 "10건 더 보기" 버튼 제거 → 바닥 근처에서 자동으로 20건씩 이어 붙임(`.tmoresent` + IntersectionObserver, afterRender).
 - 일괄 참여(사고 목록): `☑ 여러 건 한 번에 참여` → 카드가 체크 카드(`bulkCard`)로 바뀜. 선택 가능 = 유출 항목 확인됨·모임 중 아님·미참여(`bulkOk`). 하단 바 `bulkBar` → `bulkSheet`(선택 목록·본인/법정대리인 1회 선택·알림 동의) → `applicationRepo.add`를 순차 호출(서버는 건별 insert, RLS 42501이면 본인확인 안내). 완료 후 `#/applied`로 이동. 로그인(또는 openTest) 필요.
 - 홈 주소를 루트(/)로 통일: `#/`·`#/feed`로 들어와도 피드를 그린 뒤 `history.replaceState`로 해시 제거. `ROUTES.feed='#/'`. 옛 `#/feed` 링크(푸시·즐겨찾기)도 그대로 동작.
+
+## 2026-12-21
+- 참여 거부(42501) 안내: 본인확인 필수가 꺼져 있으면 계정당 30건 한도(`JOIN_CAP`) 안내. 일괄 참여도 사전 체크.
+- 비슷한 사례 박스 안내문·출처 문구 제거. 유출 항목 파서에 문장형 서술 정리 추가.
+- **알림 발송(관리자 → 시스템 → 알림 발송)**: `push_manual` 표 + `admin_push_queue/cancel/list`, 발송기용 `push_manual_pending/mark`(비밀 문자열). 서버 `push_text_check`가 금액·보상·승소·조정 결과·법무법인 추천 표현을 거부. `tools/push_send.mjs` stage 모드가 큐를 함께 보냄(payload k:'manual', target=incident면 기기 tapps로 거름). sw.js v9: manual 처리 + notificationclick 주소 버그(`#/inc/..`를 잘라 열던 것) 수정.

@@ -1,5 +1,5 @@
 /* 해킹닥터 서비스워커: 화면 틀만 캐시하고 데이터는 항상 최신으로 받습니다. */
-var V='hd-shell-v8',SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','offline.html'];
+var V='hd-shell-v9',SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','offline.html'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(V).then(function(c){return c.addAll(SHELL)}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==V}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener('fetch',function(e){
@@ -22,6 +22,8 @@ self.addEventListener('push',function(e){
   var p={};try{p=e.data?e.data.json():{}}catch(x){}
   e.waitUntil(Promise.all([kvGet('names'),kvGet('mode')]).then(function(r){
     if(p.k==='test')return pshow('해킹닥터 알림 테스트','알림이 잘 도착했어요.','#/notice','hd-test');
+    /* 관리자 수동 알림: 전체(all) 또는 특정 사고 참여자만(incident, 기기 안 tapps로 거름). 문구는 서버에서 금액·결과 단어를 거른 것 */
+    if(p.k==='manual'){return Promise.all([kvGet('tapps'),kvGet('tmute')]).then(function(t){var apps=t[0]||[],mute=t[1]||[],it=(p.items||[]).filter(function(m){if(m.tg==='incident')return m.inc&&apps.indexOf(m.inc)>=0&&mute.indexOf(m.inc)<0;return true});if(!it.length)return pquiet();var m=it[0];return pshow(m.t,m.b+(it.length>1?' (외 '+(it.length-1)+'건)':''),m.u||(m.inc?'#/inc/'+encodeURIComponent(m.inc):'#/notice'),'hd-manual-'+m.id)})}
     /* 새 화면(#/) 알림 3종 — 설정(tset)·내 신청(tapps)·관심 설정(twatch)은 기기 안 IndexedDB에만 있다 */
     if(p.k==='ready'||p.k==='stage'||p.k==='new'){
       return Promise.all([kvGet('tset'),kvGet('tapps'),kvGet('twatch'),kvGet('tmute')]).then(function(t){var ts=t[0]||null,apps=t[1]||[],watch=t[2]||[],mute=t[3]||[],items=(p.items||[]).filter(function(i){return mute.indexOf(i.id)<0}); /* 관심 없어요로 숨긴 사고는 알리지 않음 */
@@ -46,7 +48,7 @@ self.addEventListener('push',function(e){
   }))
 });
 self.addEventListener('notificationclick',function(e){
-  e.notification.close();var u=(e.notification.data&&e.notification.data.u)||'#/';if(u==='#home')u='#/';if(u.indexOf('#/')===0)u='#/'+u.slice(7);else if(u==='#/')u='#/';var full=new URL('./'+u,self.registration.scope).href;
+  e.notification.close();var u=(e.notification.data&&e.notification.data.u)||'#/';if(u==='#home')u='#/';if(u.indexOf('#/test/')===0)u='#/'+u.slice(7); /* 옛 #/test/ 주소만 바꾼다(예전엔 모든 #/ 주소를 잘라 잘못 열렸음) */var full=new URL('./'+u,self.registration.scope).href;
   e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(function(l){
     for(var i=0;i<l.length;i++){if(l[i].url.indexOf(self.registration.scope)===0){return l[i].focus().then(function(c){try{return c.navigate(full)}catch(x){}})}}
     return self.clients.openWindow(full)}))
