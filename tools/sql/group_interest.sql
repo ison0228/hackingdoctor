@@ -34,3 +34,6 @@ language sql security definer set search_path = public as $$
 $$;
 revoke all on function public.gm_counts() from public;
 grant execute on function public.gm_counts() to anon, authenticated;
+
+-- 2026-12-22: 계정당 참여 한도를 설정값으로(app_cfg.join_cap, 기본 30, 1~1000). gi_insert 정책이 이 값을 읽음. cfg_public 에 joinCap 추가.
+-- 관리자 → 운영 설정 → '계정당 참여 한도(건)'에서 변경.
