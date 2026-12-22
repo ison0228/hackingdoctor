@@ -117,7 +117,7 @@ textarea{min-height:90px!important}
 .totop{position:fixed;bottom:calc(72px + env(safe-area-inset-bottom));right:max(14px,calc(50% - 260px + 14px));width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--teal);box-shadow:0 4px 14px rgba(11,31,42,.18);display:flex;align-items:center;justify-content:center;z-index:6;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}.totop.on{opacity:1;pointer-events:auto;transform:none}body.hasbulk .totop{bottom:calc(134px + env(safe-area-inset-bottom))}.totop svg{width:22px;height:22px}
 .pg.rtin{animation:rtin .18s ease-out}.pg.rtback{animation:rtback .16s ease-out}@keyframes rtin{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}@keyframes rtback{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.pg.rtin,.pg.rtback{animation:none}}
 </style>
-<link rel="stylesheet" href="/test/flow.css?v=202612221830"><!-- 앱 화면(flow.js) 스타일 -->
+<link rel="stylesheet" href="/test/flow.css?v=202612221834"><!-- 앱 화면(flow.js) 스타일 -->
 </head>
 <body>
 <a class="skip" href="#app">본문 바로가기</a>
@@ -709,7 +709,7 @@ document.addEventListener('submit',function(e){
 });
 /* ===== 화면 버전 ===== 기본 화면: 'test'(보상 기대 중심 플로우) / 'legacy'(기존 v3.16). 되돌리려면 이 값만 'legacy'로. 기기별로는 ?ui=legacy 또는 #/test/_switch */
 var UI_DEFAULT='test',UI_VERSION={test:'v1.0',legacy:'v3.16'};
-var BUILD='202612221830';
+var BUILD='202612221834';
 /* 새 배포 감지(2026-12-16): GitHub Pages가 index.html을 최대 10분 캐시하므로 PC에서 옛 화면이 남는 문제 → build.json을 캐시 없이 읽어 다르면 한 번만 새로고침 */
 (function(){var once='hd_reloaded_'+BUILD;function chk(){try{if(sessionStorage.getItem(once))return}catch(e){}
  fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.build&&j.build!==BUILD){try{sessionStorage.setItem(once,'1')}catch(e){}location.reload()}}).catch(function(){})}
@@ -724,6 +724,6 @@ window.HD={sb:function(){return sb},knownOf:knownOf,render:function(){render()},
 HD.tabReset=function(h){if(S.pos){delete S.pos[h];if(h==='#/')delete S.pos['']}S._pop=false};
 })();
 </script>
-<script src="/test/estimate.js?v=202612221830" defer></script><script src="/test/social.js?v=202612221830" defer></script><script src="/test/law.js?v=202612221830" defer></script><script src="/test/flow.js?v=202612221830" defer></script>
+<script src="/test/estimate.js?v=202612221834" defer></script><script src="/test/social.js?v=202612221834" defer></script><script src="/test/law.js?v=202612221834" defer></script><script src="/test/flow.js?v=202612221834" defer></script>
 </body>
 </html>

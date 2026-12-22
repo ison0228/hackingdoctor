@@ -244,3 +244,4 @@
 - Caddyfile 반영: `curl -fsSL https://raw.githubusercontent.com/ison0228/hackingdoctor/main/tools/relay/Caddyfile -o /tmp/Caddyfile && sudo caddy validate --config /tmp/Caddyfile --adapter caddyfile && sudo install -m 644 /tmp/Caddyfile /etc/caddy/Caddyfile && sudo systemctl reload caddy && echo 반영완료`
 - 홈 '모임 완성 임박한 사건'(12-22): 50명 전·30명(NEAR_MIN) 이상, 내 참여·관심 없음·유출 확인 중 제외, 많이 모인 순 3건. 없으면 섹션 숨김.
 - 화면 이동 규칙(12-22): 하단 탭 누르면 그 탭 초기화(검색어·일괄선택 지움·맨 위, 이미 그 탭이면 맨 위로 부드럽게). 뒤로가기는 보던 스크롤 위치 복원(30분 안). 분류·정렬은 sessionStorage(hd_sort/hd_cat). 전환 효과: 앞으로 .rtin(오른쪽에서 0.18초), 뒤로 .rtback(왼쪽에서), 움직임 줄이기 설정 시 없음.
+- 카드 간결화(12-22, .tc2): ①이름·규모(알 때만) ②알려진 날·발생일(다를 때)·반응(0이면 숨김) ③유출 칩 3개+N ④과거 유사 조정 사례·상태, 관심 없어요는 × 아이콘.
