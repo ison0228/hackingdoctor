@@ -244,16 +244,17 @@ function nearList(min){var gm=T.cfg.groupMin||50,lo=min==null?NEAR_MIN:min,mute=
  return out.sort(function(a,b){return b.c-a.c}).slice(0,3)}
 function stTag(a){var gm=T.cfg.groupMin||50;if(reached(a.incidentId))return '<span class="tag blue">50명 충족</span>';return '<span class="tag mine">모임 참여 중 · '+applicantCounts(a.incidentId).count+'/'+gm+'</span>'}
 /* 카드 간결화(2026-12-22): 4줄 — ①이름·규모 ②알려진 날·발생일(다를 때만)·반응(있을 때만) ③유출 항목 칩 3개+N ④과거 유사 조정 사례·상태. 관심 없어요는 오른쪽 아래 × 아이콘 */
+var EYE_ICO='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 function cardMeta(i){var ko=HD.knownOf?HD.knownOf(i):null,kd=(ko&&ko.date||(i.date||'').slice(0,10)),fd=firstDate(i),y=String(new Date(Date.now()+9*3600000).getUTCFullYear()),sh=function(d){return (d.slice(0,4)===y?d.slice(5):d).replace(/-/g,'.')};
  var parts=[];if(kd)parts.push(esc(sh(kd))+' 알려짐');if(fd&&fd!==kd&&i.occurred)parts.push('발생 '+esc(sh(fd))+(/^\d{4}-\d{2}$/.test(fd)?'(일자 미공개)':''));
- var c=window.HDSocial&&window.HDSocial.counts(i.id),u=c?+c.ups||0:0,dn=c?+c.downs||0:0,n=applicantCounts(i.id).count,rx=[];if(u)rx.push('<span class="up">▲ '+u+'</span>');if(dn)rx.push('<span class="dn">▼ '+dn+'</span>');if(n)rx.push('<span class="pp" title="모임 참여 인원">'+PPL_ICO+' '+n.toLocaleString('ko-KR')+'</span>');
+ var c=window.HDSocial&&window.HDSocial.counts(i.id),u=c?+c.ups||0:0,dn=c?+c.downs||0:0,n=applicantCounts(i.id).count,rx=[];if(u)rx.push('<span class="up">▲ '+u+'</span>');if(dn)rx.push('<span class="dn">▼ '+dn+'</span>');if(n)rx.push('<span class="pp" title="모임 참여 인원">'+PPL_ICO+' '+n.toLocaleString('ko-KR')+'</span>');var vw=c?+c.views||0:0;rx.push('<span class="vw" title="조회수">'+EYE_ICO+' '+(window.HDSocial?window.HDSocial.fmt(vw):vw)+'</span>');
  return '<div class="tmeta"><span>'+parts.join(' · ')+'</span>'+(rx.length?'<span class="tvm">'+rx.join('')+'</span>':'')+'</div>'}
 function lkChips(i){var it=leakedItems(i);if(!it.length)return '<div class="tlkc"><span class="tlk0">유출 항목 확인 중</span></div>';var sh=it.slice(0,3),more=it.length-sh.length;
  return '<div class="tlkc" title="'+esc(leakedShort(i))+'"><span class="tlkl">유출</span>'+sh.map(function(x){return '<span class="tlkx">'+esc(x.t)+'</span>'}).join('')+(more>0?'<span class="tlkm">+'+more+'</span>':'')+'</div>'}
 function card(i,opt){opt=opt||{};var es=estOf(i),ap=applicationRepo.get(i.id),joinable=!HD.inMed(i),v=Number(i.victims)>0;
  var st=ap?stTag(ap):(pending(i)?'<span class="tag'+(watchRepo.has(i.id)?' ok':'')+'" style="'+(watchRepo.has(i.id)?'':'background:#EEF3F5;color:var(--soft)')+'">'+(watchRepo.has(i.id)?'🔔 알림 설정됨':'유출 확인 중')+'</span>':'<span class="tag'+(joinable?' join':'')+'">'+(joinable?'참여 가능':'모임 중')+'</span>');
  return '<a class="tcard tc2'+(ap?' done':'')+'" href="'+ROUTES.inc+esc(i.id)+'"><div class="org"><span>'+esc(dname(i))+ddayChip(i)+'</span>'+(v?vicChip(i):'')+'</div>'+cardMeta(i)+lkChips(i)
- +'<div class="foot">'+casesChip(i,es)+'<span class="tsub">'+st+reliefChip(i)+(opt.nomute||!logged()?'':'<button type="button" class="tmutex" data-t="mute" data-id="'+esc(i.id)+'" title="관심 없어요 — 더 추천하지 않고 알림도 보내지 않아요" aria-label="관심 없어요">×</button>')+'</span></div></a>'}
+ +'<div class="foot">'+(pending(i)?'<span></span>':casesChip(i,es))+'<span class="tsub">'+st+reliefChip(i)+(opt.nomute||!logged()?'':'<button type="button" class="tmutex" data-t="mute" data-id="'+esc(i.id)+'" title="관심 없어요 — 더 추천하지 않고 알림도 보내지 않아요" aria-label="관심 없어요">×</button>')+'</span></div></a>'}
 function loading(){return '<div class="card muted">불러오는 중이에요…</div>'}
 
 /* 올해(1월 1일~) 알려진 국내 사고의 유출 건수 합계. '곳'(기관 수) 단위와 규모 미확인은 제외 */

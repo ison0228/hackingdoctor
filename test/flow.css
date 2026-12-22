@@ -183,3 +183,4 @@ button.tcomp{font:inherit;border:0;cursor:pointer;text-align:left}
 .tc2 .tcomp3{font-size:12.5px}.tc2 .tcomp3 .amt{font-size:15px}
 .tmutex{border:0;background:none;color:#A6B2AE;font-size:18px;line-height:1;width:28px;height:28px;border-radius:50%;cursor:pointer;margin-left:2px}.tmutex:hover{background:#F0F4F3;color:var(--soft)}
 .tc2 .tsub{display:flex;align-items:center;gap:6px}
+.tmeta .tvm .vw{display:inline-flex;align-items:center;gap:3px;color:var(--soft)}
