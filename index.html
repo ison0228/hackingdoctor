@@ -117,7 +117,7 @@ textarea{min-height:90px!important}
 .totop{position:fixed;bottom:calc(72px + env(safe-area-inset-bottom));right:max(14px,calc(50% - 260px + 14px));width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--teal);box-shadow:0 4px 14px rgba(11,31,42,.18);display:flex;align-items:center;justify-content:center;z-index:6;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}.totop.on{opacity:1;pointer-events:auto;transform:none}body.hasbulk .totop{bottom:calc(134px + env(safe-area-inset-bottom))}.totop svg{width:22px;height:22px}
 .pg.rtin{animation:rtin .18s ease-out}.pg.rtback{animation:rtback .16s ease-out}@keyframes rtin{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}@keyframes rtback{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.pg.rtin,.pg.rtback{animation:none}}
 </style>
-<link rel="stylesheet" href="/test/flow.css?v=202612222127"><!-- 앱 화면(flow.js) 스타일 -->
+<link rel="stylesheet" href="/test/flow.css?v=202612222131"><!-- 앱 화면(flow.js) 스타일 -->
 </head>
 <body>
 <a class="skip" href="#app">본문 바로가기</a>
@@ -166,7 +166,7 @@ function joinable(i){return !inMed(i)}
 function tagsOf(i){var t=[];if(inMed(i))t.push(['위원회 진행','blue']);else t.push(['참여 가능','ok']);if(S.gm[i.id]>0)t.push(['모임 중','mine']);return t}
 function tagHtml(i){return tagsOf(i).map(function(x){return '<span class="tag '+x[1]+'">'+x[0]+'</span>'}).join('')}
 function sorted(){return S.inc.slice().sort(function(a,b){return ts(b)-ts(a)})}
-function byId(id){for(var k=0;k<S.inc.length;k++)if(S.inc[k].id===id)return S.inc[k];return null}
+function byId(id){if(S.dup&&S.dup[id])id=S.dup[id];for(var k=0;k<S.inc.length;k++)if(S.inc[k].id===id)return S.inc[k];return null}
 function matches(names){var o=[];sorted().forEach(function(i){if(names.some(function(n){return hit(i,n)}))o.push(i)});return o}
 function short(t,n){t=String(t||'');return t.length>n?t.slice(0,n-1)+'…':t}
 function psig(i){return procs(i).map(function(p){return [p.d,p.t,p.s,p.sub].join('|')}).join(';')}
@@ -175,7 +175,7 @@ function gnews(){var g=S.gsig;return Object.keys(S.mine).map(byId).filter(functi
 var CYL=['정상','관심','주의','경계','심각'],CYC=['#16A34A','#2563EB','#EAB308','#F97316','#DC2626'],CYD=['평상시','낮은 위험','주의가 필요해요','높은 위험','매우 높은 위험'];
 function bohoLoad(){fetch('/boho.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){S.boho=j;render()}).catch(function(){})}
 function load(){bohoLoad();
- fetch('/data.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){S.inc=(j.incidents||[]).filter(function(i){return i&&i.id&&i.name});S.gen=j.generatedAt;S.loaded=true;ovApply();gSync();render()}).catch(function(){S.err=true;S.loaded=true;render()});
+ fetch('/data.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){S.dup={};S.inc=(j.incidents||[]).filter(function(i){if(i&&i.id&&i.dupOf){S.dup[i.id]=i.dupOf;return false}return i&&i.id&&i.name}); /* 중복 문서(dupOf)는 목록에서 빼고 대표 사고로 연결(2026-12-22) */S.gen=j.generatedAt;S.loaded=true;ovApply();gSync();render()}).catch(function(){S.err=true;S.loaded=true;render()});
 }
 /* 운영자 수정값(incident_override) 덮어쓰기: data.json 원본은 그대로 두고 화면 값만 바꾼다 */
 var OV=null;function ovLoad(){if(!sb||OV!==null)return;OV={};sb.rpc('incident_overrides').then(function(r){if(r&&!r.error&&r.data){var m={};r.data.forEach(function(x){m[x.incident]=x.fields||{}});OV=m;ovApply();render()}},function(){})}
@@ -602,6 +602,7 @@ function rt(){
 }
 var BR={b:1,bresult:1,bconsult:1,bhome:1,brespond:1,broute:1,bmenu:1,bdata:1};
 function render(){
+ var dm=/^#\/inc\/([^/?]+)(.*)$/.exec(location.hash||'');if(dm&&S.dup&&S.dup[decodeURIComponent(dm[1])]){location.replace('#/inc/'+encodeURIComponent(S.dup[decodeURIComponent(dm[1])])+dm[2]);return}
  if(S._r!=null&&S._r!==location.hash){S.pos=S.pos||{};S.pos[S._r]={y:window.scrollY||0,at:Date.now()};S._anim=S._pop?'rtback':'rtin'}
  var x=rt();if(!x)return;var r=x.r;
  if(r==='app')LSset('hd3-mode','p');else if(BR[r])LSset('hd3-mode','b');else if(r===''||r==='menu'||r==='home'||r==='list'||r==='pick'||r==='result'||r==='join'||r==='test')LSset('hd3-mode','p');
@@ -709,7 +710,7 @@ document.addEventListener('submit',function(e){
 });
 /* ===== 화면 버전 ===== 기본 화면: 'test'(보상 기대 중심 플로우) / 'legacy'(기존 v3.16). 되돌리려면 이 값만 'legacy'로. 기기별로는 ?ui=legacy 또는 #/test/_switch */
 var UI_DEFAULT='test',UI_VERSION={test:'v1.0',legacy:'v3.16'};
-var BUILD='202612222127';
+var BUILD='202612222131';
 /* 새 배포 감지(2026-12-16): GitHub Pages가 index.html을 최대 10분 캐시하므로 PC에서 옛 화면이 남는 문제 → build.json을 캐시 없이 읽어 다르면 한 번만 새로고침 */
 (function(){var once='hd_reloaded_'+BUILD;function chk(){try{if(sessionStorage.getItem(once))return}catch(e){}
  fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.build&&j.build!==BUILD){try{sessionStorage.setItem(once,'1')}catch(e){}location.reload()}}).catch(function(){})}
@@ -724,6 +725,6 @@ window.HD={sb:function(){return sb},knownOf:knownOf,render:function(){render()},
 HD.tabReset=function(h){if(S.pos){delete S.pos[h];if(h==='#/')delete S.pos['']}S._pop=false};
 })();
 </script>
-<script src="/test/estimate.js?v=202612222127" defer></script><script src="/test/social.js?v=202612222127" defer></script><script src="/test/law.js?v=202612222127" defer></script><script src="/test/flow.js?v=202612222127" defer></script>
+<script src="/test/estimate.js?v=202612222131" defer></script><script src="/test/social.js?v=202612222131" defer></script><script src="/test/law.js?v=202612222131" defer></script><script src="/test/flow.js?v=202612222131" defer></script>
 </body>
 </html>
