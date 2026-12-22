@@ -1,0 +1,20 @@
+# hd-relay 웹서버 설정(수동 반영 방식 A). 반영 명령은 docs/test/README.md '릴레이 서버' 참고.
+relay.hackingdoctor365.co.kr {
+	encode gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		-Server
+	}
+	log {
+		output discard
+	}
+	respond /health "hd-relay ok" 200
+	# 본인확인 릴레이 앱(드림시큐리티 연동 후): reverse_proxy /verify/* 127.0.0.1:8787
+	respond 404
+}
+:80 {
+	respond /health "hd-relay ok" 200
+	redir https://relay.hackingdoctor365.co.kr{uri} 308
+}

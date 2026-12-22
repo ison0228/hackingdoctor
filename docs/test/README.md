@@ -237,3 +237,8 @@
 - 참여 거부(42501) 안내: 본인확인 필수가 꺼져 있으면 계정당 30건 한도(`JOIN_CAP`) 안내. 일괄 참여도 사전 체크.
 - 비슷한 사례 박스 안내문·출처 문구 제거. 유출 항목 파서에 문장형 서술 정리 추가.
 - **알림 발송(관리자 → 시스템 → 알림 발송)**: `push_manual` 표 + `admin_push_queue/cancel/list`, 발송기용 `push_manual_pending/mark`(비밀 문자열). 서버 `push_text_check`가 금액·보상·승소·조정 결과·법무법인 추천 표현을 거부. `tools/push_send.mjs` stage 모드가 큐를 함께 보냄(payload k:'manual', target=incident면 기기 tapps로 거름). sw.js v9: manual 처리 + notificationclick 주소 버그(`#/inc/..`를 잘라 열던 것) 수정.
+
+## 릴레이 서버(hd-relay, Lightsail 서울, 13.124.54.38, relay.hackingdoctor365.co.kr)
+- 관리 계정(2189-5098-5836) Lightsail. 반영 방식 A(수동): 설정 변경은 대표님이 브라우저 SSH에서 명령을 실행해야 반영됨(자동 반영 없음).
+- 초기 설정: `tools/relay/bootstrap.sh` (12-22 실행 완료).
+- Caddyfile 반영: `curl -fsSL https://raw.githubusercontent.com/ison0228/hackingdoctor/main/tools/relay/Caddyfile -o /tmp/Caddyfile && sudo caddy validate --config /tmp/Caddyfile --adapter caddyfile && sudo install -m 644 /tmp/Caddyfile /etc/caddy/Caddyfile && sudo systemctl reload caddy && echo 반영완료`
