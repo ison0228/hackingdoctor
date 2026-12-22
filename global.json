@@ -1,7 +1,7 @@
 {
-  "generatedAt": 1797796609186,
-  "lastRunAt": 1797796609186,
-  "runs": 8,
+  "generatedAt": 1797970029228,
+  "lastRunAt": 1797970029228,
+  "runs": 9,
   "incidents": [
     {
       "id": "coinbase-202612",
@@ -56,6 +56,31 @@
         {
           "n": "Cyber Security News",
           "u": "https://cybersecuritynews.com/booking-com-third-party-data-breach/"
+        }
+      ]
+    },
+    {
+      "id": "konami-202612",
+      "date": "2026-12-17",
+      "company": "Konami (Konami Style store)",
+      "sector": "Gaming",
+      "country": "JP",
+      "what": "Konami said an outside party gained unauthorized access to data tied to its Konami Style online store on December 16, 2026, and suspended the store; a separate notice covered a discontinued Konami Sports online shop. Konami reported the incident to Japan's Personal Information Protection Commission.",
+      "data": "Names, addresses, phone numbers, email addresses, dates of birth, purchase histories, login IDs (passwords not accessed per Konami); about 390,000 Konami Sports shop records incl. about 2,800 expired card records",
+      "scale": "Up to about 2.24M customer registration records and up to about 6M shipping records",
+      "status": "confirmed",
+      "sources": [
+        {
+          "n": "Konami (JP notice)",
+          "u": "https://www.konami.com/games/corporate/ja/news/notice/20261217/"
+        },
+        {
+          "n": "SecurityWeek",
+          "u": "https://www.securityweek.com/konami-data-breach-may-affect-2-2-million-records/"
+        },
+        {
+          "n": "BleepingComputer",
+          "u": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/"
         }
       ]
     },
@@ -346,6 +371,26 @@
       ]
     },
     {
+      "id": "valve-202608",
+      "date": "2026-08-10",
+      "at": "2026-08-10T20:47:00+09:00",
+      "ak": "pub",
+      "ap": "m",
+      "company": "Valve (Steam hardware)",
+      "sector": "Gaming",
+      "country": "US",
+      "what": "Valve notified Steam hardware customers in Europe that attackers who breached its shipping partner CEVA Logistics between July 29 and August 1, 2026 may have accessed their order data; Valve said it learned of the incident on August 7.",
+      "data": "Names, addresses, phone numbers, email addresses, ordered product type and price; no payment data, passwords or Steam Guard codes per Valve",
+      "scale": "Not disclosed",
+      "status": "confirmed",
+      "sources": [
+        {
+          "n": "BleepingComputer",
+          "u": "https://www.bleepingcomputer.com/news/security/valve-notifies-steam-hardware-customers-of-a-data-breach/"
+        }
+      ]
+    },
+    {
       "id": "lastpass-202606",
       "date": "2026-06-23",
       "company": "LastPass",
@@ -557,6 +602,31 @@
       "at": "2025-12-29T08:00:36+09:00",
       "ak": "pub",
       "ap": "s"
+    },
+    {
+      "id": "soundcloud-202512",
+      "date": "2025-12-15",
+      "company": "SoundCloud",
+      "sector": "Music streaming",
+      "country": "DE",
+      "what": "SoundCloud confirmed unauthorized activity in an ancillary service dashboard in which an attacker obtained email addresses linked to public profile data for about 20% of users; the data was later published after an extortion attempt and loaded into Have I Been Pwned.",
+      "data": "Email addresses, names, usernames, avatars, geographic locations, profile statistics; no passwords or financial data per SoundCloud",
+      "scale": "About 29.8M email addresses (HIBP); about 20% of users per SoundCloud",
+      "status": "confirmed",
+      "sources": [
+        {
+          "n": "SoundCloud",
+          "u": "https://community.soundcloud.com/playbook-articles/protecting-our-users-and-our-service"
+        },
+        {
+          "n": "BleepingComputer",
+          "u": "https://www.bleepingcomputer.com/news/security/soundcloud-confirms-breach-after-member-data-stolen-vpn-access-disrupted/"
+        },
+        {
+          "n": "Have I Been Pwned",
+          "u": "https://haveibeenpwned.com/Breach/SoundCloud"
+        }
+      ]
     }
   ]
 }
