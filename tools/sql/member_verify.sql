@@ -6,3 +6,8 @@
 --      admin_access_logs, admin_verify_stats, admin_verify_status
 -- 표 admin_access_log: 운영자 행위 기록(verify_view/verify_reveal/verify_delete/export)
 -- app_cfg.verify_required: true면 verify_ok(성인 본인확인) 회원만 group_interest 등록 가능, incident_public3·50명 집계에서 미확인 제외. PASS 연동 후 켬.
+
+-- 2026-12-22: PASS 본인확인 결과 중 이름(암호화+마스킹)·생년월일(암호화, 만 나이 계산용) 추가.
+-- member_verify_set(p_user,p_phone,p_di,p_birth,p_gender,p_name,p_provider) · admin_verify_status/view/reveal · my_verify 에 name/age 반영.
+-- 보관 안 함: CI · 내외국인 · 통신사 (릴레이에서 받은 즉시 폐기). 모든 함수 search_path = public, extensions (pgcrypto).
+-- 실제 정의는 Supabase 마이그레이션 member_verify_name_age / member_verify_search_path_fix 참고.
