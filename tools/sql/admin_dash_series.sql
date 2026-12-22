@@ -1,0 +1,2 @@
+-- 2026-12-22 운영자 대시보드 그래프용 집계 (관리자만 실행, 개인 식별 정보 없이 건수만 반환)
+-- 본문은 Supabase에 적용된 public.admin_dash_series(p_days int) 와 같아요. p_days<=0 이면 첫 가입일부터 전체.

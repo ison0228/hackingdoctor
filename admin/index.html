@@ -24,6 +24,19 @@ a{color:var(--ac)}h2{font-size:22px;margin:0 0 14px}h3{font-size:16px;margin:0 0
 .card.muted{color:var(--soft)}
 .kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:12px}
 .kpi{display:flex;flex-direction:column}.kpi .kv{font-size:26px;font-weight:900;letter-spacing:-.5px;margin:2px 0}.kpi .kgo{align-self:flex-start;margin-top:auto;padding-top:0;margin-top:10px}
+.vsec{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 12px}
+.vchips{display:flex;gap:6px;flex-wrap:wrap}.vchip{border:1.5px solid var(--line);background:#fff;color:var(--mid);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.vchip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(520px,1fr));gap:12px;margin-bottom:12px}.vgrid .card{margin:0}
+.vh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px}.vh h3{margin:0}
+.vsvg{width:100%;height:auto;display:block}.vsvg [data-vtip]{cursor:default}.vsvg rect.vhot{fill:rgba(11,31,42,.06)}
+.vleg{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mid);margin:2px 0 4px}.vleg span{display:inline-flex;align-items:center;gap:5px}.vleg i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.vhb{display:grid;gap:7px;margin-top:6px}.vhr{display:grid;grid-template-columns:minmax(90px,34%) 1fr auto;align-items:center;gap:10px;font-size:13.5px;padding:2px 4px;border-radius:8px}.vhr.vhot{background:#F4F7F8}
+.vhl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vhl a{color:var(--ink);text-decoration:none}.vhl a:hover{text-decoration:underline}
+.vht{height:12px;background:#F1F4F5;border-radius:4px;overflow:hidden}.vht i{display:block;height:100%;border-radius:0 4px 4px 0}.vhn{font-weight:800;font-variant-numeric:tabular-nums;min-width:48px;text-align:right}
+.vsub{font-size:12.5px;font-weight:800;color:var(--soft);margin:10px 0 0}
+.vtbl{margin-top:8px;font-size:13px}.vtbl summary{cursor:pointer;color:var(--soft);font-size:12.5px}.vtbl .scroll{max-height:240px;overflow:auto;margin-top:6px}.vtbl table{width:100%;border-collapse:collapse}.vtbl th,.vtbl td{padding:4px 8px;border-bottom:1px solid var(--line)}
+.vtip{position:fixed;z-index:99;display:none;pointer-events:none;background:var(--ink);color:#fff;font-size:12.5px;line-height:1.5;padding:7px 10px;border-radius:8px;white-space:pre-line;box-shadow:0 4px 14px rgba(0,0,0,.18);max-width:280px}
+@media(max-width:760px){.vgrid{grid-template-columns:1fr}.main .kgrid{grid-template-columns:1fr 1fr;gap:8px}.main .kpi .kv{font-size:21px}}
 .muted{color:var(--soft);font-size:13.5px}.note{background:#FFF8E6;border:1px solid #F5DFA6;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.7;margin-bottom:12px}
 .err{color:var(--red);font-weight:700;margin-top:10px;font-size:14px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--ac);color:#fff;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:800;cursor:pointer;text-decoration:none;min-height:40px}
@@ -50,6 +63,7 @@ label.f{display:block;font-size:13px;color:var(--soft)}label.f input,label.f tex
 </head>
 <body>
 <div id="app"><main class="login"><div class="card" style="max-width:420px;margin:60px auto;text-align:center"><div class="muted">불러오는 중이에요…</div></div></main></div>
-<script src="/admin/app.js?v=202612222130" defer></script>
+<script src="/admin/charts.js?v=202612222300" defer></script>
+<script src="/admin/app.js?v=202612222300" defer></script>
 </body>
 </html>

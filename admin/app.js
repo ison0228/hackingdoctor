@@ -65,6 +65,7 @@ function collectCard(){if(S.collect===undefined){S.collect=null;collectLoad()}va
  return h}
 function admDashPane(){var d=S.dash||{},today=new Date(Date.now()+9*3600000).toISOString().slice(0,10),newToday=S.inc.filter(function(i){return String(i.date||'')===today}).length;
  var h='<h2>대시보드</h2><div class="kgrid">'+kpi('회원',d.members==null?'…':admNum(d.members)+'명','','mem')+kpi('참여 신청',(d.apps==null?'…':admNum(d.apps))+'명','사고 '+(d.incs==null?'…':d.incs)+'건','inc')+kpi('댓글 처리 대기',((S.cmRev||[]).length+(S.cmRep||[]).length)+'건','자동 보류 '+(S.cmRev||[]).length+' · 신고 '+(S.cmRep||[]).length,'crep')+kpi('오늘 알려진 사고',newToday+'건','전체 '+S.inc.length+'건 · 데이터 '+(S.gen?admKstT(S.gen):'-'),'inc')+kpi('운영 설정',S.cfg?'성립 '+S.cfg.group_min+'명':'…',S.cfg?'마감 '+S.cfg.deadline_days+'일 · 자동 숨김 '+S.cfg.report_hide_n+'명':'','sys')+'</div>';
+ if(window.HDCharts){HDCharts.load(S,sb,render,S.dperM||30);h+=HDCharts.memberSection(S,admIncName)+HDCharts.incSection(S)}
  h+='<div class="row"><a class="btn sm" href="#collect">수집 현황·지금 수집하기 ›</a><a class="btn sm sec" href="/" target="_blank" rel="noopener">공개 화면 ↗</a><a class="btn sm sec" href="#legacy">구 관리자 화면</a></div>';
  return h}
 /* ---------- 수집 (자동 수집 설정·실행 기록·지금 수집하기) ---------- */
@@ -263,6 +264,8 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
  if(a==='collectgo'){e.stopImmediatePropagation();if(!sb||S.collectBusy)return;if(!confirm('지금 수집을 요청할까요? 늦어도 다음 37분에 시작돼요.'))return;S.collectBusy=true;render();sb.rpc('collect_request').then(function(r){S.collectBusy=false;if(r.error){S.msg='요청하지 못했어요: '+String(r.error.message||'')}else{var d=r.data||{};S.msg=d.dup?'이미 요청이 대기 중이에요.':'수집을 요청했어요. 15분 안에 시작돼요.'}collectLoad()});return}
  if(a==='collectref'){e.stopImmediatePropagation();fetch('/data.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){S.inc=(d&&d.incidents)||S.inc;S.gen=d&&d.generatedAt||S.gen;collectLoad()}).catch(function(){collectLoad()});return}
  if(a==='calccopy'){e.stopImmediatePropagation();var v=t.getAttribute('data-v'),ta=document.getElementById('calcmsg'),u='https://hackingdoctor365.co.kr/lawfirm/calculator/',txt=v==='url'?u:(ta?ta.value:u);var done=function(){S.msg=v==='url'?'링크를 복사했어요.':'링크와 비밀번호 안내문을 복사했어요.';render()},fail=function(){if(ta){ta.focus();ta.select()}S.msg='자동 복사가 안 돼요. 아래 상자의 글을 직접 복사해 주세요.';render()};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,fail)}else{fail()}return}
+ if(a==='dperm'){e.stopImmediatePropagation();S.dperM=+t.getAttribute('data-v');render();return}
+ if(a==='dperi'){e.stopImmediatePropagation();S.dperI=t.getAttribute('data-v');render();return}
  if(a==='msgx'){e.stopImmediatePropagation();S.msg='';render();return}
  if(a==='memone'){S.memOne={uid:t.getAttribute('data-uid'),row:null};S.memOpen=null;if(sb)sb.rpc('admin_member_one2',{p_uid:S.memOne.uid}).then(function(r){if(!S.memOne)return;S.memOne.row=r.error?null:((r.data||[])[0]||null);S.memOne.err=r.error?String(r.error.message||''):'';render()});return}
  if(a==='memoneX'){e.stopImmediatePropagation();S.memOne=null;render();return}
