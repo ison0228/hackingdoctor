@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Tue, 22 Dec 2026 18:32:57 +0900</lastBuildDate><item><title>[새 사고] 스마트카라</title><link>https://hackingdoctor365.co.kr/#room-smartcara_202612</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-smartcara_202612</guid><pubDate>Tue, 22 Dec 2026 18:02:00 +0900</pubDate><category>제조·가전</category><category>공식 확인</category><description>음식물처리기를 만드는 스마트카라가 A/S 접수 관리 시스템에서 고객 정보가 유출됐다고 22일 사과문으로 알렸어요. 18일 접속 정보가 외부에 노출돼 비인가 접근이 시작됐고, 같은 날 유출을 확인했다고 해요. 대상은 2022년 1월 1일부터 2026년 9월 11일까지 A/S를 신청한 고객이에요.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Tue, 22 Dec 2026 22:27:03 +0900</lastBuildDate><item><title>[새 사고] 국립국제교육원</title><link>https://hackingdoctor365.co.kr/#room-niie_studyinkorea</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-niie_studyinkorea</guid><pubDate>Tue, 22 Dec 2026 19:20:00 +0900</pubDate><category>공공</category><category>공식 확인</category><description>국립국제교육원의 한국유학종합시스템 홈페이지가 12월 18일 비정상적인 외부 공격을 받아 회원 개인정보가 유출된 사실이 확인됐다고 12월 22일 보도됐어요. 회원별로 유출 항목이 달라 22일 오후 1시부터 개인별 조회 서비스를 운영하고 있어요.
+
+해야 할 일: 국립국제교육원·한국유학종합시스템을 사칭한 메일·문자의 링크는 열지 마세요 / 같은 비밀번호를 쓰는 다른 서비스의 비밀번호도 바꿔 두세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-niie_studyinkorea</description></item><item><title>[새 사고] 한국로렉스</title><link>https://hackingdoctor365.co.kr/#room-rolex_kr_202612</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-rolex_kr_202612</guid><pubDate>Tue, 22 Dec 2026 18:43:00 +0900</pubDate><category>유통</category><category>확인 중</category><description>롤렉스 한국법인 한국로렉스가 12월 22일 고객에게 침해사고 안내문을 보내, 이달 초 스위스 본사가 위탁받아 운영하는 일부 IT 시스템에 제3자가 무단 접근해 정보가 유출됐다고 알렸다고 보도됐어요. 국내 피해 규모는 공개되지 않았어요.
+
+해야 할 일: 롤렉스·한국로렉스를 사칭한 이메일·전화·문자와 첨부 링크에 주의하세요 / 회사는 비밀번호·은행 계좌·결제 정보를 요구하지 않는다고 안내했어요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-rolex_kr_202612</description></item><item><title>[새 사고] 스마트카라</title><link>https://hackingdoctor365.co.kr/#room-smartcara_202612</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-smartcara_202612</guid><pubDate>Tue, 22 Dec 2026 18:02:00 +0900</pubDate><category>제조·가전</category><category>공식 확인</category><description>음식물처리기를 만드는 스마트카라가 A/S 접수 관리 시스템에서 고객 정보가 유출됐다고 22일 사과문으로 알렸어요. 18일 접속 정보가 외부에 노출돼 비인가 접근이 시작됐고, 같은 날 유출을 확인했다고 해요. 대상은 2022년 1월 1일부터 2026년 9월 11일까지 A/S를 신청한 고객이에요.
 
 모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-smartcara_202612</description></item><item><title>[새 사고] 아이닉스소프트</title><link>https://hackingdoctor365.co.kr/#room-inixsoft_202612</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-inixsoft_202612</guid><pubDate>Tue, 22 Dec 2026 17:59:00 +0900</pubDate><category>게임</category><category>확인 중</category><description>PC 온라인 게임 칼온라인을 서비스하는 아이닉스소프트가 회사 홈페이지 서버에서 외부 비인가 접근 정황을 16일 확인했다고 22일 알렸어요. KISA와 개인정보보호위원회 등에 신고했고, 개인정보 유출은 현재까지 확인되지 않았다고 밝혔어요. 유출 가능성이 있는 항목을 사전에 안내했어요.
 
@@ -109,10 +117,4 @@
 
 모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-martpay_202612</description></item><item><title>[새 사고] 노원장애인자립생활센터 어울림</title><link>https://hackingdoctor365.co.kr/#room-nowon_disabled_center</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-nowon_disabled_center</guid><pubDate>Fri, 18 Dec 2026 00:04:00 +0900</pubDate><category>사회복지</category><category>확인 중</category><description>노원장애인자립생활센터 어울림 홈페이지가 해킹돼 가입 회원 정보가 유출됐다고 보도됐어요. 센터는 12월 15일 KISA 모니터링으로 정황을 전달받았고, 보호나라로 침해사고를 신고했어요. 세부 피해 내역은 조사 중이에요.
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-nowon_disabled_center</description></item><item><title>[새 사고] 소노스테이션</title><link>https://hackingdoctor365.co.kr/#room-sonostation</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-sonostation</guid><pubDate>Fri, 18 Dec 2026 00:00:00 +0900</pubDate><category>상조·라이프 서비스</category><category>확인 중</category><description>소노트리니티그룹 계열 소노스테이션에서 외부의 불법 접근으로 협력사 임직원·계정 정보가 유출됐다고 12월 18일 보도됐어요. 12월 22일에는 회사 공지로 일반 회원 개인정보 유출도 확인됐다고 보도됐고, 구체적인 규모는 공개되지 않았어요.
-
-해야 할 일: 소노스테이션을 사칭한 문자·이메일의 링크를 누르지 마세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-sonostation</description></item><item><title>[새 사고] 패스트뷰</title><link>https://hackingdoctor365.co.kr/#room-fastview_viewus</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-fastview_viewus</guid><pubDate>Thu, 17 Dec 2026 19:12:00 +0900</pubDate><category>IT·콘텐츠</category><category>확인 중</category><description>패스트뷰가 운영하는 뷰어스의 콘텐츠 제공사(CP) 관리자 시스템에 12월 8일 외부의 무단 접근이 있었다고 12월 17일 보도됐어요. 약 36분 동안 접근이 이어졌고, 회사는 한국인터넷진흥원과 개인정보보호위원회에 신고했다고 밝혔어요.
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-fastview_viewus</description></item></channel></rss>
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-nowon_disabled_center</description></item></channel></rss>
