@@ -242,3 +242,4 @@
 - 관리 계정(2189-5098-5836) Lightsail. 반영 방식 A(수동): 설정 변경은 대표님이 브라우저 SSH에서 명령을 실행해야 반영됨(자동 반영 없음).
 - 초기 설정: `tools/relay/bootstrap.sh` (12-22 실행 완료).
 - Caddyfile 반영: `curl -fsSL https://raw.githubusercontent.com/ison0228/hackingdoctor/main/tools/relay/Caddyfile -o /tmp/Caddyfile && sudo caddy validate --config /tmp/Caddyfile --adapter caddyfile && sudo install -m 644 /tmp/Caddyfile /etc/caddy/Caddyfile && sudo systemctl reload caddy && echo 반영완료`
+- 홈 '모임 완성 임박한 사건'(12-22): 50명 전·30명(NEAR_MIN) 이상, 내 참여·관심 없음·유출 확인 중 제외, 많이 모인 순 3건. 없으면 섹션 숨김.
