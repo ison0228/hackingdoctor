@@ -115,8 +115,9 @@ textarea{min-height:90px!important}
 .mimg{width:92px;height:auto;display:block;margin:0 auto}
 .pqw{position:relative}.pql{display:none;max-height:300px;overflow:auto;border:1px solid var(--ln,#d5dde0);border-radius:12px;background:#fff;margin-top:6px}.pqw:focus-within .pql{display:block}.pqrow{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;border:0;border-bottom:1px solid #eef2f3;background:none;text-align:left;font:inherit;cursor:pointer}.pqrow:last-child{border-bottom:0}.rd{width:22px;height:22px;border-radius:50%;border:2px solid #9fb0b5;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-size:13px;flex:none}.rd.on{background:var(--ac);border-color:var(--ac)}
 .totop{position:fixed;bottom:calc(72px + env(safe-area-inset-bottom));right:max(14px,calc(50% - 260px + 14px));width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--teal);box-shadow:0 4px 14px rgba(11,31,42,.18);display:flex;align-items:center;justify-content:center;z-index:6;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}.totop.on{opacity:1;pointer-events:auto;transform:none}body.hasbulk .totop{bottom:calc(134px + env(safe-area-inset-bottom))}.totop svg{width:22px;height:22px}
+.pg.rtin{animation:rtin .18s ease-out}.pg.rtback{animation:rtback .16s ease-out}@keyframes rtin{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}@keyframes rtback{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.pg.rtin,.pg.rtback{animation:none}}
 </style>
-<link rel="stylesheet" href="/test/flow.css?v=202612221824"><!-- 앱 화면(flow.js) 스타일 -->
+<link rel="stylesheet" href="/test/flow.css?v=202612221828"><!-- 앱 화면(flow.js) 스타일 -->
 </head>
 <body>
 <a class="skip" href="#app">본문 바로가기</a>
@@ -601,6 +602,7 @@ function rt(){
 }
 var BR={b:1,bresult:1,bconsult:1,bhome:1,brespond:1,broute:1,bmenu:1,bdata:1};
 function render(){
+ if(S._r!=null&&S._r!==location.hash){S.pos=S.pos||{};S.pos[S._r]={y:window.scrollY||0,at:Date.now()};S._anim=S._pop?'rtback':'rtin'}
  var x=rt();if(!x)return;var r=x.r;
  if(r==='app')LSset('hd3-mode','p');else if(BR[r])LSset('hd3-mode','b');else if(r===''||r==='menu'||r==='home'||r==='list'||r==='pick'||r==='result'||r==='join'||r==='test')LSset('hd3-mode','p');
  S.mode=(BR[r]||((r==='alerts'||r==='partner'||r==='inc'||r==='notice')&&LS('hd3-mode','p')==='b'))?'b':'p';
@@ -621,12 +623,12 @@ function render(){
  if(!editing){$('app').innerHTML=h+(S.pw?pwSheet():S.login?loginSheet():S.user&&S.consent==='need'?consentSheet():'')+(S.toast?'<div class="toast" role="status">'+esc(S.toast)+'</div>':'')}
  if(window.HDT&&HDT.afterRender){try{HDT.afterRender()}catch(e){}}
  if(keep){var e=$(keep.id);if(e){e.focus();try{e.setSelectionRange(keep.s,keep.s)}catch(z){}}}
- if(S._r!==location.hash){S._r=location.hash;window.scrollTo(0,0);S.msg='';S.pmsg=''}
+ if(S._r!==location.hash){S._r=location.hash;var back=S._pop,sp=S.pos&&S.pos[location.hash];S._pop=false;if(back&&sp&&Date.now()-sp.at<30*60000){var yy=sp.y;window.scrollTo(0,yy);requestAnimationFrame(function(){window.scrollTo(0,yy)})}else window.scrollTo(0,0);S.msg='';S.pmsg=''}
  document.title=(r==='inc'&&byId(x.id)?byId(x.id).name+' · ':'')+'해킹닥터';
 }
 var NI=(history.state&&typeof history.state.i==='number')?history.state.i:0,RP=0;
 try{history.replaceState({i:NI},'')}catch(z){}
-window.addEventListener('popstate',function(e){if(e.state&&typeof e.state.i==='number'){NI=e.state.i;return}if(RP){RP=0;try{history.replaceState({i:NI},'')}catch(z){}return}NI++;try{history.replaceState({i:NI},'')}catch(z){}});
+window.addEventListener('popstate',function(e){if(e.state&&typeof e.state.i==='number'){NI=e.state.i;S._pop=true;return}if(RP){RP=0;try{history.replaceState({i:NI},'')}catch(z){}return}NI++;try{history.replaceState({i:NI},'')}catch(z){}});
 function goBack(fb){if(NI>0)history.back();else location.hash=fb||'#/'}
 window.addEventListener('hashchange',render);
 /* ===== 이벤트 ===== */
@@ -707,7 +709,7 @@ document.addEventListener('submit',function(e){
 });
 /* ===== 화면 버전 ===== 기본 화면: 'test'(보상 기대 중심 플로우) / 'legacy'(기존 v3.16). 되돌리려면 이 값만 'legacy'로. 기기별로는 ?ui=legacy 또는 #/test/_switch */
 var UI_DEFAULT='test',UI_VERSION={test:'v1.0',legacy:'v3.16'};
-var BUILD='202612221824';
+var BUILD='202612221828';
 /* 새 배포 감지(2026-12-16): GitHub Pages가 index.html을 최대 10분 캐시하므로 PC에서 옛 화면이 남는 문제 → build.json을 캐시 없이 읽어 다르면 한 번만 새로고침 */
 (function(){var once='hd_reloaded_'+BUILD;function chk(){try{if(sessionStorage.getItem(once))return}catch(e){}
  fetch('/build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.build&&j.build!==BUILD){try{sessionStorage.setItem(once,'1')}catch(e){}location.reload()}}).catch(function(){})}
@@ -719,8 +721,9 @@ render();load();sbInit();try{if(!pwReturn())kakaoReturn()}catch(e){}
 window.__hd3=S;
 /* 앱 화면(#/…) 브리지 — 기존 화면 로직은 그대로, 테스트 모듈이 읽기·그리기만 공유 */
 window.HD={sb:function(){return sb},knownOf:knownOf,render:function(){render()},PUSH:PUSH,pushOK:pushOK,pushInit:pushInit,pushAct:pushAct,pSet:pSet,UI_DEFAULT:UI_DEFAULT,UI_VERSION:UI_VERSION,appOn:appOn,S:S,esc:esc,LS:LS,LSset:LSset,byId:byId,sorted:sorted,vic:vic,dmd:dmd,dfull:dfull,procs:procs,inMed:inMed,tagHtml:tagHtml,srcLink:srcLink,need:need,render:render,toast:toast,ts:ts};
+HD.tabReset=function(h){if(S.pos){delete S.pos[h];if(h==='#/')delete S.pos['']}S._pop=false};
 })();
 </script>
-<script src="/test/estimate.js?v=202612221824" defer></script><script src="/test/social.js?v=202612221824" defer></script><script src="/test/law.js?v=202612221824" defer></script><script src="/test/flow.js?v=202612221824" defer></script>
+<script src="/test/estimate.js?v=202612221828" defer></script><script src="/test/social.js?v=202612221828" defer></script><script src="/test/law.js?v=202612221828" defer></script><script src="/test/flow.js?v=202612221828" defer></script>
 </body>
 </html>
