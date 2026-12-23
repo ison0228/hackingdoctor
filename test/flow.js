@@ -47,7 +47,7 @@ function doShareKakao(i){var url=shareUrl(i),lk={mobileWebUrl:url,webUrl:url};
   if(Object.keys(social).length)pay.social=social;
   try{K.Share.sendDefault(pay)}catch(e){doShare(i)}})}
 var CHEV='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
-var ROUTES={main:'#/',feed:'#/',list:'#/list',inc:'#/inc/',applied:'#/applied',appliedOne:'#/applied/',notice:'#/notice',sw:'#/_switch',menu:'#/menu',me:'#/me',doc:'#/doc/',notices:'#/notices',noticeOne:'#/notices/',muted:'#/muted',nset:'#/notice/settings'};
+var ROUTES={main:'#/',feed:'#/',list:'#/list',inc:'#/inc/',applied:'#/applied',appliedOne:'#/applied/',notice:'#/notice',sw:'#/_switch',menu:'#/menu',me:'#/me',doc:'#/doc/',notices:'#/notices',noticeOne:'#/notices/',faq:'#/faq',muted:'#/muted',nset:'#/notice/settings'};
 var STAGES=['접수','모임 성립','조정 신청','조정 진행','조정 결과'];
 var DIS='개인정보 분쟁조정 사례집에 실린 과거 사례예요. 이 사고의 결과나 보상액을 뜻하지 않고, 법률 판단이 아니에요.';
 /* 적법 구조 개편(2026-12-15): 상시 고지(A)·하단 면책(E). 문구는 법무 확정 전 임시 */
@@ -451,7 +451,7 @@ var MI={mute:'<path d="M3 3l18 18"/><path d="M6 17V11a6 6 0 0 1 9-5.2M18 13v4l2 
  flag:'<path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/>',heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
  chat:'<path d="M21 12a8 8 0 0 1-8 8H6l-3 3V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/>',bell:'<path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4z"/><path d="M10 21h4"/>',
  card:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="12" r="2"/><path d="M13 10h5M13 14h5"/>',doc:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
- shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7"/><path d="M12 17h.01"/>',
+ shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',faq:'<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/><path d="M12 17h.01"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7"/><path d="M12 17h.01"/>',
  notice:'<path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a3 3 0 0 1 0 6"/><path d="M18 6a7 7 0 0 1 0 12"/>',biz:'<path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-5h6v5"/>',pen:'<path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M13 7l3 3"/>',admin:'<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.5-2.4.9a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.5a7 7 0 0 0-2 1.2l-2.4-.9-2 3.5 2 1.5A7 7 0 0 0 5 12a7 7 0 0 0 .1 1.2l-2 1.5 2 3.5 2.4-.9a7 7 0 0 0 2 1.2L10 21h4l.5-2.5a7 7 0 0 0 2-1.2l2.4.9 2-3.5-2-1.5A7 7 0 0 0 19 12z"/>'};
 function mico(k){return '<span class="tmic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+MI[k]+'</svg></span>'}
 function mitem(h,ic,t,d,right,act){var ext=/^\//.test(h)&&!/^\/#/.test(h);var tag=h?'a':'div';return '<'+tag+' class="tmi"'+(h?' href="'+esc(h)+'"':'')+(ext?' target="_blank" rel="noopener noreferrer"':'')+(act?' data-t="'+act+'"':'')+'>'+mico(ic)+'<span class="tmix"><b>'+t+'</b>'+(d?'<small>'+d+'</small>':'')+'</span>'+(right||'')+'<span class="tmiv" aria-hidden="true">›</span></'+tag+'>'}
@@ -478,7 +478,7 @@ function vMenuT(){ /* T6 마이페이지 */
   mitem(ROUTES.nset,'bell','알림 설정','앱 푸시 · 받을 알림 종류'),
   mitem(KAKAO_CHANNEL?KAKAO_CHANNEL:'','chat','카카오톡 채널 (문의)','궁금한 점은 카카오톡 채널로 물어보세요. 사고 소식 알림은 앱 알림으로 보내요','',KAKAO_CHANNEL?'kch':'')]);
  h+=mgroup('도움',[
-  mitem(ROUTES.notices,'notice','공지사항','서비스 소식 · 점검 안내'),
+  mitem(ROUTES.notices,'notice','공지사항','서비스 소식 · 점검 안내'), mitem(ROUTES.faq,'faq','자주 묻는 질문','참여 신청 · 알림 · 계정 · 유출 대응'),
   /* mitem('#/b','biz','기업·기관 서비스','거래처 사고 조회 · 사고 대응 안내'),  기관 페이지 손본 뒤 다시 켬 (12-11 대표) */
   mitem(KAKAO_CHANNEL||'','help','문의하기','카카오톡 채널로 의견을 남겨요')]);
  if(HD.S.admin)h+=mgroup('운영',[mitem('/admin/','admin','운영자 화면','운영자 전용')]);
@@ -488,8 +488,24 @@ function vMenuT(){ /* T6 마이페이지 */
  if(T.pickOpen)h+=pickSheet();
  return h+'</div>'+tnav('menu')}
 function nickLoad(force){var sb=HD.sb&&HD.sb(),uid=HD.S.userObj&&HD.S.userObj.id;if(!sb||!uid)return;if(T.nick&&T.nickUid!==uid){T.nick=null}if(T.nick&&!force)return;if(T.nickBusy)return;T.nickBusy=true;T.nickUid=uid;sb.rpc('nick_me').then(function(r){T.nickBusy=false;if(r&&!r.error&&r.data){T.nick=r.data;HD.render()}})}
-function fmtBody(t){return esc(t||'').replace(/(https?:\/\/[^\s<]+)/g,function(u){return '<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+u+'</a>'}).replace(/\n/g,'<br>')}
+function fmtBody(t){return esc(t||'').replace(/(https?:\/\/[^\s<)]+)/g,function(u){return '<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+u+'</a>'}).replace(/\n/g,'<br>')}
 function noticesLoad(force){var sb=HD.sb&&HD.sb();if(!sb){if(!T.ntWait){T.ntWait=true;setTimeout(function(){HD.render()},500)}return}if(T.nts&&!force)return;if(T.ntsBusy)return;T.ntsBusy=true;sb.rpc('notices_list',{p_limit:50,p_offset:0}).then(function(r){T.ntsBusy=false;T.nts=r.error?[]:(r.data||[]);HD.render()},function(){T.ntsBusy=false;T.nts=[];HD.render()})}
+/* 자주 묻는 질문: DB legal_docs(slug=faq) 우선, 없으면 /data/faq.md. '# 묶음' '## 질문' 다음 줄부터 답. {성립인원}{마감일}{참여한도}{닉네임변경일}은 운영 설정 값으로 바뀜 */
+function faqLoad(){if(T.faq)return;T.faq={state:'loading'};var done=function(b){T.faq={state:'ok',body:b};HD.render()},st=function(){fetch('/data/faq.md?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(done).catch(function(){T.faq={state:'err'};HD.render()})};var sb=HD.sb&&HD.sb();if(!sb){st();return}sb.from('legal_docs').select('body').eq('slug','faq').maybeSingle().then(function(r){var b=r&&!r.error&&r.data&&r.data.body;if(b&&b.trim())done(b);else st()},st)}
+function faqFill(t){var c=T.cfg||{};return t.replace(/\{성립인원\}/g,String(c.groupMin||50)).replace(/\{마감일\}/g,String(c.deadlineDays||14)).replace(/\{참여한도\}/g,String(joinCap())).replace(/\{닉네임변경일\}/g,String(c.nickChangeDays||7))}
+function faqParse(b){var gs=[],g=null,q=null;faqFill(String(b||'')).split(/\r?\n/).forEach(function(l){var m;if((m=/^#\s+(.+)/.exec(l))){g={t:m[1].trim(),qs:[]};gs.push(g);q=null}else if((m=/^##\s+(.+)/.exec(l))){if(!g){g={t:'',qs:[]};gs.push(g)}q={q:m[1].trim(),a:[]};g.qs.push(q)}else if(q)q.a.push(l)});return gs.filter(function(x){return x.qs.length})}
+function faqAns(lines){var out=[],ul=null;lines.join('\n').trim().split(/\n/).forEach(function(l){var t=l.trim();if(!t){ul=null;return}if(/^- /.test(t)){if(!ul){ul=[];out.push(ul)}ul.push(t.slice(2));return}ul=null;out.push(t)});return out.map(function(x){return Array.isArray(x)?'<ul>'+x.map(function(y){return '<li>'+fmtBody(y)+'</li>'}).join('')+'</ul>':'<p>'+fmtBody(x)+'</p>'}).join('')}
+function vFaqT(){faqLoad();var f=T.faq||{},h=bar('자주 묻는 질문',ROUTES.menu)+'<div class="pg tpad">';
+ if(f.state==='ok'){var gs=faqParse(f.body),q=(T.faqQ||'').trim().toLowerCase();
+  h+='<input class="tfaqq" type="search" id="faqq" placeholder="궁금한 내용을 검색해 보세요" value="'+esc(T.faqQ||'')+'" autocomplete="off">';
+  var any=0;gs.forEach(function(g){var qs=g.qs.filter(function(x){return !q||(x.q+' '+x.a.join(' ')).toLowerCase().indexOf(q)>=0});if(!qs.length)return;any++;h+=(g.t?'<div class="sec">'+esc(g.t)+'</div>':'')+'<div class="card tfaq">'+qs.map(function(x){return '<details'+(q?' open':'')+'><summary>'+esc(x.q)+'</summary><div class="tfaqa">'+faqAns(x.a)+'</div></details>'}).join('')+'</div>'});
+  if(!any)h+='<div class="card muted">찾는 질문이 없어요. 마이페이지 → 문의하기로 물어보세요.</div>';
+  h+='<div class="muted" style="font-size:12.5px;text-align:center;margin:14px 0">더 궁금한 점은 <a href="'+ROUTES.menu+'">마이페이지</a> → 문의하기로 남겨 주세요.</div>'}
+ else if(f.state==='err')h+='<div class="card muted">질문 목록을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</div>';
+ else h+='<div class="card muted">불러오는 중…</div>';
+ return h+'</div>'+tnav('menu')}
+document.addEventListener('input',function(e){if(e.target&&e.target.id==='faqq'){T.faqQ=e.target.value;if(e.isComposing)return;var pos=e.target.selectionStart;HD.render();var el=document.getElementById('faqq');if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(x){}}}});
+document.addEventListener('compositionend',function(e){if(e.target&&e.target.id==='faqq'){T.faqQ=e.target.value;var pos=e.target.selectionStart;HD.render();var el=document.getElementById('faqq');if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(x){}}}});
 function vNoticesT(){noticesLoad();var l=T.nts;
  var h=bar('공지사항',ROUTES.menu)+'<div class="pg tpad">';
  if(!l)h+='<div class="card muted">불러오는 중…</div>';
@@ -579,7 +595,7 @@ function view(p){srv.sync();try{muteRepo.sync()}catch(x){}try{pickResume()}catch
  if(r==='_switch')return vSwitch();
  if(r==='menu')return vMenuT()+(!T.pickOpen&&pickShouldShow()?pickSheet():'');
  if(r==='doc')return vDocT(id);
- if(r==='notices')return id?vNoticeOneT(id):vNoticesT();
+ if(r==='notices')return id?vNoticeOneT(id):vNoticesT(); if(r==='faq')return vFaqT();
  if(r==='muted')return vMutedT();
  if(r==='me')return vMeT();
  if(r==='applied'&&!logged()){if(!HD.S.login)HD.need(location.hash);return vFeed()} /* need()가 render()를 다시 부르므로 로그인 창이 이미 떠 있으면 재호출하지 않는다(무한 재귀 방지) */ /* 내 참여만 로그인 필요. 홈·목록·상세·알림은 로그인 없이 열람 */

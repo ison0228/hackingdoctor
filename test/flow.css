@@ -185,3 +185,12 @@ button.tcomp{font:inherit;border:0;cursor:pointer;text-align:left}
 .tmutex{border:0;background:none;color:#A6B2AE;font-size:18px;line-height:1;width:28px;height:28px;border-radius:50%;cursor:pointer;margin-left:2px}.tmutex:hover{background:#F0F4F3;color:var(--soft)}
 .tc2 .tsub{display:flex;align-items:center;gap:6px}
 .tmeta .tvm .vw{display:inline-flex;align-items:center;gap:3px;color:var(--soft)}
+
+.tfaqq{width:100%;box-sizing:border-box;border:1.5px solid var(--line,#E3E9EC);border-radius:12px;padding:11px 14px;font:inherit;font-size:15px;margin-bottom:4px;background:#fff}
+.tfaq{padding:2px 14px}.tfaq details{border-bottom:1px solid var(--line,#E3E9EC)}.tfaq details:last-child{border-bottom:0}
+.tfaq summary{list-style:none;cursor:pointer;padding:14px 26px 14px 0;font-weight:700;font-size:15px;line-height:1.45;position:relative}
+.tfaq summary::-webkit-details-marker{display:none}
+.tfaq summary::after{content:'';position:absolute;right:4px;top:50%;width:8px;height:8px;border-right:2px solid #8A97A0;border-bottom:2px solid #8A97A0;transform:translateY(-70%) rotate(45deg);transition:transform .15s}
+.tfaq details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.tfaqa{padding:0 0 14px;font-size:14.5px;line-height:1.7;color:#2E4A57}.tfaqa p{margin:0 0 8px}.tfaqa p:last-child{margin:0}.tfaqa ul{margin:0 0 8px;padding-left:18px}
+.tfaqa a{word-break:break-all}
