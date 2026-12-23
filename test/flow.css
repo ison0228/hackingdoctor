@@ -38,6 +38,7 @@
 .tcta{position:sticky;bottom:12px;z-index:4}
 .tsheet{position:fixed;inset:0;background:rgba(11,31,42,.55);z-index:20;display:flex;align-items:flex-end;justify-content:center}
 .tsheet>div{background:#fff;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:18px 18px 24px;display:grid;gap:10px;max-height:88vh;overflow:auto}
+.tsheet>div.tjoin{padding:0;gap:0;display:flex;flex-direction:column;overflow:hidden;max-height:min(92vh,100dvh - 24px)}.tjoin-body{overflow:auto;-webkit-overflow-scrolling:touch;padding:14px 16px 6px;display:grid;gap:8px;min-height:0}.tjoin-foot{flex:none;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:#fff;display:grid;gap:8px;box-shadow:0 -6px 16px rgba(11,31,42,.06)}.tjoin-foot .btn{margin:0}.tjoin-foot .btn.sec{min-height:42px}.tjoin-foot .ck{margin:0}
 .tnoti{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;gap:6px}
 .tnoti.new{border-color:var(--ac)}
 .tnoti .t{font-size:14.5px;font-weight:900}
