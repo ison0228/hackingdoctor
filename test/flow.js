@@ -60,9 +60,19 @@ var SORTS=[['new','최신순'],['vic','피해순'],['comp','예상보상액'],['
 /* ===== 서버 (Supabase) — 참여 신청은 group_interest(회원 ID·사고 ID·신청 시각만), 공개 집계는 incident_public() ===== */
 function sbc(){return (HD.sb&&HD.sb())||null}
 function real(){return !!HD.S.user} /* 실제 로그인(서버 계정) 여부. 테스트 모드(openTest)는 로그인 없이도 화면을 쓰지만 서버에는 저장하지 않음 */
+/* 방문 집계 (DAU·MAU·페이지뷰) — 운영 설정 visit_log 가 켜졌을 때만. 비회원은 하루마다 새로 만드는 임의 번호만 보내서 날짜 간 연결이 안 돼요 */
+var VT={h:null,seen:''};
+function vDay(){return new Date(Date.now()+9*3600000).toISOString().slice(0,10)}
+function vId(){var d=vDay(),v='';try{var o=String(localStorage.getItem('hd_vd')||'').split('|');if(o[0]===d&&/^[a-z0-9]{16}$/.test(o[1]))return o[1]}catch(e){}
+ var c='abcdefghijklmnopqrstuvwxyz0123456789',a=new Uint8Array(16);(window.crypto||{getRandomValues:function(x){for(var i=0;i<x.length;i++)x[i]=Math.random()*256|0;return x}}).getRandomValues(a);for(var i=0;i<16;i++)v+=c[a[i]%36];try{localStorage.setItem('hd_vd',d+'|'+v)}catch(e){}return v}
+function visitTick(){var sb=sbc();if(!sb||!(T.cfg&&T.cfg.visitLog))return;var h=(location.hash||'#/').split('?')[0];if(h===VT.h)return;VT.h=h;
+ sb.rpc('visit_hit',{p_vid:vId()}).then(function(){},function(){});seenTick()}
+function seenTick(){var sb=sbc(),u=HD.S&&HD.S.user;if(!sb||!u||!(T.cfg&&T.cfg.visitLog))return;var k=u+vDay();if(VT.seen===k)return;VT.seen=k;sb.rpc('touch_seen').then(function(){},function(){VT.seen=''})}
+window.addEventListener('hashchange',function(){setTimeout(visitTick,50)});
+setInterval(seenTick,20000); /* 페이지를 연 뒤 로그인하거나 자정을 넘긴 경우 */
 var srv={
  pub:function(){var sb=sbc();if(!sb){if((T.pubWait=(T.pubWait||0)+1)<40)setTimeout(srv.pub,500);return Promise.resolve()} /* supabase-js가 아직 로드 전이면 잠시 뒤 다시 */
-  sb.rpc('cfg_public').then(function(r){if(r&&!r.error&&r.data&&typeof r.data==='object'){T.cfg=Object.assign({},T.cfg,r.data);if(HD.appOn())HD.render()}},function(){}); /* 운영 설정(정원·마감·본인확인 필수·참여 문구)을 서버 값으로 */
+  sb.rpc('cfg_public').then(function(r){if(r&&!r.error&&r.data&&typeof r.data==='object'){T.cfg=Object.assign({},T.cfg,r.data);visitTick();if(HD.appOn())HD.render()}},function(){}); /* 운영 설정(정원·마감·본인확인 필수·참여 문구)을 서버 값으로 */
   if(!T.pcSrv){T.pcSrv=true;sb.rpc('past_cases_public').then(function(r){if(r&&!r.error&&Array.isArray(r.data)&&r.data.length){T.pc=r.data;if(HD.appOn())HD.render()}},function(){T.pcSrv=false})} /* 조정 사례는 DB(관리자 편집) 우선, 정적 JSON은 예비 */
   return sb.rpc('incident_public2').then(function(r){if(r&&!r.error&&r.data){var m={};r.data.forEach(function(x){m[x.incident]=x});T.pub=m;T.pubOk=true;stageSweep();if(HD.appOn())HD.render()}},function(){})},
  /* 2026-12-16: 불러오기 실패 때 T.mineUser 를 비워 다음 렌더에서 다시 시도(전엔 한 번 실패하면 영영 비어 홈 '참여 중' 누락·참여 사고 미제외) */

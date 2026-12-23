@@ -34,6 +34,48 @@ function line(labels,vals,o){o=o||{};var W=vw(),H=o.h||200,L=38,R=10,T=12,B=24,p
  labels.forEach(function(lb,i){g+='<rect x="'+(X(i)-sw/2)+'" y="'+T+'" width="'+sw+'" height="'+ph+'" fill="transparent" data-vtip="'+e((o.tipL?o.tipL(lb):lb)+' · '+n(vals[i])+(o.unit||''))+'" data-vx="'+X(i)+'"/>';
   if(i%every===0)g+='<text x="'+X(i)+'" y="'+(H-6)+'" text-anchor="middle" font-size="11" fill="'+C.ax+'">'+e(o.fmt?o.fmt(lb):lb)+'</text>'});
  return '<svg class="vsvg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+e(o.aria||'')+'">'+g+'</svg>'}
+/* 여러 꺾은선 (null 은 끊김) — series[{name,color,vals}] */
+function lines(labels,ser,o){o=o||{};var W=vw(),H=o.h||210,L=42,R=10,T=12,B=24,pw=W-L-R,ph=H-T-B,k=labels.length;
+ var all=[];ser.forEach(function(s){s.vals.forEach(function(v){if(v!=null)all.push(+v)})});
+ if(!all.length)return legend(ser)+'<div class="vempty">'+e(o.empty||'아직 기록이 없어요.')+'</div>';
+ var nm=o.max?{max:o.max,step:o.max/4}:nice(Math.max.apply(null,all.concat([1]))),sc=ph/nm.max,g='';
+ for(var v=0;v<=nm.max+1e-9;v+=nm.step){var y=T+ph-v*sc;g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="'+C.grid+'"/><text x="'+(L-6)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="'+C.ax+'">'+(o.pct?Math.round(v)+'%':n(v))+'</text>'}
+ var X=function(i){return L+(k<2?pw/2:i*pw/(k-1))},Y=function(v){return T+ph-v*sc};
+ ser.forEach(function(s){var d='',pen=false,last=-1;s.vals.forEach(function(v,i){if(v==null){pen=false;return}d+=(pen?'L':'M')+X(i).toFixed(1)+','+Y(+v).toFixed(1);pen=true;last=i});
+  g+='<path d="'+d+'" fill="none" stroke="'+s.color+'" stroke-width="2" stroke-linejoin="round"/>';
+  s.vals.forEach(function(v,i){if(v!=null&&(k<=31||i===last))g+='<circle cx="'+X(i)+'" cy="'+Y(+v)+'" r="'+(i===last?4:2.5)+'" fill="'+s.color+'" stroke="#fff" stroke-width="1.5"/>'})});
+ var every=Math.max(1,Math.ceil(k/(W<500?5:(o.ticks||8)))),sw=k<2?pw:pw/(k-1),f=o.pct?function(v){return v==null?'-':(Math.round(v*10)/10)+'%'}:function(v){return v==null?'-':n(v)};
+ labels.forEach(function(lb,i){g+='<rect x="'+(X(i)-sw/2)+'" y="'+T+'" width="'+sw+'" height="'+ph+'" fill="transparent" data-vtip="'+e((o.tipL?o.tipL(lb):lb)+ser.map(function(s){return '\n'+s.name+' '+f(s.vals[i])}).join(''))+'"/>';
+  if(i%every===0)g+='<text x="'+X(i)+'" y="'+(H-6)+'" text-anchor="middle" font-size="11" fill="'+C.ax+'">'+e(o.fmt?o.fmt(lb):lb)+'</text>'});
+ return legend(ser)+'<svg class="vsvg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+e(o.aria||'')+'">'+g+'</svg>'}
+/* ===== 방문·성장 지표 (kpi_daily, 기업가치 보관용) ===== */
+var KCOL=[['d','날짜'],['members_total','누적 회원'],['members_new','신규 가입'],['new_kakao','신규(카카오)'],['new_google','신규(구글)'],['new_other','신규(이메일·기타)'],['members_exit','탈퇴'],['dau','DAU(회원)'],['wau','WAU(회원)'],['mau','MAU(회원)'],['anon_uv','비회원 일 방문자'],['pageviews','페이지뷰'],['pageviews_member','페이지뷰(회원)'],['apps_new','참여 신청(신규)'],['apps_total','참여 신청(누적)'],['joiners_total','참여 회원(누적)'],['comments_new','댓글(신규)'],['push_subs','앱 알림 구독'],['verified_total','본인확인 회원(누적)'],['coh_d1','D1 대상'],['ret_d1','D1 재방문'],['coh_d7','D7 대상'],['ret_d7','D7 재방문'],['coh_d30','D30 대상'],['ret_d30','D30 재방문'],['final','확정']];
+function kpiCsv(rows){var q=function(v){v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+ return '\ufeff'+KCOL.map(function(c){return q(c[1])}).join(',')+'\n'+rows.map(function(r){return KCOL.map(function(c){return q(c[0]==='final'?(r.final?'확정':'오늘(진행 중)'):r[c[0]])}).join(',')}).join('\n')}
+function growthSection(S){var rows=S.kpi,on=S.cfg&&S.cfg.visit_log,per=S.dperK||30;
+ var h='<div class="vsec"><h2 style="margin:0">방문·성장 지표 <span class="muted" style="font-weight:400;font-size:13px">기업가치 보관용 · 매일 자동 저장</span></h2><div class="vchips">'+[[30,'최근 30일'],[90,'최근 90일'],[0,'전체']].map(function(x){return '<button class="vchip'+(x[0]===per?' on':'')+'" data-act="dperk" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('')+'<button class="vchip" data-act="kpicsv"'+(rows&&rows.length?'':' disabled')+'>CSV 내려받기</button></div></div>';
+ if(!on)h+='<div class="note">방문 집계가 <b>꺼져 있어요.</b> DAU·WAU·MAU·재방문율·페이지뷰는 개인정보처리방침에 \'서비스 이용 기록(방문 일자)\'을 반영·공지한 뒤 <a href="#sys">운영 설정</a>에서 켜면 그날부터 쌓여요. 가입·참여·댓글 같은 나머지 지표는 지금도 매일 저장돼요.</div>';
+ if(rows===undefined||rows===null)return h+'<div class="card muted">불러오는 중…</div>';
+ if(rows.err)return h+'<div class="card err">지표를 불러오지 못했어요: '+e(rows.err)+'</div>';
+ var r=per?rows.slice(-per):rows,lb=r.map(function(x){return x.d}),last=rows[rows.length-1]||{},prev=rows.length>1?rows[rows.length-2]:{};
+ var pct=function(a,b){return a!=null&&b>0?a/b*100:null},stick=r.map(function(x){return pct(x.dau,x.mau)});
+ var avg=function(k){var v=r.map(function(x){return x[k]}).filter(function(v){return v!=null});return v.length?v.reduce(function(a,b){return a+ +b},0)/v.length:null};
+ var rr=function(rk,ck){var a=0,b=0;r.forEach(function(x){if(x[rk]!=null&&x[ck]>0){a+=+x[rk];b+=+x[ck]}});return b?Math.round(a/b*1000)/10+'%':'-'};
+ h+='<div class="kgrid">'
+  +kp('DAU (어제)',prev.dau==null?'-':n(prev.dau)+'명','오늘 지금까지 '+(last.dau==null?'-':n(last.dau)+'명'))
+  +kp('MAU (최근 30일)',last.mau==null?'-':n(last.mau)+'명','WAU '+(last.wau==null?'-':n(last.wau)+'명')+(last.mau==null?' · 집계 30일 뒤부터':''))
+  +kp('고착도 DAU/MAU',last.mau?Math.round(last.dau/last.mau*100)+'%':'-','하루 평균 방문 회원 비율')
+  +kp('재방문율 D1·D7·D30',rr('ret_d1','coh_d1')+' · '+rr('ret_d7','coh_d7')+' · '+rr('ret_d30','coh_d30'),'가입 n일 뒤 다시 온 회원 (기간 합산)')
+  +kp('비회원 방문·페이지뷰 (일평균)',(avg('anon_uv')==null?'-':n(Math.round(avg('anon_uv'))))+' · '+(avg('pageviews')==null?'-':n(Math.round(avg('pageviews')))),'방문 집계를 켠 날부터')
+  +kp('탈퇴',n(r.reduce(function(a,x){return a+(+x.members_exit||0)},0))+'명',(per?'최근 '+per+'일':'전체')+' · 누적 회원 '+n(last.members_total)+'명')+'</div>';
+ h+='<div class="vgrid">'
+  +card('활성 회원 DAU · WAU · MAU','로그인한 회원 기준',lines(lb,[{name:'DAU',color:C.s1,vals:r.map(function(x){return x.dau})},{name:'WAU',color:C.s2,vals:r.map(function(x){return x.wau})},{name:'MAU',color:C.s3,vals:r.map(function(x){return x.mau})}],{tipL:kd,fmt:md,empty:on?'오늘부터 쌓여요. 내일부터 선이 보여요.':'방문 집계가 꺼져 있어요.',aria:'DAU WAU MAU 추이'}))
+  +card('고착도 DAU/MAU','높을수록 자주 오는 서비스',lines(lb,[{name:'DAU/MAU',color:C.one,vals:stick}],{pct:1,max:100,tipL:kd,fmt:md,empty:'MAU가 쌓이면 보여요.',aria:'고착도'}))
+  +card('방문자 · 페이지뷰','비회원 방문자는 하루 단위로만 셈',lines(lb,[{name:'비회원 방문자',color:C.s1,vals:r.map(function(x){return x.final||x.anon_uv?x.anon_uv:null})},{name:'회원 방문자(DAU)',color:C.s2,vals:r.map(function(x){return x.dau})},{name:'페이지뷰',color:C.s3,vals:r.map(function(x){return x.pageviews})}],{tipL:kd,fmt:md,empty:on?'오늘부터 쌓여요.':'방문 집계가 꺼져 있어요.',aria:'방문자와 페이지뷰'}))
+  +card('재방문율 (코호트)','그날 기준 1·7·30일 전 가입자 중 그날 다시 온 비율',lines(lb,[{name:'D1',color:C.s1,vals:r.map(function(x){return pct(x.ret_d1,x.coh_d1)})},{name:'D7',color:C.s2,vals:r.map(function(x){return pct(x.ret_d7,x.coh_d7)})},{name:'D30',color:C.s3,vals:r.map(function(x){return pct(x.ret_d30,x.coh_d30)})}],{pct:1,max:100,tipL:kd,fmt:md,empty:'가입 뒤 1일이 지난 회원이 생기면 보여요.',aria:'재방문율'}))
+  +'</div>'+table(KCOL.slice(0,12).map(function(c){return c[1]}),r.slice().reverse().map(function(x){return KCOL.slice(0,12).map(function(c){return c[0]==='d'?x.d+(x.final?'':' (진행 중)'):(x[c[0]]==null?'-':n(x[c[0]]))})}));
+ return h}
+
 /* 가로 막대 — items[{label,n,href}] */
 function hbar(items,o){o=o||{};if(!items.length)return '<div class="muted" style="padding:14px 0">'+e(o.empty||'아직 데이터가 없어요.')+'</div>';
  var mx=Math.max.apply(null,items.map(function(x){return x.n}).concat([1]));
@@ -108,6 +150,7 @@ function incSection(S){var per=S.dperI||'12';
   +'</div>';
  return h}
 
+function loadKpi(S,sb,render,force){if(!sb)return;if(S.kpi!==undefined&&!force)return;S.kpi=null;sb.rpc('admin_kpi_daily',{p_from:null}).then(function(r){S.kpi=r.error?{err:String(r.error.message||'오류')}:(r.data||[]);render()})}
 function load(S,sb,render,per){if(!sb)return;S.dser=S.dser||{};if(S.dser[per]&&!S.dser[per].err)return;S.dser[per]={loading:1};
  sb.rpc('admin_dash_series',{p_days:per}).then(function(r){S.dser[per]=r.error?{err:String(r.error.message||'오류')}:(r.data||{});render()})}
 
@@ -119,5 +162,5 @@ document.addEventListener('mousemove',function(ev){var t=ev.target.closest&&ev.t
 document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-vtip]');if(t&&!ev.target.closest('a'))show(t.getAttribute('data-vtip'),ev.clientX,ev.clientY);else if(tip)tip.style.display='none'});
 window.addEventListener('scroll',function(){if(tip)tip.style.display='none'},{passive:true});
 
-window.HDCharts={memberSection:memberSection,incSection:incSection,load:load};
+window.HDCharts={memberSection:memberSection,incSection:incSection,growthSection:growthSection,load:load,loadKpi:loadKpi,kpiCsv:kpiCsv};
 })();
