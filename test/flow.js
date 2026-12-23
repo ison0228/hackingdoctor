@@ -47,7 +47,7 @@ function doShareKakao(i){var url=shareUrl(i),lk={mobileWebUrl:url,webUrl:url};
   if(Object.keys(social).length)pay.social=social;
   try{K.Share.sendDefault(pay)}catch(e){doShare(i)}})}
 var CHEV='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
-var ROUTES={main:'#/',feed:'#/',list:'#/list',inc:'#/inc/',applied:'#/applied',appliedOne:'#/applied/',notice:'#/notice',sw:'#/_switch',menu:'#/menu',me:'#/me',doc:'#/doc/',notices:'#/notices',noticeOne:'#/notices/',faq:'#/faq',muted:'#/muted',nset:'#/notice/settings'};
+var ROUTES={main:'#/',feed:'#/',list:'#/list',inc:'#/inc/',applied:'#/applied',appliedOne:'#/applied/',notice:'#/notice',sw:'#/_switch',menu:'#/menu',me:'#/me',doc:'#/doc/',notices:'#/notices',noticeOne:'#/notices/',faq:'#/faq',intro:'#/intro',muted:'#/muted',nset:'#/notice/settings'};
 var STAGES=['접수','모임 성립','조정 신청','조정 진행','조정 결과'];
 var DIS='개인정보 분쟁조정 사례집에 실린 과거 사례예요. 이 사고의 결과나 보상액을 뜻하지 않고, 법률 판단이 아니에요.';
 /* 적법 구조 개편(2026-12-15): 상시 고지(A)·하단 면책(E). 문구는 법무 확정 전 임시 */
@@ -478,7 +478,7 @@ function vMenuT(){ /* T6 마이페이지 */
   mitem(ROUTES.nset,'bell','알림 설정','앱 푸시 · 받을 알림 종류'),
   mitem(KAKAO_CHANNEL?KAKAO_CHANNEL:'','chat','카카오톡 채널 (문의)','궁금한 점은 카카오톡 채널로 물어보세요. 사고 소식 알림은 앱 알림으로 보내요','',KAKAO_CHANNEL?'kch':'')]);
  h+=mgroup('도움',[
-  mitem(ROUTES.notices,'notice','공지사항','서비스 소식 · 점검 안내'), mitem(ROUTES.faq,'faq','자주 묻는 질문','참여 신청 · 알림 · 계정 · 유출 대응'),
+  mitem(ROUTES.notices,'notice','공지사항','서비스 소식 · 점검 안내'), mitem(ROUTES.faq,'faq','자주 묻는 질문','참여 신청 · 알림 · 계정 · 유출 대응'), mitem(ROUTES.intro,'shield','서비스 소개','해킹닥터가 하는 일 한눈에'),
   /* mitem('#/b','biz','기업·기관 서비스','거래처 사고 조회 · 사고 대응 안내'),  기관 페이지 손본 뒤 다시 켬 (12-11 대표) */
   mitem(KAKAO_CHANNEL||'','help','문의하기','카카오톡 채널로 의견을 남겨요')]);
  if(HD.S.admin)h+=mgroup('운영',[mitem('/admin/','admin','운영자 화면','운영자 전용')]);
@@ -490,6 +490,30 @@ function vMenuT(){ /* T6 마이페이지 */
 function nickLoad(force){var sb=HD.sb&&HD.sb(),uid=HD.S.userObj&&HD.S.userObj.id;if(!sb||!uid)return;if(T.nick&&T.nickUid!==uid){T.nick=null}if(T.nick&&!force)return;if(T.nickBusy)return;T.nickBusy=true;T.nickUid=uid;sb.rpc('nick_me').then(function(r){T.nickBusy=false;if(r&&!r.error&&r.data){T.nick=r.data;HD.render()}})}
 function fmtBody(t){return esc(t||'').replace(/(https?:\/\/[^\s<)]+)/g,function(u){return '<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+u+'</a>'}).replace(/\n/g,'<br>')}
 function noticesLoad(force){var sb=HD.sb&&HD.sb();if(!sb){if(!T.ntWait){T.ntWait=true;setTimeout(function(){HD.render()},500)}return}if(T.nts&&!force)return;if(T.ntsBusy)return;T.ntsBusy=true;sb.rpc('notices_list',{p_limit:50,p_offset:0}).then(function(r){T.ntsBusy=false;T.nts=r.error?[]:(r.data||[]);HD.render()},function(){T.ntsBusy=false;T.nts=[];HD.render()})}
+/* ===== 서비스 소개 첫 화면 (2026-12-23) — 처음 온 비로그인 방문자에게 1회. 숫자는 모두 데이터에서 ===== */
+var INTRO_KEY='hd_intro_seen', INTRO_CASES=['c2026-kca-coupang','c2025-06-01','c2024-06-08a'];
+function introSeen(){try{return !!localStorage.getItem(INTRO_KEY)}catch(e){return true}}
+function introMark(){try{localStorage.setItem(INTRO_KEY,String(Date.now()))}catch(e){}}
+function introDue(){if(introSeen()||logged()||HD.S.user)return false;if(HD.S.consent==='need')return false;return true}
+function introCases(){var pc=T.pc||[],out=[];INTRO_CASES.forEach(function(id){var c=pc.filter(function(x){return x.id===id})[0];if(c&&c.compensationPerPerson>0)out.push(c)});if(out.length<3)out=pcEst().filter(function(c){return c.compensationPerPerson>0&&c.type==='해킹'}).slice(0,3);return out}
+function vIntroT(){var n=(HD.sorted&&HD.sorted()||[]).length,gm=T.cfg.groupMin||50,cs=introCases(),today=new Date(Date.now()+9*3600000).toISOString().slice(0,10);
+ var btn=function(t,cls){return '<a class="btn'+(cls?' '+cls:'')+'" href="'+ROUTES.feed+'" data-t="introgo"'+(cls==='sec'?'':'')+'>'+t+'</a>'};
+ var h='<div class="tintro">';
+ h+='<div class="tib"><span>이미 참여 중이신가요?</span><a href="'+ROUTES.applied+'" data-t="introgo">내 참여 보기 ›</a></div>';
+ h+='<section class="tis tih"><div class="w"><h1>내 개인정보 유출,<br><span class="em">혼자 해결하지 마세요</span></h1><p class="sub">해킹·개인정보 유출 사고를 한곳에서 확인하고<br>같은 피해자와 함께 대응해요</p>'
+  +'<div class="tibadge"><small>지금까지 기록한 사고</small><b class="tcount" data-n="'+n+'" data-u="건">'+n.toLocaleString('ko-KR')+'</b><small>기관 공지 · 정부 자료 · 언론 보도</small></div>'
+  +'<div>'+btn('내 피해 확인하기','y')+'</div><div class="fn">* '+esc(today)+' 기준 해킹닥터에 기록된 사고 수 · 사고마다 출처 링크를 함께 표시해요<br>* 해킹닥터는 민간 정보 서비스예요</div></div></section>';
+ if(cs.length){h+='<section class="tis dark"><div class="w"><h2>과거 조정 사례에서는<br><span class="em">이렇게 인정</span>됐어요</h2><div class="ticases">'+cs.map(function(c){var it=(c.leakedItems||[]).slice(0,3).join('·'),more=(c.leakedItems||[]).length-3;return '<div class="ticase"><div class="o">'+esc(String(c.org||'').replace(/\(사례집 익명\)/,'').trim())+' <span>'+esc(String(c.year||''))+'</span></div><div class="l">유출 '+esc(it)+(more>0?' +'+more:'')+'</div><div class="a">1인당 '+esc(E.manwon(c.compensationPerPerson))+'</div></div>'}).join('')+'</div>'
+  +'<p class="sub">내 사고와 비슷한 사례를 사고 카드에서 바로 볼 수 있어요</p>'+btn('비슷한 사례 찾아보기','y')+'<div class="fn">* 개인정보 분쟁조정 사례집 등 공개 자료에 실린 과거 사례의 금액이에요. 특정 사고의 결과를 뜻하지 않아요</div></div></section>'}
+ h+='<section class="tis pale"><div class="w"><h2>나도 피해자일 수 있어요</h2><span class="tipill">1개라도 해당되면 꼭 확인하세요</span><div class="tichk">'+['유출 안내 문자·메일을 받았다','내가 쓰는 서비스가 뉴스에 나왔다','스팸·피싱 전화가 갑자기 늘었다','비밀번호 변경 안내 메일이 왔다','모르는 로그인 알림이 떴다','택배·결제 사칭 문자가 왔다'].map(function(x){return '<span>'+x+'</span>'}).join('')+'</div><a class="btn" href="'+ROUTES.list+'" data-t="introgo">내가 쓰는 서비스 사고 찾기</a></div></section>';
+ h+='<section class="tis"><div class="w"><span class="tipill blue">이렇게 진행돼요</span><h2>혼자 말고, <span class="em">모여서</span> 대응해요</h2>'
+  +'<div class="tisteps">'+[['사고<br>확인'],['모임<br>참여 신청'],[gm+'명 모이면<br>모임 성립'],['분쟁조정<br>경과 확인']].map(function(x,i){return '<div><i>'+(i+1)+'</i>'+x[0]+'</div>'}).join('')+'</div>'
+  +'<p class="sub" style="font-size:13.5px">모임이 성립하면 분쟁조정 신청 방법을 단계별로 안내하고,<br>이후 경과를 해킹닥터가 직접 확인해 알림으로 알려 드려요</p>'+btn('지금 모임 참여하기')+'</div></section>';
+ h+='<section class="tis pale"><div class="w"><h2>왜 <span class="em">해킹닥터</span>인가요?</h2><div class="tiwhy">'+[['01 출처가 있는 정보만','모든 사고에 기관·언론 원문 링크'],['02 받는 정보는 최소','카카오 닉네임만으로 시작'],['03 비용 없음','모든 기능 무료'],['04 끝까지 함께','모임 성립 후 경과도 계속 알림']].map(function(x){return '<div><small>'+x[0]+'</small><b>'+x[1]+'</b></div>'}).join('')+'</div>'+btn('시작하기')+'</div></section>';
+ h+='<section class="tis"><div class="w"><h2>공식 자료를 바탕으로 기록해요</h2><p class="sub">아래 기관의 발표와 자료를 하루에도 여러 번 확인해요</p><div class="tisrc">'+['개인정보보호위원회','한국인터넷진흥원 · 보호나라','개인정보 분쟁조정위원회','과학기술정보통신부','기업 공식 공지','국내외 보안 전문 언론'].map(function(x){return '<span>'+x+'</span>'}).join('')+'</div>'
+  +'<div class="tileg">ⓘ 해킹닥터는 공개된 사고 정보와 피해자 모임 현황을 제공하는 민간 서비스예요. 분쟁조정·소송은 이용자가 직접 진행하며, 해킹닥터는 그 절차와 경과를 안내해요.</div></div></section>';
+ h+='<footer class="tift"><div class="w"><b>해킹닥터</b> · 운영 빌드리머스 · 대표 조혜성 · 사업자등록번호 301-41-68319<div style="margin:6px 0 12px"><a href="'+ROUTES.doc+'terms">이용약관</a> · <a href="'+ROUTES.doc+'privacy">개인정보처리방침</a> · <a href="'+ROUTES.faq+'">자주 묻는 질문</a></div><a class="btn sec sm" href="'+ROUTES.feed+'" data-t="introgo">홈으로 가기</a></div></footer></div>';
+ setTimeout(countUp,0);return h}
 /* 자주 묻는 질문: DB legal_docs(slug=faq) 우선, 없으면 /data/faq.md. '# 묶음' '## 질문' 다음 줄부터 답. {성립인원}{마감일}{참여한도}{닉네임변경일}은 운영 설정 값으로 바뀜 */
 function faqLoad(){if(T.faq)return;T.faq={state:'loading'};var done=function(b){T.faq={state:'ok',body:b};HD.render()},st=function(){fetch('/data/faq.md?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(done).catch(function(){T.faq={state:'err'};HD.render()})};var sb=HD.sb&&HD.sb();if(!sb){st();return}sb.from('legal_docs').select('body').eq('slug','faq').maybeSingle().then(function(r){var b=r&&!r.error&&r.data&&r.data.body;if(b&&b.trim())done(b);else st()},st)}
 function faqFill(t){var c=T.cfg||{};return t.replace(/\{성립인원\}/g,String(c.groupMin||50)).replace(/\{마감일\}/g,String(c.deadlineDays||14)).replace(/\{참여한도\}/g,String(joinCap())).replace(/\{닉네임변경일\}/g,String(c.nickChangeDays||7))}
@@ -590,8 +614,8 @@ function view(p){srv.sync();try{muteRepo.sync()}catch(x){}try{pickResume()}catch
  T.demo50=/[?&]demo=50\b/.test(location.hash);if(id&&id.indexOf('?')>=0)id=id.slice(0,id.indexOf('?'));
  if(!r||r==='main'||r==='feed')setTimeout(countUp,0);
  /* 홈 = 주소 없는 루트(/). '#/'·'#/feed'(옛 주소·푸시·즐겨찾기)로 들어와도 피드를 그리고 주소창의 해시는 지운다(2026-12-18) */
- if(r===''||r==='feed'){if(location.hash){try{history.replaceState(null,'',location.pathname+location.search)}catch(x){}}r='feed'}
- if(r==='intro')return vMain();
+ if(r===''||r==='feed'){if(location.hash){try{history.replaceState(null,'',location.pathname+location.search)}catch(x){}}r='feed'} if(r==='feed'&&introDue())return vIntroT(); /* 처음 온 비로그인 방문자에게 소개 화면 1회(2026-12-23 대표 결정: 로그인하면 안 보임) */
+ if(r==='intro')return vIntroT();
  if(r==='_switch')return vSwitch();
  if(r==='menu')return vMenuT()+(!T.pickOpen&&pickShouldShow()?pickSheet():'');
  if(r==='doc')return vDocT(id);
@@ -666,6 +690,7 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
  if(a==='cancelask'){T.cancelSheet=t.getAttribute('data-id');T.msg='';HD.render();return}
   if(a==='cancelclose'){if(t.classList.contains('tsheet')&&e.target!==t)return;T.cancelSheet=null;T.msg='';HD.render();return}
   if(a==='cancel'){if(T.busy)return;var ck=document.getElementById('tcancelck');if(!(ck&&ck.checked)){T.msg='확인 체크를 눌러 주세요.';HD.render();return}T.cancelSheet=null;T.msg='';T.busy=true;applicationRepo.remove(id).then(function(ok){T.busy=false;HD.toast(ok?'참여 신청을 취소했어요.':'취소하지 못했어요. 잠시 뒤 다시 시도해 주세요.');if(ok)location.hash=ROUTES.applied;HD.render()});return}
+ if(a==='introgo'){introMark();return} /* 링크 이동은 그대로, 소개 봤음만 기록 */
  if(a==='kch'){if(!KAKAO_CHANNEL){e.preventDefault();HD.toast('카카오톡 채널을 개설한 뒤 연결돼요.');return}return} /* 새 창에서 채널 추가 → 돌아와서 '채널 추가했어요'(자기 신고). 실제 확인은 동의항목 승인 뒤 */
  if(a==='kchdone'){LSset(KEY.kch,true);HD.toast('카톡으로 진행 상황을 알려 드릴게요.');HD.render();return}
  if(a==='ui'){LSset(KEY.ui,t.getAttribute('data-v'));HD.render();return}

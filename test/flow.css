@@ -194,3 +194,28 @@ button.tcomp{font:inherit;border:0;cursor:pointer;text-align:left}
 .tfaq details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
 .tfaqa{padding:0 0 14px;font-size:14.5px;line-height:1.7;color:#2E4A57}.tfaqa p{margin:0 0 8px}.tfaqa p:last-child{margin:0}.tfaqa ul{margin:0 0 8px;padding-left:18px}
 .tfaqa a{word-break:break-all}
+
+/* 서비스 소개 첫 화면 */
+.tintro{background:#fff;color:var(--ink,#0B1F2A);text-align:center}.tintro .w{max-width:560px;margin:0 auto;padding:0 20px}
+.tintro .tib{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#E8F4F1;font-size:12.5px;color:#2E4A57}.tintro .tib a{color:var(--ac,#0E7C6B);font-weight:800;text-decoration:none}
+.tintro .tis{padding:44px 0}.tintro h1{font-size:25px;line-height:1.3;margin:0 0 10px;letter-spacing:-.5px}.tintro h2{font-size:21px;line-height:1.35;margin:0 0 8px;letter-spacing:-.4px}
+.tintro .em{color:var(--ac,#0E7C6B)}.tintro .sub{color:#2E4A57;font-size:14.5px;margin:0 0 18px;line-height:1.6}
+.tintro .btn{display:inline-block;width:auto;min-width:240px;padding:14px 28px;border-radius:12px;font-weight:800;font-size:15.5px;text-decoration:none}
+.tintro .btn.y{background:#FFD54A;color:#2b2200}.tintro .btn.sec{background:#fff;color:var(--ac,#0E7C6B);border:1.5px solid var(--ac,#0E7C6B)}.tintro .btn.sm{min-width:0;padding:9px 18px;font-size:13px}
+.tintro .fn{font-size:11.5px;color:#6B7280;margin-top:12px;line-height:1.6}
+.tintro .tih{background:linear-gradient(180deg,#F4F7F8,#fff)}
+.tibadge{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:196px;height:196px;border-radius:50%;background:#fff;box-shadow:0 10px 30px rgba(14,124,107,.18);margin:12px 0 22px;border:6px solid #CFE8E3}
+.tibadge b{font-size:32px;line-height:1.1;color:var(--ac,#0E7C6B)}.tibadge small{font-size:12.5px;color:#2E4A57;margin-top:6px}
+.tintro .dark{background:#0F1E26;color:#fff}.tintro .dark h2{color:#fff}.tintro .dark .em{color:#FFD54A}.tintro .dark .sub{color:#B9C7CE}.tintro .dark .fn{color:#8FA3AC}
+.ticases{display:grid;gap:8px;margin:16px 0 14px;text-align:left}.ticase{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
+.ticase .o{font-weight:800;font-size:14.5px}.ticase .o span{font-weight:600;font-size:12px;color:#B9C7CE;margin-left:4px}.ticase .l{font-size:12.5px;color:#B9C7CE}.ticase .a{grid-column:2;grid-row:1/3;text-align:right;font-weight:900;font-size:17px;color:#FFD54A;white-space:nowrap}
+.tintro .pale{background:#EAF4F2}
+.tipill{display:inline-block;background:var(--ac,#0E7C6B);color:#fff;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:700;margin-bottom:10px}.tipill.blue{background:#1D4ED8}
+.tichk{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;text-align:left;background:#fff;border:1px solid #E3E9EC;border-radius:16px;padding:18px;margin:14px 0 18px;font-size:13.5px;line-height:1.4}
+.tichk span{display:flex;gap:8px;align-items:flex-start}.tichk span::before{content:"\2713";flex:none;width:18px;height:18px;border-radius:50%;background:var(--ac,#0E7C6B);color:#fff;font-size:11px;line-height:18px;text-align:center;margin-top:1px}
+.tisteps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#fff;border:1px solid #E3E9EC;border-radius:16px;padding:16px 8px;margin:14px 0 12px}.tisteps div{font-size:12px;line-height:1.35;color:#2E4A57;font-weight:600}.tisteps i{display:block;width:28px;height:28px;border-radius:50%;background:var(--ac,#0E7C6B);color:#fff;font-style:normal;font-weight:800;line-height:28px;margin:0 auto 6px}
+.tiwhy{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 18px;text-align:left}.tiwhy div{background:#fff;border:1px solid #E3E9EC;border-radius:14px;padding:13px}.tiwhy small{display:block;color:#6B7280;font-size:11.5px;font-weight:700;margin-bottom:2px}.tiwhy b{font-size:13.5px;line-height:1.4}
+.tisrc{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 0}.tisrc span{background:#fff;border:1px solid #E3E9EC;border-radius:999px;padding:6px 12px;font-size:12.5px;color:#2E4A57}
+.tileg{font-size:12px;color:#6B7280;text-align:left;background:#fff;border:1px solid #E3E9EC;border-radius:12px;padding:12px 14px;margin-top:22px;line-height:1.6}
+.tift{background:#F4F7F8;padding:26px 0 40px;font-size:12px;color:#6B7280;line-height:1.8}.tift b{color:#0B1F2A}.tift a{color:#6B7280}
+@media(min-width:900px){.tintro .tis{padding:60px 0}.tintro h1{font-size:30px}.tintro h2{font-size:24px}}
