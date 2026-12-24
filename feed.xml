@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Thu, 24 Dec 2026 15:26:28 +0900</lastBuildDate><item><title>[새 사고] 클루커스</title><link>https://hackingdoctor365.co.kr/#room-cluecus_202612</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-cluecus_202612</guid><pubDate>Thu, 24 Dec 2026 13:47:00 +0900</pubDate><category>IT·클라우드 MSP</category><category>공식 확인</category><description>클라우드 매니지드서비스 기업 클루커스에서 사내 업무 시스템이 외부 공격을 받아 개인정보가 유출됐다고 12월 24일 보도됐어요. 사고는 12월 4일 발생했고, 회사는 세미나·행사 안내용 연락처 파일이 유출됐다며 정보주체에게 문자로 안내했어요.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Thu, 24 Dec 2026 18:37:33 +0900</lastBuildDate><item><title>[새 사고] 자인원</title><link>https://hackingdoctor365.co.kr/#room-jainwon</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-jainwon</guid><pubDate>Thu, 24 Dec 2026 17:25:00 +0900</pubDate><category>HR·채용 솔루션</category><category>확인 중</category><description>자인원이 운영하는 에이치닷(H.Place)과 채솔S 등에서 개인정보가 유출된 사실을 12월 16일 인지했다고 알렸어요. 유출 시점은 H.Place 11월 12일, 채솔S 11월 13일로 안내했어요. 전체 규모와 기관 신고 여부는 공개된 자료가 없어요.
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-jainwon</description></item><item><title>[새 사고] 뉴지스탁</title><link>https://hackingdoctor365.co.kr/#room-newsstock</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-newsstock</guid><pubDate>Thu, 24 Dec 2026 16:38:00 +0900</pubDate><category>투자정보 플랫폼</category><category>확인 중</category><description>뉴지스탁이 12월 20~21일 회원정보 조회를 시도한 비인가 접근을 22일 확인했어요. 개인정보 유출 가능성이 있다고 보고 전 서비스를 일시 중단했어요. 실제 유출 여부와 규모는 아직 확인되지 않았어요.
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-newsstock</description></item><item><title>[새 사고] 클루커스</title><link>https://hackingdoctor365.co.kr/#room-cluecus_202612</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-cluecus_202612</guid><pubDate>Thu, 24 Dec 2026 13:47:00 +0900</pubDate><category>IT·클라우드 MSP</category><category>공식 확인</category><description>클라우드 매니지드서비스 기업 클루커스에서 사내 업무 시스템이 외부 공격을 받아 개인정보가 유출됐다고 12월 24일 보도됐어요. 사고는 12월 4일 발생했고, 회사는 세미나·행사 안내용 연락처 파일이 유출됐다며 정보주체에게 문자로 안내했어요.
 
 해야 할 일: 클루커스나 공공기관, 지인을 사칭한 출처 불분명한 이메일·문자의 링크는 누르지 마세요
 
@@ -107,12 +111,4 @@
 
 모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-haezoom_kuru</description></item><item><title>[새 사고] 동성제약</title><link>https://hackingdoctor365.co.kr/#room-dongsung_pharm</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-dongsung_pharm</guid><pubDate>Sat, 19 Dec 2026 00:46:00 +0900</pubDate><category>제약</category><category>확인 중</category><description>동성제약이 랜섬웨어 감염 사고를 조사하다 고객 개인정보가 유출된 사실을 확인했다고 12월 18일 피해자들에게 공지했어요. 4월 21일경 외부에서 권한 없이 파일서버에 접속해 개인정보 파일을 내려받은 사실을 파악했다고 해요.
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-dongsung_pharm</description></item><item><title>[새 사고] 명지병원</title><link>https://hackingdoctor365.co.kr/#room-myongji_hospital</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-myongji_hospital</guid><pubDate>Sat, 19 Dec 2026 00:46:00 +0900</pubDate><category>의료</category><category>확인 중</category><description>명지병원에서 모바일 프로그램을 통해 일부 환자의 검사목록과 예약일시가 유출됐다고 12월 19일 보도됐어요. 병원은 검사 결과값은 제외됐다고 밝혔고, 프로그램 접근을 차단하고 관계 기관에 신고해 원인을 조사 중이에요.
-
-해야 할 일: 병원을 사칭한 문자·전화의 링크는 누르지 마세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-myongji_hospital</description></item><item><title>[새 사고] 경희대학교</title><link>https://hackingdoctor365.co.kr/#room-khu_univ</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-khu_univ</guid><pubDate>Fri, 18 Dec 2026 20:05:00 +0900</pubDate><category>교육</category><category>확인 중</category><description>경희대학교가 12월 11일 외부 비인가자가 포털과 학사·행정 시스템에 비정상적으로 접근했고, 15일 오후 5시 개인정보 유출 정황을 확인했다고 18일 공지했어요. 재학생·졸업생·교직원·외국인 유학생이 대상에 포함됐다고 보도됐고, 정확한 인원과 범위는 조사 중이에요.
-
-해야 할 일: 학교를 사칭한 문자·전화·이메일의 링크를 누르지 마세요 / 같은 비밀번호를 쓰는 다른 서비스 비밀번호도 바꾸세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-khu_univ</description></item></channel></rss>
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-dongsung_pharm</description></item></channel></rss>
