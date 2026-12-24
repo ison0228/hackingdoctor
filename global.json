@@ -1,7 +1,7 @@
 {
-  "generatedAt": 1797970029228,
-  "lastRunAt": 1797970029228,
-  "runs": 9,
+  "generatedAt": 1798141964381,
+  "lastRunAt": 1798141964381,
+  "runs": 10,
   "incidents": [
     {
       "id": "coinbase-202612",
@@ -393,6 +393,9 @@
     {
       "id": "lastpass-202606",
       "date": "2026-06-23",
+      "at": "2026-06-23T22:58:00+09:00",
+      "ak": "pub",
+      "ap": "m",
       "company": "LastPass",
       "sector": "Password manager",
       "country": "US",
