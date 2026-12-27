@@ -1,8 +1,36 @@
 {
-  "generatedAt": 1798141964381,
-  "lastRunAt": 1798141964381,
-  "runs": 10,
+  "generatedAt": 1798401744101,
+  "lastRunAt": 1798401744101,
+  "runs": 11,
   "incidents": [
+    {
+      "id": "coinbase-202612b",
+      "date": "2026-12-25",
+      "at": "2026-12-25T22:31:41+09:00",
+      "ak": "pub",
+      "ap": "s",
+      "company": "Coinbase",
+      "sector": "Crypto exchange",
+      "country": "US",
+      "what": "Coinbase confirmed that attackers exploited a deposit-processing bug on December 25, 2026 to take what it called a small amount of corporate funds; the company said the bug was patched and that customer assets, systems and accounts were not affected. On-chain trackers estimated about $80-86M in withdrawals, which Coinbase did not confirm.",
+      "data": "No customer data or funds reported affected; corporate crypto funds (USDC, cbBTC) taken",
+      "scale": "Not disclosed by Coinbase; about $80-86M estimated by on-chain trackers",
+      "status": "confirmed",
+      "sources": [
+        {
+          "n": "Coinbase Support (X)",
+          "u": "https://x.com/CoinbaseSupport/status/2136434487609184487"
+        },
+        {
+          "n": "Cointelegraph",
+          "u": "https://cointelegraph.com/news/coinbase-christmas-day-exploit-user-funds-safe"
+        },
+        {
+          "n": "The Block",
+          "u": "https://www.theblock.co/news/business/2026-12-26-coinbase-loses-86-million-more-than-last-quarters-operating-income-to-christmas-day-hack-onchain-data-457852"
+        }
+      ]
+    },
     {
       "id": "coinbase-202612",
       "date": "2026-12-19",
@@ -109,6 +137,34 @@
         {
           "n": "The Hacker News",
           "u": "https://thehackernews.com/2026/12/github-confirms-enterprise-customer.html"
+        }
+      ]
+    },
+    {
+      "id": "nestle-202612",
+      "date": "2026-12-10",
+      "at": "2026-12-10T23:04:00+09:00",
+      "ak": "pub",
+      "ap": "m",
+      "company": "Nestlé",
+      "sector": "Food & beverage (global brand)",
+      "country": "CH",
+      "what": "Nestlé confirmed on December 10, 2026 that an unauthorized third party accessed some company data, including employee information and certain consumer and partner data, after two extortion groups claimed the theft. One group later published a copy of the company's Microsoft Entra ID directory, which Have I Been Pwned loaded on December 20.",
+      "data": "Names, email addresses, phone numbers, job titles, employers, geographic locations (per HIBP); consumer and partner data per Nestlé, details not disclosed",
+      "scale": "About 1M email addresses (HIBP; mostly employee and external guest accounts); consumer count not disclosed",
+      "status": "confirmed",
+      "sources": [
+        {
+          "n": "Nestlé",
+          "u": "https://nestle.com/ask-nestle/our-company/answers/cyber-security-incident"
+        },
+        {
+          "n": "BleepingComputer",
+          "u": "https://www.bleepingcomputer.com/news/security/nestl-data-breach-exposed-information-of-1-million-accounts/"
+        },
+        {
+          "n": "Have I Been Pwned",
+          "u": "https://haveibeenpwned.com/Breach/Nestle"
         }
       ]
     },
