@@ -219,3 +219,5 @@ button.tcomp{font:inherit;border:0;cursor:pointer;text-align:left}
 .tileg{font-size:12px;color:#6B7280;text-align:left;background:#fff;border:1px solid #E3E9EC;border-radius:12px;padding:12px 14px;margin-top:22px;line-height:1.6}
 .tift{background:#F4F7F8;padding:26px 0 40px;font-size:12px;color:#6B7280;line-height:1.8}.tift b{color:#0B1F2A}.tift a{color:#6B7280}
 @media(min-width:900px){.tintro .tis{padding:60px 0}.tintro h1{font-size:30px}.tintro h2{font-size:24px}}
+
+.tbiz{margin-top:10px;font-size:11.5px;color:#6B7280;line-height:1.7;text-align:center}.tbiz a{color:#6B7280}

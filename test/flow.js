@@ -53,6 +53,10 @@ var DIS='개인정보 분쟁조정 사례집에 실린 과거 사례예요. 이 
 /* 적법 구조 개편(2026-12-15): 상시 고지(A)·하단 면책(E). 문구는 법무 확정 전 임시 */
 var LEGAL_A='<div class="tlegal"><b>ⓘ 안내</b> 해킹닥터는 공개된 해킹·개인정보 유출 사고 정보와 피해자 자율 모임 통계만 제공한다. 법률상담·집단분쟁조정·소송 대리는 하지 않으며, 법적 절차는 이용자가 직접 고른 법무법인이 독립적으로 진행한다. 회원의 개인정보는 법무법인 등 외부에 제공하지 않는다.</div>';
 var LEGAL_E=''; /* 2026-12-15 LEGAL_A에 합침 */
+/* 사업자 표시(본인확인 통신사 심사 요건: 첫 화면에 상호·사업자등록번호·대표자·대표전화). tel 은 대표님이 정하면 채움 */
+var BIZ={name:'빌드리머스',rep:'조혜성',reg:'301-41-68319',tel:'',addr:'서울특별시 성동구 성수동1가 656-439, 310호',mail:'bdr3014@naver.com'};
+function bizLine(){return '상호 '+BIZ.name+' · 대표자 '+BIZ.rep+' · 사업자등록번호 '+BIZ.reg+(BIZ.tel?' · 대표전화 '+BIZ.tel:'')+' · '+BIZ.addr+' · '+BIZ.mail}
+function bizFoot(){return '<div class="tfoot tbiz"><div>'+bizLine()+'</div><div><a href="'+ROUTES.doc+'terms">이용약관</a> · <a href="'+ROUTES.doc+'privacy">개인정보처리방침</a> · <a href="'+ROUTES.faq+'">자주 묻는 질문</a> · <a href="'+ROUTES.intro+'">서비스 소개</a></div></div>'}
 var T={mb:[],pc:[],ext:{},st:null,cfg:{groupMin:50,deadlineDays:14,openTest:false},loaded:false,sheet:null,agree:true,msg:'',sort:SSget('hd_sort','new'),cat:SSget('hd_cat','all'),q:'',
  pub:{},pubOk:false,mine:null,mineUser:undefined,busy:false}; /* pub: incident_public() 결과(사고별 n·n24·stage·stage_at·reached_at·deadline_at), mine: 내 신청 {incident: created_at} */
 var SORTS=[['new','최신순'],['vic','피해순'],['comp','예상보상액'],['app','참여자 수'],['dday','마감순']];var SORT_LABEL={new:['최신순','오래된순'],vic:['피해 큰순','피해 작은순'],comp:['보상액 높은순','보상액 낮은순'],app:['참여자 많은순','참여자 적은순'],dday:['마감 가까운순','마감 먼순']};
@@ -305,7 +309,7 @@ function vFeed(){ /* T2 홈: 최신 사고 5건 + 참여 중 사건 + 추천·�
  h+=pastCasesBox();
  h+=homeNotices();
  if(mn)h+='<div style="text-align:center;margin-top:8px"><a class="tlink" href="'+ROUTES.muted+'">관심 없음으로 숨긴 사고 '+mn+'건</a></div>';
- h+='<div style="margin-top:14px">'+LEGAL_A+'</div>'+LEGAL_E+'</div>'+tnav('feed');return h} /* 홈은 고지문을 맨 아래(대표 지시 12-15) */
+ h+='<div style="margin-top:14px">'+LEGAL_A+'</div>'+LEGAL_E+bizFoot()+'</div>'+tnav('feed');return h} /* 홈은 고지문을 맨 아래(대표 지시 12-15) */
 /* 분쟁조정 사례집에 실린 결정 — 금액은 조정안(1인당)이며 사업자가 수락하지 않은 건은 그렇게 표시. 숫자는 data/test/past_cases.json(사례집 출처)만 쓴다 */
 function pcEst(){return (T.pc||[]).filter(function(c){return !c.type||c.type==='해킹'||c.type==='노출'})} /* 금액 산정·유사 사례·홈 카드에 쓰는 사례: 해킹·노출만. '취급자 누설'(오발송 등 1인 과실)은 비교 대상이 아니라 제외 */
 function pastCasesBox(){var pc=pcEst().filter(function(c){return c.compensationPerPerson>0}).slice(0,3);if(!pc.length)return '';
@@ -487,7 +491,7 @@ function vMenuT(){ /* T6 마이페이지 */
   mitem(KAKAO_CHANNEL||'','help','문의하기','카카오톡 채널로 의견을 남겨요')]);
  if(HD.S.admin)h+=mgroup('운영',[mitem('/admin/','admin','운영자 화면','운영자 전용')]);
  h+='<div class="tmpf"><a href="'+ROUTES.doc+'terms">이용약관</a><span>|</span><a href="'+ROUTES.doc+'privacy">개인정보처리방침</a>'+(real?'<span>|</span><button type="button" class="tlink" data-a="logout">로그아웃</button><span>|</span><a href="'+ROUTES.me+'">계정 삭제</a>':'')+'</div>';
- h+='<div class="tfoot"><div>운영 빌드리머스 · 대표 조혜성 · 사업자등록번호 301-41-68319</div><div>화면 버전 '+esc((HD.UI_VERSION&&HD.UI_VERSION.test)||'')+'</div></div>';
+ h+='<div class="tfoot"><div>'+bizLine()+'</div><div>화면 버전 '+esc((HD.UI_VERSION&&HD.UI_VERSION.test)||'')+'</div></div>';
  if(T.nickSheet&&real)h+=nickSheet();
  if(T.pickOpen)h+=pickSheet();
  return h+'</div>'+tnav('menu')}
@@ -516,7 +520,7 @@ function vIntroT(){var n=(HD.sorted&&HD.sorted()||[]).length,gm=T.cfg.groupMin||
  h+='<section class="tis pale"><div class="w"><h2>왜 <span class="em">해킹닥터</span>인가요?</h2><div class="tiwhy">'+[['01 출처가 있는 정보만','모든 사고에 기관·언론 원문 링크'],['02 받는 정보는 최소','카카오 닉네임만으로 시작'],['03 비용 없음','모든 기능 무료'],['04 끝까지 함께','모임 성립 후 경과도 계속 알림']].map(function(x){return '<div><small>'+x[0]+'</small><b>'+x[1]+'</b></div>'}).join('')+'</div>'+btn('시작하기')+'</div></section>';
  h+='<section class="tis"><div class="w"><h2>공식 자료를 바탕으로 기록해요</h2><p class="sub">아래 기관의 발표와 자료를 하루에도 여러 번 확인해요</p><div class="tisrc">'+['개인정보보호위원회','한국인터넷진흥원 · 보호나라','개인정보 분쟁조정위원회','과학기술정보통신부','기업 공식 공지','국내외 보안 전문 언론'].map(function(x){return '<span>'+x+'</span>'}).join('')+'</div>'
   +'<div class="tileg">ⓘ 해킹닥터는 공개된 사고 정보와 피해자 모임 현황을 제공하는 민간 서비스예요. 분쟁조정·소송은 이용자가 직접 진행하며, 해킹닥터는 그 절차와 경과를 안내해요.</div></div></section>';
- h+='<footer class="tift"><div class="w"><b>해킹닥터</b> · 운영 빌드리머스 · 대표 조혜성 · 사업자등록번호 301-41-68319<div style="margin:6px 0 12px"><a href="'+ROUTES.doc+'terms">이용약관</a> · <a href="'+ROUTES.doc+'privacy">개인정보처리방침</a> · <a href="'+ROUTES.faq+'">자주 묻는 질문</a></div><a class="btn sec sm" href="'+ROUTES.feed+'" data-t="introgo">홈으로 가기</a></div></footer></div>';
+ h+='<footer class="tift"><div class="w"><b>해킹닥터</b> · '+bizLine()+'<div style="margin:6px 0 12px"><a href="'+ROUTES.doc+'terms">이용약관</a> · <a href="'+ROUTES.doc+'privacy">개인정보처리방침</a> · <a href="'+ROUTES.faq+'">자주 묻는 질문</a></div><a class="btn sec sm" href="'+ROUTES.feed+'" data-t="introgo">홈으로 가기</a></div></footer></div>';
  setTimeout(countUp,0);return h}
 /* 자주 묻는 질문: DB legal_docs(slug=faq) 우선, 없으면 /data/faq.md. '# 묶음' '## 질문' 다음 줄부터 답. {성립인원}{마감일}{참여한도}{닉네임변경일}은 운영 설정 값으로 바뀜 */
 function faqLoad(){if(T.faq)return;T.faq={state:'loading'};var done=function(b){T.faq={state:'ok',body:b};HD.render()},st=function(){fetch('/data/faq.md?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(done).catch(function(){T.faq={state:'err'};HD.render()})};var sb=HD.sb&&HD.sb();if(!sb){st();return}sb.from('legal_docs').select('body').eq('slug','faq').maybeSingle().then(function(r){var b=r&&!r.error&&r.data&&r.data.body;if(b&&b.trim())done(b);else st()},st)}
