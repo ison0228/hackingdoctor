@@ -54,7 +54,7 @@ var DIS='개인정보 분쟁조정 사례집에 실린 과거 사례예요. 이 
 var LEGAL_A='<div class="tlegal"><b>ⓘ 안내</b> 해킹닥터는 공개된 해킹·개인정보 유출 사고 정보와 피해자 자율 모임 통계만 제공한다. 법률상담·집단분쟁조정·소송 대리는 하지 않으며, 법적 절차는 이용자가 직접 고른 법무법인이 독립적으로 진행한다. 회원의 개인정보는 법무법인 등 외부에 제공하지 않는다.</div>';
 var LEGAL_E=''; /* 2026-12-15 LEGAL_A에 합침 */
 /* 사업자 표시(본인확인 통신사 심사 요건: 첫 화면에 상호·사업자등록번호·대표자·대표전화). tel 은 대표님이 정하면 채움 */
-var BIZ={name:'빌드리머스',rep:'조혜성',reg:'301-41-68319',tel:'',addr:'서울특별시 성동구 성수동1가 656-439, 310호',mail:'bdr3014@naver.com'};
+var BIZ={name:'빌드리머스',rep:'조혜성',reg:'301-41-68319',tel:'1800-0416',addr:'서울특별시 성동구 성수동1가 656-439, 310호',mail:'bdr3014@naver.com'};
 function bizLine(){return '상호 '+BIZ.name+' · 대표자 '+BIZ.rep+' · 사업자등록번호 '+BIZ.reg+(BIZ.tel?' · 대표전화 '+BIZ.tel:'')+' · '+BIZ.addr+' · '+BIZ.mail}
 function bizFoot(){return '<div class="tfoot tbiz"><div>'+bizLine()+'</div><div><a href="'+ROUTES.doc+'terms">이용약관</a> · <a href="'+ROUTES.doc+'privacy">개인정보처리방침</a> · <a href="'+ROUTES.faq+'">자주 묻는 질문</a> · <a href="'+ROUTES.intro+'">서비스 소개</a></div></div>'}
 var T={mb:[],pc:[],ext:{},st:null,cfg:{groupMin:50,deadlineDays:14,openTest:false},loaded:false,sheet:null,agree:true,msg:'',sort:SSget('hd_sort','new'),cat:SSget('hd_cat','all'),q:'',
