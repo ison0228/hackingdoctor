@@ -1,8 +1,36 @@
 {
-  "generatedAt": 1798401744101,
-  "lastRunAt": 1798401744101,
-  "runs": 11,
+  "generatedAt": 1798574887623,
+  "lastRunAt": 1798574887623,
+  "runs": 12,
   "incidents": [
+    {
+      "id": "google-202612",
+      "date": "2026-12-29",
+      "at": "2026-12-29T23:24:00+09:00",
+      "ak": "pub",
+      "ap": "m",
+      "company": "Google (Alphabet)",
+      "sector": "Internet services / AI",
+      "country": "US",
+      "what": "Alphabet disclosed in an SEC 8-K that an attacker used a vulnerability involving an employee credential to enter a standalone cloud testing environment on December 24-25, 2026 and copied code from two AI model versions, Gemini 4 Hydrogen and Gemini 4 Carbon; Google said it blocked the access.",
+      "data": "AI model source code (Gemini 4 Hydrogen/Carbon); Google reported no sign of access to customer, user or training data",
+      "scale": "Not disclosed; no user data reported affected",
+      "status": "confirmed",
+      "sources": [
+        {
+          "n": "Alphabet (SEC Form 8-K)",
+          "u": "https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000091/goog-20261224.htm"
+        },
+        {
+          "n": "CyberScoop",
+          "u": "https://cyberscoop.com/google-sec-disclosure-gemini-4-carbon-hydrogen-code-theft-breach/"
+        },
+        {
+          "n": "BleepingComputer",
+          "u": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/"
+        }
+      ]
+    },
     {
       "id": "coinbase-202612b",
       "date": "2026-12-25",
@@ -28,6 +56,34 @@
         {
           "n": "The Block",
           "u": "https://www.theblock.co/news/business/2026-12-26-coinbase-loses-86-million-more-than-last-quarters-operating-income-to-christmas-day-hack-onchain-data-457852"
+        }
+      ]
+    },
+    {
+      "id": "itchio-202612",
+      "date": "2026-12-21",
+      "at": "2026-12-21T17:05:46+09:00",
+      "ak": "pub",
+      "ap": "s",
+      "company": "itch.io",
+      "sector": "Game marketplace",
+      "country": "US",
+      "what": "itch.io said an attacker broke into an older server on December 15, 2026 and took an April 2015 copy of its user database plus 2013-era site source code; a small number of old accounts were accessed via stale verification links and about 43,000 accounts had legacy passwords disabled.",
+      "data": "Usernames, email addresses, bcrypt password hashes, purchase history, some IP addresses, names, addresses and partial card numbers, some seller payout details, developer/API keys and Steam keys (pre-April 2015 data)",
+      "scale": "Not disclosed; about 43,000 accounts had old passwords disabled",
+      "status": "confirmed",
+      "sources": [
+        {
+          "n": "itch.io (security incident notice)",
+          "u": "https://itch.io/docs/general/security-incident-2026"
+        },
+        {
+          "n": "GamingOnLinux",
+          "u": "https://gamingonlinux.com/2026/12/game-store-itch-io-revealed-a-security-incident"
+        },
+        {
+          "n": "BleepingComputer",
+          "u": "https://bleepingcomputer.com/news/security/game-marketplace-itchio-discloses-data-breach-affecting-early-users"
         }
       ]
     },
@@ -110,7 +166,10 @@
           "n": "BleepingComputer",
           "u": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/"
         }
-      ]
+      ],
+      "at": "2026-12-17T19:30:00+09:00",
+      "ak": "pub",
+      "ap": "m"
     },
     {
       "id": "github-202612",
@@ -185,6 +244,31 @@
         {
           "n": "The Block",
           "u": "https://www.theblock.co/news/ecosystems/2026-12-09-binance-patches-security-flaw-let-outsiders-see-users-trades-positions-real-time-452665"
+        }
+      ]
+    },
+    {
+      "id": "yazio-202612",
+      "date": "2026-12-02",
+      "company": "Yazio (calorie-tracking app)",
+      "sector": "Health & fitness app",
+      "country": "DE",
+      "what": "Yazio said an unauthorized party accessed an internal data analytics environment on November 15, 2026 (discovered November 18); it notified users on December 2 and later filed US state breach notices putting the number of affected users at least 26.5 million.",
+      "data": "Names, email addresses, dates of birth, weight, height, dietary goals, city/postal code, subscription and invoice data, connected-service data; no passwords, full card or bank numbers per Yazio",
+      "scale": "At least 26.5M users",
+      "status": "confirmed",
+      "sources": [
+        {
+          "n": "Yazio (security update)",
+          "u": "https://help.yazio.com/hc/en-us/articles/53342829722129-Important-Security-Update-from-Yazio"
+        },
+        {
+          "n": "BleepingComputer",
+          "u": "https://bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users"
+        },
+        {
+          "n": "Malwarebytes",
+          "u": "https://malwarebytes.com/blog/data-breaches/2026/12/yazio-breach-exposes-deeply-personal-data-of-millions-of-users"
         }
       ]
     },
@@ -424,7 +508,10 @@
           "n": "BleepingComputer",
           "u": "https://www.bleepingcomputer.com/news/security/capcom-confirms-data-breach-affecting-117-million-accounts/"
         }
-      ]
+      ],
+      "at": "2026-10-22T18:21:28+09:00",
+      "ak": "pub",
+      "ap": "s"
     },
     {
       "id": "valve-202608",
