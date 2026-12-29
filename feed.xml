@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Tue, 29 Dec 2026 18:32:19 +0900</lastBuildDate><item><title>[새 사고] 에이피알</title><link>https://hackingdoctor365.co.kr/#room-aprgroup_202612</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-aprgroup_202612</guid><pubDate>Tue, 29 Dec 2026 16:49:00 +0900</pubDate><category>뷰티·화장품</category><category>확인 중</category><description>에이피알이 12월 24일 고객센터 시스템에서 이상 접근을 확인했고 26일 인증 정보 유출을 파악했다고 12월 29일 공지했어요. 공식몰(메디큐브·에이프릴스킨·포맨트·NDY) 이용자가 대상이며 실제 개인정보 유출은 확인되지 않았다고 밝혔어요. 이름·전화번호·이메일 등 유출 가능 항목을 안내했어요.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Tue, 29 Dec 2026 22:26:44 +0900</lastBuildDate><item><title>[새 사고] 삼양사</title><link>https://hackingdoctor365.co.kr/#room-samyangsa_202612</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-samyangsa_202612</guid><pubDate>Tue, 29 Dec 2026 17:43:04 +0900</pubDate><category>식품·소재</category><category>확인 중</category><description>2022년 삼양그룹 건과는 별개로, 콜센터 솔루션 업체 매트릭스클라우드 서버 침입 사고(12월 25일)로 삼양사 고객 개인정보가 유출됐다는 통보를 받았다고 12월 29일 보도됐어요. 유출 항목은 고객 전화번호로 전해졌고, 건수는 공개되지 않았어요. 삼양사의 공식 공지는 확인되지 않았어요.
+
+해야 할 일: 삼양사를 사칭한 문자·전화의 링크와 요청에 응하지 마세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-samyangsa_202612</description></item><item><title>[새 사고] 핫시즈너</title><link>https://hackingdoctor365.co.kr/#room-hotseasoner_202612</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-hotseasoner_202612</guid><pubDate>Tue, 29 Dec 2026 17:26:21 +0900</pubDate><category>외식·프랜차이즈</category><category>확인 중</category><description>동대문엽기떡볶이 가맹본부 핫시즈너가 웹서버에서 12월 10~12일 비정상 외부 접속과 파일 업로드를 확인했다고 홈페이지에 알렸어요. 12월 15일 KISA에 신고했고 보안 전문업체에 분석을 맡겼으며, 24일에 개인정보 유출 가능성 안내문을 올렸어요. 실제 유출 여부와 규모는 조사 중이에요.
+
+해야 할 일: 핫시즈너·가맹본부를 사칭한 문자·메일의 링크와 첨부파일을 열지 마세요 / 같은 비밀번호를 쓰는 다른 사이트가 있다면 바꾸세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-hotseasoner_202612</description></item><item><title>[새 사고] 에이피알</title><link>https://hackingdoctor365.co.kr/#room-aprgroup_202612</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-aprgroup_202612</guid><pubDate>Tue, 29 Dec 2026 16:49:00 +0900</pubDate><category>뷰티·화장품</category><category>확인 중</category><description>에이피알이 12월 24일 고객센터 시스템에서 이상 접근을 확인했고 26일 인증 정보 유출을 파악했다고 12월 29일 공지했어요. 공식몰(메디큐브·에이프릴스킨·포맨트·NDY) 이용자가 대상이며 실제 개인정보 유출은 확인되지 않았다고 밝혔어요. 이름·전화번호·이메일 등 유출 가능 항목을 안내했어요.
 
 모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-aprgroup_202612</description></item><item><title>[새 사고] 불스원</title><link>https://hackingdoctor365.co.kr/#room-bullsone_202612</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-bullsone_202612</guid><pubDate>Tue, 29 Dec 2026 15:24:00 +0900</pubDate><category>제조·유통</category><category>공식 확인</category><description>불스원이 운영하는 쇼핑몰 불스원몰에서 외부 공격으로 일부 회원의 개인정보가 유출됐어요. 공지에 따르면 공격은 12월 22일 오전 8시 16분께부터 오후 1시 27분께까지 약 5시간 11분 이어졌어요. 전체 유출 대상 수는 공지에 담기지 않았어요.
 
@@ -99,10 +107,4 @@
 
 모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-jainwon</description></item><item><title>[새 사고] 뉴지스탁</title><link>https://hackingdoctor365.co.kr/#room-newsstock</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-newsstock</guid><pubDate>Thu, 24 Dec 2026 16:38:00 +0900</pubDate><category>투자정보 플랫폼</category><category>확인 중</category><description>뉴지스탁이 12월 20~21일 회원정보 조회를 시도한 비인가 접근을 22일 확인했어요. 개인정보 유출 가능성이 있다고 보고 전 서비스를 일시 중단했어요. 실제 유출 여부와 규모는 아직 확인되지 않았어요.
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-newsstock</description></item><item><title>[새 사고] 클루커스</title><link>https://hackingdoctor365.co.kr/#room-cluecus_202612</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-cluecus_202612</guid><pubDate>Thu, 24 Dec 2026 13:47:00 +0900</pubDate><category>IT·클라우드 MSP</category><category>공식 확인</category><description>클라우드 매니지드서비스 기업 클루커스에서 사내 업무 시스템이 외부 공격을 받아 개인정보가 유출됐다고 12월 24일 보도됐어요. 사고는 12월 4일 발생했고, 회사는 세미나·행사 안내용 연락처 파일이 유출됐다며 정보주체에게 문자로 안내했어요.
-
-해야 할 일: 클루커스나 공공기관, 지인을 사칭한 출처 불분명한 이메일·문자의 링크는 누르지 마세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-cluecus_202612</description></item><item><title>[새 사고] 아이디에스앤트러스트</title><link>https://hackingdoctor365.co.kr/#room-idsntrust_202612</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-idsntrust_202612</guid><pubDate>Thu, 24 Dec 2026 13:36:01 +0900</pubDate><category>IT 서비스</category><category>확인 중</category><description>대웅제약 그룹사인 IT 솔루션 기업 아이디에스앤트러스트의 ERP 시스템에서 침해사고가 발생했어요. 회사는 12월 11일 침해 정황을 발견했고 홈페이지 안내문으로 전·현직 임직원과 협력사·거래처 관계자의 개인정보 유출 가능성을 알렸으며, 12월 24일 보도됐어요. 같은 그룹의 대웅그룹 사고(11월 30일 인지)와는 회사와 시스템이 달라 따로 기록해요.
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-idsntrust_202612</description></item></channel></rss>
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-newsstock</description></item></channel></rss>
