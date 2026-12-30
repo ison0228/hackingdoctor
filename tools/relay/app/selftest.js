@@ -1,0 +1,20 @@
+'use strict';
+/* 키 파일 없이 암복호화 흐름을 검증. 가짜 키쌍으로 mok_keyInfo.dat 를 만들고 → 요청 암호화 → 결과 암호화/복호화 → 해시 검증 */
+const crypto = require('crypto'); const os = require('os'); const path = require('path'); const mok = require('./mok');
+const srv = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 });
+const cli = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 });
+const f = path.join(os.tmpdir(), 'mok_keyInfo_test.dat'), pw = 'test-password-1';
+mok.makeKeyInfoFile(f, pw, { ServiceId: 'svc-test', ClientPrivateKey: cli.privateKey.export({ format: 'der', type: 'pkcs8' }).toString('base64'), ServerPublicKey: srv.publicKey.export({ format: 'der', type: 'spki' }).toString('base64') });
+const ki = mok.loadKeyInfo(f, pw);
+if (ki.serviceId !== 'svc-test') throw new Error('keyinfo');
+let bad = false; try { mok.loadKeyInfo(f, 'wrong'); bad = true; } catch (e) {} if (bad) throw new Error('wrong pw accepted');
+const tx = mok.newClientTxId();
+const req = mok.reqClientInfo(ki, tx, 'https://relay.example/mok/return');
+const plain = JSON.parse(mok.rsaDecrypt(srv.privateKey, Buffer.from(req.encryptReqClientInfo, 'base64')).toString('utf8'));
+if (plain.clientTxId !== tx || plain.version !== 'V2' || !/^\d{14}$/.test(plain.requestTime)) throw new Error('req');
+const result = { siteId: 'x', clientTxId: tx, txId: 't', di: 'DI-abc', userName: '홍길동', userPhone: '01012345678', userBirthday: '19901230', userGender: '1', userNation: '0' };
+const enc = mok.encryptResultForTest(result, cli.publicKey);
+const dec = mok.decryptResult(enc, ki.privateKey);
+if (dec.di !== 'DI-abc' || dec.clientTxId !== tx) throw new Error('dec');
+let tampered = false; try { const p = enc.split('|'); const b = Buffer.from(p[1], 'base64'); b[b.length - 1] ^= 1; mok.decryptResult(p[0] + '|' + b.toString('base64'), ki.privateKey); tampered = true; } catch (e) {} if (tampered) throw new Error('tamper accepted');
+console.log('selftest ok: keyfile, request(RSA-OAEP), result(AES+hash), tamper detect, txId', tx.length, 'chars');

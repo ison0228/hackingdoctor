@@ -11,7 +11,11 @@ relay.hackingdoctor365.co.kr {
 		output discard
 	}
 	respond /health "hd-relay ok" 200
-	# 본인확인 릴레이 앱(드림시큐리티 연동 후): reverse_proxy /verify/* 127.0.0.1:8787
+	# 본인확인 릴레이 앱(Node, systemd hd-relay) — /verify/* 는 사이트에서, /mok/* 는 표준창(드림시큐리티)에서 호출
+	@relay path /verify/* /mok/*
+	handle @relay {
+		reverse_proxy 127.0.0.1:8787
+	}
 	respond 404
 }
 :80 {

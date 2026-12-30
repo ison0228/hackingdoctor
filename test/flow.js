@@ -320,7 +320,9 @@ function homeNotices(){noticesLoad();var l=(T.nts||[]).slice(0,2);if(!l.length)r
 /* 일괄 참여(2026-12-18): 목록에서 여러 사고를 체크해 한 번에 모임 참여. 선택 가능 = 유출 항목 확인됨 · 모임 중 아님 · 아직 미참여 */
 /* 참여 insert가 RLS(42501)에 막힌 이유 안내. 서버 정책: 본인(auth.uid) · 계정당 30건 미만 · verify_ok(본인확인 필수일 때만) */
 var JOIN_CAP_DEF=30;function joinCap(){var v=+(T.cfg&&T.cfg.joinCap);return v>0?v:JOIN_CAP_DEF} /* 관리자 설정 app_cfg.join_cap (기본 30) */
-function denyMsg(){var n=applicationRepo.list().length;if(T.cfg&&T.cfg.verifyRequired)return '본인확인을 먼저 해야 모임에 참여할 수 있어요. 마이페이지 → 본인확인에서 진행해 주세요.';if(n>=joinCap())return '한 계정에서 참여할 수 있는 모임은 최대 '+joinCap()+'건이에요(지금 '+n+'건). 내 참여에서 지난 모임을 취소하면 다시 참여할 수 있어요.';return '참여를 저장하지 못했어요. 로그인이 풀렸다면 다시 로그인한 뒤 눌러 주세요.'}
+/* 본인확인 필수(운영 설정)인데 아직 안 했으면 표준창을 띄우고 true 를 돌려줌(참여 처리는 끝난 뒤 afterVerify 로 이어짐) */
+function needVerify(afterId){if(!real()||!window.HDV||!HDV.required()||HDV.verified())return false;T.sheet=null;T.bsheet=false;T.busy=false;T.msg='';HD.toast('참여하려면 휴대폰 본인확인이 먼저 필요해요.');HDV.start({after:afterId});HD.render();return true}
+function denyMsg(){var n=applicationRepo.list().length;if(T.cfg&&T.cfg.verifyRequired)return '본인확인을 먼저 해야 모임에 참여할 수 있어요. 마이페이지의 휴대폰 본인확인을 진행해 주세요.';if(n>=joinCap())return '한 계정에서 참여할 수 있는 모임은 최대 '+joinCap()+'건이에요(지금 '+n+'건). 내 참여에서 지난 모임을 취소하면 다시 참여할 수 있어요.';return '참여를 저장하지 못했어요. 로그인이 풀렸다면 다시 로그인한 뒤 눌러 주세요.'}
 function bulkOk(i){return !pending(i)&&!HD.inMed(i)&&!applicationRepo.get(i.id)}
 function bulkIds(){var b=T.bsel||{};return Object.keys(b).filter(function(k){return b[k]&&HD.byId(k)&&bulkOk(HD.byId(k))})}
 function bulkCard(i){var on=!!(T.bsel&&T.bsel[i.id]),ok=bulkOk(i),es=estOf(i);
@@ -477,7 +479,7 @@ function vMenuT(){ /* T6 마이페이지 */
   +(real||on?'':'<div class="muted" style="font-size:13px">로그인하면 모임 참여와 알림을 쓸 수 있어요</div>')
   +(real?'<div class="tmps"><span>참여 중 <b>'+apps.length+'</b>건</span><span>받은 추천 <b>'+(st2.likes||0)+'</b></span><span>내 댓글 <b>'+(st2.comments||0)+'</b></span></div>':'<div style="margin-top:12px"><button class="btn" data-t="login" style="width:100%;max-width:360px;margin:0 auto;box-sizing:border-box">로그인</button></div>')
   +'</div>';
- h+=mgroup('내 활동',[
+ if(real&&window.HDV){HDV.load();h+=HDV.card()} h+=mgroup('내 활동',[
   mitem(ROUTES.applied,'flag','참여 중인 사건','신청한 사고의 진행 단계를 봐요',apps.length?'<span class="tag ok">'+apps.length+'건</span>':''),
   mitem('#','pick','추천 사고 보기','최근 관심 많은 사고를 골라 관심·모임 참여해요','','pickopen'),
   mitem(ROUTES.notice,'heart','관심 사건','알림을 켜 둔 사고 모아 보기'),
@@ -688,12 +690,12 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
  if(a==='bulkgo'){if(!bulkIds().length)return;T.bsheet=true;T.msg='';HD.render();return}
  if(a==='bsheetclose'){if(t.classList.contains('tsheet')&&e.target!==t)return;if(T.busy)return;T.bsheet=false;T.msg='';HD.render();return}
  if(a==='bulkok'){var bc=document.getElementById('tagree');T.agree=!!(bc&&bc.checked);var bra=document.querySelector('input[name="tapp"]:checked');T.applicant=bra&&bra.value==='guardian'?'guardian':'self';if(!T.agree){T.msg='알림 수신에 동의해야 진행 상황을 알려 드릴 수 있어요.';HD.render();return}if(T.busy)return;
-  var ids=bulkIds();if(!ids.length)return;if(real()&&applicationRepo.list().length+ids.length>joinCap()){T.msg='한 계정에서 참여할 수 있는 모임은 최대 '+joinCap()+'건이에요(지금 '+applicationRepo.list().length+'건). 선택을 줄여 주세요.';HD.render();return}T.busy=true;T.bdone=0;T.msg='';HD.render();var okN=0,failN=0,lastErr='';
+  var ids=bulkIds();if(!ids.length)return;if(needVerify('bulk:'+ids.join(',')))return;if(real()&&applicationRepo.list().length+ids.length>joinCap()){T.msg='한 계정에서 참여할 수 있는 모임은 최대 '+joinCap()+'건이에요(지금 '+applicationRepo.list().length+'건). 선택을 줄여 주세요.';HD.render();return}T.busy=true;T.bdone=0;T.msg='';HD.render();var okN=0,failN=0,lastErr='';
   ids.reduce(function(pr,bid){return pr.then(function(){return applicationRepo.add(bid).then(function(ok){if(ok)okN++;else{failN++;lastErr=T.lastErr||''}T.bdone=okN+failN;HD.render()})})},Promise.resolve()).then(function(){
    T.busy=false;T.bsheet=false;T.bulk=false;T.bsel={};
    if(failN&&lastErr==='42501'){T.msg='';HD.toast(denyMsg());HD.render();return}
    HD.toast(okN?okN+'건 모임에 참여했어요.'+(failN?' ('+failN+'건은 저장하지 못했어요)':''):'신청을 저장하지 못했어요. 로그인이 풀렸다면 다시 로그인한 뒤 눌러 주세요.');if(okN)location.hash=ROUTES.applied;HD.render()});return}
- if(a==='applyok'){var c=document.getElementById('tagree');T.agree=!!(c&&c.checked);var ra=document.querySelector('input[name="tapp"]:checked');T.applicant=ra&&ra.value==='guardian'?'guardian':'self';if(!T.agree){T.msg='알림 수신에 동의해야 진행 상황을 알려 드릴 수 있어요.';HD.render();return}if(T.busy)return;T.busy=true;T.msg='';HD.render();
+ if(a==='applyok'){var c=document.getElementById('tagree');T.agree=!!(c&&c.checked);var ra=document.querySelector('input[name="tapp"]:checked');T.applicant=ra&&ra.value==='guardian'?'guardian':'self';if(!T.agree){T.msg='알림 수신에 동의해야 진행 상황을 알려 드릴 수 있어요.';HD.render();return}if(T.busy)return;if(needVerify(id))return;T.busy=true;T.msg='';HD.render();
   if(real()&&applicationRepo.list().length>=joinCap()){T.busy=false;T.msg=denyMsg();HD.render();return}
   applicationRepo.add(id).then(function(ok){T.busy=false;if(!ok){T.msg=T.lastErr==='42501'?denyMsg():'신청을 저장하지 못했어요. 로그인이 풀렸다면 다시 로그인한 뒤 눌러 주세요.';HD.render();return}T.sheet=null;T.msg='';location.hash=ROUTES.appliedOne+id;HD.render()});return}
  if(a==='cancelask'){T.cancelSheet=t.getAttribute('data-id');T.msg='';HD.render();return}
@@ -720,6 +722,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 setTimeout(function(){try{shareIdx()}catch(e){}},1500);
 /* 렌더 뒤 보정(2026-12-16): 유출 항목이 한 줄에 다 들어가면 펼침(∨) 버튼 숨김 */
 function afterRender(){try{if(HD.S&&HD.S._anim){var pg=document.querySelector('#app .pg');if(pg){pg.classList.remove('rtin','rtback');void pg.offsetWidth;pg.classList.add(HD.S._anim)}HD.S._anim=''}}catch(x){}try{document.body.classList.toggle('hasbulk',!!document.querySelector('.tbulkbar'))}catch(x){}document.querySelectorAll('.lkwrap').forEach(function(w){var lk=w.querySelector('.lk'),b=w.querySelector('.lkbtn');if(!lk||!b)return;if(lk.classList.contains('open'))return;b.style.visibility=(lk.scrollHeight>lk.clientHeight+1)?'':'hidden'})}
-window.HDT={view:view,afterRender:afterRender,ROUTES:ROUTES,applicationRepo:applicationRepo,notificationRepo:notificationRepo,applicantCounts:applicantCounts,srv:srv,state:T};
+function afterVerify(a){if(!a)return;if(String(a).indexOf('bulk:')===0){var ids=String(a).slice(5).split(',');T.bulk=true;T.bsel={};ids.forEach(function(k){T.bsel[k]=true});T.bsheet=true;location.hash=ROUTES.list;HD.render();return}if(HD.byId(a)){T.sheet=a;T.msg='';if(!/^#\/inc\//.test(location.hash))location.hash=ROUTES.inc+a;HD.render()}}
+window.HDT={view:view,afterRender:afterRender,afterVerify:afterVerify,ROUTES:ROUTES,applicationRepo:applicationRepo,notificationRepo:notificationRepo,applicantCounts:applicantCounts,srv:srv,state:T};
 if(HD.appOn())HD.render();
 })();

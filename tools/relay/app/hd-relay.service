@@ -1,0 +1,18 @@
+[Unit]
+Description=hd-relay (mobile-ok verify relay)
+After=network-online.target
+[Service]
+User=hdrelay
+Group=hdrelay
+EnvironmentFile=/etc/hd-relay/env
+WorkingDirectory=/opt/hd-relay
+ExecStart=/usr/bin/node /opt/hd-relay/server.js
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadOnlyPaths=/etc/hd-relay
+[Install]
+WantedBy=multi-user.target

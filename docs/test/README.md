@@ -246,3 +246,12 @@
 - 화면 이동 규칙(12-22): 하단 탭 누르면 그 탭 초기화(검색어·일괄선택 지움·맨 위, 이미 그 탭이면 맨 위로 부드럽게). 뒤로가기는 보던 스크롤 위치 복원(30분 안). 분류·정렬은 sessionStorage(hd_sort/hd_cat). 전환 효과: 앞으로 .rtin(오른쪽에서 0.18초), 뒤로 .rtback(왼쪽에서), 움직임 줄이기 설정 시 없음.
 - 카드 간결화(12-22, .tc2): ①이름·규모(알 때만) ②알려진 날·발생일(다를 때)·반응(0이면 숨김) ③유출 칩 3개+N ④과거 유사 조정 사례·상태, 관심 없어요는 × 아이콘.
 - 중복 사고 정리(12-22): 수집 DB에 dupOf(대표 id)·dupNote 표시, 대표 문서에 dupAliases. 사이트는 dupOf 문서를 목록에서 빼고 #/inc/<중복id> → 대표로 자동 이동(index.html byId·render). 합친 그룹: 웅진씽크빅(woongjinthinkbig←woongjin_think,woongjin_thinkbig), 식약처(mfds_dataportal←mfds_datapotal), 웅진프리드라이프(woongjin_freedlife←woongjin_prelife), 예별(yebyeol_nonlife←yebyeol), 인크로스(inkross←incross_tdeal), 링크(lynk_pos←lynk).
+
+## 휴대폰 본인확인(드림시큐리티 mobile-ok 표준창) 릴레이 — 2026-12-30
+- 사이트: `test/verify.js`(HDV) — 마이페이지 본인확인 카드, 참여 신청 전 본인확인(운영 설정 `verify_required` 켤 때만), 완료 후 신청 이어가기.
+- 서버: `tools/relay/app/` (Node 22 CommonJS, 의존성 없음) — `/verify/start`(회원 토큰→거래 ID·티켓), `/mok/client-info`(표준창이 호출, 거래요청정보), `/mok/return`(결과 토큰 수신→5초 안에 검증 요청→복호화·해시 검증→`member_verify_set`), `/verify/status`. 개인정보는 로그에 남기지 않음. 개발가이드 V3 27.06 기준.
+- DB: `verify_tx`(거래 ID 1회 사용 보장) + `verify_tx_open/close`(service_role 전용).
+- 설치·갱신(A방식, 대표님이 브라우저 SSH에서): `curl -fsSL https://raw.githubusercontent.com/ison0228/hackingdoctor/main/tools/relay/deploy.sh | sudo bash`
+  - 처음 한 번: `/etc/hd-relay/env`에 `MOK_PASSWORD`, `SUPABASE_SERVICE_KEY` 채우기, 드림시큐리티가 보낸 `mok_keyInfo.dat`를 `/etc/hd-relay/`에 두기(`sudo chown hdrelay:hdrelay /etc/hd-relay/mok_keyInfo.dat && sudo chmod 600 /etc/hd-relay/mok_keyInfo.dat`), 그다음 Caddyfile 반영 명령(위 '릴레이 서버' 참고).
+  - 테스트 키로 확인이 끝나면 env의 `MOK_ENV=prod`로 바꾸고 `sudo systemctl restart hd-relay`. 테스트 키를 운영에 쓰지 않음(계약 제11조).
+- 로컬 자체 검사: `node tools/relay/app/selftest.js` (가짜 키쌍으로 암복호화·변조 탐지 확인).
